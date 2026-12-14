@@ -1,0 +1,15 @@
+import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/auth/domain/app_user.dart';
+
+/// Accounts and sessions. Real implementation: Supabase Auth with Google
+/// sign-in (ADR 0006), added in Milestone 4.
+abstract interface class AuthRepository {
+  Stream<AppUser?> watchUser();
+
+  AppUser? get currentUser;
+
+  /// Dev builds only: sign in as a fake buyer or seller without any keys.
+  Future<Result<AppUser>> signInDev({required bool asSeller});
+
+  Future<void> signOut();
+}

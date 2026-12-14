@@ -1,0 +1,23 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'app_user.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_AppUser _$AppUserFromJson(Map<String, dynamic> json) => _AppUser(
+  id: json['id'] as String,
+  displayName: json['displayName'] as String,
+  isSeller: json['isSeller'] as bool? ?? false,
+  city: json['city'] as String?,
+  avatarUrl: json['avatarUrl'] as String?,
+);
+
+Map<String, dynamic> _$AppUserToJson(_AppUser instance) => <String, dynamic>{
+  'id': instance.id,
+  'displayName': instance.displayName,
+  'isSeller': instance.isSeller,
+  'city': instance.city,
+  'avatarUrl': instance.avatarUrl,
+};

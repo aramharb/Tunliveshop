@@ -22,7 +22,85 @@
   "viewerCount": "{count} ytfarrjou",
   "@viewerCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loginTitle": "Marhbe bik fi Souk Live",
+  "loginSubtitle": "Chri w bi3 fel live, b soum mezyen",
+  "loginGoogle": "Odkhol b Google",
+  "loginGoogleSoon": "Google yemchi ki nzidou el mfeti7",
+  "loginDevBuyer": "Odkhol ka chari (test)",
+  "loginDevSeller": "Odkhol ka bayya3 (test)",
+  "navLives": "Lives",
+  "navStudio": "Studio",
+  "navProfile": "Profil",
+  "categoryAll": "Kol chay",
+  "categoryClothes": "7wayej",
+  "categoryShoes": "Sbabet",
+  "categoryBeauty": "Maquillage",
+  "categoryTech": "Electronique",
+  "categoryHome": "Dar",
+  "retry": "3awed",
+  "cancel": "Batel",
+  "pinnedItemTitle": "El 7aja elli tetbe3 taw",
+  "requestNoPinned": "Estanna el bayya3 ywarri 7aja",
+  "requestSent": "Talabek wsel lel bayya3",
+  "simulatedLive": "Live test (mafamech video 7a9i9i)",
+  "cameraUnavailable": "El camera ma 5dmetch",
+  "studioNewLive": "Live jdid",
+  "studioMyLives": "Lives mte3i",
+  "studioNoLives": "Mazelt ma 3maltech live",
+  "studioOpenLive": "Kammel",
+  "newLiveTitleLabel": "3onwen el live",
+  "newLiveCategoryLabel": "Categorie",
+  "newLiveCreate": "A3mel",
+  "heldEmpty": "Mafamma 7atta talab yestanna",
+  "heldConfirm": "Akked",
+  "noItems": "Ma3andekch 7wayej",
+  "checkPhoto": "Taswira mriguela",
+  "checkPrice": "Essoum s7i7",
+  "checkSize": "El 9ays s7i7",
+  "checkCondition": "El 7ala mriguela",
+  "checkStock": "Mawjouda fel stock",
+  "checkComplete": "Mthabta",
+  "checkedCount": "{checked} mthabtin men {total}",
+  "@checkedCount": {
+    "placeholders": {
+      "checked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "endLiveButton": "Wa99ef el live",
+  "requestQueueTitle": "Talabet",
+  "requestQueueEmpty": "Mazelt ma jet 7atta talab",
+  "pinButton": "Warri",
+  "pinnedLabel": "9a3da tetwarra",
+  "requestStatusPending": "Jdid",
+  "requestStatusHeld": "Testanna",
+  "requestStatusAccepted": "Mriguel",
+  "requestStatusRejected": "Mrfoudh",
+  "orderCreated": "Commande t3amlet, el 5lass ki tousel",
+  "ruleItemNotChecked": "El 7aja hedhi mazelt ma tthabtetch",
+  "ruleNotOwner": "Ma3andekch el 7a9 ta3mel hedhi",
+  "ruleNotFound": "Ma l9inech",
+  "ruleLiveNotOn": "El live mouch ye5dem taw",
+  "networkError": "Famma mochkla fel internet",
+  "profileRoleSeller": "Bayya3",
+  "profileRoleBuyer": "Chari",
+  "signOut": "O5rej",
+  "mockModeNote": "Mode test: data mta3 test, mafamech flous wala video 7a9i9i",
+  "sellerBy": "3and {name}",
+  "@sellerBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
     }
   }
 }

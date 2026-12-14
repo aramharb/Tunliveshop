@@ -1,0 +1,110 @@
+import 'dart:async';
+
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/core/env/env_providers.dart';
+import 'package:souk_live/features/live/data/fake_live_stream_service.dart';
+import 'package:souk_live/features/live/data/live_stream_service.dart';
+import 'package:souk_live/features/live/domain/live_connection_state.dart';
+import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/live_requests/data/fake_buyer_simulator.dart';
+import 'package:souk_live/features/live_requests/domain/live_request.dart';
+import 'package:souk_live/features/seller_items/domain/item_check.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+
+part 'live_providers.g.dart';
+
+/// False in widget tests, where no camera plugin exists.
+@Riverpod(keepAlive: true)
+bool useDeviceCamera(Ref ref) => true;
+
+/// How often fake buyers send a request in mock mode.
+@Riverpod(keepAlive: true)
+Duration fakeBuyerInterval(Ref ref) => const Duration(seconds: 5);
+
+/// One stream connection per live screen, closed when the screen goes.
+@riverpod
+LiveStreamService liveStreamService(Ref ref, String liveId) {
+  final service = ref.watch(appEnvProvider).usesFakeData
+      ? FakeLiveStreamService(useCamera: ref.watch(useDeviceCameraProvider))
+      : LiveKitStreamService();
+  ref.onDispose(() => unawaited(service.dispose()));
+  return service;
+}
+
+/// Joins the live and reports the connection state (FE-12).
+@riverpod
+Stream<LiveConnectionState> liveConnection(
+  Ref ref,
+  String liveId, {
+  required bool asSeller,
+}) {
+  final env = ref.watch(appEnvProvider);
+  final service = ref.watch(liveStreamServiceProvider(liveId));
+  final controller = StreamController<LiveConnectionState>();
+  final sub = service.states.listen(controller.add);
+  ref.onDispose(() {
+    unawaited(sub.cancel());
+    unawaited(controller.close());
+  });
+  if (env.usesFakeData) {
+    unawaited(service.join(url: 'mock', token: 'mock', asSeller: asSeller));
+  } else {
+    // The token comes from the `livekit-token` Edge Function (Milestone 4).
+    controller.add(const LiveFailed('backend-not-wired'));
+  }
+  return controller.stream;
+}
+
+@riverpod
+Stream<LiveSession?> live(Ref ref, String liveId) =>
+    ref.watch(liveRepositoryProvider).watchLive(liveId);
+
+@riverpod
+Stream<List<ItemCheck>> liveChecks(Ref ref, String liveId) =>
+    ref.watch(liveRepositoryProvider).watchChecks(liveId);
+
+@riverpod
+Stream<List<SellerItem>> sellerItems(Ref ref, String sellerId) =>
+    ref.watch(itemRepositoryProvider).watchSellerItems(sellerId);
+
+@riverpod
+Stream<List<LiveSession>> sellerLives(Ref ref, String sellerId) =>
+    ref.watch(liveRepositoryProvider).watchSellerLives(sellerId);
+
+@riverpod
+Future<SellerItem?> item(Ref ref, String itemId) =>
+    ref.watch(itemRepositoryProvider).getItem(itemId);
+
+/// The item the seller is showing right now, if any.
+@riverpod
+Stream<SellerItem?> pinnedItem(Ref ref, String liveId) {
+  final items = ref.watch(itemRepositoryProvider);
+  return ref
+      .watch(liveRepositoryProvider)
+      .watchPinnedItem(liveId)
+      .asyncMap((id) => id == null ? null : items.getItem(id));
+}
+
+@riverpod
+Stream<List<LiveRequest>> liveRequests(Ref ref, String liveId) =>
+    ref.watch(requestRepositoryProvider).watchForLive(liveId);
+
+@riverpod
+Stream<List<LiveRequest>> heldRequestsForSeller(Ref ref, String sellerId) =>
+    ref.watch(requestRepositoryProvider).watchHeldForSeller(sellerId);
+
+/// Mock mode only: fake buyers while the seller's live screen is open.
+@riverpod
+FakeBuyerSimulator? fakeBuyerSimulator(Ref ref, String liveId) {
+  if (!ref.watch(appEnvProvider).usesFakeData) return null;
+  final simulator = FakeBuyerSimulator(
+    db: ref.watch(fakeBackendProvider),
+    requests: ref.watch(requestRepositoryProvider),
+    liveId: liveId,
+    interval: ref.watch(fakeBuyerIntervalProvider),
+  )..start();
+  ref.onDispose(simulator.stop);
+  return simulator;
+}

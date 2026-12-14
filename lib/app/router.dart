@@ -1,29 +1,115 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'package:souk_live/app/app_shell.dart';
+import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/features/auth/data/auth_repository.dart';
+import 'package:souk_live/features/auth/domain/app_user.dart';
+import 'package:souk_live/features/auth/presentation/login_screen.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_screen.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
+import 'package:souk_live/features/live/presentation/seller_live_screen.dart';
+import 'package:souk_live/features/profile/presentation/profile_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
+import 'package:souk_live/features/studio/presentation/studio_screen.dart';
 
 part 'router.g.dart';
 
 /// Route paths. Declare every route here and nowhere else.
 abstract final class AppRoutes {
+  static const String login = '/login';
   static const String discovery = '/';
+  static const String studio = '/studio';
+  static const String profile = '/profile';
   static const String liveRoom = '/live/:liveId';
-  static const String prepareLive = '/seller/prepare';
+  static const String prepareLive = '/seller/prepare/:liveId';
+  static const String sellerLive = '/seller/live/:liveId';
 
   static String liveRoomFor(String liveId) => '/live/$liveId';
+  static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
+  static String sellerLiveFor(String liveId) => '/seller/live/$liveId';
+
+  /// Paths only sellers may open.
+  static bool isSellerOnly(String location) =>
+      location.startsWith(studio) || location.startsWith('/seller');
+}
+
+/// Tells the router to re-run its redirect whenever the user changes.
+class _AuthRefresh extends ChangeNotifier {
+  _AuthRefresh(AuthRepository auth) : user = auth.currentUser {
+    _sub = auth.watchUser().listen((next) {
+      if (next != user) {
+        user = next;
+        notifyListeners();
+      }
+    });
+  }
+
+  AppUser? user;
+  late final StreamSubscription<AppUser?> _sub;
+
+  @override
+  void dispose() {
+    unawaited(_sub.cancel());
+    super.dispose();
+  }
+}
+
+/// Redirect rules: signed out goes to login; buyers never reach seller pages.
+String? authRedirect(AppUser? user, String location) {
+  final atLogin = location == AppRoutes.login;
+  if (user == null) return atLogin ? null : AppRoutes.login;
+  if (atLogin) return AppRoutes.discovery;
+  if (!user.isSeller && AppRoutes.isSellerOnly(location)) {
+    return AppRoutes.discovery;
+  }
+  return null;
 }
 
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
-  return GoRouter(
+  final refresh = _AuthRefresh(ref.watch(authRepositoryProvider));
+  final router = GoRouter(
     initialLocation: AppRoutes.discovery,
+    refreshListenable: refresh,
+    redirect: (context, state) =>
+        authRedirect(refresh.user, state.matchedLocation),
     routes: [
       GoRoute(
-        path: AppRoutes.discovery,
-        builder: (context, state) => const DiscoveryScreen(),
+        path: AppRoutes.login,
+        builder: (context, state) => const LoginScreen(),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.discovery,
+                builder: (context, state) => const DiscoveryScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.studio,
+                builder: (context, state) => const StudioScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.liveRoom,
@@ -32,8 +118,19 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(
         path: AppRoutes.prepareLive,
-        builder: (context, state) => const PrepareLiveScreen(),
+        builder: (context, state) =>
+            PrepareLiveScreen(liveId: state.pathParameters['liveId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.sellerLive,
+        builder: (context, state) =>
+            SellerLiveScreen(liveId: state.pathParameters['liveId']!),
       ),
     ],
   );
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
 }

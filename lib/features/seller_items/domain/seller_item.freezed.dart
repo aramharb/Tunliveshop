@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SellerItem {
 
- String get id; String get sellerId; String get title; int get priceMillimes; int get stock; String? get size; String? get color; String? get photoUrl;
+ String get id; String get sellerId; String get title; String get category; int get priceMillimes; int get stock; String? get size; String? get color; String? get condition; String? get photoUrl;
 /// Create a copy of SellerItem
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $SellerItemCopyWith<SellerItem> get copyWith => _$SellerItemCopyWithImpl<SellerI
 @override
 bool operator ==(Object other) {
   final _this = this as SellerItem;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SellerItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.priceMillimes, _this.priceMillimes) || other.priceMillimes == _this.priceMillimes)&&(identical(other.stock, _this.stock) || other.stock == _this.stock)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SellerItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.priceMillimes, _this.priceMillimes) || other.priceMillimes == _this.priceMillimes)&&(identical(other.stock, _this.stock) || other.stock == _this.stock)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.condition, _this.condition) || other.condition == _this.condition)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as SellerItem;
-  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.priceMillimes,_this.stock,_this.size,_this.color,_this.photoUrl);
+  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.category,_this.priceMillimes,_this.stock,_this.size,_this.color,_this.condition,_this.photoUrl);
 }
 
 @override
 String toString() {
   final _this = this as SellerItem;
-  return 'SellerItem(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, priceMillimes: ${_this.priceMillimes}, stock: ${_this.stock}, size: ${_this.size}, color: ${_this.color}, photoUrl: ${_this.photoUrl})';
+  return 'SellerItem(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, category: ${_this.category}, priceMillimes: ${_this.priceMillimes}, stock: ${_this.stock}, size: ${_this.size}, color: ${_this.color}, condition: ${_this.condition}, photoUrl: ${_this.photoUrl})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $SellerItemCopyWith<$Res>  {
   factory $SellerItemCopyWith(SellerItem value, $Res Function(SellerItem) _then) = _$SellerItemCopyWithImpl;
 @useResult
 $Res call({
- String id, String sellerId, String title, int priceMillimes, int stock, String? size, String? color, String? photoUrl
+ String id, String sellerId, String title, String category, int priceMillimes, int stock, String? size, String? color, String? condition, String? photoUrl
 });
 
 
@@ -71,15 +71,17 @@ class _$SellerItemCopyWithImpl<$Res>
 
 /// Create a copy of SellerItem
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? stock = null,Object? size = freezed,Object? color = freezed,Object? photoUrl = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? priceMillimes = null,Object? stock = null,Object? size = freezed,Object? color = freezed,Object? condition = freezed,Object? photoUrl = freezed,}) {
   return _then(SellerItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMillimes // ignore: cast_nullable_to_non_nullable
 as int,stock: null == stock ? _self.stock : stock // ignore: cast_nullable_to_non_nullable
 as int,size: freezed == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
 as String?,color: freezed == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+as String?,condition: freezed == condition ? _self.condition : condition // ignore: cast_nullable_to_non_nullable
 as String?,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -166,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  int stock,  String? size,  String? color,  String? photoUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  int priceMillimes,  int stock,  String? size,  String? color,  String? condition,  String? photoUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SellerItem() when $default != null:
-return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.stock,_that.size,_that.color,_that.photoUrl);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.priceMillimes,_that.stock,_that.size,_that.color,_that.condition,_that.photoUrl);case _:
   return orElse();
 
 }
@@ -187,10 +189,10 @@ return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.st
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  int stock,  String? size,  String? color,  String? photoUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  int priceMillimes,  int stock,  String? size,  String? color,  String? condition,  String? photoUrl)  $default,) {final _that = this;
 switch (_that) {
 case _SellerItem():
-return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.stock,_that.size,_that.color,_that.photoUrl);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.priceMillimes,_that.stock,_that.size,_that.color,_that.condition,_that.photoUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +209,10 @@ return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.st
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  int priceMillimes,  int stock,  String? size,  String? color,  String? photoUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  String category,  int priceMillimes,  int stock,  String? size,  String? color,  String? condition,  String? photoUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _SellerItem() when $default != null:
-return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.stock,_that.size,_that.color,_that.photoUrl);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.priceMillimes,_that.stock,_that.size,_that.color,_that.condition,_that.photoUrl);case _:
   return null;
 
 }
@@ -222,16 +224,18 @@ return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.st
 @JsonSerializable()
 
 class _SellerItem implements SellerItem {
-  const _SellerItem({required this.id, required this.sellerId, required this.title, required this.priceMillimes, required this.stock, this.size, this.color, this.photoUrl});
+  const _SellerItem({required this.id, required this.sellerId, required this.title, required this.category, required this.priceMillimes, required this.stock, this.size, this.color, this.condition, this.photoUrl});
   factory _SellerItem.fromJson(Map<String, dynamic> json) => _$SellerItemFromJson(json);
 
 @override final  String id;
 @override final  String sellerId;
 @override final  String title;
+@override final  String category;
 @override final  int priceMillimes;
 @override final  int stock;
 @override final  String? size;
 @override final  String? color;
+@override final  String? condition;
 @override final  String? photoUrl;
 
 /// Create a copy of SellerItem
@@ -247,18 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SellerItem&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.priceMillimes, priceMillimes) || other.priceMillimes == priceMillimes)&&(identical(other.stock, stock) || other.stock == stock)&&(identical(other.size, size) || other.size == size)&&(identical(other.color, color) || other.color == color)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SellerItem&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.category, category) || other.category == category)&&(identical(other.priceMillimes, priceMillimes) || other.priceMillimes == priceMillimes)&&(identical(other.stock, stock) || other.stock == stock)&&(identical(other.size, size) || other.size == size)&&(identical(other.color, color) || other.color == color)&&(identical(other.condition, condition) || other.condition == condition)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,sellerId,title,priceMillimes,stock,size,color,photoUrl);
+    return Object.hash(runtimeType,id,sellerId,title,category,priceMillimes,stock,size,color,condition,photoUrl);
 }
 
 @override
 String toString() {
-    return 'SellerItem(id: $id, sellerId: $sellerId, title: $title, priceMillimes: $priceMillimes, stock: $stock, size: $size, color: $color, photoUrl: $photoUrl)';
+    return 'SellerItem(id: $id, sellerId: $sellerId, title: $title, category: $category, priceMillimes: $priceMillimes, stock: $stock, size: $size, color: $color, condition: $condition, photoUrl: $photoUrl)';
 }
 
 
@@ -269,7 +273,7 @@ abstract mixin class _$SellerItemCopyWith<$Res> implements $SellerItemCopyWith<$
   factory _$SellerItemCopyWith(_SellerItem value, $Res Function(_SellerItem) _then) = __$SellerItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String sellerId, String title, int priceMillimes, int stock, String? size, String? color, String? photoUrl
+ String id, String sellerId, String title, String category, int priceMillimes, int stock, String? size, String? color, String? condition, String? photoUrl
 });
 
 
@@ -286,15 +290,17 @@ class __$SellerItemCopyWithImpl<$Res>
 
 /// Create a copy of SellerItem
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? stock = null,Object? size = freezed,Object? color = freezed,Object? photoUrl = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? priceMillimes = null,Object? stock = null,Object? size = freezed,Object? color = freezed,Object? condition = freezed,Object? photoUrl = freezed,}) {
   return _then(_SellerItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMillimes // ignore: cast_nullable_to_non_nullable
 as int,stock: null == stock ? _self.stock : stock // ignore: cast_nullable_to_non_nullable
 as int,size: freezed == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
 as String?,color: freezed == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+as String?,condition: freezed == condition ? _self.condition : condition // ignore: cast_nullable_to_non_nullable
 as String?,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

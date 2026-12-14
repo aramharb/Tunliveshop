@@ -1,0 +1,312 @@
+import 'package:souk_live/features/auth/domain/app_user.dart';
+import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/seller_items/domain/item_check.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+
+/// Ids the dev login signs in as.
+abstract final class FakeIds {
+  static const String devSeller = 's1';
+  static const String devBuyer = 'b1';
+
+  /// Fake buyers that send requests during a simulated live.
+  static const List<String> simulatedBuyers = ['b2', 'b3', 'b4', 'b5'];
+}
+
+/// Category ids. The UI shows them through Arabizi labels.
+abstract final class Categories {
+  static const String clothes = 'hwayej';
+  static const String shoes = 'sbabet';
+  static const String beauty = 'maquillage';
+  static const String tech = 'electronique';
+  static const String home = 'dar';
+
+  static const List<String> all = [clothes, shoes, beauty, tech, home];
+}
+
+/// Seed data for mock mode: 5 sellers, 20 articles and 3 lives, in Arabizi.
+/// The dev seller (s1) has articles but no live, so the full
+/// "prepare, check, go live" path can be tried from scratch.
+class FakeSeed {
+  FakeSeed(this.now);
+
+  final DateTime now;
+
+  List<AppUser> get users => const [
+    AppUser(
+      id: 's1',
+      displayName: 'Boutique Lina',
+      isSeller: true,
+      city: 'Tunis',
+    ),
+    AppUser(id: 's2', displayName: 'Sabbat Sami', isSeller: true, city: 'Sfax'),
+    AppUser(
+      id: 's3',
+      displayName: 'Beauty by Amira',
+      isSeller: true,
+      city: 'Sousse',
+    ),
+    AppUser(
+      id: 's4',
+      displayName: 'Tech Hamma',
+      isSeller: true,
+      city: 'Nabeul',
+    ),
+    AppUser(id: 's5', displayName: 'Dar Zina', isSeller: true, city: 'Bizerte'),
+    AppUser(id: 'b1', displayName: 'Yassine', city: 'Ariana'),
+    AppUser(id: 'b2', displayName: 'Mariem', city: 'Monastir'),
+    AppUser(id: 'b3', displayName: 'Oussema', city: 'Gabes'),
+    AppUser(id: 'b4', displayName: 'Ines', city: 'Kairouan'),
+    AppUser(id: 'b5', displayName: 'Hedi', city: 'Ben Arous'),
+  ];
+
+  List<SellerItem> get items => const [
+    // s1: 7wayej
+    SellerItem(
+      id: 's1-1',
+      sellerId: 's1',
+      title: 'Robe a7mar',
+      category: Categories.clothes,
+      priceMillimes: 45000,
+      stock: 3,
+      size: 'M',
+      color: 'a7mar',
+      condition: 'jdida',
+    ),
+    SellerItem(
+      id: 's1-2',
+      sellerId: 's1',
+      title: 'Jacket jean zr9a',
+      category: Categories.clothes,
+      priceMillimes: 60000,
+      stock: 2,
+      size: 'L',
+      color: 'azra9',
+      condition: 'jdida',
+    ),
+    SellerItem(
+      id: 's1-3',
+      sellerId: 's1',
+      title: 'Kabbout ak7el',
+      category: Categories.clothes,
+      priceMillimes: 85000,
+      stock: 1,
+      size: 'XL',
+      color: 'ak7el',
+      condition: 'mosta3mel ndhif',
+    ),
+    SellerItem(
+      id: 's1-4',
+      sellerId: 's1',
+      title: 'Foulard 7rir asfar',
+      category: Categories.clothes,
+      priceMillimes: 25000,
+      stock: 5,
+      color: 'asfar',
+      condition: 'jdid',
+    ),
+    // s2: sbabet
+    SellerItem(
+      id: 's2-1',
+      sellerId: 's2',
+      title: 'Sbadri Nike abyedh',
+      category: Categories.shoes,
+      priceMillimes: 120000,
+      stock: 1,
+      size: '42',
+      color: 'abyedh',
+      condition: 'mosta3mel ndhif',
+    ),
+    SellerItem(
+      id: 's2-2',
+      sellerId: 's2',
+      title: 'Sandale jeld',
+      category: Categories.shoes,
+      priceMillimes: 55000,
+      stock: 4,
+      size: '38',
+      color: 'kahwi',
+      condition: 'jdida',
+    ),
+    SellerItem(
+      id: 's2-3',
+      sellerId: 's2',
+      title: 'Botte ak7el',
+      category: Categories.shoes,
+      priceMillimes: 95000,
+      stock: 2,
+      size: '40',
+      color: 'ak7el',
+      condition: 'jdida',
+    ),
+    SellerItem(
+      id: 's2-4',
+      sellerId: 's2',
+      title: 'Sabbat 3ers dhahbi',
+      category: Categories.shoes,
+      priceMillimes: 70000,
+      stock: 1,
+      size: '37',
+      color: 'dhahbi',
+      condition: 'jdid',
+    ),
+    // s3: maquillage
+    SellerItem(
+      id: 's3-1',
+      sellerId: 's3',
+      title: 'Rouge a levres a7mar',
+      category: Categories.beauty,
+      priceMillimes: 18000,
+      stock: 10,
+      color: 'a7mar',
+      condition: 'jdid',
+    ),
+    SellerItem(
+      id: 's3-2',
+      sellerId: 's3',
+      title: 'Palette ya3jbek',
+      category: Categories.beauty,
+      priceMillimes: 42000,
+      stock: 6,
+      condition: 'jdida',
+    ),
+    SellerItem(
+      id: 's3-3',
+      sellerId: 's3',
+      title: 'Parfum 50ml',
+      category: Categories.beauty,
+      priceMillimes: 89000,
+      stock: 3,
+      condition: 'jdid',
+    ),
+    SellerItem(
+      id: 's3-4',
+      sellerId: 's3',
+      title: 'Creme lel wjah',
+      category: Categories.beauty,
+      priceMillimes: 32000,
+      stock: 8,
+      condition: 'jdida',
+    ),
+    // s4: electronique
+    SellerItem(
+      id: 's4-1',
+      sellerId: 's4',
+      title: 'Casque bluetooth ak7el',
+      category: Categories.tech,
+      priceMillimes: 75000,
+      stock: 4,
+      color: 'ak7el',
+      condition: 'jdid',
+    ),
+    SellerItem(
+      id: 's4-2',
+      sellerId: 's4',
+      title: 'Chargeur rapide',
+      category: Categories.tech,
+      priceMillimes: 25000,
+      stock: 12,
+      condition: 'jdid',
+    ),
+    SellerItem(
+      id: 's4-3',
+      sellerId: 's4',
+      title: 'Montre connectee',
+      category: Categories.tech,
+      priceMillimes: 110000,
+      stock: 2,
+      condition: 'jdida',
+    ),
+    SellerItem(
+      id: 's4-4',
+      sellerId: 's4',
+      title: 'Haut-parleur sghir',
+      category: Categories.tech,
+      priceMillimes: 48500,
+      stock: 5,
+      condition: 'mosta3mel ndhif',
+    ),
+    // s5: dar
+    SellerItem(
+      id: 's5-1',
+      sellerId: 's5',
+      title: 'Tapis berbere',
+      category: Categories.home,
+      priceMillimes: 150000,
+      stock: 1,
+      size: '2x3 m',
+      condition: 'jdid',
+    ),
+    SellerItem(
+      id: 's5-2',
+      sellerId: 's5',
+      title: 'Ta9m fnajel',
+      category: Categories.home,
+      priceMillimes: 38000,
+      stock: 3,
+      condition: 'jdid',
+    ),
+    SellerItem(
+      id: 's5-3',
+      sellerId: 's5',
+      title: 'Lampe 5achab',
+      category: Categories.home,
+      priceMillimes: 64000,
+      stock: 2,
+      condition: 'jdida',
+    ),
+    SellerItem(
+      id: 's5-4',
+      sellerId: 's5',
+      title: 'Mrayet dar',
+      category: Categories.home,
+      priceMillimes: 52000,
+      stock: 2,
+      condition: 'mosta3mla ndhifa',
+    ),
+  ];
+
+  List<LiveSession> get lives => [
+    const LiveSession(
+      id: 'l1',
+      sellerId: 's2',
+      title: 'Sbadri jdod w mosta3mlin, soum mezyen',
+      category: Categories.shoes,
+      status: LiveStatus.live,
+      viewerCount: 128,
+    ),
+    const LiveSession(
+      id: 'l2',
+      sellerId: 's3',
+      title: 'Maquillage el 3id, promo lyoum',
+      category: Categories.beauty,
+      status: LiveStatus.live,
+      viewerCount: 64,
+    ),
+    LiveSession(
+      id: 'l3',
+      sellerId: 's4',
+      title: 'Electronique b soum el jomla',
+      category: Categories.tech,
+      status: LiveStatus.scheduled,
+      scheduledAt: now.add(const Duration(days: 1)),
+    ),
+  ];
+
+  /// Fully checked items for the two lives that are on air.
+  List<ItemCheck> get checks => [
+    for (final id in ['s2-1', 's2-2', 's2-3']) _full(id, 'l1'),
+    for (final id in ['s3-1', 's3-2']) _full(id, 'l2'),
+  ];
+
+  Map<String, String> get pinned => {'l1': 's2-1', 'l2': 's3-1'};
+
+  static ItemCheck _full(String itemId, String liveId) => ItemCheck(
+    itemId: itemId,
+    liveId: liveId,
+    photoOk: true,
+    priceOk: true,
+    sizeOk: true,
+    conditionOk: true,
+    stockOk: true,
+  );
+}

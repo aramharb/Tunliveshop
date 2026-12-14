@@ -1,0 +1,63 @@
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'package:souk_live/core/env/env_providers.dart';
+import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/features/auth/data/auth_repository.dart';
+import 'package:souk_live/features/auth/data/fake_auth_repository.dart';
+import 'package:souk_live/features/auth/domain/app_user.dart';
+import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
+import 'package:souk_live/features/discovery/data/live_repository.dart';
+import 'package:souk_live/features/live_requests/data/fake_request_repository.dart';
+import 'package:souk_live/features/live_requests/data/request_repository.dart';
+import 'package:souk_live/features/seller_items/data/fake_item_repository.dart';
+import 'package:souk_live/features/seller_items/data/item_repository.dart';
+
+part 'repositories.g.dart';
+
+/// Composition root for data sources. In mock mode every repository is a fake
+/// over one shared [FakeBackend]. The Supabase versions arrive in Milestone 4,
+/// when the keys exist; until then the other modes stop with a clear message.
+Never _realBackendMissing() => throw UnimplementedError(
+  'Real backend is not wired yet (Milestone 4). Run with APP_MODE=mock.',
+);
+
+@Riverpod(keepAlive: true)
+FakeBackend fakeBackend(Ref ref) {
+  final backend = FakeBackend();
+  ref.onDispose(backend.dispose);
+  return backend;
+}
+
+@Riverpod(keepAlive: true)
+AuthRepository authRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
+    ? FakeAuthRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+@Riverpod(keepAlive: true)
+ItemRepository itemRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
+    ? FakeItemRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+@Riverpod(keepAlive: true)
+LiveRepository liveRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
+    ? FakeLiveRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+@Riverpod(keepAlive: true)
+RequestRepository requestRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeRequestRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// The signed-in user, or null.
+@Riverpod(keepAlive: true)
+Stream<AppUser?> currentUser(Ref ref) =>
+    ref.watch(authRepositoryProvider).watchUser();
+
+/// Display names for sellers and buyers shown in lists (mock mode reads the
+/// fake backend; the real version reads `profiles`).
+@riverpod
+String userName(Ref ref, String userId) {
+  if (!ref.watch(appEnvProvider).usesFakeData) return '';
+  return ref.watch(fakeBackendProvider).users[userId]?.displayName ?? '';
+}

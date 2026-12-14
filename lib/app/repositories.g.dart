@@ -1,0 +1,350 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'repositories.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(fakeBackend)
+final fakeBackendProvider = FakeBackendProvider._();
+
+final class FakeBackendProvider
+    extends $FunctionalProvider<FakeBackend, FakeBackend, FakeBackend>
+    with $Provider<FakeBackend> {
+  FakeBackendProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'fakeBackendProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$fakeBackendHash();
+
+  @$internal
+  @override
+  $ProviderElement<FakeBackend> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  FakeBackend create(Ref ref) {
+    return fakeBackend(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FakeBackend value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FakeBackend>(value),
+    );
+  }
+}
+
+String _$fakeBackendHash() => r'1d339c44840ba6a027e3cff0e72eae3366f66277';
+
+@ProviderFor(authRepository)
+final authRepositoryProvider = AuthRepositoryProvider._();
+
+final class AuthRepositoryProvider
+    extends $FunctionalProvider<AuthRepository, AuthRepository, AuthRepository>
+    with $Provider<AuthRepository> {
+  AuthRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'authRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$authRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AuthRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AuthRepository create(Ref ref) {
+    return authRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AuthRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuthRepository>(value),
+    );
+  }
+}
+
+String _$authRepositoryHash() => r'3a248724d129bcdf8f460c2f5d3dd613ae89cff0';
+
+@ProviderFor(itemRepository)
+final itemRepositoryProvider = ItemRepositoryProvider._();
+
+final class ItemRepositoryProvider
+    extends $FunctionalProvider<ItemRepository, ItemRepository, ItemRepository>
+    with $Provider<ItemRepository> {
+  ItemRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'itemRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$itemRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ItemRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ItemRepository create(Ref ref) {
+    return itemRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ItemRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ItemRepository>(value),
+    );
+  }
+}
+
+String _$itemRepositoryHash() => r'a2d774f739cb48007b6f29e0bd54ffc045ad3f87';
+
+@ProviderFor(liveRepository)
+final liveRepositoryProvider = LiveRepositoryProvider._();
+
+final class LiveRepositoryProvider
+    extends $FunctionalProvider<LiveRepository, LiveRepository, LiveRepository>
+    with $Provider<LiveRepository> {
+  LiveRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'liveRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$liveRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<LiveRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  LiveRepository create(Ref ref) {
+    return liveRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LiveRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LiveRepository>(value),
+    );
+  }
+}
+
+String _$liveRepositoryHash() => r'30196402ddadd77c44ecd13a208782847f5b31a8';
+
+@ProviderFor(requestRepository)
+final requestRepositoryProvider = RequestRepositoryProvider._();
+
+final class RequestRepositoryProvider
+    extends
+        $FunctionalProvider<
+          RequestRepository,
+          RequestRepository,
+          RequestRepository
+        >
+    with $Provider<RequestRepository> {
+  RequestRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'requestRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$requestRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<RequestRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  RequestRepository create(Ref ref) {
+    return requestRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RequestRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RequestRepository>(value),
+    );
+  }
+}
+
+String _$requestRepositoryHash() => r'114bfb2036b1a9418613d5d385853e5fe69a7785';
+
+/// The signed-in user, or null.
+
+@ProviderFor(currentUser)
+final currentUserProvider = CurrentUserProvider._();
+
+/// The signed-in user, or null.
+
+final class CurrentUserProvider
+    extends
+        $FunctionalProvider<AsyncValue<AppUser?>, AppUser?, Stream<AppUser?>>
+    with $FutureModifier<AppUser?>, $StreamProvider<AppUser?> {
+  /// The signed-in user, or null.
+  CurrentUserProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'currentUserProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$currentUserHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<AppUser?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<AppUser?> create(Ref ref) {
+    return currentUser(ref);
+  }
+}
+
+String _$currentUserHash() => r'96047df0b13bf2e98121677d225fb59b376ad7f3';
+
+/// Display names for sellers and buyers shown in lists (mock mode reads the
+/// fake backend; the real version reads `profiles`).
+
+@ProviderFor(userName)
+final userNameProvider = UserNameFamily._();
+
+/// Display names for sellers and buyers shown in lists (mock mode reads the
+/// fake backend; the real version reads `profiles`).
+
+final class UserNameProvider extends $FunctionalProvider<String, String, String>
+    with $Provider<String> {
+  /// Display names for sellers and buyers shown in lists (mock mode reads the
+  /// fake backend; the real version reads `profiles`).
+  UserNameProvider._({
+    required UserNameFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'userNameProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$userNameHash();
+
+  @override
+  String toString() {
+    return r'userNameProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<String> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  String create(Ref ref) {
+    final argument = this.argument as String;
+    return userName(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is UserNameProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$userNameHash() => r'39de30558d9094573fa8616b716a4c6637839654';
+
+/// Display names for sellers and buyers shown in lists (mock mode reads the
+/// fake backend; the real version reads `profiles`).
+
+final class UserNameFamily extends $Family
+    with $FunctionalFamilyOverride<String, String> {
+  UserNameFamily._()
+    : super(
+        retry: null,
+        name: r'userNameProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Display names for sellers and buyers shown in lists (mock mode reads the
+  /// fake backend; the real version reads `profiles`).
+
+  UserNameProvider call(String userId) =>
+      UserNameProvider._(argument: userId, from: this);
+
+  @override
+  String toString() => r'userNameProvider';
+}

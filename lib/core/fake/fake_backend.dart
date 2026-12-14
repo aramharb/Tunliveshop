@@ -1,0 +1,94 @@
+import 'dart:async';
+
+import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/features/auth/domain/app_user.dart';
+import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/live_requests/domain/live_request.dart';
+import 'package:souk_live/features/orders/domain/cod_order.dart';
+import 'package:souk_live/features/seller_items/domain/item_check.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+
+/// In-memory stand-in for Supabase in mock mode. All fake repositories share
+/// one instance, so a request a buyer sends shows up in the seller's queue.
+///
+/// Every change calls [notify]; [watch] turns a read into a live stream.
+class FakeBackend {
+  FakeBackend({
+    DateTime Function()? clock,
+    this.latency = const Duration(milliseconds: 150),
+    bool seed = true,
+  }) : clock = clock ?? DateTime.now {
+    if (seed) _seed(FakeSeed(this.clock()));
+  }
+
+  final DateTime Function() clock;
+
+  /// Simulated network delay on writes and searches. Zero in tests.
+  final Duration latency;
+
+  final Map<String, AppUser> users = {};
+  final Map<String, SellerItem> items = {};
+  final Map<String, LiveSession> lives = {};
+
+  /// Creation order of lives, used for the "newest" sort.
+  final Map<String, int> liveOrder = {};
+
+  /// liveId -> itemId -> check.
+  final Map<String, Map<String, ItemCheck>> checks = {};
+
+  /// liveId -> pinned itemId.
+  final Map<String, String> pinned = {};
+  final Map<String, LiveRequest> requests = {};
+  final List<CodOrder> orders = [];
+
+  /// The signed-in user in mock mode.
+  String? currentUserId;
+
+  final StreamController<void> _changes = StreamController<void>.broadcast();
+
+  void _seed(FakeSeed seed) {
+    for (final u in seed.users) {
+      users[u.id] = u;
+    }
+    for (final i in seed.items) {
+      items[i.id] = i;
+    }
+    for (final l in seed.lives) {
+      addLive(l, notifyListeners: false);
+    }
+    for (final c in seed.checks) {
+      (checks[c.liveId] ??= {})[c.itemId] = c;
+    }
+    pinned.addAll(seed.pinned);
+  }
+
+  void addLive(LiveSession live, {bool notifyListeners = true}) {
+    lives[live.id] = live;
+    liveOrder.putIfAbsent(live.id, () => liveOrder.length);
+    if (notifyListeners) notify();
+  }
+
+  /// Waits [latency], like a network round trip.
+  Future<void> delay() =>
+      latency == Duration.zero ? Future<void>.value() : Future.delayed(latency);
+
+  void notify() {
+    if (!_changes.isClosed) _changes.add(null);
+  }
+
+  /// Emits [read] now and again after every change.
+  Stream<T> watch<T>(T Function() read) {
+    StreamSubscription<void>? sub;
+    late final StreamController<T> controller;
+    controller = StreamController<T>(
+      onListen: () {
+        controller.add(read());
+        sub = _changes.stream.listen((_) => controller.add(read()));
+      },
+      onCancel: () => sub?.cancel(),
+    );
+    return controller.stream;
+  }
+
+  Future<void> dispose() => _changes.close();
+}

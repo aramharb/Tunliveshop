@@ -210,6 +210,360 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'{count} ytfarrjou'**
   String viewerCount(int count);
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Marhbe bik fi Souk Live'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chri w bi3 fel live, b soum mezyen'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginGoogle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Odkhol b Google'**
+  String get loginGoogle;
+
+  /// No description provided for @loginGoogleSoon.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Google yemchi ki nzidou el mfeti7'**
+  String get loginGoogleSoon;
+
+  /// No description provided for @loginDevBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Odkhol ka chari (test)'**
+  String get loginDevBuyer;
+
+  /// No description provided for @loginDevSeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Odkhol ka bayya3 (test)'**
+  String get loginDevSeller;
+
+  /// No description provided for @navLives.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lives'**
+  String get navLives;
+
+  /// No description provided for @navStudio.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Studio'**
+  String get navStudio;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Profil'**
+  String get navProfile;
+
+  /// No description provided for @categoryAll.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kol chay'**
+  String get categoryAll;
+
+  /// No description provided for @categoryClothes.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7wayej'**
+  String get categoryClothes;
+
+  /// No description provided for @categoryShoes.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sbabet'**
+  String get categoryShoes;
+
+  /// No description provided for @categoryBeauty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Maquillage'**
+  String get categoryBeauty;
+
+  /// No description provided for @categoryTech.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Electronique'**
+  String get categoryTech;
+
+  /// No description provided for @categoryHome.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Dar'**
+  String get categoryHome;
+
+  /// No description provided for @retry.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3awed'**
+  String get retry;
+
+  /// No description provided for @cancel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Batel'**
+  String get cancel;
+
+  /// No description provided for @pinnedItemTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 7aja elli tetbe3 taw'**
+  String get pinnedItemTitle;
+
+  /// No description provided for @requestNoPinned.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Estanna el bayya3 ywarri 7aja'**
+  String get requestNoPinned;
+
+  /// No description provided for @requestSent.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talabek wsel lel bayya3'**
+  String get requestSent;
+
+  /// No description provided for @simulatedLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live test (mafamech video 7a9i9i)'**
+  String get simulatedLive;
+
+  /// No description provided for @cameraUnavailable.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El camera ma 5dmetch'**
+  String get cameraUnavailable;
+
+  /// No description provided for @studioNewLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live jdid'**
+  String get studioNewLive;
+
+  /// No description provided for @studioMyLives.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lives mte3i'**
+  String get studioMyLives;
+
+  /// No description provided for @studioNoLives.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma 3maltech live'**
+  String get studioNoLives;
+
+  /// No description provided for @studioOpenLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kammel'**
+  String get studioOpenLive;
+
+  /// No description provided for @newLiveTitleLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3onwen el live'**
+  String get newLiveTitleLabel;
+
+  /// No description provided for @newLiveCategoryLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Categorie'**
+  String get newLiveCategoryLabel;
+
+  /// No description provided for @newLiveCreate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A3mel'**
+  String get newLiveCreate;
+
+  /// No description provided for @heldEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mafamma 7atta talab yestanna'**
+  String get heldEmpty;
+
+  /// No description provided for @heldConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Akked'**
+  String get heldConfirm;
+
+  /// No description provided for @noItems.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma3andekch 7wayej'**
+  String get noItems;
+
+  /// No description provided for @checkPhoto.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Taswira mriguela'**
+  String get checkPhoto;
+
+  /// No description provided for @checkPrice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Essoum s7i7'**
+  String get checkPrice;
+
+  /// No description provided for @checkSize.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 9ays s7i7'**
+  String get checkSize;
+
+  /// No description provided for @checkCondition.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 7ala mriguela'**
+  String get checkCondition;
+
+  /// No description provided for @checkStock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mawjouda fel stock'**
+  String get checkStock;
+
+  /// No description provided for @checkComplete.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mthabta'**
+  String get checkComplete;
+
+  /// No description provided for @checkedCount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{checked} mthabtin men {total}'**
+  String checkedCount(int checked, int total);
+
+  /// No description provided for @endLiveButton.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wa99ef el live'**
+  String get endLiveButton;
+
+  /// No description provided for @requestQueueTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talabet'**
+  String get requestQueueTitle;
+
+  /// No description provided for @requestQueueEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma jet 7atta talab'**
+  String get requestQueueEmpty;
+
+  /// No description provided for @pinButton.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Warri'**
+  String get pinButton;
+
+  /// No description provided for @pinnedLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9a3da tetwarra'**
+  String get pinnedLabel;
+
+  /// No description provided for @requestStatusPending.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jdid'**
+  String get requestStatusPending;
+
+  /// No description provided for @requestStatusHeld.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Testanna'**
+  String get requestStatusHeld;
+
+  /// No description provided for @requestStatusAccepted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mriguel'**
+  String get requestStatusAccepted;
+
+  /// No description provided for @requestStatusRejected.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mrfoudh'**
+  String get requestStatusRejected;
+
+  /// No description provided for @orderCreated.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commande t3amlet, el 5lass ki tousel'**
+  String get orderCreated;
+
+  /// No description provided for @ruleItemNotChecked.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 7aja hedhi mazelt ma tthabtetch'**
+  String get ruleItemNotChecked;
+
+  /// No description provided for @ruleNotOwner.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma3andekch el 7a9 ta3mel hedhi'**
+  String get ruleNotOwner;
+
+  /// No description provided for @ruleNotFound.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma l9inech'**
+  String get ruleNotFound;
+
+  /// No description provided for @ruleLiveNotOn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El live mouch ye5dem taw'**
+  String get ruleLiveNotOn;
+
+  /// No description provided for @networkError.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Famma mochkla fel internet'**
+  String get networkError;
+
+  /// No description provided for @profileRoleSeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bayya3'**
+  String get profileRoleSeller;
+
+  /// No description provided for @profileRoleBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chari'**
+  String get profileRoleBuyer;
+
+  /// No description provided for @signOut.
+  ///
+  /// In aeb, this message translates to:
+  /// **'O5rej'**
+  String get signOut;
+
+  /// No description provided for @mockModeNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mode test: data mta3 test, mafamech flous wala video 7a9i9i'**
+  String get mockModeNote;
+
+  /// No description provided for @sellerBy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3and {name}'**
+  String sellerBy(String name);
 }
 
 class _AppLocalizationsDelegate

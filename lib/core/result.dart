@@ -32,6 +32,15 @@ final class StreamFailure extends AppFailure {
   final String reason;
 }
 
+/// A business rule refused the action. [code] is stable and maps to an
+/// Arabizi message in the UI (never show raw codes to users).
+final class RuleFailure extends AppFailure {
+  const RuleFailure(this.code);
+  final RuleCode code;
+}
+
+enum RuleCode { noCheckedItem, itemNotChecked, notOwner, notFound, liveNotOn }
+
 final class UnknownFailure extends AppFailure {
   const UnknownFailure(this.error);
   final Object error;

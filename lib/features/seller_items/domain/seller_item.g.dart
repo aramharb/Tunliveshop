@@ -10,10 +10,12 @@ _SellerItem _$SellerItemFromJson(Map<String, dynamic> json) => _SellerItem(
   id: json['id'] as String,
   sellerId: json['sellerId'] as String,
   title: json['title'] as String,
+  category: json['category'] as String,
   priceMillimes: (json['priceMillimes'] as num).toInt(),
   stock: (json['stock'] as num).toInt(),
   size: json['size'] as String?,
   color: json['color'] as String?,
+  condition: json['condition'] as String?,
   photoUrl: json['photoUrl'] as String?,
 );
 
@@ -22,9 +24,11 @@ Map<String, dynamic> _$SellerItemToJson(_SellerItem instance) =>
       'id': instance.id,
       'sellerId': instance.sellerId,
       'title': instance.title,
+      'category': instance.category,
       'priceMillimes': instance.priceMillimes,
       'stock': instance.stock,
       'size': instance.size,
       'color': instance.color,
+      'condition': instance.condition,
       'photoUrl': instance.photoUrl,
     };
