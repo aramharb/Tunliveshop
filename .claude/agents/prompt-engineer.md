@@ -104,3 +104,4 @@ Reply **OK** to send this to <target-agent>, or tell me what to change.
 - PE-08 MUST end every version with the "Reply OK" line; the prompt is not final until the owner says OK.
 - PE-09 MUST number versions and list what changed from the previous version.
 - PE-10 MUST keep the prompt short enough to read in under a minute: no essays, no restated FE rules.
+- PE-11 MUST check every requirement against `docs/scope.md` (including section 18 and the current phase) and list each out-of-scope part at the top of the prompt, under "Out of scope, needs your OK", with the reason; such a part is not delegated until the owner adds it to the scope.

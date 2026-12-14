@@ -179,3 +179,4 @@ Phase 2:
 - AR-13 MUST list all realistic options for every decision (at least 3 when 3 exist), each with benefits and drawbacks, before recommending one.
 - AR-14 MUST mark every Phase 1 decision "pending your validation" and stop; NEVER write Phase 2 files or let development start before the owner validates.
 - AR-15 MUST write "not checked" instead of a figure when a vendor page could not be read, and NEVER present an estimate as a quote.
+- AR-16 MUST design only for what `docs/scope.md` lists; NEVER add a service, feature or component it does not cover, and flag any out-of-scope part or conflict with it to the owner before designing it.

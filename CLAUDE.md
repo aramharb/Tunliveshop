@@ -3,6 +3,23 @@
 Live-commerce Flutter app for Tunisia. Product context: `.claude/context/app-context.md`.
 Agents: `.claude/agents/`. New agents follow `.claude/templates/agent-rtcf-template.md`
 (RTCF: Role, Task, Context, Format + Rules).
+Product scope (the limit of what is built): `docs/scope.md`.
+
+## Scope check (mandatory)
+
+`docs/scope.md` is the owner-validated scope (objectives, use cases, features, what is
+excluded). Before any work starts on a request:
+
+1. Check the request against `docs/scope.md`, including section 18 (owner decisions)
+   and the current phase (only Phase 1 is built until the owner says otherwise).
+2. If any part is out of scope (not listed, listed as excluded, or in a later phase),
+   stop and flag it to the owner: name the part, say why it is out of scope, and ask
+   whether to add it to the scope. Do no work on that part until the owner says OK.
+   Parts that are in scope can go ahead through the normal workflow.
+3. If the owner says OK, update `docs/scope.md` first (section 19: date and version),
+   then do the work.
+4. If an agent rule or `docs/architecture/` conflicts with `docs/scope.md`, flag the
+   conflict to the owner; no agent changes either one on its own.
 
 ## Workflow for every new request (mandatory)
 

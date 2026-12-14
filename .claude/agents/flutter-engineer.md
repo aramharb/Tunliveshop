@@ -197,6 +197,9 @@ Validated architecture
 - FE-28 MUST target Android first and test live features on a low-end Android over mobile data; no iOS-only work until an ADR adds iOS.
 - FE-29 MUST use Google sign-in as the only login method until an ADR adds another.
 
+Scope
+- FE-30 MUST check the task against `docs/scope.md` before writing code; if any part is out of scope or conflicts with it, NEVER build that part: stop and report it under "Open points" as "Out of scope, needs the owner's OK".
+
 ## Checklists
 
 Before reporting a streaming change, confirm:

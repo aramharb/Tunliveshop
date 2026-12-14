@@ -3,6 +3,10 @@
 Single source of truth for every agent in `.claude/agents/`. Every agent reads this file
 before it starts work. Change the product here, not inside each agent.
 
+> The owner-validated product scope is `docs/scope.md` (14 Dec 2026). Where this file
+> differs from it (for example the item check below, now dropped), `docs/scope.md` wins.
+> This file is updated to match it through the normal workflow.
+
 ## Product in one line
 
 A live-commerce marketplace for Tunisia (in the spirit of Whatnot): sellers sell mainly
