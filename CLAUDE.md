@@ -39,7 +39,24 @@ loop itself:
 
 The owner can skip the loop for one request by writing "direct" in it.
 
-## Order of agents
+## Autonomous run (owner's choice, 14 Dec 2026)
+
+The owner wrote: "make an agent that divide the scopes into features to do and send them
+one by one to the workflow to develop do not wait for my approval keep working until all
+is done". So, until the owner says otherwise:
+
+1. The `planner` agent keeps `docs/backlog.md` and picks the next feature.
+2. Each feature still goes through the workflow (prompt-engineer, then `architect` if it
+   changes the system, then `flutter-engineer`), but the owner's message above is the
+   standing OK for step 3 of the workflow and for the phase gates: do not stop to wait
+   between features or phases.
+3. After each feature: `flutter analyze` 0 issues, `flutter test` green, commit, push,
+   update `docs/backlog.md`.
+4. Still stop and ask the owner for: real keys or accounts, anything that costs money,
+   legal or business decisions the scope leaves open, and anything outside
+   `docs/scope.md`. Mark that feature `blocked` and continue with the next one.
+
+
 
 1. `architect` comes **before development**, in two phases. Phase 1 writes
    `docs/architecture/options.md` (every option, pros and cons, one recommendation,

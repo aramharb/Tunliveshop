@@ -1,0 +1,84 @@
+# FripiLive backlog
+
+Written by the `planner` agent from `docs/scope.md` v1.0 on 14 Dec 2026.
+Statuses: todo, in progress, done, blocked, not planned.
+Everything is built on the fake backend (mock mode) plus backend as code in `supabase/`
+until the owner gives real keys (P1-15).
+
+## Alignment
+
+| ID | Feature | Scope refs | Depends on | Done when | Status |
+|---|---|---|---|---|---|
+| F-00 | Align Milestone 1 to the scope: products get an automatic code and a selling method; the 5-point check is replaced by the pin rule (code, method, price, quantity); buyer requests become Buy Now with atomic reservation, and the seller sees the first 3 buyers per product in order and can pass to the next one | 2.3, 2.8, 3.6, 4.3, 18.1, 18.2 | — | Tests: second buyer on a 1-unit product is a backup, not a sale; pass-to-next moves the reservation; pin refused without a price. Item check gone from code and rules | todo |
+| F-01 | iOS: architecture decision (ADR) for the low-cost iOS route, and an unsigned iOS build in CI | 1, 18.2 | — | ADR 0018 accepted; CI has an iOS build job on GitHub's Mac runner | todo |
+
+## Phase 1 — Core MVP (live commerce)
+
+| ID | Feature | Scope refs | Depends on | Done when | Status |
+|---|---|---|---|---|---|
+| P1-01 | Buyer and seller profile: username, profile picture, +216 phone number, delivery addresses (24 governorates and delegations), default address | 3.1, 1 | F-00 | Address form validates +216 numbers and a governorate; addresses listed and editable | todo |
+| P1-02 | Seller shop: name, logo and cover, description, categories, contact, location, delivery fees per governorate, policies; public shop page with products and lives | 2.2, 3.3 (view) | P1-01 | Seller saves a shop; buyer opens the shop page from a live | todo |
+| P1-03 | Product inventory: create, edit, duplicate, activate/deactivate, delete unsold, drafts, condition, size/colour, photos, quantity, fixed price or auction start price, search by name or code, filters, available/reserved/sold counts, sold out automatically | 2.3 | F-00 | Codes stay unique per seller; delete refused for a sold product; filters work | todo |
+| P1-04 | Live preparation: immediate or scheduled live, title, description, category, tags, cover, product list in presentation order, edit, cancel or reschedule | 2.4 | P1-03 | Seller schedules a live with ordered products and reorders them | todo |
+| P1-05 | Broadcast controls: viewer count, elapsed time, switch camera, mute, camera on/off, connection quality, reconnect message, end with confirmation | 2.6, 3.4 | F-00 | Controls work in mock mode; ending asks for confirmation | todo |
+| P1-06 | Live shop: inventory sheet over the video with Buy Now, Auction and Sold tabs, search by name or code, add or import a product during the live, pin/unpin, next product, real-time availability | 2.7, 3.5 | P1-03, P1-04 | Seller pins from the sheet without leaving the video; buyer buys a non-pinned fixed-price product | todo |
+| P1-07 | Live auctions: start price, minimum increment, duration, last-second extension, Sudden Death, one auction at a time, server-checked bids and deadline, winner gets a reservation, restart unsold | 2.9, 3.7 (bids), 4.3 | P1-06 | Tests: late bid extends standard auction and not Sudden Death; lower bid refused; winner reserved | todo |
+| P1-08 | Live chat and reactions: comments, seller messages, pinned message, reactions, purchase and bid events in the chat | 2.12 (comments), 3.4 | P1-05 | Comments and purchase events show live for both sides | todo |
+| P1-09 | Real-time sync: pinned product, price, quantity, bids, countdown, viewer count over the LiveKit data channel with re-sync after reconnect | 4.2 | P1-06, P1-07 | Test: re-sync after a dropped connection restores state | todo |
+| P1-10 | Bundled orders: purchases and auction wins of one buyer in one live grouped into one order; buyer sees the running total during the live; seller sees orders by live and by buyer | 3.8, 2.15 (grouping), 10 | P1-06, P1-07 | Test: 2 purchases + 1 auction win make one order with the right subtotal | todo |
+| P1-11 | COD checkout: recipient, governorate, delegation, address, second phone, instructions, delivery fee from the shop, total in TND, confirm | 3.9 | P1-01, P1-02, P1-10 | Order total = subtotal + delivery fee; confirm moves it to "awaiting seller confirmation" | todo |
+| P1-12 | Order lifecycle (part 1): statuses 1 to 3 and expiry of unconfirmed reservations; buyer order list and details; seller confirms or cancels with a reason | 11, 2.15 (confirm), 3.10 (view) | P1-11 | Test: expired reservation returns stock and passes to the next buyer in line | todo |
+| P1-13 | Navigation per scope: buyer Home, Discover, Following, Orders, Profile; seller Hub, Stock, Go Live, Orders, Profile | 14 | P1-03, P1-12 | Both bottom bars match section 14 | todo |
+| P1-14 | Backend as code for Phase 1: tables, RLS, RPCs for buy now, bids, orders; Edge Functions updated | 4.3, 16 | P1-12 | Migration runs on a local Postgres; RPC tests pass | todo |
+| P1-15 | Wire the real backend (Supabase, LiveKit, Firebase, R2) | 16 | P1-14 | Needs the owner's keys and accounts | blocked: needs keys |
+
+## Phase 2 — Business operations
+
+| ID | Feature | Scope refs | Depends on | Done when | Status |
+|---|---|---|---|---|---|
+| P2-01 | Order lifecycle (part 2): preparing, ready, shipped, out for delivery, delivered, completed; failed, refused, returning, returned; cash collection and settlement status kept separate | 11, 2.16 | P1-12 | Each transition allowed only from the right status (tests) | todo |
+| P2-02 | Seller order dashboard: search by buyer, phone, order number, code; filters; notes; packing list; partial cancellation; CSV export | 2.15 | P2-01 | CSV export matches the filtered list | todo |
+| P2-03 | Delivery management (manual): delivery fees per zone, free-delivery rule, split or group packages, shipment reference, tracking number, label as PDF, refused and failed deliveries, cash expected vs collected, record external settlements | 2.16 | P2-01 | Reconciliation shows cash awaiting settlement | todo |
+| P2-04 | Delivery company integrations | 2.16 | P2-03 | Needs the owner to pick partners and contracts (section 17) | blocked: owner decision |
+| P2-05 | Shipment tracking for buyers and order receipt confirmation | 3.10 | P2-03 | Buyer sees each status change | todo |
+| P2-06 | Cancellations, returns and disputes: requests, reasons, photos, statuses, offline refunds recorded | 3.11, 2.15 | P2-01 | Return request flows to the seller and back | todo |
+| P2-07 | Financial dashboard: order values, delivered revenue, cash awaiting settlement, expenses, discounts, canceled/refused/returned values, periods, export | 2.17 | P2-03 | Totals match the orders in tests | todo |
+| P2-08 | Seller verification: apply, submit documents, track status (the owner reviews by hand, section 18.2) | 2.1, 4.5 | P1-02 | Seller sees pending, approved or refused | todo |
+| P2-09 | Basic seller analytics and post-live summary | 2.13, 2.14, 2.18 (basic) | P1-10 | Summary lists sold, unsold, buyers, order value | todo |
+| P2-10 | Push notifications (FCM, free): followed seller live, purchase, outbid, order status | 3.15, 2.3 (low stock) | P1-12 | Notification events written by the backend; device push needs keys | todo |
+
+## Phase 3 — Community and growth
+
+| ID | Feature | Scope refs | Depends on | Done when | Status |
+|---|---|---|---|---|---|
+| P3-01 | Follow sellers, Following feed, bookmarks of products and lives, saved searches, sharing links | 3.2, 3.3 | P1-13 | Following tab shows followed sellers' lives | todo |
+| P3-02 | Home feed and discovery: live now, upcoming, popular, trending and new sellers, categories, filters by location, rating, format | 3.2 | P3-01 | Filters run on the server, paginated | todo |
+| P3-03 | Recommendations and seller ranking | 4.4, 2.19 | P3-02, P3-05 | Ranking uses rating, deliveries, cancellations | todo |
+| P3-04 | Private messaging between buyers and sellers, block and report | 2.20, 3.14 | P1-12 | Conversation per order works | todo |
+| P3-05 | Ratings and reviews after delivery, seller replies, reports | 3.12, 2.19 | P2-01 | Review only after delivery (test) | todo |
+| P3-06 | Flash sales | 2.10 | P1-06 | Price returns when the timer ends (test) | todo |
+| P3-07 | Coupons and buyer price offers (accept, reject, counter) | 2.10, 3.5 | P1-10 | Coupon rules checked on the server | todo |
+| P3-08 | Giveaways | 2.11 | P1-08 | Rules need the owner's legal check (section 17) | blocked: owner decision |
+| P3-09 | Loyalty points, badges, seller loyalty programs | 3.13, 2.19 | P3-05 | Points never convertible to money | todo |
+| P3-10 | Audience tools: viewer list, filters for questions and buyers, hide comments, blocked words, mute, block, verified-only buying, polls | 2.12 | P1-08 | Muted viewer cannot comment (test) | todo |
+| P3-11 | Advanced audience and seller analytics | 2.13, 2.18 | P2-09 | Conversion rate shown per live | todo |
+| P3-12 | Trust and fraud: duplicate accounts, suspicious bids, repeated refusals, reliability indicators, purchase limits, rate limiting, audit log | 4.5, 12 | P2-01 | Reservation limit enforced (test) | todo |
+
+## Phase 4 — Advanced functionality
+
+| ID | Feature | Scope refs | Depends on | Done when | Status |
+|---|---|---|---|---|---|
+| P4-01 | Automatic bidding (max bid) | 3.7 | P1-07 | Auto-bid outbids by the increment up to the max (test) | todo |
+| P4-02 | Pre-bidding on upcoming auctions | 2.9, 3.7 | P1-07 | Pre-bid becomes the opening bid (test) | todo |
+| P4-03 | Live recordings, video receipts, clips | 2.6, 2.14, 4.6 | P1-15 | Costs storage money and needs the owner's retention decision | blocked: costs money |
+| P4-04 | Multi-device seller controls | 15 | P1-09 | Second device pins and sees orders | todo |
+| P4-05 | Advanced delivery bundling | 15 | P2-03 | Purchases from several lives of one seller can join one package | todo |
+| P4-06 | Pre-live tech test and private rehearsal mode | 2.5 | P1-05 | Rehearsal purchases never create orders | todo |
+| P4-07 | Recurring lives and interested-buyer count | 2.4 | P3-01 | Weekly live repeats | todo |
+| P4-08 | Web seller dashboard | 1, 18.2 | Phase 2 | After the phone apps | todo |
+
+## Not planned (owner decisions)
+
+- Phone OTP and SMS (2.1, 3.1, 3.9, 4.5, 12): not built, section 18.1.
+- Arabic, French and English UI (1): not built until the owner asks, section 18.1.
+- Monetization (17): owner decision.
