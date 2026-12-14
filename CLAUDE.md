@@ -22,6 +22,18 @@ loop itself:
 
 The owner can skip the loop for one request by writing "direct" in it.
 
+## Order of agents
+
+1. `architect` comes **before development**. Until `docs/architecture/10-prerequisites.md`
+   exists and the owner has validated the architecture, feature requests go to
+   `architect` first (through the loop above), not to `flutter-engineer`.
+2. `flutter-engineer` builds features against `docs/architecture/`.
+3. Later, any request that changes the system as a whole (new service, backend, hosting,
+   payments, scale) goes back to `architect` before any code.
+
+The owner's open decisions live in `docs/architecture/09-open-decisions.md`; no agent
+decides them.
+
 ## Commands
 
 ```

@@ -13,4 +13,4 @@ flutter analyze && flutter test
 flutter run
 ```
 
-Claude Code agents live in `.claude/agents/` (see `CLAUDE.md` for the workflow).
+Claude Code agents live in `.claude/agents/`: prompt-engineer, architect, flutter-engineer (see `CLAUDE.md` for the workflow).
