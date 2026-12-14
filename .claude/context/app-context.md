@@ -53,8 +53,10 @@ Examples: `a7mar` (red), `asfar` (yellow), `haw` (here it is), `kifach` (how),
 `mte3i` (mine), `sa7a` (well done).
 Code, identifiers, comments and commit messages stay in English.
 
-## Open decisions (ask before assuming)
+## Validated architecture (14 Dec 2026)
 
-- Backend (own API, Supabase, Firebase, …) is **not chosen yet**. Code talks to
-  repository interfaces only.
-- Payments and delivery are **out of scope** until the owner decides.
+Minimum-cost launch, Android first: Flutter + Supabase Free (Postgres, Auth with Google
+sign-in, Edge Functions) + LiveKit (free cloud while building, self-hosted at launch) +
+Cloudflare R2 for photos + Firebase (push, crashes) + cash on delivery.
+Details: `docs/architecture/README.md`. Owner's open points:
+`docs/architecture/09-open-decisions.md`.

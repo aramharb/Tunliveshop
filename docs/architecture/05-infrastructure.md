@@ -1,0 +1,67 @@
+# 05 · Infrastructure
+
+## Environments
+
+| Environment | Supabase | LiveKit | R2 bucket | Firebase |
+|---|---|---|---|---|
+| **dev** (building, closed test) | `souklive-dev` (Free) | LiveKit Cloud Build (free) | `souklive-photos-dev` | `souklive` project, Android app `…dev` flavour (optional) |
+| **prod** (public launch) | `souklive-prod` (Free → Pro at the limits) | Self-hosted on one EU VPS | `souklive-photos` | same project, prod Android app |
+
+Supabase Free allows 2 active projects, which covers dev and prod. Free projects pause
+after 1 week with no activity; the dev project may pause between work sessions and is
+resumed from the dashboard.
+
+No separate staging at launch, to keep cost at zero.
+
+## Regions
+
+- Supabase: the EU region closest to Tunisia offered at project creation.
+- LiveKit VPS: an EU location (Hetzner Germany/Finland or another EU provider).
+- R2: automatic location.
+- Open point: INPDP rule on storing personal data in the EU (see `09-open-decisions.md`).
+
+## CI/CD (GitHub Actions, Linux runners)
+
+| Workflow | Trigger | Steps |
+|---|---|---|
+| `ci.yml` | every push / PR | `flutter pub get` → `build_runner` → `gen-l10n` → `flutter analyze` → `flutter test` |
+| `android-build.yml` | tag `v*` | build signed AAB with the upload key from GitHub secrets; attach to the release |
+| `supabase-deploy.yml` (later) | push to `main` touching `supabase/` | `supabase db push` + `supabase functions deploy` to prod |
+
+The private repo's included credit is $12/month (about 2,000 Linux minutes). Play Store
+upload stays manual at launch.
+
+## Secrets (names only, values never in the repo)
+
+| Secret | Where it lives |
+|---|---|
+| Supabase URL + anon key | App build config (`--dart-define`), public by design |
+| Supabase service-role key | Edge Function secrets only |
+| LiveKit API key + secret | Edge Function secrets; LiveKit server config on the VPS |
+| R2 access key + secret | Edge Function secrets |
+| FCM service account JSON | Edge Function secrets |
+| `google-services.json` | Local + GitHub secret (gitignored) |
+| Android upload keystore + passwords | Owner's safe storage + GitHub secrets |
+
+## Backups
+
+- Weekly `pg_dump` of prod through a GitHub Action to a private R2 bucket (cost stays in
+  the R2 free tier at launch size). Whether Supabase Free includes its own backups was
+  not checked, so this job is the safety net.
+- Photos in R2 are not duplicated at launch.
+
+## Monitoring
+
+- Crashes: Firebase Crashlytics.
+- Backend: Supabase logs and usage page (watch the free-tier limits monthly).
+- Live video: LiveKit Cloud dashboard (dev); on the VPS, LiveKit Prometheus metrics
+  (port 6789) and a free uptime check on the LiveKit URL.
+
+## Scaling steps (in order, each only when needed)
+
+1. Supabase Free → **Pro** ($25/mo) at 500 MB DB, 5 GB egress, or 200 realtime connections.
+2. LiveKit VPS → larger VPS, then a second node + Redis.
+3. R2 above 10 GB → pay per GB ($0.0185/GB-month).
+4. Search slow → Typesense.
+5. iOS → Apple Developer account + macOS builds.
+6. Payments → Konnect.

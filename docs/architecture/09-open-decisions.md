@@ -1,0 +1,10 @@
+# 09 · Open decisions (yours)
+
+| # | Decision | Recommendation | Needed before | Unblocks |
+|---|---|---|---|---|
+| O-1 | **INPDP: may user data be stored in the EU?** | Ask a lawyer or INPDP whether you need an authorisation to store Tunisian users' personal data in an EU region | Public launch | Keeping Supabase/LiveKit in the EU (D-10) |
+| O-2 | **Final app name and Android package id** (now `tn.souklive.souk_live`, app label `souk_live`) | Choose before the first Play Console upload: the package id can never change after that | First upload to Google Play | Play Console listing, Firebase app, Google sign-in setup |
+| O-3 | **Play Console account type: personal or organisation** | Organisation if you have a registered company (personal accounts must run a closed test with testers before going public) | Play Console sign-up | Closed test, release |
+| O-4 | **Who delivers and collects cash** (delivery partner or each seller) | Each seller handles delivery at launch; the app only records the order | First real orders | Order flow details |
+| O-5 | **Budget ceiling for scaling** | Review when Supabase or LiveKit reaches its first limit | Before the first paid upgrade | Pro plan, bigger VPS |
+| O-6 | **Live categories list** | 6–10 categories in Arabizi (for example `7wayej`, `sabebet`, `electro`) | Discovery feature | Filters |

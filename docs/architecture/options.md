@@ -1,7 +1,8 @@
 # Souk Live · Architecture options (Phase 1)
 
-Every decision below is **pending your validation**. Nothing here is final and
-development does not start on any of it until you say OK or pick another option.
+**Validated on 14 Dec 2026:** you answered "OK to all" to the minimum-cost plan. Each
+decision is recorded as an ADR in `adr/`. The only open point is the INPDP check on
+storing user data in the EU (D-10).
 
 - Prices, free tiers and limits were read on the vendors' own pages on **14 Dec 2026**.
   They are list prices, not quotes. "Not checked" means I could not read a current
@@ -90,7 +91,7 @@ Google Play personal accounts must run a closed test with testers before going p
 ---
 
 ## D-01 · Client app architecture (Flutter)
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks |
 |---|---|---|
@@ -105,7 +106,7 @@ Status: pending your validation
 up, keeps rebuilds away from the live video, and stays light for a small team.
 
 ## D-02 · Live video (media server and delivery)
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 Launch-scenario cost = 30 lives × 51 participants × 60 min ≈ 91,800 participant-minutes
 and ≈ 540 GB of viewer traffic a month.
@@ -129,7 +130,7 @@ code keeps working and traffic is then almost free.
 **Your call:** the budget ceiling that triggers the move to self-hosting.
 
 ## D-03 · Backend platform
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks | Cost |
 |---|---|---|---|
@@ -147,7 +148,7 @@ orders, stock) and it gives auth, storage and realtime without writing a server,
 for $25/mo at launch.
 
 ## D-04 · Database
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks |
 |---|---|---|
@@ -161,7 +162,7 @@ Status: pending your validation
 transactions, and it comes with Supabase.
 
 ## D-05 · Realtime for live events (requests, pinned item, chat, bids if added)
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks |
 |---|---|---|
@@ -179,7 +180,7 @@ Supabase Realtime only for the seller's studio outside a live.
 If you add auctions later, bids must be accepted by the server, never by the app.
 
 ## D-06 · Authentication
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks | Cost |
 |---|---|---|---|
@@ -195,7 +196,7 @@ most Tunisian buyers know their number better than an email.
 **Your call:** which SMS provider sends the codes (price per SMS to Tunisia not checked).
 
 ## D-07 · File storage and CDN (item photos, thumbnails)
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks | Cost |
 |---|---|---|---|
@@ -210,7 +211,7 @@ Status: pending your validation
 egress passes the 250 GB included, because R2 charges nothing for downloads.
 
 ## D-08 · Search and filtering of lives
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks | Cost |
 |---|---|---|---|
@@ -227,7 +228,7 @@ spelling normaliser, because it costs nothing extra. Add Typesense when search g
 or needs ranking.
 
 ## D-09 · Payments available in Tunisia
-Status: pending your validation (owner decision: money and contracts)
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks | Cost |
 |---|---|---|---|
@@ -249,7 +250,7 @@ integration covers cards, e-DINAR and wallets.
 **Your call:** company registration status, and who collects the money (you or each seller).
 
 ## D-10 · Hosting and region
-Status: pending your validation (owner decision: personal data location)
+Status: validated 14 Dec 2026 (minimum-cost recommendation). Open note: you still need to confirm the INPDP rule on storing user data in the EU.
 
 | Option | Benefits | Drawbacks | Cost |
 |---|---|---|---|
@@ -268,7 +269,7 @@ any own server, because it keeps delay low and cost small.
 **Your call:** confirm that storing user data in the EU is acceptable for you legally.
 
 ## D-11 · Push notifications
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks | Cost |
 |---|---|---|---|
@@ -281,7 +282,7 @@ Status: pending your validation
 **First recommendation (superseded):** Firebase Cloud Messaging, because it is free and covers both platforms.
 
 ## D-12 · Custom server code (token minting, webhooks, payments)
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks |
 |---|---|---|
@@ -297,7 +298,7 @@ payment webhooks, because these are short tasks. Add a Go service only if a long
 job appears. Edge Function invocations: 2M/mo in Pro, then $2 per million.
 
 ## D-13 · Recording and replays
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks |
 |---|---|---|
@@ -310,7 +311,7 @@ Status: pending your validation
 **First recommendation (superseded):** No recording at launch, then record flagged lives once moderation exists.
 
 ## D-14 · Moderation and trust
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks |
 |---|---|---|
@@ -324,7 +325,7 @@ Status: pending your validation
 be low. Decide on seller verification once you see real sellers.
 
 ## D-15 · Observability (crashes, logs, monitoring)
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks |
 |---|---|---|
@@ -338,7 +339,7 @@ Status: pending your validation
 anyway for push notifications.
 
 ## D-16 · CI/CD and store release
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Option | Benefits | Drawbacks |
 |---|---|---|
@@ -352,7 +353,7 @@ Status: pending your validation
 store uploads, because the code already lives on GitHub.
 
 ## D-17 · Hardware and devices
-Status: pending your validation
+Status: validated 14 Dec 2026 (minimum-cost recommendation)
 
 | Need | Options | Recommendation |
 |---|---|---|
@@ -368,5 +369,4 @@ Status: pending your validation
 
 ## Next step
 
-Reply per decision with **OK** (for the minimum-cost recommendation) or the option you prefer. After that, the architect
-writes the full architecture (Phase 2) from your validated choices only.
+Done: Phase 2 files are written from these validated choices. See `README.md`.
