@@ -1,0 +1,33 @@
+# Souk Live
+
+Live-commerce Flutter app for Tunisia. Product context: `.claude/context/app-context.md`.
+Agents: `.claude/agents/`. New agents follow `.claude/templates/agent-rtcf-template.md`
+(RTCF: Role, Task, Context, Format + Rules).
+
+## Workflow for every new request (mandatory)
+
+Subagents cannot call each other or wait for the owner, so the main session runs this
+loop itself:
+
+1. **Reformulate.** Send the owner's request, word for word, to the `prompt-engineer`
+   agent.
+2. **Show and wait.** Show the owner the reformulated prompt exactly as returned, then
+   stop and wait. Do not start any implementation in the same turn.
+3. **Validate.** Only an explicit OK from the owner in their own message ("OK", "valide",
+   "mriguel", "yes go") validates it. Any correction goes back to `prompt-engineer` with
+   the previous version, and the loop restarts at step 2.
+4. **Delegate.** After the OK, send the validated prompt, unchanged, to the target agent
+   named in it (default `flutter-engineer`).
+5. **Report.** Relay the target agent's report to the owner.
+
+The owner can skip the loop for one request by writing "direct" in it.
+
+## Commands
+
+```
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs   # after @riverpod / @freezed / @JsonSerializable changes
+flutter gen-l10n                                            # after editing lib/l10n/app_aeb.arb
+flutter analyze
+flutter test
+```

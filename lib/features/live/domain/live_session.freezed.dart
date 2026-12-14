@@ -1,0 +1,306 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'live_session.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$LiveSession {
+
+ String get id; String get sellerId; String get title; String get category; LiveStatus get status; int get viewerCount; String? get thumbnailUrl; DateTime? get scheduledAt;
+/// Create a copy of LiveSession
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LiveSessionCopyWith<LiveSession> get copyWith => _$LiveSessionCopyWithImpl<LiveSession>(this as LiveSession, _$identity);
+
+  /// Serializes this LiveSession to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as LiveSession;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LiveSession&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.viewerCount, _this.viewerCount) || other.viewerCount == _this.viewerCount)&&(identical(other.thumbnailUrl, _this.thumbnailUrl) || other.thumbnailUrl == _this.thumbnailUrl)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as LiveSession;
+  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.category,_this.status,_this.viewerCount,_this.thumbnailUrl,_this.scheduledAt);
+}
+
+@override
+String toString() {
+  final _this = this as LiveSession;
+  return 'LiveSession(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, category: ${_this.category}, status: ${_this.status}, viewerCount: ${_this.viewerCount}, thumbnailUrl: ${_this.thumbnailUrl}, scheduledAt: ${_this.scheduledAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LiveSessionCopyWith<$Res>  {
+  factory $LiveSessionCopyWith(LiveSession value, $Res Function(LiveSession) _then) = _$LiveSessionCopyWithImpl;
+@useResult
+$Res call({
+ String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, String? thumbnailUrl, DateTime? scheduledAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$LiveSessionCopyWithImpl<$Res>
+    implements $LiveSessionCopyWith<$Res> {
+  _$LiveSessionCopyWithImpl(this._self, this._then);
+
+  final LiveSession _self;
+  final $Res Function(LiveSession) _then;
+
+/// Create a copy of LiveSession
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,}) {
+  return _then(LiveSession(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as LiveStatus,viewerCount: null == viewerCount ? _self.viewerCount : viewerCount // ignore: cast_nullable_to_non_nullable
+as int,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnailUrl // ignore: cast_nullable_to_non_nullable
+as String?,scheduledAt: freezed == scheduledAt ? _self.scheduledAt : scheduledAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [LiveSession].
+extension LiveSessionPatterns on LiveSession {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LiveSession value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LiveSession() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LiveSession value)  $default,){
+final _that = this;
+switch (_that) {
+case _LiveSession():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LiveSession value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LiveSession() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  String? thumbnailUrl,  DateTime? scheduledAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LiveSession() when $default != null:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.thumbnailUrl,_that.scheduledAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  String? thumbnailUrl,  DateTime? scheduledAt)  $default,) {final _that = this;
+switch (_that) {
+case _LiveSession():
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.thumbnailUrl,_that.scheduledAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  String? thumbnailUrl,  DateTime? scheduledAt)?  $default,) {final _that = this;
+switch (_that) {
+case _LiveSession() when $default != null:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.thumbnailUrl,_that.scheduledAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _LiveSession implements LiveSession {
+  const _LiveSession({required this.id, required this.sellerId, required this.title, required this.category, required this.status, this.viewerCount = 0, this.thumbnailUrl, this.scheduledAt});
+  factory _LiveSession.fromJson(Map<String, dynamic> json) => _$LiveSessionFromJson(json);
+
+@override final  String id;
+@override final  String sellerId;
+@override final  String title;
+@override final  String category;
+@override final  LiveStatus status;
+@override@JsonKey() final  int viewerCount;
+@override final  String? thumbnailUrl;
+@override final  DateTime? scheduledAt;
+
+/// Create a copy of LiveSession
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LiveSessionCopyWith<_LiveSession> get copyWith => __$LiveSessionCopyWithImpl<_LiveSession>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LiveSessionToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LiveSession&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.category, category) || other.category == category)&&(identical(other.status, status) || other.status == status)&&(identical(other.viewerCount, viewerCount) || other.viewerCount == viewerCount)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,sellerId,title,category,status,viewerCount,thumbnailUrl,scheduledAt);
+}
+
+@override
+String toString() {
+    return 'LiveSession(id: $id, sellerId: $sellerId, title: $title, category: $category, status: $status, viewerCount: $viewerCount, thumbnailUrl: $thumbnailUrl, scheduledAt: $scheduledAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LiveSessionCopyWith<$Res> implements $LiveSessionCopyWith<$Res> {
+  factory _$LiveSessionCopyWith(_LiveSession value, $Res Function(_LiveSession) _then) = __$LiveSessionCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, String? thumbnailUrl, DateTime? scheduledAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$LiveSessionCopyWithImpl<$Res>
+    implements _$LiveSessionCopyWith<$Res> {
+  __$LiveSessionCopyWithImpl(this._self, this._then);
+
+  final _LiveSession _self;
+  final $Res Function(_LiveSession) _then;
+
+/// Create a copy of LiveSession
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,}) {
+  return _then(_LiveSession(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as LiveStatus,viewerCount: null == viewerCount ? _self.viewerCount : viewerCount // ignore: cast_nullable_to_non_nullable
+as int,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnailUrl // ignore: cast_nullable_to_non_nullable
+as String?,scheduledAt: freezed == scheduledAt ? _self.scheduledAt : scheduledAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+// dart format on

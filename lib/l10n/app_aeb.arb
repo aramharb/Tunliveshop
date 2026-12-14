@@ -1,0 +1,28 @@
+{
+  "@@locale": "aeb",
+  "appTitle": "Souk Live",
+  "discoveryTitle": "El lives",
+  "discoverySearchHint": "Lawej 3la 7aja...",
+  "discoveryEmpty": "Mafamma 7atta live taw",
+  "liveNowBadge": "Live taw",
+  "upcomingBadge": "Ba3d chwaya",
+  "sellerStudioTitle": "El studio mte3i",
+  "prepareLiveTitle": "Thabbet fel 7wayej 9bal el live",
+  "goLiveButton": "Ebda el live",
+  "goLiveBlocked": "Lazem tthabbet 3al a9al 7aja wa7da 9bal ma tebda",
+  "liveConnecting": "9a3ed yconnecti...",
+  "liveReconnecting": "El connexion ta7et, 9a3ed nraj3ouha...",
+  "liveEnded": "El live wfa",
+  "liveFailed": "Famma mochkla, 3awed jarreb",
+  "requestBuy": "N7eb nechri",
+  "requestAccept": "Mriguel",
+  "requestHold": "Khalliha ba3d",
+  "requestReject": "Le",
+  "heldRequestsTitle": "Talabet testanna fik",
+  "viewerCount": "{count} ytfarrjou",
+  "@viewerCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
+}

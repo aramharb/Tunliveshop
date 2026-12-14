@@ -1,0 +1,306 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'seller_item.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$SellerItem {
+
+ String get id; String get sellerId; String get title; int get priceMillimes; int get stock; String? get size; String? get color; String? get photoUrl;
+/// Create a copy of SellerItem
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SellerItemCopyWith<SellerItem> get copyWith => _$SellerItemCopyWithImpl<SellerItem>(this as SellerItem, _$identity);
+
+  /// Serializes this SellerItem to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as SellerItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SellerItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.priceMillimes, _this.priceMillimes) || other.priceMillimes == _this.priceMillimes)&&(identical(other.stock, _this.stock) || other.stock == _this.stock)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as SellerItem;
+  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.priceMillimes,_this.stock,_this.size,_this.color,_this.photoUrl);
+}
+
+@override
+String toString() {
+  final _this = this as SellerItem;
+  return 'SellerItem(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, priceMillimes: ${_this.priceMillimes}, stock: ${_this.stock}, size: ${_this.size}, color: ${_this.color}, photoUrl: ${_this.photoUrl})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SellerItemCopyWith<$Res>  {
+  factory $SellerItemCopyWith(SellerItem value, $Res Function(SellerItem) _then) = _$SellerItemCopyWithImpl;
+@useResult
+$Res call({
+ String id, String sellerId, String title, int priceMillimes, int stock, String? size, String? color, String? photoUrl
+});
+
+
+
+
+}
+/// @nodoc
+class _$SellerItemCopyWithImpl<$Res>
+    implements $SellerItemCopyWith<$Res> {
+  _$SellerItemCopyWithImpl(this._self, this._then);
+
+  final SellerItem _self;
+  final $Res Function(SellerItem) _then;
+
+/// Create a copy of SellerItem
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? stock = null,Object? size = freezed,Object? color = freezed,Object? photoUrl = freezed,}) {
+  return _then(SellerItem(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMillimes // ignore: cast_nullable_to_non_nullable
+as int,stock: null == stock ? _self.stock : stock // ignore: cast_nullable_to_non_nullable
+as int,size: freezed == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
+as String?,color: freezed == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+as String?,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [SellerItem].
+extension SellerItemPatterns on SellerItem {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SellerItem value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SellerItem() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SellerItem value)  $default,){
+final _that = this;
+switch (_that) {
+case _SellerItem():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SellerItem value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SellerItem() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  int stock,  String? size,  String? color,  String? photoUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SellerItem() when $default != null:
+return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.stock,_that.size,_that.color,_that.photoUrl);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  int stock,  String? size,  String? color,  String? photoUrl)  $default,) {final _that = this;
+switch (_that) {
+case _SellerItem():
+return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.stock,_that.size,_that.color,_that.photoUrl);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  int priceMillimes,  int stock,  String? size,  String? color,  String? photoUrl)?  $default,) {final _that = this;
+switch (_that) {
+case _SellerItem() when $default != null:
+return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.stock,_that.size,_that.color,_that.photoUrl);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SellerItem implements SellerItem {
+  const _SellerItem({required this.id, required this.sellerId, required this.title, required this.priceMillimes, required this.stock, this.size, this.color, this.photoUrl});
+  factory _SellerItem.fromJson(Map<String, dynamic> json) => _$SellerItemFromJson(json);
+
+@override final  String id;
+@override final  String sellerId;
+@override final  String title;
+@override final  int priceMillimes;
+@override final  int stock;
+@override final  String? size;
+@override final  String? color;
+@override final  String? photoUrl;
+
+/// Create a copy of SellerItem
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SellerItemCopyWith<_SellerItem> get copyWith => __$SellerItemCopyWithImpl<_SellerItem>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SellerItemToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SellerItem&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.priceMillimes, priceMillimes) || other.priceMillimes == priceMillimes)&&(identical(other.stock, stock) || other.stock == stock)&&(identical(other.size, size) || other.size == size)&&(identical(other.color, color) || other.color == color)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,sellerId,title,priceMillimes,stock,size,color,photoUrl);
+}
+
+@override
+String toString() {
+    return 'SellerItem(id: $id, sellerId: $sellerId, title: $title, priceMillimes: $priceMillimes, stock: $stock, size: $size, color: $color, photoUrl: $photoUrl)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SellerItemCopyWith<$Res> implements $SellerItemCopyWith<$Res> {
+  factory _$SellerItemCopyWith(_SellerItem value, $Res Function(_SellerItem) _then) = __$SellerItemCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String sellerId, String title, int priceMillimes, int stock, String? size, String? color, String? photoUrl
+});
+
+
+
+
+}
+/// @nodoc
+class __$SellerItemCopyWithImpl<$Res>
+    implements _$SellerItemCopyWith<$Res> {
+  __$SellerItemCopyWithImpl(this._self, this._then);
+
+  final _SellerItem _self;
+  final $Res Function(_SellerItem) _then;
+
+/// Create a copy of SellerItem
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? stock = null,Object? size = freezed,Object? color = freezed,Object? photoUrl = freezed,}) {
+  return _then(_SellerItem(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMillimes // ignore: cast_nullable_to_non_nullable
+as int,stock: null == stock ? _self.stock : stock // ignore: cast_nullable_to_non_nullable
+as int,size: freezed == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
+as String?,color: freezed == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+as String?,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on
