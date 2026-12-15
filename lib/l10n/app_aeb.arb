@@ -7,18 +7,12 @@
   "liveNowBadge": "Live taw",
   "upcomingBadge": "Ba3d chwaya",
   "sellerStudioTitle": "El studio mte3i",
-  "prepareLiveTitle": "Thabbet fel 7wayej 9bal el live",
+  "prepareLiveTitle": "7adher el produits 9bal el live",
   "goLiveButton": "Ebda el live",
-  "goLiveBlocked": "Lazem tthabbet 3al a9al 7aja wa7da 9bal ma tebda",
   "liveConnecting": "9a3ed yconnecti...",
   "liveReconnecting": "El connexion ta7et, 9a3ed nraj3ouha...",
   "liveEnded": "El live wfa",
   "liveFailed": "Famma mochkla, 3awed jarreb",
-  "requestBuy": "N7eb nechri",
-  "requestAccept": "Mriguel",
-  "requestHold": "Khalliha ba3d",
-  "requestReject": "Le",
-  "heldRequestsTitle": "Talabet testanna fik",
   "viewerCount": "{count} ytfarrjou",
   "@viewerCount": {
     "placeholders": {
@@ -45,8 +39,7 @@
   "retry": "3awed",
   "cancel": "Batel",
   "pinnedItemTitle": "El 7aja elli tetbe3 taw",
-  "requestNoPinned": "Estanna el bayya3 ywarri 7aja",
-  "requestSent": "Talabek wsel lel bayya3",
+  "requestNoPinned": "Estanna el bayya3 ywarri produit",
   "simulatedLive": "Live test (mafamech video 7a9i9i)",
   "cameraUnavailable": "El camera ma 5dmetch",
   "studioNewLive": "Live jdid",
@@ -56,37 +49,10 @@
   "newLiveTitleLabel": "3onwen el live",
   "newLiveCategoryLabel": "Categorie",
   "newLiveCreate": "A3mel",
-  "heldEmpty": "Mafamma 7atta talab yestanna",
-  "heldConfirm": "Akked",
   "noItems": "Ma3andekch 7wayej",
-  "checkPhoto": "Taswira mriguela",
-  "checkPrice": "Essoum s7i7",
-  "checkSize": "El 9ays s7i7",
-  "checkCondition": "El 7ala mriguela",
-  "checkStock": "Mawjouda fel stock",
-  "checkComplete": "Mthabta",
-  "checkedCount": "{checked} mthabtin men {total}",
-  "@checkedCount": {
-    "placeholders": {
-      "checked": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "endLiveButton": "Wa99ef el live",
-  "requestQueueTitle": "Talabet",
-  "requestQueueEmpty": "Mazelt ma jet 7atta talab",
   "pinButton": "Warri",
   "pinnedLabel": "9a3da tetwarra",
-  "requestStatusPending": "Jdid",
-  "requestStatusHeld": "Testanna",
-  "requestStatusAccepted": "Mriguel",
-  "requestStatusRejected": "Mrfoudh",
-  "orderCreated": "Commande t3amlet, el 5lass ki tousel",
-  "ruleItemNotChecked": "El 7aja hedhi mazelt ma tthabtetch",
   "ruleNotOwner": "Ma3andekch el 7a9 ta3mel hedhi",
   "ruleNotFound": "Ma l9inech",
   "ruleLiveNotOn": "El live mouch ye5dem taw",
@@ -102,5 +68,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "buyNow": "Echri taw",
+  "buyReserved": "Mabrouk! El produit mahjouzlek, el bayya3 bech ykallmek bech t2akked",
+  "buyBackup": "Sbe9ek 7ad. Enti n°{position} fil liste: ken el lowel ma akkedch, el bayya3 ykallmek",
+  "@buyBackup": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "buyStatusReserved": "Mahjouzlek",
+  "buyStatusBackup": "N°{position} fil liste",
+  "@buyStatusBackup": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleSoldOut": "Tbe3 kol chay, sbe9ek 7ad",
+  "ruleNotForSale": "El produit hedha ma yetbe3ch b Echri taw",
+  "ruleNotPinnable": "Lazem code, soum w quantité 9bal ma twarri el produit",
+  "buyersPanelTitle": "Chkoun chra",
+  "buyersPanelEmpty": "Mazelt 7atta 7ad ma chra",
+  "purchaseStatusReserved": "Mahjouz",
+  "purchaseStatusBackup": "Yestanna",
+  "passToNext": "Fet lel e5er",
+  "passToNextTooltip": "Ma akkedch: a3ti el produit lel li ba3dou",
+  "passedToNext": "T3adda lel li ba3dou",
+  "buyerPosition": "{position}. {name}",
+  "@buyerPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "studioOpenPurchasesTitle": "Chkoun chra w mazel yestanna",
+  "studioOpenPurchasesEmpty": "Mafamma 7atta chra yestanna",
+  "productReady": "Jahez",
+  "productMissing": "Ynaqsou: {missing}",
+  "@productMissing": {
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "pinMissingCode": "code",
+  "pinMissingPrice": "soum",
+  "pinMissingStock": "quantité",
+  "itemStock": "{count} fel stock",
+  "@itemStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sellingMethodFixed": "Soum thabet",
+  "sellingMethodAuction": "Enchère"
 }

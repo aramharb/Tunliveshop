@@ -16,10 +16,12 @@ import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
 import 'package:souk_live/features/live/presentation/live_video_view.dart';
-import 'package:souk_live/features/live_requests/presentation/request_tile.dart';
+import 'package:souk_live/features/purchases/presentation/product_line_card.dart';
+import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// The seller on air: camera, the item on show and the request queue.
+/// The seller on air: camera, the product on show and who bought what.
 class SellerLiveScreen extends ConsumerStatefulWidget {
   const SellerLiveScreen({required this.liveId, super.key});
 
@@ -103,8 +105,10 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
       ),
       body: Column(
         children: [
-          AspectRatio(
-            aspectRatio: 1,
+          // The video takes the larger share on any screen size, so the
+          // controls and the buyers stay reachable (FE-19).
+          Expanded(
+            flex: 3,
             child: Stack(
               fit: StackFit.expand,
               children: [
@@ -120,42 +124,42 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
               ],
             ),
           ),
-          if (onAir) _PinRow(liveId: widget.liveId),
-          Expanded(child: _RequestQueue(liveId: widget.liveId)),
+          if (onAir && live != null)
+            _PinRow(liveId: widget.liveId, sellerId: live.sellerId),
+          Expanded(flex: 2, child: _BuyersPanel(liveId: widget.liveId)),
         ],
       ),
     );
   }
 }
 
-/// Fully checked items; tapping one shows it to buyers.
+/// The seller's products; tapping one shows it to buyers. Products missing a
+/// code, a price or a quantity are greyed out and cannot be pinned (FE-31).
 class _PinRow extends ConsumerWidget {
-  const _PinRow({required this.liveId});
+  const _PinRow({required this.liveId, required this.sellerId});
 
   final String liveId;
+  final String sellerId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final checks = ref.watch(liveChecksProvider(liveId)).value ?? [];
+    final items = [...?ref.watch(sellerItemsProvider(sellerId)).value]
+      ..sort((a, b) => a.code.compareTo(b.code));
     final pinned = ref.watch(pinnedItemProvider(liveId)).value;
-    final checkedIds = checks
-        .where((c) => c.isComplete)
-        .map((c) => c.itemId)
-        .toList();
     return SizedBox(
       height: 56,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         children: [
-          for (final id in checkedIds)
+          for (final item in items)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: _PinChip(
                 liveId: liveId,
-                itemId: id,
-                pinned: pinned?.id == id,
+                item: item,
+                pinned: pinned?.id == item.id,
                 l10n: l10n,
               ),
             ),
@@ -168,28 +172,31 @@ class _PinRow extends ConsumerWidget {
 class _PinChip extends ConsumerWidget {
   const _PinChip({
     required this.liveId,
-    required this.itemId,
+    required this.item,
     required this.pinned,
     required this.l10n,
   });
 
   final String liveId;
-  final String itemId;
+  final SellerItem item;
   final bool pinned;
   final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final item = ref.watch(itemProvider(itemId)).value;
+    final ready = canPin(item);
     return ChoiceChip(
+      key: Key('pin-${item.id}'),
       avatar: Icon(pinned ? Icons.push_pin : Icons.push_pin_outlined, size: 18),
-      label: Text(item?.title ?? ''),
-      tooltip: pinned ? l10n.pinnedLabel : l10n.pinButton,
+      label: Text('${formatProductCode(item.code)} ${item.title}'),
+      tooltip: ready
+          ? (pinned ? l10n.pinnedLabel : l10n.pinButton)
+          : pinReadinessLabel(l10n, item),
       selected: pinned,
       onSelected: (_) => unawaited(
         ref
             .read(liveRepositoryProvider)
-            .pinItem(liveId: liveId, itemId: itemId)
+            .pinItem(liveId: liveId, itemId: item.id)
             .then((result) {
               if (result case Err(:final failure) when context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -202,34 +209,42 @@ class _PinChip extends ConsumerWidget {
   }
 }
 
-class _RequestQueue extends ConsumerWidget {
-  const _RequestQueue({required this.liveId});
+/// Every product bought in this live with its buyers in order.
+class _BuyersPanel extends ConsumerWidget {
+  const _BuyersPanel({required this.liveId});
 
   final String liveId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final requests = ref.watch(liveRequestsProvider(liveId)).value ?? [];
+    final purchases = ref.watch(livePurchasesProvider(liveId)).value ?? [];
+    final byProduct = purchasesByProduct(purchases).entries.toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: Text(
-            '${l10n.requestQueueTitle} (${requests.length})',
+            l10n.buyersPanelTitle,
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
         Expanded(
-          child: requests.isEmpty
-              ? Center(child: Text(l10n.requestQueueEmpty))
+          child: byProduct.isEmpty
+              ? Center(child: Text(l10n.buyersPanelEmpty))
               : ListView.builder(
-                  key: const Key('requestQueue'),
-                  // Newest first, so the seller sees new requests at once.
-                  itemCount: requests.length,
-                  itemBuilder: (context, i) =>
-                      RequestTile(request: requests[requests.length - 1 - i]),
+                  key: const Key('buyersPanel'),
+                  // Newest product first, so new sales show at once.
+                  itemCount: byProduct.length,
+                  itemBuilder: (context, i) {
+                    final entry = byProduct[byProduct.length - 1 - i];
+                    return ProductLineCard(
+                      key: Key('line-${entry.key}'),
+                      itemId: entry.key,
+                      line: entry.value,
+                    );
+                  },
                 ),
         ),
       ],

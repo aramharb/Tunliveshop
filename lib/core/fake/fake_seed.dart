@@ -1,6 +1,5 @@
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
-import 'package:souk_live/features/seller_items/domain/item_check.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 /// Ids the dev login signs in as.
@@ -8,7 +7,7 @@ abstract final class FakeIds {
   static const String devSeller = 's1';
   static const String devBuyer = 'b1';
 
-  /// Fake buyers that send requests during a simulated live.
+  /// Fake buyers that press Buy during a simulated live.
   static const List<String> simulatedBuyers = ['b2', 'b3', 'b4', 'b5'];
 }
 
@@ -25,7 +24,7 @@ abstract final class Categories {
 
 /// Seed data for mock mode: 5 sellers, 20 articles and 3 lives, in Arabizi.
 /// The dev seller (s1) has articles but no live, so the full
-/// "prepare, check, go live" path can be tried from scratch.
+/// "prepare, go live, pin, sell" path can be tried from scratch.
 class FakeSeed {
   FakeSeed(this.now);
 
@@ -64,6 +63,7 @@ class FakeSeed {
     SellerItem(
       id: 's1-1',
       sellerId: 's1',
+      code: 1,
       title: 'Robe a7mar',
       category: Categories.clothes,
       priceMillimes: 45000,
@@ -75,6 +75,7 @@ class FakeSeed {
     SellerItem(
       id: 's1-2',
       sellerId: 's1',
+      code: 2,
       title: 'Jacket jean zr9a',
       category: Categories.clothes,
       priceMillimes: 60000,
@@ -86,6 +87,7 @@ class FakeSeed {
     SellerItem(
       id: 's1-3',
       sellerId: 's1',
+      code: 3,
       title: 'Kabbout ak7el',
       category: Categories.clothes,
       priceMillimes: 85000,
@@ -97,6 +99,7 @@ class FakeSeed {
     SellerItem(
       id: 's1-4',
       sellerId: 's1',
+      code: 4,
       title: 'Foulard 7rir asfar',
       category: Categories.clothes,
       priceMillimes: 25000,
@@ -108,6 +111,7 @@ class FakeSeed {
     SellerItem(
       id: 's2-1',
       sellerId: 's2',
+      code: 1,
       title: 'Sbadri Nike abyedh',
       category: Categories.shoes,
       priceMillimes: 120000,
@@ -119,6 +123,7 @@ class FakeSeed {
     SellerItem(
       id: 's2-2',
       sellerId: 's2',
+      code: 2,
       title: 'Sandale jeld',
       category: Categories.shoes,
       priceMillimes: 55000,
@@ -130,6 +135,7 @@ class FakeSeed {
     SellerItem(
       id: 's2-3',
       sellerId: 's2',
+      code: 3,
       title: 'Botte ak7el',
       category: Categories.shoes,
       priceMillimes: 95000,
@@ -141,6 +147,7 @@ class FakeSeed {
     SellerItem(
       id: 's2-4',
       sellerId: 's2',
+      code: 4,
       title: 'Sabbat 3ers dhahbi',
       category: Categories.shoes,
       priceMillimes: 70000,
@@ -153,6 +160,7 @@ class FakeSeed {
     SellerItem(
       id: 's3-1',
       sellerId: 's3',
+      code: 1,
       title: 'Rouge a levres a7mar',
       category: Categories.beauty,
       priceMillimes: 18000,
@@ -163,6 +171,7 @@ class FakeSeed {
     SellerItem(
       id: 's3-2',
       sellerId: 's3',
+      code: 2,
       title: 'Palette ya3jbek',
       category: Categories.beauty,
       priceMillimes: 42000,
@@ -172,6 +181,7 @@ class FakeSeed {
     SellerItem(
       id: 's3-3',
       sellerId: 's3',
+      code: 3,
       title: 'Parfum 50ml',
       category: Categories.beauty,
       priceMillimes: 89000,
@@ -181,6 +191,7 @@ class FakeSeed {
     SellerItem(
       id: 's3-4',
       sellerId: 's3',
+      code: 4,
       title: 'Creme lel wjah',
       category: Categories.beauty,
       priceMillimes: 32000,
@@ -191,6 +202,7 @@ class FakeSeed {
     SellerItem(
       id: 's4-1',
       sellerId: 's4',
+      code: 1,
       title: 'Casque bluetooth ak7el',
       category: Categories.tech,
       priceMillimes: 75000,
@@ -201,6 +213,7 @@ class FakeSeed {
     SellerItem(
       id: 's4-2',
       sellerId: 's4',
+      code: 2,
       title: 'Chargeur rapide',
       category: Categories.tech,
       priceMillimes: 25000,
@@ -210,6 +223,7 @@ class FakeSeed {
     SellerItem(
       id: 's4-3',
       sellerId: 's4',
+      code: 3,
       title: 'Montre connectee',
       category: Categories.tech,
       priceMillimes: 110000,
@@ -219,6 +233,7 @@ class FakeSeed {
     SellerItem(
       id: 's4-4',
       sellerId: 's4',
+      code: 4,
       title: 'Haut-parleur sghir',
       category: Categories.tech,
       priceMillimes: 48500,
@@ -229,6 +244,7 @@ class FakeSeed {
     SellerItem(
       id: 's5-1',
       sellerId: 's5',
+      code: 1,
       title: 'Tapis berbere',
       category: Categories.home,
       priceMillimes: 150000,
@@ -239,6 +255,7 @@ class FakeSeed {
     SellerItem(
       id: 's5-2',
       sellerId: 's5',
+      code: 2,
       title: 'Ta9m fnajel',
       category: Categories.home,
       priceMillimes: 38000,
@@ -248,6 +265,7 @@ class FakeSeed {
     SellerItem(
       id: 's5-3',
       sellerId: 's5',
+      code: 3,
       title: 'Lampe 5achab',
       category: Categories.home,
       priceMillimes: 64000,
@@ -257,6 +275,7 @@ class FakeSeed {
     SellerItem(
       id: 's5-4',
       sellerId: 's5',
+      code: 4,
       title: 'Mrayet dar',
       category: Categories.home,
       priceMillimes: 52000,
@@ -292,21 +311,5 @@ class FakeSeed {
     ),
   ];
 
-  /// Fully checked items for the two lives that are on air.
-  List<ItemCheck> get checks => [
-    for (final id in ['s2-1', 's2-2', 's2-3']) _full(id, 'l1'),
-    for (final id in ['s3-1', 's3-2']) _full(id, 'l2'),
-  ];
-
   Map<String, String> get pinned => {'l1': 's2-1', 'l2': 's3-1'};
-
-  static ItemCheck _full(String itemId, String liveId) => ItemCheck(
-    itemId: itemId,
-    liveId: liveId,
-    photoOk: true,
-    priceOk: true,
-    sizeOk: true,
-    conditionOk: true,
-    stockOk: true,
-  );
 }

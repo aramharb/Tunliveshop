@@ -7,11 +7,11 @@
 
 ## Decision
 
-LiveKit reliable data channel during the live; every request and pin persisted in Postgres through Edge Functions; clients re-sync from Postgres after reconnect.
+LiveKit reliable data channel during the live; every purchase and pin persisted in Postgres through Edge Functions; clients re-sync from Postgres after reconnect.
 
 ## Why
 
-No second socket during the live; database keeps requests safe; idempotent client UUIDs.
+No second socket during the live; database keeps purchases safe; idempotent client UUIDs.
 
 ## Rejected for now
 

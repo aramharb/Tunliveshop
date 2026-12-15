@@ -8,59 +8,68 @@ import 'package:souk_live/core/env/app_env.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 
 void main() {
-  testWidgets(
-    'dev login as seller, new live, Go live disabled until an item is checked',
-    (tester) async {
-      final db = FakeBackend(latency: Duration.zero);
-      addTearDown(db.dispose);
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            appEnvProvider.overrideWithValue(const AppEnv(mode: AppMode.mock)),
-            fakeBackendProvider.overrideWithValue(db),
-            useDeviceCameraProvider.overrideWithValue(false),
-          ],
-          child: const SoukLiveApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
+  testWidgets('dev login as seller, go live, pin, and see buyers in order', (
+    tester,
+  ) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appEnvProvider.overrideWithValue(const AppEnv(mode: AppMode.mock)),
+          fakeBackendProvider.overrideWithValue(db),
+          useDeviceCameraProvider.overrideWithValue(false),
+        ],
+        child: const SoukLiveApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      // Signed out: the login screen with the test buttons.
-      expect(find.byKey(const Key('devLoginSeller')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('devLoginSeller')));
-      await tester.pumpAndSettle();
+    // Signed out: the login screen with the test buttons.
+    expect(find.byKey(const Key('devLoginSeller')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('devLoginSeller')));
+    await tester.pumpAndSettle();
 
-      // Seller sees the Studio tab.
-      await tester.tap(find.text('Studio'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('newLive')));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('newLiveTitle')),
-        'Live test',
-      );
-      await tester.pump();
-      await tester.tap(find.byKey(const Key('newLiveCreate')));
-      await tester.pumpAndSettle();
+    // Seller sees the Studio tab.
+    await tester.tap(find.text('Studio'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('newLive')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('newLiveTitle')), 'Live test');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('newLiveCreate')));
+    await tester.pumpAndSettle();
 
-      FilledButton goLive() =>
-          tester.widget<FilledButton>(find.byKey(const Key('goLive')));
-      expect(goLive().onPressed, isNull);
+    // No item check any more: Go live is enabled at once (scope 18.2).
+    final goLive = tester.widget<FilledButton>(find.byKey(const Key('goLive')));
+    expect(goLive.onPressed, isNotNull);
+    expect(find.byKey(const Key('item-s1-1')), findsOneWidget);
+    expect(find.byType(CheckboxListTile), findsNothing);
 
-      // Check all five points of one item.
-      await tester.tap(find.byKey(const Key('item-s1-1')));
-      await tester.pumpAndSettle();
-      final boxes = find.byType(CheckboxListTile);
-      expect(boxes, findsNWidgets(5));
-      for (var i = 0; i < 5; i++) {
-        await tester.tap(boxes.at(i));
-        await tester.pumpAndSettle();
-      }
-      expect(goLive().onPressed, isNotNull);
-    },
-  );
+    await tester.tap(find.byKey(const Key('goLive')));
+    await tester.pumpAndSettle();
+
+    // The seller pins a product, then a buyer's Buy Now shows in order.
+    await tester.tap(find.byKey(const Key('pin-s1-1')));
+    await tester.pumpAndSettle();
+    final liveId = db.lives.values.singleWhere((l) => l.sellerId == 's1').id;
+    expect(db.pinned[liveId], 's1-1');
+    await tester.runAsync(
+      () => FakePurchaseRepository(
+        db,
+      ).buyNow(purchaseId: 'p1', liveId: liveId, itemId: 's1-1', buyerId: 'b2'),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('1. Mariem'), findsOneWidget);
+    expect(find.byKey(const Key('pass-p1')), findsOneWidget);
+    // Leave the live screen so its fake-buyer timer stops.
+    await tester.tap(find.byKey(const Key('endLive')));
+    await tester.pumpAndSettle();
+  });
 
   testWidgets('buyers do not see the Studio tab', (tester) async {
     final db = FakeBackend(latency: Duration.zero);

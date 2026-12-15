@@ -1,0 +1,139 @@
+import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/purchases/data/purchase_repository.dart';
+import 'package:souk_live/features/purchases/domain/buy_now.dart';
+import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+
+/// Mock-mode Buy Now, with the same rules as the backend functions. Dart runs
+/// one event at a time, so each call below is atomic like the database
+/// transaction.
+class FakePurchaseRepository implements PurchaseRepository {
+  FakePurchaseRepository(this._db);
+
+  final FakeBackend _db;
+
+  List<Purchase> _line(String liveId, String itemId) => _db.purchases.values
+      .where((p) => p.liveId == liveId && p.itemId == itemId)
+      .toList();
+
+  @override
+  Future<Result<Purchase>> buyNow({
+    required String purchaseId,
+    required String liveId,
+    required String itemId,
+    required String buyerId,
+  }) async {
+    await _db.delay();
+    final existing = _db.purchases[purchaseId];
+    if (existing != null) return Ok(existing);
+
+    final live = _db.lives[liveId];
+    if (live == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (live.status != LiveStatus.live) {
+      return const Err(RuleFailure(RuleCode.liveNotOn));
+    }
+    final item = _db.items[itemId];
+    if (item == null || item.sellerId != live.sellerId) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    if (item.sellingMethod != SellingMethod.fixedPrice) {
+      return const Err(RuleFailure(RuleCode.notForSale));
+    }
+    if (buyerId == live.sellerId) {
+      return const Err(RuleFailure(RuleCode.notForSale));
+    }
+
+    switch (decideBuyNow(
+      buyerId: buyerId,
+      stock: item.stock,
+      line: _line(liveId, itemId),
+    )) {
+      case AlreadyInLine(:final purchase):
+        return Ok(purchase);
+      case SoldOut():
+        return const Err(RuleFailure(RuleCode.soldOut));
+      case NewInLine(:final position, :final status):
+        final purchase = Purchase(
+          id: purchaseId,
+          liveId: liveId,
+          itemId: itemId,
+          buyerId: buyerId,
+          sellerId: live.sellerId,
+          priceMillimes: item.priceMillimes,
+          position: position,
+          status: status,
+          createdAt: _db.clock(),
+        );
+        _db.purchases[purchaseId] = purchase;
+        if (status == PurchaseStatus.reserved) {
+          _db.items[itemId] = item.copyWith(stock: item.stock - 1);
+        }
+        _db.notify();
+        return Ok(purchase);
+    }
+  }
+
+  @override
+  Future<Result<void>> passToNext({
+    required String purchaseId,
+    required String sellerId,
+  }) async {
+    await _db.delay();
+    final purchase = _db.purchases[purchaseId];
+    if (purchase == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (purchase.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    // Passing twice is a no-op.
+    if (purchase.status == PurchaseStatus.released) return const Ok(null);
+
+    final wasHolding = purchase.status == PurchaseStatus.reserved;
+    _db.purchases[purchaseId] = purchase.copyWith(
+      status: PurchaseStatus.released,
+    );
+    if (wasHolding) {
+      final next = nextBackup(_line(purchase.liveId, purchase.itemId));
+      if (next != null) {
+        _db.purchases[next.id] = next.copyWith(status: PurchaseStatus.reserved);
+      } else {
+        final item = _db.items[purchase.itemId];
+        if (item != null) {
+          _db.items[item.id] = item.copyWith(stock: item.stock + 1);
+        }
+      }
+    }
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
+  Stream<List<Purchase>> watchForLive(String liveId) => _db.watch(
+    () =>
+        _db.purchases.values.where((p) => p.liveId == liveId).toList()
+          ..sort((a, b) => a.createdAt.compareTo(b.createdAt)),
+  );
+
+  @override
+  Stream<List<Purchase>> watchOpenForSeller(String sellerId) => _db.watch(
+    () =>
+        _db.purchases.values
+            .where(
+              (p) =>
+                  p.sellerId == sellerId && p.status != PurchaseStatus.released,
+            )
+            .toList()
+          ..sort((a, b) => a.createdAt.compareTo(b.createdAt)),
+  );
+
+  @override
+  Stream<List<Purchase>> watchBuyerInLive({
+    required String buyerId,
+    required String liveId,
+  }) => _db.watch(
+    () => _db.purchases.values
+        .where((p) => p.buyerId == buyerId && p.liveId == liveId)
+        .toList(),
+  );
+}

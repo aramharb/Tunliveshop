@@ -11,7 +11,7 @@ Cash on delivery at launch. Konnect later through a hosted payment page created 
 
 ## Why
 
-No contract needed; fits requests confirmed after the live.
+No contract needed; fits purchases confirmed after the live.
 
 ## Rejected for now
 

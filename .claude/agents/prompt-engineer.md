@@ -42,8 +42,8 @@ Done means: the owner can read the prompt in under a minute and answer "OK" or c
 
 - Live-commerce app (Whatnot-like) for Tunisia: buyers and sellers, seller profile with
   articles, selling mainly in live streams.
-- Seller checks every item before a live; manages buyer requests in the live and
-  confirms held ones later; buyers filter and search lives.
+- Products have automatic codes; Buy Now reserves units and the seller sees the first
+  3 buyers per unit in order; buyers filter and search lives. Full scope: `docs/scope.md`.
 - UI copy in Tunisian Arabizi (`a7mar`, `asfar`, `haw`, `kifach`, `9a3ed`, …).
 
 ### How the owner writes

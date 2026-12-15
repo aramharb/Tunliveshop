@@ -8,15 +8,16 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
-import 'package:souk_live/features/live_requests/data/fake_buyer_simulator.dart';
-import 'package:souk_live/features/live_requests/data/fake_request_repository.dart';
-import 'package:souk_live/features/live_requests/domain/live_request.dart';
-import 'package:souk_live/features/seller_items/domain/item_check.dart';
+import 'package:souk_live/features/purchases/data/fake_buyer_simulator.dart';
+import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
+import 'package:souk_live/features/purchases/domain/buy_now.dart';
+import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 void main() {
   late FakeBackend db;
   late FakeLiveRepository lives;
-  late FakeRequestRepository requests;
+  late FakePurchaseRepository purchases;
 
   setUp(() {
     db = FakeBackend(
@@ -24,7 +25,7 @@ void main() {
       latency: Duration.zero,
     );
     lives = FakeLiveRepository(db);
-    requests = FakeRequestRepository(db);
+    purchases = FakePurchaseRepository(db);
   });
 
   tearDown(() => db.dispose());
@@ -35,131 +36,155 @@ void main() {
     expect(db.lives, hasLength(3));
   });
 
-  group('requests', () {
-    LiveRequest request(String id) => LiveRequest(
-      id: id,
+  Matcher failsWith(RuleCode code) => isA<Err<dynamic>>().having(
+    (e) => (e.failure as RuleFailure).code,
+    'code',
+    code,
+  );
+
+  group('Buy Now', () {
+    // s2-1 (live l1) has 1 unit in stock.
+    Future<Result<Purchase>> buy(String id, String buyerId) => purchases.buyNow(
+      purchaseId: id,
       liveId: 'l1',
-      buyerId: FakeIds.devBuyer,
       itemId: 's2-1',
-      status: LiveRequestStatus.pending,
-      createdAt: db.clock(),
+      buyerId: buyerId,
     );
 
-    test('sending the same request twice stores it once', () async {
-      expect(await requests.submit(request('r1')), isA<Ok<void>>());
-      expect(await requests.submit(request('r1')), isA<Ok<void>>());
-      expect(db.requests, hasLength(1));
-    });
-
     test(
-      'held requests wait for the seller; accepting makes an order',
+      'first buyer holds the last unit, the next ones wait in line',
       () async {
-        await requests.submit(request('r1'));
-        await requests.decide(
-          requestId: 'r1',
-          sellerId: 's2',
-          status: LiveRequestStatus.held,
-        );
-        expect(await requests.watchHeldForSeller('s2').first, [
-          isA<LiveRequest>().having((r) => r.id, 'id', 'r1'),
-        ]);
-        await requests.decide(
-          requestId: 'r1',
-          sellerId: 's2',
-          status: LiveRequestStatus.accepted,
-        );
-        expect(db.orders.single.priceMillimes, 120000);
-        expect(await requests.watchHeldForSeller('s2').first, isEmpty);
+        final first = await buy('p1', 'b1');
+        final second = await buy('p2', 'b2');
+        final third = await buy('p3', 'b3');
+        final fourth = await buy('p4', 'b4');
+
+        expect((first as Ok<Purchase>).value.status, PurchaseStatus.reserved);
+        expect((second as Ok<Purchase>).value.status, PurchaseStatus.backup);
+        expect(second.value.position, 2);
+        expect((third as Ok<Purchase>).value.position, 3);
+        // Only 3 buyers per unit: the 4th is told it is sold out.
+        expect(fourth, failsWith(RuleCode.soldOut));
+        expect(db.items['s2-1']!.stock, 0);
+
+        final line = await purchases.watchForLive('l1').first;
+        expect(buyersInLine(line).map((p) => p.buyerId), ['b1', 'b2', 'b3']);
       },
     );
 
-    test('only the live seller can decide', () async {
-      await requests.submit(request('r1'));
-      final result = await requests.decide(
-        requestId: 'r1',
-        sellerId: 's1',
-        status: LiveRequestStatus.accepted,
-      );
-      expect(
-        result,
-        isA<Err<void>>().having(
-          (e) => (e.failure as RuleFailure).code,
-          'code',
-          RuleCode.notOwner,
-        ),
-      );
+    test('pressing twice never buys twice', () async {
+      await buy('p1', 'b1');
+      expect((await buy('p1', 'b1') as Ok<Purchase>).value.id, 'p1');
+      // A new tap id from the same buyer returns the existing place.
+      expect((await buy('p9', 'b1') as Ok<Purchase>).value.id, 'p1');
+      expect(db.purchases, hasLength(1));
     });
 
-    test('fake buyers resend ids but the queue never duplicates', () async {
+    test('passing to the next buyer moves the unit down the line', () async {
+      await buy('p1', 'b1');
+      await buy('p2', 'b2');
+      await buy('p3', 'b3');
+
+      expect(
+        await purchases.passToNext(purchaseId: 'p1', sellerId: 's1'),
+        failsWith(RuleCode.notOwner),
+      );
+      expect(
+        await purchases.passToNext(purchaseId: 'p1', sellerId: 's2'),
+        isA<Ok<void>>(),
+      );
+      expect(db.purchases['p1']!.status, PurchaseStatus.released);
+      expect(db.purchases['p2']!.status, PurchaseStatus.reserved);
+      expect(db.purchases['p3']!.status, PurchaseStatus.backup);
+
+      await purchases.passToNext(purchaseId: 'p2', sellerId: 's2');
+      await purchases.passToNext(purchaseId: 'p3', sellerId: 's2');
+      // Nobody left in line: the unit is back in stock.
+      expect(db.items['s2-1']!.stock, 1);
+      expect(await purchases.watchOpenForSeller('s2').first, isEmpty);
+    });
+
+    test('the price is kept as it was when the buyer pressed', () async {
+      await buy('p1', 'b1');
+      db.items['s2-1'] = db.items['s2-1']!.copyWith(priceMillimes: 99000);
+      expect(db.purchases['p1']!.priceMillimes, 120000);
+    });
+
+    test('auction products and the seller cannot use Buy Now', () async {
+      db.items['s2-2'] = db.items['s2-2']!.copyWith(
+        sellingMethod: SellingMethod.auction,
+      );
+      expect(
+        await purchases.buyNow(
+          purchaseId: 'a1',
+          liveId: 'l1',
+          itemId: 's2-2',
+          buyerId: 'b1',
+        ),
+        failsWith(RuleCode.notForSale),
+      );
+      expect(await buy('s1', 's2'), failsWith(RuleCode.notForSale));
+    });
+
+    test('fake buyers resend ids but nothing is bought twice', () async {
       final simulator = FakeBuyerSimulator(
         db: db,
-        requests: requests,
+        purchases: purchases,
         liveId: 'l1',
         random: Random(7),
       );
       for (var i = 0; i < 40; i++) {
         await simulator.tick();
       }
-      final queue = await requests.watchForLive('l1').first;
-      expect(queue.map((r) => r.id).toSet(), hasLength(queue.length));
-      // Some ticks were resends, so fewer requests than ticks.
-      expect(queue.length, lessThan(40));
-      expect(queue, isNotEmpty);
+      final line = await purchases.watchForLive('l1').first;
+      expect(line.map((p) => p.id).toSet(), hasLength(line.length));
+      expect(line.map((p) => p.buyerId).toSet(), hasLength(line.length));
+      expect(
+        line.where((p) => p.status == PurchaseStatus.reserved),
+        hasLength(1),
+      );
+      expect(db.items['s2-1']!.stock, 0);
     });
   });
 
-  group('going live', () {
-    test('refused until one item is fully checked', () async {
+  group('going live and pinning', () {
+    test('no item check; pin needs a code, a price and a quantity', () async {
       final created = await lives.createLive(
         sellerId: FakeIds.devSeller,
         title: 'Test',
         category: Categories.clothes,
       );
       final live = (created as Ok<LiveSession>).value;
-
-      final refused = await lives.startLive(live.id);
-      expect(
-        (refused as Err<void>).failure,
-        isA<RuleFailure>().having(
-          (f) => f.code,
-          'code',
-          RuleCode.noCheckedItem,
-        ),
-      );
-
-      await lives.saveCheck(
-        ItemCheck(itemId: 's1-1', liveId: live.id, photoOk: true),
-      );
-      expect(await lives.startLive(live.id), isA<Err<void>>());
-
-      await lives.saveCheck(
-        ItemCheck(
-          itemId: 's1-1',
-          liveId: live.id,
-          photoOk: true,
-          priceOk: true,
-          sizeOk: true,
-          conditionOk: true,
-          stockOk: true,
-        ),
-      );
       expect(await lives.startLive(live.id), isA<Ok<void>>());
       expect(db.lives[live.id]!.status, LiveStatus.live);
 
-      // An unchecked item cannot be pinned.
-      final pin = await lives.pinItem(liveId: live.id, itemId: 's1-2');
+      db.items['s1-2'] = db.items['s1-2']!.copyWith(priceMillimes: 0);
       expect(
-        (pin as Err<void>).failure,
-        isA<RuleFailure>().having(
-          (f) => f.code,
-          'code',
-          RuleCode.itemNotChecked,
-        ),
+        await lives.pinItem(liveId: live.id, itemId: 's1-2'),
+        failsWith(RuleCode.notPinnable),
+      );
+      db.items['s1-3'] = db.items['s1-3']!.copyWith(stock: 0);
+      expect(
+        await lives.pinItem(liveId: live.id, itemId: 's1-3'),
+        failsWith(RuleCode.notPinnable),
+      );
+      // Another seller's product cannot be pinned here.
+      expect(
+        await lives.pinItem(liveId: live.id, itemId: 's2-1'),
+        failsWith(RuleCode.notFound),
       );
       expect(
         await lives.pinItem(liveId: live.id, itemId: 's1-1'),
         isA<Ok<void>>(),
       );
+    });
+
+    test('product codes are unique per seller', () {
+      final bySeller = <String, Set<int>>{};
+      for (final item in db.items.values) {
+        expect((bySeller[item.sellerId] ??= {}).add(item.code), isTrue);
+      }
+      expect(formatProductCode(25), '#025');
     });
   });
 

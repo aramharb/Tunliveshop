@@ -8,9 +8,8 @@ import 'package:souk_live/features/live/data/fake_live_stream_service.dart';
 import 'package:souk_live/features/live/data/live_stream_service.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
-import 'package:souk_live/features/live_requests/data/fake_buyer_simulator.dart';
-import 'package:souk_live/features/live_requests/domain/live_request.dart';
-import 'package:souk_live/features/seller_items/domain/item_check.dart';
+import 'package:souk_live/features/purchases/data/fake_buyer_simulator.dart';
+import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 part 'live_providers.g.dart';
@@ -19,7 +18,7 @@ part 'live_providers.g.dart';
 @Riverpod(keepAlive: true)
 bool useDeviceCamera(Ref ref) => true;
 
-/// How often fake buyers send a request in mock mode.
+/// How often a fake buyer presses Buy in mock mode.
 @Riverpod(keepAlive: true)
 Duration fakeBuyerInterval(Ref ref) => const Duration(seconds: 5);
 
@@ -62,10 +61,6 @@ Stream<LiveSession?> live(Ref ref, String liveId) =>
     ref.watch(liveRepositoryProvider).watchLive(liveId);
 
 @riverpod
-Stream<List<ItemCheck>> liveChecks(Ref ref, String liveId) =>
-    ref.watch(liveRepositoryProvider).watchChecks(liveId);
-
-@riverpod
 Stream<List<SellerItem>> sellerItems(Ref ref, String sellerId) =>
     ref.watch(itemRepositoryProvider).watchSellerItems(sellerId);
 
@@ -88,20 +83,30 @@ Stream<SellerItem?> pinnedItem(Ref ref, String liveId) {
 }
 
 @riverpod
-Stream<List<LiveRequest>> liveRequests(Ref ref, String liveId) =>
-    ref.watch(requestRepositoryProvider).watchForLive(liveId);
+Stream<List<Purchase>> livePurchases(Ref ref, String liveId) =>
+    ref.watch(purchaseRepositoryProvider).watchForLive(liveId);
 
 @riverpod
-Stream<List<LiveRequest>> heldRequestsForSeller(Ref ref, String sellerId) =>
-    ref.watch(requestRepositoryProvider).watchHeldForSeller(sellerId);
+Stream<List<Purchase>> openPurchasesForSeller(Ref ref, String sellerId) =>
+    ref.watch(purchaseRepositoryProvider).watchOpenForSeller(sellerId);
 
-/// Mock mode only: fake buyers while the seller's live screen is open.
+@riverpod
+Stream<List<Purchase>> myPurchasesInLive(
+  Ref ref, {
+  required String buyerId,
+  required String liveId,
+}) => ref
+    .watch(purchaseRepositoryProvider)
+    .watchBuyerInLive(buyerId: buyerId, liveId: liveId);
+
+/// Mock mode only: fake buyers press Buy while the seller's live screen is
+/// open.
 @riverpod
 FakeBuyerSimulator? fakeBuyerSimulator(Ref ref, String liveId) {
   if (!ref.watch(appEnvProvider).usesFakeData) return null;
   final simulator = FakeBuyerSimulator(
     db: ref.watch(fakeBackendProvider),
-    requests: ref.watch(requestRepositoryProvider),
+    purchases: ref.watch(purchaseRepositoryProvider),
     liveId: liveId,
     interval: ref.watch(fakeBuyerIntervalProvider),
   )..start();

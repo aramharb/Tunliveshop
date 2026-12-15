@@ -1,6 +1,8 @@
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
-import 'package:souk_live/features/live_requests/domain/live_request.dart';
+import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Arabizi text for a failure. Raw codes never reach the user.
@@ -11,8 +13,9 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
       StreamFailure() => l10n.liveFailed,
       UnknownFailure() => l10n.liveFailed,
       RuleFailure(:final code) => switch (code) {
-        RuleCode.noCheckedItem => l10n.goLiveBlocked,
-        RuleCode.itemNotChecked => l10n.ruleItemNotChecked,
+        RuleCode.notPinnable => l10n.ruleNotPinnable,
+        RuleCode.soldOut => l10n.ruleSoldOut,
+        RuleCode.notForSale => l10n.ruleNotForSale,
         RuleCode.notOwner => l10n.ruleNotOwner,
         RuleCode.notFound => l10n.ruleNotFound,
         RuleCode.liveNotOn => l10n.ruleLiveNotOn,
@@ -30,10 +33,31 @@ String categoryLabel(AppLocalizations l10n, String category) =>
       _ => category,
     };
 
-String requestStatusLabel(AppLocalizations l10n, LiveRequestStatus status) =>
+String purchaseStatusLabel(AppLocalizations l10n, PurchaseStatus status) =>
     switch (status) {
-      LiveRequestStatus.pending => l10n.requestStatusPending,
-      LiveRequestStatus.held => l10n.requestStatusHeld,
-      LiveRequestStatus.accepted => l10n.requestStatusAccepted,
-      LiveRequestStatus.rejected => l10n.requestStatusRejected,
+      PurchaseStatus.reserved => l10n.purchaseStatusReserved,
+      PurchaseStatus.backup => l10n.purchaseStatusBackup,
+      PurchaseStatus.released => l10n.passedToNext,
     };
+
+String sellingMethodLabel(AppLocalizations l10n, SellingMethod method) =>
+    switch (method) {
+      SellingMethod.fixedPrice => l10n.sellingMethodFixed,
+      SellingMethod.auction => l10n.sellingMethodAuction,
+    };
+
+/// "Jahez", or what the product still needs before it can be pinned.
+String pinReadinessLabel(AppLocalizations l10n, SellerItem item) {
+  final blockers = pinBlockers(item);
+  if (blockers.isEmpty) return l10n.productReady;
+  final missing = blockers
+      .map(
+        (b) => switch (b) {
+          PinBlocker.noCode => l10n.pinMissingCode,
+          PinBlocker.noPrice => l10n.pinMissingPrice,
+          PinBlocker.noStock => l10n.pinMissingStock,
+        },
+      )
+      .join(', ');
+  return l10n.productMissing(missing);
+}

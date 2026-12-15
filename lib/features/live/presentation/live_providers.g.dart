@@ -54,17 +54,17 @@ final class UseDeviceCameraProvider
 
 String _$useDeviceCameraHash() => r'dbe8ba8863cc72be8c54f5e7add573a6aa0920e3';
 
-/// How often fake buyers send a request in mock mode.
+/// How often a fake buyer presses Buy in mock mode.
 
 @ProviderFor(fakeBuyerInterval)
 final fakeBuyerIntervalProvider = FakeBuyerIntervalProvider._();
 
-/// How often fake buyers send a request in mock mode.
+/// How often a fake buyer presses Buy in mock mode.
 
 final class FakeBuyerIntervalProvider
     extends $FunctionalProvider<Duration, Duration, Duration>
     with $Provider<Duration> {
-  /// How often fake buyers send a request in mock mode.
+  /// How often a fake buyer presses Buy in mock mode.
   FakeBuyerIntervalProvider._()
     : super(
         from: null,
@@ -358,81 +358,6 @@ final class LiveFamily extends $Family
 
   @override
   String toString() => r'liveProvider';
-}
-
-@ProviderFor(liveChecks)
-final liveChecksProvider = LiveChecksFamily._();
-
-final class LiveChecksProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<ItemCheck>>,
-          List<ItemCheck>,
-          Stream<List<ItemCheck>>
-        >
-    with $FutureModifier<List<ItemCheck>>, $StreamProvider<List<ItemCheck>> {
-  LiveChecksProvider._({
-    required LiveChecksFamily super.from,
-    required String super.argument,
-  }) : super(
-         retry: null,
-         name: r'liveChecksProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
-
-  @override
-  String debugGetCreateSourceHash() => _$liveChecksHash();
-
-  @override
-  String toString() {
-    return r'liveChecksProvider'
-        ''
-        '($argument)';
-  }
-
-  @$internal
-  @override
-  $StreamProviderElement<List<ItemCheck>> $createElement(
-    $ProviderPointer pointer,
-  ) => $StreamProviderElement(pointer);
-
-  @override
-  Stream<List<ItemCheck>> create(Ref ref) {
-    final argument = this.argument as String;
-    return liveChecks(ref, argument);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is LiveChecksProvider && other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
-}
-
-String _$liveChecksHash() => r'ab77423c7e784c4bffa77ff6c0a19986bdb76112';
-
-final class LiveChecksFamily extends $Family
-    with $FunctionalFamilyOverride<Stream<List<ItemCheck>>, String> {
-  LiveChecksFamily._()
-    : super(
-        retry: null,
-        name: r'liveChecksProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  LiveChecksProvider call(String liveId) =>
-      LiveChecksProvider._(argument: liveId, from: this);
-
-  @override
-  String toString() => r'liveChecksProvider';
 }
 
 @ProviderFor(sellerItems)
@@ -746,55 +671,53 @@ final class PinnedItemFamily extends $Family
   String toString() => r'pinnedItemProvider';
 }
 
-@ProviderFor(liveRequests)
-final liveRequestsProvider = LiveRequestsFamily._();
+@ProviderFor(livePurchases)
+final livePurchasesProvider = LivePurchasesFamily._();
 
-final class LiveRequestsProvider
+final class LivePurchasesProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<LiveRequest>>,
-          List<LiveRequest>,
-          Stream<List<LiveRequest>>
+          AsyncValue<List<Purchase>>,
+          List<Purchase>,
+          Stream<List<Purchase>>
         >
-    with
-        $FutureModifier<List<LiveRequest>>,
-        $StreamProvider<List<LiveRequest>> {
-  LiveRequestsProvider._({
-    required LiveRequestsFamily super.from,
+    with $FutureModifier<List<Purchase>>, $StreamProvider<List<Purchase>> {
+  LivePurchasesProvider._({
+    required LivePurchasesFamily super.from,
     required String super.argument,
   }) : super(
          retry: null,
-         name: r'liveRequestsProvider',
+         name: r'livePurchasesProvider',
          isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
 
   @override
-  String debugGetCreateSourceHash() => _$liveRequestsHash();
+  String debugGetCreateSourceHash() => _$livePurchasesHash();
 
   @override
   String toString() {
-    return r'liveRequestsProvider'
+    return r'livePurchasesProvider'
         ''
         '($argument)';
   }
 
   @$internal
   @override
-  $StreamProviderElement<List<LiveRequest>> $createElement(
+  $StreamProviderElement<List<Purchase>> $createElement(
     $ProviderPointer pointer,
   ) => $StreamProviderElement(pointer);
 
   @override
-  Stream<List<LiveRequest>> create(Ref ref) {
+  Stream<List<Purchase>> create(Ref ref) {
     final argument = this.argument as String;
-    return liveRequests(ref, argument);
+    return livePurchases(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is LiveRequestsProvider && other.argument == argument;
+    return other is LivePurchasesProvider && other.argument == argument;
   }
 
   @override
@@ -803,75 +726,74 @@ final class LiveRequestsProvider
   }
 }
 
-String _$liveRequestsHash() => r'73bb20b3c71946499429f5bd9e87395fe9c41770';
+String _$livePurchasesHash() => r'bbac0286273b66ee3f40d570a3b122538a9fd6ab';
 
-final class LiveRequestsFamily extends $Family
-    with $FunctionalFamilyOverride<Stream<List<LiveRequest>>, String> {
-  LiveRequestsFamily._()
+final class LivePurchasesFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<Purchase>>, String> {
+  LivePurchasesFamily._()
     : super(
         retry: null,
-        name: r'liveRequestsProvider',
+        name: r'livePurchasesProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  LiveRequestsProvider call(String liveId) =>
-      LiveRequestsProvider._(argument: liveId, from: this);
+  LivePurchasesProvider call(String liveId) =>
+      LivePurchasesProvider._(argument: liveId, from: this);
 
   @override
-  String toString() => r'liveRequestsProvider';
+  String toString() => r'livePurchasesProvider';
 }
 
-@ProviderFor(heldRequestsForSeller)
-final heldRequestsForSellerProvider = HeldRequestsForSellerFamily._();
+@ProviderFor(openPurchasesForSeller)
+final openPurchasesForSellerProvider = OpenPurchasesForSellerFamily._();
 
-final class HeldRequestsForSellerProvider
+final class OpenPurchasesForSellerProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<LiveRequest>>,
-          List<LiveRequest>,
-          Stream<List<LiveRequest>>
+          AsyncValue<List<Purchase>>,
+          List<Purchase>,
+          Stream<List<Purchase>>
         >
-    with
-        $FutureModifier<List<LiveRequest>>,
-        $StreamProvider<List<LiveRequest>> {
-  HeldRequestsForSellerProvider._({
-    required HeldRequestsForSellerFamily super.from,
+    with $FutureModifier<List<Purchase>>, $StreamProvider<List<Purchase>> {
+  OpenPurchasesForSellerProvider._({
+    required OpenPurchasesForSellerFamily super.from,
     required String super.argument,
   }) : super(
          retry: null,
-         name: r'heldRequestsForSellerProvider',
+         name: r'openPurchasesForSellerProvider',
          isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
 
   @override
-  String debugGetCreateSourceHash() => _$heldRequestsForSellerHash();
+  String debugGetCreateSourceHash() => _$openPurchasesForSellerHash();
 
   @override
   String toString() {
-    return r'heldRequestsForSellerProvider'
+    return r'openPurchasesForSellerProvider'
         ''
         '($argument)';
   }
 
   @$internal
   @override
-  $StreamProviderElement<List<LiveRequest>> $createElement(
+  $StreamProviderElement<List<Purchase>> $createElement(
     $ProviderPointer pointer,
   ) => $StreamProviderElement(pointer);
 
   @override
-  Stream<List<LiveRequest>> create(Ref ref) {
+  Stream<List<Purchase>> create(Ref ref) {
     final argument = this.argument as String;
-    return heldRequestsForSeller(ref, argument);
+    return openPurchasesForSeller(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is HeldRequestsForSellerProvider && other.argument == argument;
+    return other is OpenPurchasesForSellerProvider &&
+        other.argument == argument;
   }
 
   @override
@@ -880,33 +802,123 @@ final class HeldRequestsForSellerProvider
   }
 }
 
-String _$heldRequestsForSellerHash() =>
-    r'370248f74d88242c74c18eff4d3054b2c8491b15';
+String _$openPurchasesForSellerHash() =>
+    r'dacff1afd2be6d6536e573aebf284c51bf1410fb';
 
-final class HeldRequestsForSellerFamily extends $Family
-    with $FunctionalFamilyOverride<Stream<List<LiveRequest>>, String> {
-  HeldRequestsForSellerFamily._()
+final class OpenPurchasesForSellerFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<Purchase>>, String> {
+  OpenPurchasesForSellerFamily._()
     : super(
         retry: null,
-        name: r'heldRequestsForSellerProvider',
+        name: r'openPurchasesForSellerProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  HeldRequestsForSellerProvider call(String sellerId) =>
-      HeldRequestsForSellerProvider._(argument: sellerId, from: this);
+  OpenPurchasesForSellerProvider call(String sellerId) =>
+      OpenPurchasesForSellerProvider._(argument: sellerId, from: this);
 
   @override
-  String toString() => r'heldRequestsForSellerProvider';
+  String toString() => r'openPurchasesForSellerProvider';
 }
 
-/// Mock mode only: fake buyers while the seller's live screen is open.
+@ProviderFor(myPurchasesInLive)
+final myPurchasesInLiveProvider = MyPurchasesInLiveFamily._();
+
+final class MyPurchasesInLiveProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Purchase>>,
+          List<Purchase>,
+          Stream<List<Purchase>>
+        >
+    with $FutureModifier<List<Purchase>>, $StreamProvider<List<Purchase>> {
+  MyPurchasesInLiveProvider._({
+    required MyPurchasesInLiveFamily super.from,
+    required ({String buyerId, String liveId}) super.argument,
+  }) : super(
+         retry: null,
+         name: r'myPurchasesInLiveProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$myPurchasesInLiveHash();
+
+  @override
+  String toString() {
+    return r'myPurchasesInLiveProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<Purchase>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<Purchase>> create(Ref ref) {
+    final argument = this.argument as ({String buyerId, String liveId});
+    return myPurchasesInLive(
+      ref,
+      buyerId: argument.buyerId,
+      liveId: argument.liveId,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is MyPurchasesInLiveProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$myPurchasesInLiveHash() => r'2636e1bc1fd8fed45ae4a6d8558223910b4b6894';
+
+final class MyPurchasesInLiveFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          Stream<List<Purchase>>,
+          ({String buyerId, String liveId})
+        > {
+  MyPurchasesInLiveFamily._()
+    : super(
+        retry: null,
+        name: r'myPurchasesInLiveProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  MyPurchasesInLiveProvider call({
+    required String buyerId,
+    required String liveId,
+  }) => MyPurchasesInLiveProvider._(
+    argument: (buyerId: buyerId, liveId: liveId),
+    from: this,
+  );
+
+  @override
+  String toString() => r'myPurchasesInLiveProvider';
+}
+
+/// Mock mode only: fake buyers press Buy while the seller's live screen is
+/// open.
 
 @ProviderFor(fakeBuyerSimulator)
 final fakeBuyerSimulatorProvider = FakeBuyerSimulatorFamily._();
 
-/// Mock mode only: fake buyers while the seller's live screen is open.
+/// Mock mode only: fake buyers press Buy while the seller's live screen is
+/// open.
 
 final class FakeBuyerSimulatorProvider
     extends
@@ -916,7 +928,8 @@ final class FakeBuyerSimulatorProvider
           FakeBuyerSimulator?
         >
     with $Provider<FakeBuyerSimulator?> {
-  /// Mock mode only: fake buyers while the seller's live screen is open.
+  /// Mock mode only: fake buyers press Buy while the seller's live screen is
+  /// open.
   FakeBuyerSimulatorProvider._({
     required FakeBuyerSimulatorFamily super.from,
     required String super.argument,
@@ -970,9 +983,10 @@ final class FakeBuyerSimulatorProvider
 }
 
 String _$fakeBuyerSimulatorHash() =>
-    r'f354c3fdff47fe714069e6601df62ec8e94eed77';
+    r'b4833011ff96d4b237af5df0d71e21c039744ff2';
 
-/// Mock mode only: fake buyers while the seller's live screen is open.
+/// Mock mode only: fake buyers press Buy while the seller's live screen is
+/// open.
 
 final class FakeBuyerSimulatorFamily extends $Family
     with $FunctionalFamilyOverride<FakeBuyerSimulator?, String> {
@@ -985,7 +999,8 @@ final class FakeBuyerSimulatorFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Mock mode only: fake buyers while the seller's live screen is open.
+  /// Mock mode only: fake buyers press Buy while the seller's live screen is
+  /// open.
 
   FakeBuyerSimulatorProvider call(String liveId) =>
       FakeBuyerSimulatorProvider._(argument: liveId, from: this);

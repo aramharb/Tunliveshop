@@ -7,7 +7,7 @@
 
 ## Decision
 
-Supabase Edge Functions (TypeScript/Deno): LiveKit token, LiveKit webhook, R2 upload URL, request decisions, push sending. No own API server.
+Supabase Edge Functions (TypeScript/Deno): LiveKit token, LiveKit webhook, R2 upload URL, Buy Now and pinning, push sending. No own API server.
 
 ## Why
 

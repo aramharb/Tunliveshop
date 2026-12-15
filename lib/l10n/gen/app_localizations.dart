@@ -136,7 +136,7 @@ abstract class AppLocalizations {
   /// No description provided for @prepareLiveTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Thabbet fel 7wayej 9bal el live'**
+  /// **'7adher el produits 9bal el live'**
   String get prepareLiveTitle;
 
   /// No description provided for @goLiveButton.
@@ -144,12 +144,6 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Ebda el live'**
   String get goLiveButton;
-
-  /// No description provided for @goLiveBlocked.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Lazem tthabbet 3al a9al 7aja wa7da 9bal ma tebda'**
-  String get goLiveBlocked;
 
   /// No description provided for @liveConnecting.
   ///
@@ -174,36 +168,6 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Famma mochkla, 3awed jarreb'**
   String get liveFailed;
-
-  /// No description provided for @requestBuy.
-  ///
-  /// In aeb, this message translates to:
-  /// **'N7eb nechri'**
-  String get requestBuy;
-
-  /// No description provided for @requestAccept.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Mriguel'**
-  String get requestAccept;
-
-  /// No description provided for @requestHold.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Khalliha ba3d'**
-  String get requestHold;
-
-  /// No description provided for @requestReject.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Le'**
-  String get requestReject;
-
-  /// No description provided for @heldRequestsTitle.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Talabet testanna fik'**
-  String get heldRequestsTitle;
 
   /// No description provided for @viewerCount.
   ///
@@ -322,14 +286,8 @@ abstract class AppLocalizations {
   /// No description provided for @requestNoPinned.
   ///
   /// In aeb, this message translates to:
-  /// **'Estanna el bayya3 ywarri 7aja'**
+  /// **'Estanna el bayya3 ywarri produit'**
   String get requestNoPinned;
-
-  /// No description provided for @requestSent.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Talabek wsel lel bayya3'**
-  String get requestSent;
 
   /// No description provided for @simulatedLive.
   ///
@@ -385,83 +343,17 @@ abstract class AppLocalizations {
   /// **'A3mel'**
   String get newLiveCreate;
 
-  /// No description provided for @heldEmpty.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Mafamma 7atta talab yestanna'**
-  String get heldEmpty;
-
-  /// No description provided for @heldConfirm.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Akked'**
-  String get heldConfirm;
-
   /// No description provided for @noItems.
   ///
   /// In aeb, this message translates to:
   /// **'Ma3andekch 7wayej'**
   String get noItems;
 
-  /// No description provided for @checkPhoto.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Taswira mriguela'**
-  String get checkPhoto;
-
-  /// No description provided for @checkPrice.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Essoum s7i7'**
-  String get checkPrice;
-
-  /// No description provided for @checkSize.
-  ///
-  /// In aeb, this message translates to:
-  /// **'El 9ays s7i7'**
-  String get checkSize;
-
-  /// No description provided for @checkCondition.
-  ///
-  /// In aeb, this message translates to:
-  /// **'El 7ala mriguela'**
-  String get checkCondition;
-
-  /// No description provided for @checkStock.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Mawjouda fel stock'**
-  String get checkStock;
-
-  /// No description provided for @checkComplete.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Mthabta'**
-  String get checkComplete;
-
-  /// No description provided for @checkedCount.
-  ///
-  /// In aeb, this message translates to:
-  /// **'{checked} mthabtin men {total}'**
-  String checkedCount(int checked, int total);
-
   /// No description provided for @endLiveButton.
   ///
   /// In aeb, this message translates to:
   /// **'Wa99ef el live'**
   String get endLiveButton;
-
-  /// No description provided for @requestQueueTitle.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Talabet'**
-  String get requestQueueTitle;
-
-  /// No description provided for @requestQueueEmpty.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Mazelt ma jet 7atta talab'**
-  String get requestQueueEmpty;
 
   /// No description provided for @pinButton.
   ///
@@ -474,42 +366,6 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'9a3da tetwarra'**
   String get pinnedLabel;
-
-  /// No description provided for @requestStatusPending.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Jdid'**
-  String get requestStatusPending;
-
-  /// No description provided for @requestStatusHeld.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Testanna'**
-  String get requestStatusHeld;
-
-  /// No description provided for @requestStatusAccepted.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Mriguel'**
-  String get requestStatusAccepted;
-
-  /// No description provided for @requestStatusRejected.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Mrfoudh'**
-  String get requestStatusRejected;
-
-  /// No description provided for @orderCreated.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Commande t3amlet, el 5lass ki tousel'**
-  String get orderCreated;
-
-  /// No description provided for @ruleItemNotChecked.
-  ///
-  /// In aeb, this message translates to:
-  /// **'El 7aja hedhi mazelt ma tthabtetch'**
-  String get ruleItemNotChecked;
 
   /// No description provided for @ruleNotOwner.
   ///
@@ -564,6 +420,162 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'3and {name}'**
   String sellerBy(String name);
+
+  /// No description provided for @buyNow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Echri taw'**
+  String get buyNow;
+
+  /// No description provided for @buyReserved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mabrouk! El produit mahjouzlek, el bayya3 bech ykallmek bech t2akked'**
+  String get buyReserved;
+
+  /// No description provided for @buyBackup.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sbe9ek 7ad. Enti n°{position} fil liste: ken el lowel ma akkedch, el bayya3 ykallmek'**
+  String buyBackup(int position);
+
+  /// No description provided for @buyStatusReserved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mahjouzlek'**
+  String get buyStatusReserved;
+
+  /// No description provided for @buyStatusBackup.
+  ///
+  /// In aeb, this message translates to:
+  /// **'N°{position} fil liste'**
+  String buyStatusBackup(int position);
+
+  /// No description provided for @ruleSoldOut.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tbe3 kol chay, sbe9ek 7ad'**
+  String get ruleSoldOut;
+
+  /// No description provided for @ruleNotForSale.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produit hedha ma yetbe3ch b Echri taw'**
+  String get ruleNotForSale;
+
+  /// No description provided for @ruleNotPinnable.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lazem code, soum w quantité 9bal ma twarri el produit'**
+  String get ruleNotPinnable;
+
+  /// No description provided for @buyersPanelTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chkoun chra'**
+  String get buyersPanelTitle;
+
+  /// No description provided for @buyersPanelEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt 7atta 7ad ma chra'**
+  String get buyersPanelEmpty;
+
+  /// No description provided for @purchaseStatusReserved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mahjouz'**
+  String get purchaseStatusReserved;
+
+  /// No description provided for @purchaseStatusBackup.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Yestanna'**
+  String get purchaseStatusBackup;
+
+  /// No description provided for @passToNext.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fet lel e5er'**
+  String get passToNext;
+
+  /// No description provided for @passToNextTooltip.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma akkedch: a3ti el produit lel li ba3dou'**
+  String get passToNextTooltip;
+
+  /// No description provided for @passedToNext.
+  ///
+  /// In aeb, this message translates to:
+  /// **'T3adda lel li ba3dou'**
+  String get passedToNext;
+
+  /// No description provided for @buyerPosition.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{position}. {name}'**
+  String buyerPosition(int position, String name);
+
+  /// No description provided for @studioOpenPurchasesTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chkoun chra w mazel yestanna'**
+  String get studioOpenPurchasesTitle;
+
+  /// No description provided for @studioOpenPurchasesEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mafamma 7atta chra yestanna'**
+  String get studioOpenPurchasesEmpty;
+
+  /// No description provided for @productReady.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jahez'**
+  String get productReady;
+
+  /// No description provided for @productMissing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ynaqsou: {missing}'**
+  String productMissing(String missing);
+
+  /// No description provided for @pinMissingCode.
+  ///
+  /// In aeb, this message translates to:
+  /// **'code'**
+  String get pinMissingCode;
+
+  /// No description provided for @pinMissingPrice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'soum'**
+  String get pinMissingPrice;
+
+  /// No description provided for @pinMissingStock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'quantité'**
+  String get pinMissingStock;
+
+  /// No description provided for @itemStock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} fel stock'**
+  String itemStock(int count);
+
+  /// No description provided for @sellingMethodFixed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum thabet'**
+  String get sellingMethodFixed;
+
+  /// No description provided for @sellingMethodAuction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Enchère'**
+  String get sellingMethodAuction;
 }
 
 class _AppLocalizationsDelegate

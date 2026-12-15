@@ -4,8 +4,7 @@ Single source of truth for every agent in `.claude/agents/`. Every agent reads t
 before it starts work. Change the product here, not inside each agent.
 
 > The owner-validated product scope is `docs/scope.md` (14 Dec 2026). Where this file
-> differs from it (for example the item check below, now dropped), `docs/scope.md` wins.
-> This file is updated to match it through the normal workflow.
+> differs from it, `docs/scope.md` wins. The feature plan is `docs/backlog.md`.
 
 ## Product in one line
 
@@ -21,19 +20,20 @@ through **live video streams**, buyers watch, ask and buy in real time.
 
 ## Core feature: selling in a live stream
 
-1. **Prepare (item check, mandatory).** Before every live, the seller checks each item
-   they plan to sell: photo, title, price, size/variant, condition, quantity in stock.
-   An item that is not checked for *this* live cannot be shown or pinned during it, and
-   the "Go live" button stays disabled until the seller has at least one checked item.
+1. **Prepare products.** Each product has an automatic code (`#001`, unique per
+   seller), a selling method (fixed price or auction), a price and a quantity. There is
+   no item check (dropped, scope 18.2).
 2. **Go live.** The seller publishes camera + mic. Buyers join as viewers.
-3. **Pin an item.** The seller pins a checked item; buyers see its card over the video.
-4. **Buyer requests.** Buyers tap to request the pinned item (or ask a question). Each
-   request goes into the seller's **request queue**.
-5. **Manage requests, confirm later.** In the live, the seller can accept, put on hold,
-   or reject a request in one tap without leaving the stream. Held requests are kept and
-   the seller confirms them **after** the live from the studio. Nothing is lost if the
-   app or network drops.
-6. **End live.** Summary: requests confirmed / held / rejected, items sold, viewers.
+3. **Pin a product.** Only a product with a code, a price and a quantity can be pinned;
+   buyers see its card over the video.
+4. **Buy Now.** Buyers press "Echri taw". The first presses get the units, reserved
+   atomically; once the stock is gone, up to 2 more buyers wait in line as backups.
+   Later presses are told it is sold out.
+5. **First 3 in order.** The seller sees, per product, the buyers in the order they
+   pressed. If the first does not confirm, the seller passes the unit to the next one in
+   one tap, in the live or after it from the studio. Nothing is lost if the app or
+   network drops.
+6. **Auctions, orders, COD checkout** follow in Phase 1 (`docs/backlog.md`).
 
 ## Buyer discovery
 
@@ -46,14 +46,14 @@ everything to filter locally.
 
 The app must stay **stable while streaming**: video keeps playing through weak 3G/4G,
 network switches and brief drops; chat or request traffic never freezes the video; the
-seller's requests are never lost.
+seller's sales are never lost.
 
 ## Language of the UI
 
 All user-facing copy is **Tunisian dialect written in Latin letters (Arabizi)**, with the
 usual number-letters: `3` = ع, `5` = خ, `7` = ح, `9` = ق, `8` = غ, `2` = ء.
 Examples: `a7mar` (red), `asfar` (yellow), `haw` (here it is), `kifach` (how),
-`9a3ed` (in progress / currently), `n7eb nechri` (I want to buy), `taw` (now),
+`9a3ed` (in progress / currently), `echri taw` (buy now), `taw` (now),
 `mte3i` (mine), `sa7a` (well done).
 Code, identifiers, comments and commit messages stay in English.
 

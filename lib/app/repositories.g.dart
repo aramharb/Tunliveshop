@@ -173,52 +173,53 @@ final class LiveRepositoryProvider
 
 String _$liveRepositoryHash() => r'30196402ddadd77c44ecd13a208782847f5b31a8';
 
-@ProviderFor(requestRepository)
-final requestRepositoryProvider = RequestRepositoryProvider._();
+@ProviderFor(purchaseRepository)
+final purchaseRepositoryProvider = PurchaseRepositoryProvider._();
 
-final class RequestRepositoryProvider
+final class PurchaseRepositoryProvider
     extends
         $FunctionalProvider<
-          RequestRepository,
-          RequestRepository,
-          RequestRepository
+          PurchaseRepository,
+          PurchaseRepository,
+          PurchaseRepository
         >
-    with $Provider<RequestRepository> {
-  RequestRepositoryProvider._()
+    with $Provider<PurchaseRepository> {
+  PurchaseRepositoryProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'requestRepositoryProvider',
+        name: r'purchaseRepositoryProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$requestRepositoryHash();
+  String debugGetCreateSourceHash() => _$purchaseRepositoryHash();
 
   @$internal
   @override
-  $ProviderElement<RequestRepository> $createElement(
+  $ProviderElement<PurchaseRepository> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  RequestRepository create(Ref ref) {
-    return requestRepository(ref);
+  PurchaseRepository create(Ref ref) {
+    return purchaseRepository(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(RequestRepository value) {
+  Override overrideWithValue(PurchaseRepository value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<RequestRepository>(value),
+      providerOverride: $SyncValueProvider<PurchaseRepository>(value),
     );
   }
 }
 
-String _$requestRepositoryHash() => r'114bfb2036b1a9418613d5d385853e5fe69a7785';
+String _$purchaseRepositoryHash() =>
+    r'c626c3a3df2e14033e61ea1472fd9ecf9c56d636';
 
 /// The signed-in user, or null.
 

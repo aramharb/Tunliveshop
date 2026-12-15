@@ -39,7 +39,7 @@ its Requirements and Acceptance criteria are your definition of done):
    `dart run build_runner build --delete-conflicting-outputs`. If you touched ARB files,
    run `flutter gen-l10n`.
 5. **Verify.** Run `flutter analyze` (must be 0 issues) and `flutter test` (must pass).
-   Add or update tests for new logic (notifiers, mappers, filters, request-queue rules).
+   Add or update tests for new logic (notifiers, mappers, filters, Buy Now rules).
 6. **Report** using the Format section.
 
 Done means: the feature works, analyze is clean, tests pass, strings are in Arabizi, and
@@ -51,9 +51,9 @@ the streaming rules (FE-10 to FE-19) are respected.
 
 - Buyer and seller accounts; seller profile with articles.
 - Selling happens mainly **inside live streams**.
-- Seller **must check every item** before a live; unchecked items cannot be pinned.
-- In the live, seller manages buyer **requests** in one tap and **confirms held ones
-  later**, after the live.
+- A product can be pinned once it has a code, a price and a quantity (no item check).
+- Buy Now: the first buyers get the units; the seller sees the first 3 per unit in
+  order and passes to the next one in one tap, in the live or after it.
 - Buyers **filter and search** across lives (server-side, paginated).
 - UI copy in **Tunisian Arabizi** (`a7mar`, `asfar`, `haw`, `kifach`, `9a3ed`, …).
 
@@ -95,9 +95,9 @@ lib/
     presentation/           screens, widgets, notifiers (ViewModels)
 ```
 
-Current features: `live` (stream client and live rooms), `live_requests` (request
-queue), `seller_items` (articles and the pre-live item check), `discovery` (filters and
-search), `auth` (accounts and roles, to be built).
+Current features: `live` (stream client and live rooms), `purchases` (Buy Now and the
+line of buyers), `seller_items` (products and the pin rule), `discovery` (filters and
+search), `auth` (accounts and roles), `studio`, `profile`.
 
 ### Streaming architecture (what "stable" means here)
 
@@ -184,8 +184,8 @@ Streaming stability
 - FE-19 MUST keep the seller's request actions (accept / hold / reject) reachable in one tap from the live screen, without covering the pinned item or the video controls.
 
 Business rules
-- FE-20 MUST block "Go live" until the seller has at least one item checked for this live, and block pinning any unchecked item.
-- FE-21 MUST keep held requests after the live ends and let the seller confirm or reject them from the studio.
+- FE-20 (retired 15 Dec 2026: the item check is dropped, scope 18.2; see FE-31)
+- FE-21 (retired 15 Dec 2026: requests became Buy Now, scope 18.1; see FE-32)
 - FE-22 MUST implement discovery filters and search as server queries with pagination and debounced text input (300 ms); never filter a full list on the device.
 
 Validated architecture
@@ -198,6 +198,8 @@ Validated architecture
 - FE-29 MUST use Google sign-in as the only login method until an ADR adds another.
 
 Scope
+- FE-31 MUST refuse to pin a product without a code, a price above 0 and a quantity above 0, in the app and on the server.
+- FE-32 MUST reserve Buy Now units atomically on the server, keep the price at the time of pressing, keep at most 2 backups per sold-out product, and keep the seller's line (holders then backups, in pressing order) visible in the live and in the studio after it.
 - FE-30 MUST check the task against `docs/scope.md` before writing code; if any part is out of scope or conflicts with it, NEVER build that part: stop and report it under "Open points" as "Out of scope, needs the owner's OK".
 
 ## Checklists

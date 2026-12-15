@@ -9,7 +9,7 @@ until the owner gives real keys (P1-15).
 
 | ID | Feature | Scope refs | Depends on | Done when | Status |
 |---|---|---|---|---|---|
-| F-00 | Align Milestone 1 to the scope: products get an automatic code and a selling method; the 5-point check is replaced by the pin rule (code, method, price, quantity); buyer requests become Buy Now with atomic reservation, and the seller sees the first 3 buyers per product in order and can pass to the next one | 2.3, 2.8, 3.6, 4.3, 18.1, 18.2 | — | Tests: second buyer on a 1-unit product is a backup, not a sale; pass-to-next moves the reservation; pin refused without a price. Item check gone from code and rules | todo |
+| F-00 | Align Milestone 1 to the scope: products get an automatic code and a selling method; the 5-point check is replaced by the pin rule (code, method, price, quantity); buyer requests become Buy Now with atomic reservation, and the seller sees the first 3 buyers per product in order and can pass to the next one | 2.3, 2.8, 3.6, 4.3, 18.1, 18.2 | — | Tests: second buyer on a 1-unit product is a backup, not a sale; pass-to-next moves the reservation; pin refused without a price. Item check gone from code and rules | done (15 Dec) |
 | F-01 | iOS: architecture decision (ADR) for the low-cost iOS route, and an unsigned iOS build in CI | 1, 18.2 | — | ADR 0018 accepted; CI has an iOS build job on GitHub's Mac runner | todo |
 
 ## Phase 1 — Core MVP (live commerce)

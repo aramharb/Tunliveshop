@@ -4,7 +4,7 @@
 
 - One LiveKit **room per live** (`room = live_<live id>`).
 - **Seller** = publisher (camera + mic). **Buyers** = subscribers only (token grants
-  `canPublish: false`, `canPublishData: true` so they can send requests).
+  `canPublish: false`, `canPublishData: true` so they can send events).
 - SFU forwards; no transcoding. Seller publishes **simulcast** (3 layers); viewers use
   **adaptive stream** + **dynacast**, so each phone receives the layer its screen and
   network need.
@@ -23,9 +23,9 @@
 | Risk | Handling | Rule |
 |---|---|---|
 | Network drop / 3G↔4G switch | LiveKit auto-reconnect; UI shows `9a3ed yconnecti...`; keep last frame | FE-12 |
-| Lost data messages during a drop | Every request saved by Edge Function; re-sync from Postgres on `RoomReconnectedEvent` | FE-14 |
-| Duplicate requests on retry | Client UUID, insert `on conflict do nothing` | FE-15 |
-| Chat/requests freezing video | Video widget isolated, `RepaintBoundary`, lists lazy and capped | FE-13 |
+| Lost data messages during a drop | Every purchase saved by Edge Function; re-sync from Postgres on `RoomReconnectedEvent` | FE-14 |
+| Duplicate purchases on retry | Client UUID; `buy_now` returns the existing row | FE-15 |
+| Chat/purchases freezing video | Video widget isolated, `RepaintBoundary`, lists lazy and capped | FE-13 |
 | Seller app goes to background | Camera muted (not unpublished), restored on resume; wakelock on in live | FE-16 |
 | Leaked room after leaving the screen | Room owned by an auto-dispose provider | FE-10 |
 | Token theft / abuse | Tokens minted by Edge Function only, short TTL (≈ 2 h), room-scoped | FE-18 |
@@ -34,8 +34,8 @@
 
 | Topic | Sender | Payload (JSON) |
 |---|---|---|
-| `request.new` | buyer | `{id, liveId, itemId, buyerId, createdAt}` |
-| `request.status` | seller | `{id, status}` |
+| `purchase.new` | buyer | `{id, liveId, itemId, buyerId, position, status}` |
+| `purchase.status` | seller | `{id, status}` |
 | `item.pinned` | seller | `{itemId}` |
 | `reaction` | anyone | `{type}` (not persisted) |
 

@@ -1,0 +1,32 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'purchase.freezed.dart';
+part 'purchase.g.dart';
+
+/// reserved: the unit is held for this buyer.
+/// backup: the buyer pressed Buy after the stock ran out and waits in line.
+/// released: the seller passed this buyer over (did not confirm).
+enum PurchaseStatus { reserved, backup, released }
+
+/// One press of Buy Now in a live (scope 2.8, 3.6, 18.1).
+///
+/// [id] is generated on the phone so a retry never buys twice (FE-15).
+/// [position] is the order of pressing for this product in this live,
+/// starting at 1. The price is kept as it was when the buyer pressed (4.3).
+@freezed
+abstract class Purchase with _$Purchase {
+  const factory Purchase({
+    required String id,
+    required String liveId,
+    required String itemId,
+    required String buyerId,
+    required String sellerId,
+    required int priceMillimes,
+    required int position,
+    required PurchaseStatus status,
+    required DateTime createdAt,
+  }) = _Purchase;
+
+  factory Purchase.fromJson(Map<String, dynamic> json) =>
+      _$PurchaseFromJson(json);
+}

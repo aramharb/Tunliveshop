@@ -3,13 +3,11 @@ import 'dart:async';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
-import 'package:souk_live/features/live_requests/domain/live_request.dart';
-import 'package:souk_live/features/orders/domain/cod_order.dart';
-import 'package:souk_live/features/seller_items/domain/item_check.dart';
+import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 /// In-memory stand-in for Supabase in mock mode. All fake repositories share
-/// one instance, so a request a buyer sends shows up in the seller's queue.
+/// one instance, so a buyer's Buy Now shows up on the seller's screen.
 ///
 /// Every change calls [notify]; [watch] turns a read into a live stream.
 class FakeBackend {
@@ -33,13 +31,9 @@ class FakeBackend {
   /// Creation order of lives, used for the "newest" sort.
   final Map<String, int> liveOrder = {};
 
-  /// liveId -> itemId -> check.
-  final Map<String, Map<String, ItemCheck>> checks = {};
-
   /// liveId -> pinned itemId.
   final Map<String, String> pinned = {};
-  final Map<String, LiveRequest> requests = {};
-  final List<CodOrder> orders = [];
+  final Map<String, Purchase> purchases = {};
 
   /// The signed-in user in mock mode.
   String? currentUserId;
@@ -55,9 +49,6 @@ class FakeBackend {
     }
     for (final l in seed.lives) {
       addLive(l, notifyListeners: false);
-    }
-    for (final c in seed.checks) {
-      (checks[c.liveId] ??= {})[c.itemId] = c;
     }
     pinned.addAll(seed.pinned);
   }

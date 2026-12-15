@@ -1,0 +1,71 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:uuid/uuid.dart';
+
+import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/features/purchases/data/purchase_repository.dart';
+
+/// Mock mode only: fake buyers press Buy on the pinned product during the
+/// seller's live, so Buy Now and the line of 3 can be tried without real
+/// buyers.
+///
+/// About one tick in four resends the previous press with the same id, like a
+/// phone retrying on a bad network; it must be stored once.
+class FakeBuyerSimulator {
+  FakeBuyerSimulator({
+    required this._db,
+    required this._purchases,
+    required this.liveId,
+    Random? random,
+    this.interval = const Duration(seconds: 5),
+    this._uuid = const Uuid(),
+  }) : _random = random ?? Random();
+
+  final FakeBackend _db;
+  final PurchaseRepository _purchases;
+  final Random _random;
+  final Uuid _uuid;
+  final String liveId;
+  final Duration interval;
+
+  Timer? _timer;
+  ({String id, String itemId, String buyerId})? _last;
+
+  void start() {
+    _timer ??= Timer.periodic(interval, (_) => unawaited(tick()));
+  }
+
+  void stop() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  /// Presses Buy once, or resends the last press. Public for tests.
+  Future<void> tick() async {
+    final last = _last;
+    if (last != null && _random.nextInt(4) == 0) {
+      await _buy(last);
+      return;
+    }
+    final itemId = _db.pinned[liveId];
+    if (itemId == null) return;
+    final buyers = FakeIds.simulatedBuyers;
+    final press = (
+      id: _uuid.v4(),
+      itemId: itemId,
+      buyerId: buyers[_random.nextInt(buyers.length)],
+    );
+    _last = press;
+    await _buy(press);
+  }
+
+  Future<void> _buy(({String id, String itemId, String buyerId}) press) =>
+      _purchases.buyNow(
+        purchaseId: press.id,
+        liveId: liveId,
+        itemId: press.itemId,
+        buyerId: press.buyerId,
+      );
+}

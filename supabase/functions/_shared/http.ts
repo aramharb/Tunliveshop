@@ -14,7 +14,13 @@ export function json(body: unknown, status = 200): Response {
 }
 
 /** Stable error codes; the app maps them to Arabizi text (RuleCode). */
-export type RuleCode = "noCheckedItem" | "itemNotChecked" | "notOwner" | "notFound" | "liveNotOn";
+export type RuleCode =
+  | "notPinnable"
+  | "soldOut"
+  | "notForSale"
+  | "notOwner"
+  | "notFound"
+  | "liveNotOn";
 
 export function rule(code: RuleCode, status = 409): Response {
   return json({ error: code }, status);
@@ -36,11 +42,3 @@ export async function callerId(req: Request, admin: SupabaseClient): Promise<str
   const { data, error } = await admin.auth.getUser(token);
   return error ? null : data.user.id;
 }
-
-export const isFullyChecked = (r: {
-  photo_ok: boolean;
-  price_ok: boolean;
-  size_ok: boolean;
-  condition_ok: boolean;
-  stock_ok: boolean;
-}) => r.photo_ok && r.price_ok && r.size_ok && r.condition_ok && r.stock_ok;

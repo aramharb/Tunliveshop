@@ -39,7 +39,19 @@ final class RuleFailure extends AppFailure {
   final RuleCode code;
 }
 
-enum RuleCode { noCheckedItem, itemNotChecked, notOwner, notFound, liveNotOn }
+enum RuleCode {
+  /// The product is missing a code, a price or a quantity (scope 18.2).
+  notPinnable,
+
+  /// No unit left and the line of backups is full.
+  soldOut,
+
+  /// The product cannot be bought this way (auction, or the seller's own).
+  notForSale,
+  notOwner,
+  notFound,
+  liveNotOn,
+}
 
 final class UnknownFailure extends AppFailure {
   const UnknownFailure(this.error);

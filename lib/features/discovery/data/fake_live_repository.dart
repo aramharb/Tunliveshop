@@ -7,7 +7,7 @@ import 'package:souk_live/core/text/arabizi.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
-import 'package:souk_live/features/seller_items/domain/item_check.dart';
+import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 
 /// Mock-mode lives. Applies the same rules the Edge Functions will enforce.
 class FakeLiveRepository implements LiveRepository {
@@ -107,37 +107,10 @@ class FakeLiveRepository implements LiveRepository {
   }
 
   @override
-  Stream<List<ItemCheck>> watchChecks(String liveId) =>
-      _db.watch(() => _db.checks[liveId]?.values.toList() ?? const []);
-
-  @override
-  Future<Result<void>> saveCheck(ItemCheck check) async {
-    final live = _db.lives[check.liveId];
-    final item = _db.items[check.itemId];
-    if (live == null || item == null) {
-      return const Err(RuleFailure(RuleCode.notFound));
-    }
-    if (item.sellerId != live.sellerId) {
-      return const Err(RuleFailure(RuleCode.notOwner));
-    }
-    (_db.checks[check.liveId] ??= {})[check.itemId] = check;
-    // An item that is no longer fully checked cannot stay pinned.
-    if (!check.isComplete && _db.pinned[check.liveId] == check.itemId) {
-      _db.pinned.remove(check.liveId);
-    }
-    _db.notify();
-    return const Ok(null);
-  }
-
-  @override
   Future<Result<void>> startLive(String liveId) async {
     await _db.delay();
     final live = _db.lives[liveId];
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
-    final checks = _db.checks[liveId]?.values ?? const <ItemCheck>[];
-    if (!canGoLive(checks)) {
-      return const Err(RuleFailure(RuleCode.noCheckedItem));
-    }
     _db.addLive(live.copyWith(status: LiveStatus.live));
     return const Ok(null);
   }
@@ -162,10 +135,11 @@ class FakeLiveRepository implements LiveRepository {
     if (live.status != LiveStatus.live) {
       return const Err(RuleFailure(RuleCode.liveNotOn));
     }
-    final checks = _db.checks[liveId]?.values ?? const <ItemCheck>[];
-    if (!canPin(itemId, checks)) {
-      return const Err(RuleFailure(RuleCode.itemNotChecked));
+    final item = _db.items[itemId];
+    if (item == null || item.sellerId != live.sellerId) {
+      return const Err(RuleFailure(RuleCode.notFound));
     }
+    if (!canPin(item)) return const Err(RuleFailure(RuleCode.notPinnable));
     _db
       ..pinned[liveId] = itemId
       ..notify();

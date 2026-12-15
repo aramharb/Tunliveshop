@@ -11,11 +11,11 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
-import 'package:souk_live/features/live_requests/presentation/request_tile.dart';
+import 'package:souk_live/features/purchases/presentation/product_line_card.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// Seller home: their lives, a new live, and held requests to confirm after
-/// the live (FE-21).
+/// Seller home: their lives, a new live, and the buyers who still wait on the
+/// seller after a live (scope 18.1).
 class StudioScreen extends ConsumerWidget {
   const StudioScreen({super.key});
 
@@ -49,8 +49,9 @@ class StudioScreen extends ConsumerWidget {
     final seller = ref.watch(currentUserProvider).value;
     if (seller == null) return const SizedBox.shrink();
     final lives = ref.watch(sellerLivesProvider(seller.id)).value ?? [];
-    final held =
-        ref.watch(heldRequestsForSellerProvider(seller.id)).value ?? [];
+    final open =
+        ref.watch(openPurchasesForSellerProvider(seller.id)).value ?? [];
+    final byProduct = purchasesByProduct(open).entries.toList();
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -64,12 +65,16 @@ class StudioScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 96),
         children: [
-          _SectionTitle(text: l10n.heldRequestsTitle),
-          if (held.isEmpty)
-            ListTile(title: Text(l10n.heldEmpty))
+          _SectionTitle(text: l10n.studioOpenPurchasesTitle),
+          if (byProduct.isEmpty)
+            ListTile(title: Text(l10n.studioOpenPurchasesEmpty))
           else
-            for (final request in held)
-              RequestTile(request: request, allowHold: false),
+            for (final entry in byProduct)
+              ProductLineCard(
+                key: Key('studioLine-${entry.key}'),
+                itemId: entry.key,
+                line: entry.value,
+              ),
           const Divider(),
           _SectionTitle(text: l10n.studioMyLives),
           if (lives.isEmpty)

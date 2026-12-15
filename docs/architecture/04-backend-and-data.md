@@ -7,11 +7,10 @@ erDiagram
   profiles ||--o{ items : sells
   profiles ||--o{ lives : hosts
   lives ||--o{ live_items : includes
-  items ||--o{ live_items : "checked for"
-  lives ||--o{ live_requests : receives
-  items ||--o{ live_requests : "asked for"
-  profiles ||--o{ live_requests : makes
-  live_requests ||--o| orders : becomes
+  items ||--o{ live_items : "shown in"
+  lives ||--o{ purchases : receives
+  items ||--o{ purchases : "bought as"
+  profiles ||--o{ purchases : makes
   profiles ||--o{ follows : follows
   profiles ||--o{ reports : files
   profiles ||--o{ device_tokens : owns
@@ -20,11 +19,11 @@ erDiagram
 | Table | Key columns |
 |---|---|
 | `profiles` | `id` (= auth user), `display_name`, `avatar_path`, `city`, `is_seller`, `bio`, `created_at` |
-| `items` | `id`, `seller_id`, `title`, `description`, `category`, `price_millimes` (int), `stock`, `size`, `color`, `condition`, `photo_paths[]`, `search` (tsvector), `created_at` |
-| `lives` | `id`, `seller_id`, `title`, `category`, `status` (`scheduled`/`live`/`ended`), `scheduled_at`, `started_at`, `ended_at`, `viewer_count` |
-| `live_items` | `live_id`, `item_id`, `photo_ok`, `price_ok`, `size_ok`, `condition_ok`, `stock_ok`, `checked_at`, `pinned_at` |
-| `live_requests` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `status` (`pending`/`held`/`accepted`/`rejected`), `note`, `created_at`, `decided_at` |
-| `orders` | `id`, `request_id`, `buyer_id`, `seller_id`, `item_id`, `price_millimes`, `payment` (`cod`), `status` (`confirmed`/`shipped`/`delivered`/`cancelled`), `address`, `phone` |
+| `items` | `id`, `seller_id`, `code` (auto, unique per seller), `selling_method` (`fixed_price`/`auction`), `title`, `description`, `category`, `price_millimes` (int), `stock`, `size`, `color`, `condition`, `photo_paths[]`, `search` (tsvector), `created_at` |
+| `lives` | `id`, `seller_id`, `title`, `category`, `status` (`scheduled`/`live`/`ended`), `pinned_item_id`, `scheduled_at`, `started_at`, `ended_at`, `viewer_count` |
+| `live_items` | `live_id`, `item_id`, `pinned_at` |
+| `purchases` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `seller_id`, `price_millimes` (at the time of pressing), `position`, `status` (`reserved`/`backup`/`released`), `created_at`, `released_at` |
+| `orders` | Dropped in F-00; comes back with bundling and COD checkout (P1-10, P1-11) |
 | `follows` | `follower_id`, `seller_id` |
 | `reports` / `blocks` | reporter, target (user/live/item), reason |
 | `device_tokens` | `user_id`, `fcm_token`, `updated_at` |
@@ -36,22 +35,21 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - Everyone signed in can read public `profiles`, `items`, `lives`.
 - Only the owner writes their `profiles` row, `items` and `lives`.
 - `live_items`: only the live's seller writes.
-- `live_requests`: a buyer can insert their own (`buyer_id = auth.uid()`) and read
-  their own; the live's seller reads all requests of their lives. **Status changes go
-  only through the Edge Function `request-decide`.**
-- `orders`: buyer and seller of the order can read; created only by Edge Functions.
+- `purchases`: buyer and seller read their own. **Writes go only through the database
+  functions `buy_now` and `pass_to_next`, called by Edge Functions** (FE-32).
 - The service-role key lives only in Edge Function secrets, never in the app.
 
 ## Edge Functions
 
 | Function | Does | Called by |
 |---|---|---|
-| `livekit-token` | Checks the user and the live; seller gets publish rights only if the live has ≥ 1 fully checked item; returns a room token (TTL ≈ 2 h) | App |
+| `livekit-token` | Checks the user and the live; only the live's seller gets publish rights; returns a room token (TTL ≈ 2 h) | App |
 | `livekit-webhook` | Verifies LiveKit's signature; updates `lives.status`, `viewer_count` | LiveKit |
-| `live-request` | Inserts a request idempotently (`on conflict (id) do nothing`) | App (buyer) |
-| `request-decide` | Seller accepts / holds / rejects; accepted → creates an `order` (COD) | App (seller) |
+| `buy-now` | Calls `buy_now`: atomic reservation, up to 2 backups, idempotent on the client UUID | App (buyer) |
+| `purchase-pass` | Calls `pass_to_next`: the next backup gets the unit, or it goes back to stock | App (seller) |
+| `live-pin` | Calls `pin_item`: refuses a product without a code, a price and a quantity | App (seller) |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
-| `notify` | Sends FCM pushes (live started for followers, request decided) | Other functions |
+| `notify` | Sends FCM pushes (live started for followers, purchase updates) | Other functions |
 
 ## Search and filtering
 

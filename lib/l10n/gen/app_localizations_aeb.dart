@@ -31,14 +31,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get sellerStudioTitle => 'El studio mte3i';
 
   @override
-  String get prepareLiveTitle => 'Thabbet fel 7wayej 9bal el live';
+  String get prepareLiveTitle => '7adher el produits 9bal el live';
 
   @override
   String get goLiveButton => 'Ebda el live';
-
-  @override
-  String get goLiveBlocked =>
-      'Lazem tthabbet 3al a9al 7aja wa7da 9bal ma tebda';
 
   @override
   String get liveConnecting => '9a3ed yconnecti...';
@@ -51,21 +47,6 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get liveFailed => 'Famma mochkla, 3awed jarreb';
-
-  @override
-  String get requestBuy => 'N7eb nechri';
-
-  @override
-  String get requestAccept => 'Mriguel';
-
-  @override
-  String get requestHold => 'Khalliha ba3d';
-
-  @override
-  String get requestReject => 'Le';
-
-  @override
-  String get heldRequestsTitle => 'Talabet testanna fik';
 
   @override
   String viewerCount(int count) {
@@ -127,10 +108,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get pinnedItemTitle => 'El 7aja elli tetbe3 taw';
 
   @override
-  String get requestNoPinned => 'Estanna el bayya3 ywarri 7aja';
-
-  @override
-  String get requestSent => 'Talabek wsel lel bayya3';
+  String get requestNoPinned => 'Estanna el bayya3 ywarri produit';
 
   @override
   String get simulatedLive => 'Live test (mafamech video 7a9i9i)';
@@ -160,69 +138,16 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get newLiveCreate => 'A3mel';
 
   @override
-  String get heldEmpty => 'Mafamma 7atta talab yestanna';
-
-  @override
-  String get heldConfirm => 'Akked';
-
-  @override
   String get noItems => 'Ma3andekch 7wayej';
 
   @override
-  String get checkPhoto => 'Taswira mriguela';
-
-  @override
-  String get checkPrice => 'Essoum s7i7';
-
-  @override
-  String get checkSize => 'El 9ays s7i7';
-
-  @override
-  String get checkCondition => 'El 7ala mriguela';
-
-  @override
-  String get checkStock => 'Mawjouda fel stock';
-
-  @override
-  String get checkComplete => 'Mthabta';
-
-  @override
-  String checkedCount(int checked, int total) {
-    return '$checked mthabtin men $total';
-  }
-
-  @override
   String get endLiveButton => 'Wa99ef el live';
-
-  @override
-  String get requestQueueTitle => 'Talabet';
-
-  @override
-  String get requestQueueEmpty => 'Mazelt ma jet 7atta talab';
 
   @override
   String get pinButton => 'Warri';
 
   @override
   String get pinnedLabel => '9a3da tetwarra';
-
-  @override
-  String get requestStatusPending => 'Jdid';
-
-  @override
-  String get requestStatusHeld => 'Testanna';
-
-  @override
-  String get requestStatusAccepted => 'Mriguel';
-
-  @override
-  String get requestStatusRejected => 'Mrfoudh';
-
-  @override
-  String get orderCreated => 'Commande t3amlet, el 5lass ki tousel';
-
-  @override
-  String get ruleItemNotChecked => 'El 7aja hedhi mazelt ma tthabtetch';
 
   @override
   String get ruleNotOwner => 'Ma3andekch el 7a9 ta3mel hedhi';
@@ -253,4 +178,94 @@ class AppLocalizationsAeb extends AppLocalizations {
   String sellerBy(String name) {
     return '3and $name';
   }
+
+  @override
+  String get buyNow => 'Echri taw';
+
+  @override
+  String get buyReserved =>
+      'Mabrouk! El produit mahjouzlek, el bayya3 bech ykallmek bech t2akked';
+
+  @override
+  String buyBackup(int position) {
+    return 'Sbe9ek 7ad. Enti n°$position fil liste: ken el lowel ma akkedch, el bayya3 ykallmek';
+  }
+
+  @override
+  String get buyStatusReserved => 'Mahjouzlek';
+
+  @override
+  String buyStatusBackup(int position) {
+    return 'N°$position fil liste';
+  }
+
+  @override
+  String get ruleSoldOut => 'Tbe3 kol chay, sbe9ek 7ad';
+
+  @override
+  String get ruleNotForSale => 'El produit hedha ma yetbe3ch b Echri taw';
+
+  @override
+  String get ruleNotPinnable =>
+      'Lazem code, soum w quantité 9bal ma twarri el produit';
+
+  @override
+  String get buyersPanelTitle => 'Chkoun chra';
+
+  @override
+  String get buyersPanelEmpty => 'Mazelt 7atta 7ad ma chra';
+
+  @override
+  String get purchaseStatusReserved => 'Mahjouz';
+
+  @override
+  String get purchaseStatusBackup => 'Yestanna';
+
+  @override
+  String get passToNext => 'Fet lel e5er';
+
+  @override
+  String get passToNextTooltip => 'Ma akkedch: a3ti el produit lel li ba3dou';
+
+  @override
+  String get passedToNext => 'T3adda lel li ba3dou';
+
+  @override
+  String buyerPosition(int position, String name) {
+    return '$position. $name';
+  }
+
+  @override
+  String get studioOpenPurchasesTitle => 'Chkoun chra w mazel yestanna';
+
+  @override
+  String get studioOpenPurchasesEmpty => 'Mafamma 7atta chra yestanna';
+
+  @override
+  String get productReady => 'Jahez';
+
+  @override
+  String productMissing(String missing) {
+    return 'Ynaqsou: $missing';
+  }
+
+  @override
+  String get pinMissingCode => 'code';
+
+  @override
+  String get pinMissingPrice => 'soum';
+
+  @override
+  String get pinMissingStock => 'quantité';
+
+  @override
+  String itemStock(int count) {
+    return '$count fel stock';
+  }
+
+  @override
+  String get sellingMethodFixed => 'Soum thabet';
+
+  @override
+  String get sellingMethodAuction => 'Enchère';
 }
