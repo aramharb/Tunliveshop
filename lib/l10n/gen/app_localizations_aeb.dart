@@ -2596,4 +2596,101 @@ class AppLocalizationsAeb extends AppLocalizations {
   String notifOfferRejected(String title) {
     return 'Offre marfoudha: $title';
   }
+
+  @override
+  String get ruleCouponReturningOnly =>
+      'El code hedha ken lel nes elli 3andhom commande wfét m3a el boutique';
+
+  @override
+  String get ruleInvalidLoyalty => 'Thabbet fil 3adad, fil ta5fidh w fil modda';
+
+  @override
+  String get couponReturning => 'Ken lel clients elli rj3ou';
+
+  @override
+  String get couponReturningShort => 'Clients fidèles';
+
+  @override
+  String get loyaltyTitle => 'Points w badges';
+
+  @override
+  String loyaltyPoints(int count) {
+    return '$count points';
+  }
+
+  @override
+  String loyaltyNext(int missing, String badge) {
+    return 'Mazelek $missing points 3al badge $badge';
+  }
+
+  @override
+  String get loyaltyNotMoney =>
+      'El points cadeaux bark: ma yetbadlouch b flous w ma yetna9lou l 7add.';
+
+  @override
+  String get loyaltyRewards => 'Codes cadeaux';
+
+  @override
+  String get loyaltyRewardUsed => 'Esta3maltou';
+
+  @override
+  String get loyaltyHistory => 'Tarikh el points';
+
+  @override
+  String get loyaltyEmpty =>
+      'Ma3andek 7atta point. Kol dinar tkhallsou f commande wfét = 1 point.';
+
+  @override
+  String loyaltyEarned(String shop) {
+    return 'Commande m3a $shop';
+  }
+
+  @override
+  String get loyaltyReversed => 'Commande trajje3et';
+
+  @override
+  String get badgeFirstOrder => 'Awel commande';
+
+  @override
+  String get badgeBronze => 'Bronze';
+
+  @override
+  String get badgeSilver => 'Argent';
+
+  @override
+  String get badgeGold => 'Or';
+
+  @override
+  String get sellerLoyaltyTitle => 'Fidélité';
+
+  @override
+  String loyaltyReturningBuyers(int returning, int total) {
+    return '$returning men $total clients rj3ou';
+  }
+
+  @override
+  String loyaltyReturningOrders(int returning, int total) {
+    return '$returning men $total commandes jew men clients rj3ou';
+  }
+
+  @override
+  String get loyaltyProgramTitle => 'Programme fidélité';
+
+  @override
+  String get loyaltyProgramHelp =>
+      'Kol ma client ykammel 3adad men el commandes m3ak, ya5ou code cadeau lih wa7dou.';
+
+  @override
+  String get loyaltyActive => 'Programme ye5dem';
+
+  @override
+  String get loyaltyOrdersLabel => 'Kol 9addech men commande';
+
+  @override
+  String get loyaltySaved => 'Tsajjel';
+
+  @override
+  String notifLoyaltyReward(String shop, String code) {
+    return 'Cadeau men $shop: code $code';
+  }
 }

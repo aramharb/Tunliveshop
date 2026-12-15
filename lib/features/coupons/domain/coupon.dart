@@ -29,6 +29,15 @@ abstract class Coupon with _$Coupon {
     int? maxUses,
     @Default(true) bool oncePerBuyer,
     @Default(false) bool followersOnly,
+
+    /// Only for buyers with a completed order in the shop (P3-09).
+    @Default(false) bool returningOnly,
+
+    /// A loyalty reward for this one buyer (P3-09); null for everyone.
+    String? buyerId,
+
+    /// The completed order that earned the reward.
+    String? rewardOrderId,
     @Default(true) bool active,
 
     /// Orders sent with it and not cancelled or expired.

@@ -1,6 +1,7 @@
 // Seller discount codes (P3-07). One endpoint, three actions:
 //   { action: "create", couponId, code, kind: "percent" | "amount", value,
-//     minSubtotal, maxUses, oncePerBuyer, followersOnly, days }   (seller)
+//     minSubtotal, maxUses, oncePerBuyer, followersOnly, returningOnly,
+//     days }                                                     (seller)
 //   { action: "setActive", couponId, active }                     (seller)
 //   { action: "preview", orderId, code }                          (buyer)
 // Every condition is checked in SQL; checkout applies the code again
@@ -28,6 +29,7 @@ Deno.serve(async (req) => {
         p_max_uses: body.maxUses ?? null,
         p_once_per_buyer: body.oncePerBuyer ?? true,
         p_followers_only: body.followersOnly ?? false,
+        p_returning_only: body.returningOnly ?? false,
         p_days: body.days,
       });
     }

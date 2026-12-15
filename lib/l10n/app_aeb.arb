@@ -1602,5 +1602,86 @@
         "type": "String"
       }
     }
+  },
+  "ruleCouponReturningOnly": "El code hedha ken lel nes elli 3andhom commande wfét m3a el boutique",
+  "ruleInvalidLoyalty": "Thabbet fil 3adad, fil ta5fidh w fil modda",
+  "couponReturning": "Ken lel clients elli rj3ou",
+  "couponReturningShort": "Clients fidèles",
+  "loyaltyTitle": "Points w badges",
+  "loyaltyPoints": "{count} points",
+  "@loyaltyPoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyNext": "Mazelek {missing} points 3al badge {badge}",
+  "@loyaltyNext": {
+    "placeholders": {
+      "missing": {
+        "type": "int"
+      },
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "loyaltyNotMoney": "El points cadeaux bark: ma yetbadlouch b flous w ma yetna9lou l 7add.",
+  "loyaltyRewards": "Codes cadeaux",
+  "loyaltyRewardUsed": "Esta3maltou",
+  "loyaltyHistory": "Tarikh el points",
+  "loyaltyEmpty": "Ma3andek 7atta point. Kol dinar tkhallsou f commande wfét = 1 point.",
+  "loyaltyEarned": "Commande m3a {shop}",
+  "@loyaltyEarned": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "loyaltyReversed": "Commande trajje3et",
+  "badgeFirstOrder": "Awel commande",
+  "badgeBronze": "Bronze",
+  "badgeSilver": "Argent",
+  "badgeGold": "Or",
+  "sellerLoyaltyTitle": "Fidélité",
+  "loyaltyReturningBuyers": "{returning} men {total} clients rj3ou",
+  "@loyaltyReturningBuyers": {
+    "placeholders": {
+      "returning": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyReturningOrders": "{returning} men {total} commandes jew men clients rj3ou",
+  "@loyaltyReturningOrders": {
+    "placeholders": {
+      "returning": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyProgramTitle": "Programme fidélité",
+  "loyaltyProgramHelp": "Kol ma client ykammel 3adad men el commandes m3ak, ya5ou code cadeau lih wa7dou.",
+  "loyaltyActive": "Programme ye5dem",
+  "loyaltyOrdersLabel": "Kol 9addech men commande",
+  "loyaltySaved": "Tsajjel",
+  "notifLoyaltyReward": "Cadeau men {shop}: code {code}",
+  "@notifLoyaltyReward": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }

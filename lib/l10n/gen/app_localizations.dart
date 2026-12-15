@@ -4662,6 +4662,168 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Offre marfoudha: {title}'**
   String notifOfferRejected(String title);
+
+  /// No description provided for @ruleCouponReturningOnly.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El code hedha ken lel nes elli 3andhom commande wfét m3a el boutique'**
+  String get ruleCouponReturningOnly;
+
+  /// No description provided for @ruleInvalidLoyalty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Thabbet fil 3adad, fil ta5fidh w fil modda'**
+  String get ruleInvalidLoyalty;
+
+  /// No description provided for @couponReturning.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ken lel clients elli rj3ou'**
+  String get couponReturning;
+
+  /// No description provided for @couponReturningShort.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Clients fidèles'**
+  String get couponReturningShort;
+
+  /// No description provided for @loyaltyTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Points w badges'**
+  String get loyaltyTitle;
+
+  /// No description provided for @loyaltyPoints.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} points'**
+  String loyaltyPoints(int count);
+
+  /// No description provided for @loyaltyNext.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelek {missing} points 3al badge {badge}'**
+  String loyaltyNext(int missing, String badge);
+
+  /// No description provided for @loyaltyNotMoney.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El points cadeaux bark: ma yetbadlouch b flous w ma yetna9lou l 7add.'**
+  String get loyaltyNotMoney;
+
+  /// No description provided for @loyaltyRewards.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Codes cadeaux'**
+  String get loyaltyRewards;
+
+  /// No description provided for @loyaltyRewardUsed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esta3maltou'**
+  String get loyaltyRewardUsed;
+
+  /// No description provided for @loyaltyHistory.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tarikh el points'**
+  String get loyaltyHistory;
+
+  /// No description provided for @loyaltyEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma3andek 7atta point. Kol dinar tkhallsou f commande wfét = 1 point.'**
+  String get loyaltyEmpty;
+
+  /// No description provided for @loyaltyEarned.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commande m3a {shop}'**
+  String loyaltyEarned(String shop);
+
+  /// No description provided for @loyaltyReversed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commande trajje3et'**
+  String get loyaltyReversed;
+
+  /// No description provided for @badgeFirstOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Awel commande'**
+  String get badgeFirstOrder;
+
+  /// No description provided for @badgeBronze.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bronze'**
+  String get badgeBronze;
+
+  /// No description provided for @badgeSilver.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Argent'**
+  String get badgeSilver;
+
+  /// No description provided for @badgeGold.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Or'**
+  String get badgeGold;
+
+  /// No description provided for @sellerLoyaltyTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fidélité'**
+  String get sellerLoyaltyTitle;
+
+  /// No description provided for @loyaltyReturningBuyers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{returning} men {total} clients rj3ou'**
+  String loyaltyReturningBuyers(int returning, int total);
+
+  /// No description provided for @loyaltyReturningOrders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{returning} men {total} commandes jew men clients rj3ou'**
+  String loyaltyReturningOrders(int returning, int total);
+
+  /// No description provided for @loyaltyProgramTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Programme fidélité'**
+  String get loyaltyProgramTitle;
+
+  /// No description provided for @loyaltyProgramHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kol ma client ykammel 3adad men el commandes m3ak, ya5ou code cadeau lih wa7dou.'**
+  String get loyaltyProgramHelp;
+
+  /// No description provided for @loyaltyActive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Programme ye5dem'**
+  String get loyaltyActive;
+
+  /// No description provided for @loyaltyOrdersLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kol 9addech men commande'**
+  String get loyaltyOrdersLabel;
+
+  /// No description provided for @loyaltySaved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsajjel'**
+  String get loyaltySaved;
+
+  /// No description provided for @notifLoyaltyReward.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Cadeau men {shop}: code {code}'**
+  String notifLoyaltyReward(String shop, String code);
 }
 
 class _AppLocalizationsDelegate

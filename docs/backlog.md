@@ -59,7 +59,7 @@ until the owner gives real keys (P1-15).
 | P3-06 | Flash sales | 2.10 | P1-06 | Price returns when the timer ends (test) | done |
 | P3-07 | Coupons and buyer price offers (accept, reject, counter) | 2.10, 3.5 | P1-10 | Coupon rules checked on the server | done |
 | P3-08 | Giveaways | 2.11 | P1-08 | Rules need the owner's legal check (section 17) | blocked: owner decision |
-| P3-09 | Loyalty points, badges, seller loyalty programs | 3.13, 2.19 | P3-05 | Points never convertible to money | todo |
+| P3-09 | Loyalty points, badges, seller loyalty programs | 3.13, 2.19 | P3-05 | Points never convertible to money | done |
 | P3-10 | Audience tools: viewer list, filters for questions and buyers, hide comments, blocked words, mute, block, verified-only buying, polls | 2.12 | P1-08 | Muted viewer cannot comment (test) | todo |
 | P3-11 | Advanced audience and seller analytics | 2.13, 2.18 | P2-09 | Conversion rate shown per live | todo |
 | P3-12 | Trust and fraud: duplicate accounts, suspicious bids, repeated refusals, reliability indicators, purchase limits, rate limiting, audit log | 4.5, 12 | P2-01 | Reservation limit enforced (test) | todo |

@@ -5,8 +5,12 @@ import 'package:souk_live/features/coupons/domain/coupon.dart';
 /// seller's own, read) and Edge Function `coupon` (create, setActive,
 /// preview). Checkout applies the code (`order-checkout`).
 abstract interface class CouponRepository {
-  /// The seller's codes, newest first, with their use counts.
+  /// The seller's codes, newest first, with their use counts. Personal
+  /// loyalty rewards are left out.
   Stream<List<Coupon>> watchMine(String sellerId);
+
+  /// The buyer's personal loyalty reward codes, newest first (P3-09).
+  Stream<List<Coupon>> watchMyRewards(String buyerId);
 
   /// Refused with `invalidCoupon`, `couponCodeTaken`, `limitReached`, or
   /// `notOwner` without a shop. Retrying with the same [id] adds nothing.
@@ -21,6 +25,7 @@ abstract interface class CouponRepository {
     required bool oncePerBuyer,
     required bool followersOnly,
     required int days,
+    bool returningOnly = false,
   });
 
   Future<Result<void>> setActive({
@@ -31,7 +36,7 @@ abstract interface class CouponRepository {
 
   /// The discount [code] gives on the buyer's order now, or why it does not
   /// apply (`couponNotValid`, `couponMinimum`, `couponUsedUp`,
-  /// `couponFollowersOnly`).
+  /// `couponFollowersOnly`, `couponReturningOnly`).
   Future<Result<int>> preview({
     required String buyerId,
     required String orderId,

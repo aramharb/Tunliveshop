@@ -69,6 +69,8 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidOffer => l10n.ruleInvalidOffer,
         RuleCode.offerClosed => l10n.ruleOfferClosed,
         RuleCode.offerAlreadyOpen => l10n.ruleOfferAlreadyOpen,
+        RuleCode.couponReturningOnly => l10n.ruleCouponReturningOnly,
+        RuleCode.invalidLoyalty => l10n.ruleInvalidLoyalty,
       },
     };
 

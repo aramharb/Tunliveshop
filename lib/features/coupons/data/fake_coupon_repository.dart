@@ -16,12 +16,20 @@ class FakeCouponRepository implements CouponRepository {
     () =>
         [
           for (final c in _db.coupons.values)
-            if (c.sellerId == sellerId)
+            if (c.sellerId == sellerId && c.buyerId == null)
               c.copyWith(uses: fakeCouponUses(_db, c.id)),
         ]..sort((a, b) {
           final byDate = b.createdAt.compareTo(a.createdAt);
           return byDate != 0 ? byDate : a.code.compareTo(b.code);
         }),
+  );
+
+  @override
+  Stream<List<Coupon>> watchMyRewards(String buyerId) => _db.watch(
+    () => [
+      for (final c in _db.coupons.values)
+        if (c.buyerId == buyerId) c.copyWith(uses: fakeCouponUses(_db, c.id)),
+    ]..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
   );
 
   @override
@@ -36,6 +44,7 @@ class FakeCouponRepository implements CouponRepository {
     required bool oncePerBuyer,
     required bool followersOnly,
     required int days,
+    bool returningOnly = false,
   }) async {
     await _db.delay();
     final existing = _db.coupons[id];
@@ -64,7 +73,7 @@ class FakeCouponRepository implements CouponRepository {
       return const Err(RuleFailure(RuleCode.couponCodeTaken));
     }
     final now = _db.clock();
-    if (mine.where((c) => c.isValidAt(now)).length >= 50) {
+    if (mine.where((c) => c.buyerId == null && c.isValidAt(now)).length >= 50) {
       return const Err(RuleFailure(RuleCode.limitReached));
     }
     final coupon = Coupon(
@@ -77,6 +86,7 @@ class FakeCouponRepository implements CouponRepository {
       maxUses: maxUses,
       oncePerBuyer: oncePerBuyer,
       followersOnly: followersOnly,
+      returningOnly: returningOnly,
       createdAt: now,
       expiresAt: now.add(Duration(days: days)),
     );
@@ -163,7 +173,10 @@ Result<Coupon> checkFakeCoupon(
   final coupon = db.coupons.values
       .where((c) => c.sellerId == order.sellerId && c.code == normalized)
       .firstOrNull;
-  if (coupon == null || !coupon.isValidAt(db.clock())) {
+  // Someone else's personal code answers like an unknown one.
+  if (coupon == null ||
+      !coupon.isValidAt(db.clock()) ||
+      (coupon.buyerId != null && coupon.buyerId != buyerId)) {
     return const Err(RuleFailure(RuleCode.couponNotValid));
   }
   if (fakeOrderSubtotal(db, orderId) < coupon.minSubtotalMillimes) {
@@ -172,6 +185,15 @@ Result<Coupon> checkFakeCoupon(
   if (coupon.followersOnly &&
       !(db.follows[buyerId]?.contains(order.sellerId) ?? false)) {
     return const Err(RuleFailure(RuleCode.couponFollowersOnly));
+  }
+  if (coupon.returningOnly &&
+      !db.orders.values.any(
+        (o) =>
+            o.buyerId == buyerId &&
+            o.sellerId == order.sellerId &&
+            o.status == OrderStatus.completed,
+      )) {
+    return const Err(RuleFailure(RuleCode.couponReturningOnly));
   }
   final usedUp =
       (coupon.maxUses != null &&

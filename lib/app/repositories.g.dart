@@ -593,6 +593,58 @@ final class CouponRepositoryProvider
 
 String _$couponRepositoryHash() => r'6f88f556437121cc2b57a0ff94bac9afa883daa8';
 
+/// Loyalty points and seller programs (P3-09).
+
+@ProviderFor(loyaltyRepository)
+final loyaltyRepositoryProvider = LoyaltyRepositoryProvider._();
+
+/// Loyalty points and seller programs (P3-09).
+
+final class LoyaltyRepositoryProvider
+    extends
+        $FunctionalProvider<
+          LoyaltyRepository,
+          LoyaltyRepository,
+          LoyaltyRepository
+        >
+    with $Provider<LoyaltyRepository> {
+  /// Loyalty points and seller programs (P3-09).
+  LoyaltyRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'loyaltyRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$loyaltyRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<LoyaltyRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  LoyaltyRepository create(Ref ref) {
+    return loyaltyRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LoyaltyRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LoyaltyRepository>(value),
+    );
+  }
+}
+
+String _$loyaltyRepositoryHash() => r'5b5207e1c14d87989d0355442fa4f37773a7a6a0';
+
 /// Buyer price offers in a live (P3-07).
 
 @ProviderFor(offerRepository)

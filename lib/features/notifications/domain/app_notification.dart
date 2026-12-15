@@ -17,6 +17,7 @@ enum NotificationKind {
   messageReceived,
   offerReceived,
   offerAnswered,
+  loyaltyReward,
 }
 
 /// The switches on the preferences screen.
@@ -34,7 +35,8 @@ NotificationGroup groupOf(NotificationKind kind) => switch (kind) {
   NotificationKind.purchaseConfirmed ||
   NotificationKind.orderUpdate ||
   NotificationKind.requestUpdate ||
-  NotificationKind.offerAnswered => NotificationGroup.orders,
+  NotificationKind.offerAnswered ||
+  NotificationKind.loyaltyReward => NotificationGroup.orders,
 };
 
 @freezed

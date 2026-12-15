@@ -30,6 +30,8 @@ import 'package:souk_live/features/shop/presentation/shop_screen.dart';
 import 'package:souk_live/features/analytics/presentation/analytics_screen.dart';
 import 'package:souk_live/features/analytics/presentation/live_summary_screen.dart';
 import 'package:souk_live/features/coupons/presentation/coupons_screen.dart';
+import 'package:souk_live/features/loyalty/presentation/loyalty_screen.dart';
+import 'package:souk_live/features/loyalty/presentation/seller_loyalty_screen.dart';
 import 'package:souk_live/features/finance/presentation/finance_screen.dart';
 import 'package:souk_live/features/orders/presentation/cash_screen.dart';
 import 'package:souk_live/features/orders/presentation/order_request_screens.dart';
@@ -58,6 +60,7 @@ abstract final class AppRoutes {
   static const String finance = '/studio/finance';
   static const String analytics = '/studio/analytics';
   static const String coupons = '/studio/coupons';
+  static const String sellerLoyalty = '/studio/loyalty';
   static const String inventory = '/stock';
   static const String goLive = '/golive';
   static const String sellerOrders = '/sales';
@@ -70,6 +73,7 @@ abstract final class AppRoutes {
   static const String addresses = '/profile/addresses';
   static const String sellerApplication = '/profile/seller';
   static const String notifications = '/profile/notifications';
+  static const String loyalty = '/profile/loyalty';
   static const String messages = '/messages';
   static const String thread = '/messages/:otherId';
   static const String newAddress = '/profile/addresses/new';
@@ -189,6 +193,11 @@ GoRouter appRouter(Ref ref) {
                     path: 'notifications',
                     builder: (context, state) => const NotificationsScreen(),
                   ),
+                  // Points, badges and reward codes (P3-09).
+                  GoRoute(
+                    path: 'loyalty',
+                    builder: (context, state) => const LoyaltyScreen(),
+                  ),
                   // Apply to sell (P2-08).
                   GoRoute(
                     path: 'seller',
@@ -239,6 +248,11 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'coupons',
                     builder: (context, state) => const CouponsScreen(),
+                  ),
+                  // Loyalty program and returning buyers (P3-09).
+                  GoRoute(
+                    path: 'loyalty',
+                    builder: (context, state) => const SellerLoyaltyScreen(),
                   ),
                 ],
               ),

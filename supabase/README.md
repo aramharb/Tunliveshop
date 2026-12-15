@@ -31,7 +31,9 @@ keys exist.
   `send_message`, `read_conversation`, P3-04), and flash sales (`flash_sales`,
   `start_flash_sale`, `end_flash_sale`, the sale price in `buy_now`, P3-06), and discount codes (`coupons`,
   `create_coupon`, `check_coupon`, the code in `checkout_order`, P3-07), and buyer price offers
-  (`price_offers`, `make_offer`, `answer_offer`, P3-07).
+  (`price_offers`, `make_offer`, `answer_offer`, P3-07), and loyalty
+  (`loyalty_points`, `loyalty_programs`, `set_loyalty_program`,
+  `seller_loyalty_stats`, personal reward codes, P3-09).
 
   To hide a reported review (owner, SQL editor):
   `select * from reports where target_type = 'review';` then

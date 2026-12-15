@@ -125,6 +125,7 @@ IconData _icon(NotificationKind kind) => switch (kind) {
   NotificationKind.messageReceived => Icons.chat_bubble_outline,
   NotificationKind.offerReceived ||
   NotificationKind.offerAnswered => Icons.local_offer_outlined,
+  NotificationKind.loyaltyReward => Icons.card_giftcard,
 };
 
 String _str(AppNotification n, String key) => '${n.data[key] ?? ''}';
@@ -166,6 +167,10 @@ String notificationText(AppLocalizations l10n, AppNotification n) =>
         'accepted' => l10n.notifOfferAccepted(_str(n, 'title'), _amount(n)),
         _ => l10n.notifOfferRejected(_str(n, 'title')),
       },
+      NotificationKind.loyaltyReward => l10n.notifLoyaltyReward(
+        _str(n, 'shop'),
+        _str(n, 'code'),
+      ),
       NotificationKind.applicationReviewed =>
         _str(n, 'status') == 'approved'
             ? l10n.notifApplicationApproved
@@ -193,6 +198,7 @@ String? notificationTarget(AppNotification n) {
         when order is String =>
       AppRoutes.orderFor(order),
     NotificationKind.lowStock => AppRoutes.inventory,
+    NotificationKind.loyaltyReward => AppRoutes.loyalty,
     NotificationKind.offerReceived when live is String =>
       AppRoutes.sellerLiveFor(live),
     NotificationKind.applicationReviewed => AppRoutes.sellerApplication,

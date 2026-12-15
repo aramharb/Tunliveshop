@@ -76,6 +76,12 @@ class ProfileScreen extends ConsumerWidget {
             onTap: () => unawaited(context.push(AppRoutes.notifications)),
           ),
           ListTile(
+            key: const Key('loyalty'),
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: Text(l10n.loyaltyTitle),
+            onTap: () => unawaited(context.push(AppRoutes.loyalty)),
+          ),
+          ListTile(
             key: const Key('messages'),
             leading: Badge(
               isLabelVisible: unreadMessages > 0,

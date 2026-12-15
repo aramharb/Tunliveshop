@@ -16,7 +16,9 @@ begin
                           -- P3-02: returns seller ids and public counts only.
                           'home_sellers',
                           -- P3-03: work on auth.uid() only.
-                          'seller_performance', 'recommended_lives');
+                          'seller_performance', 'recommended_lives',
+                          -- P3-09: works on auth.uid() only.
+                          'seller_loyalty_stats');
   if bad is not null then raise exception 'callable by authenticated: %', bad; end if;
 
   select string_agg(p.proname, ', ' order by p.proname) into bad

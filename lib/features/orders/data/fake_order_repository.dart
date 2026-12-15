@@ -1,3 +1,4 @@
+import 'package:souk_live/features/loyalty/data/fake_loyalty_repository.dart';
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
@@ -912,6 +913,7 @@ void putFakeOrder(FakeBackend db, Order order, {String? actorId}) {
   final next = withCashRules(order);
   db.orders[order.id] = next;
   if (before?.status != next.status) {
+    fakeLoyaltyOnOrder(db, before, next);
     db.addOrderEvent(
       OrderEvent(
         orderId: next.id,

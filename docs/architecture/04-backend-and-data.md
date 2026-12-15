@@ -115,6 +115,17 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   so the order trigger puts it in the buyer's order like Buy now. Notifications
   `offer_received` (seller) and `offer_answered`.
 
+### Loyalty (P3-09)
+
+- `loyalty_points`: one line per order, `earned` when it completes (1 point per whole
+  dinar paid for products) and `reversed` if it leaves completed. Written only by the
+  `orders_loyalty` trigger; each buyer reads their own. Points are never money.
+- `loyalty_programs`: one per seller (every N completed orders, a reward). The trigger
+  creates a personal code in `coupons` (`buyer_id`, `reward_order_id`) and notifies
+  the buyer (`loyalty_reward`). `coupons.returning_only` limits a code to buyers with
+  a completed order in the shop.
+- `seller_loyalty_stats()`: returning-buyer numbers for `auth.uid()`.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
@@ -211,6 +222,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `flash-sale` | `start` (seller: discount, sale pieces, minutes; pins the product) and `end`: calls `start_flash_sale` and `end_flash_sale` (P3-06) | App (seller) |
 | `coupon` | `create`, `setActive` (seller) and `preview` (buyer, at checkout): calls `create_coupon`, `set_coupon_active` and `preview_coupon` (P3-07) | App |
 | `offers` | `make` (buyer) and `answer` (accept, reject, counter, withdraw): calls `make_offer` and `answer_offer` (P3-07) | App |
+| `loyalty` | `setProgram` (seller): calls `set_loyalty_program` (P3-09) | App (seller) |
 | `messages` | `send` (idempotent on the client id) and `read`: calls `send_message` and `read_conversation` (P3-04) | App |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
 | `notify` | Sends the FCM push for each new `notifications` row and sets `pushed_at` (waits for the Firebase keys) | Database webhook |

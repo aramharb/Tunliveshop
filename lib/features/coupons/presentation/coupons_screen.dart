@@ -39,6 +39,7 @@ class CouponsScreen extends ConsumerWidget {
           maxUses: setup.maxUses,
           oncePerBuyer: setup.oncePerBuyer,
           followersOnly: setup.followersOnly,
+          returningOnly: setup.returningOnly,
           days: setup.days,
         );
     if (result case Err(:final failure)) {
@@ -101,6 +102,7 @@ class _CouponTile extends ConsumerWidget {
       if (c.minSubtotalMillimes > 0)
         l10n.couponMinShort(formatMillimes(c.minSubtotalMillimes)),
       if (c.followersOnly) l10n.couponFollowersShort,
+      if (c.returningOnly) l10n.couponReturningShort,
       if (c.maxUses case final max?)
         l10n.couponUsesOf(c.uses, max)
       else
@@ -132,6 +134,7 @@ typedef _CouponSetup = ({
   int? maxUses,
   bool oncePerBuyer,
   bool followersOnly,
+  bool returningOnly,
   int days,
 });
 
@@ -151,6 +154,7 @@ class _NewCouponDialogState extends State<_NewCouponDialog> {
   int _days = 7;
   bool _once = true;
   bool _followers = false;
+  bool _returning = false;
   bool _invalid = false;
 
   @override
@@ -190,6 +194,7 @@ class _NewCouponDialogState extends State<_NewCouponDialog> {
       maxUses: maxUses,
       oncePerBuyer: _once,
       followersOnly: _followers,
+      returningOnly: _returning,
       days: _days,
     ));
   }
@@ -278,6 +283,13 @@ class _NewCouponDialogState extends State<_NewCouponDialog> {
               title: Text(l10n.couponFollowers),
               value: _followers,
               onChanged: (v) => setState(() => _followers = v),
+            ),
+            SwitchListTile(
+              key: const Key('couponReturning'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.couponReturning),
+              value: _returning,
+              onChanged: (v) => setState(() => _returning = v),
             ),
             if (_invalid)
               Text(

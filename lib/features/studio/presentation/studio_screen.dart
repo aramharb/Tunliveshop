@@ -81,6 +81,12 @@ class StudioScreen extends ConsumerWidget {
             onTap: () => unawaited(context.push(AppRoutes.coupons)),
           ),
           ListTile(
+            key: const Key('sellerLoyalty'),
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: Text(l10n.sellerLoyaltyTitle),
+            onTap: () => unawaited(context.push(AppRoutes.sellerLoyalty)),
+          ),
+          ListTile(
             key: const Key('viewMyShop'),
             leading: const Icon(Icons.visibility_outlined),
             title: Text(l10n.shopOpen),

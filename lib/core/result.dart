@@ -173,6 +173,12 @@ enum RuleCode {
 
   /// Price offers (P3-07): this buyer already has an open offer on it.
   offerAlreadyOpen,
+
+  /// Coupons (P3-09): only for buyers with a completed order in the shop.
+  couponReturningOnly,
+
+  /// Loyalty program settings out of range (P3-09).
+  invalidLoyalty,
 }
 
 final class UnknownFailure extends AppFailure {
