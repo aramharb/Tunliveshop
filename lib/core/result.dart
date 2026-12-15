@@ -61,6 +61,12 @@ enum RuleCode {
 
   /// Shop (P1-02): a delivery fee below 0 or above the limit.
   invalidFee,
+
+  /// Inventory (P1-03): a product that was bought cannot be deleted.
+  itemHasSales,
+
+  /// Inventory (P1-03): missing title, category, price or a bad quantity.
+  invalidItem,
 }
 
 final class UnknownFailure extends AppFailure {

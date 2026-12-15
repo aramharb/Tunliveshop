@@ -38,7 +38,8 @@ class FakePurchaseRepository implements PurchaseRepository {
     if (item == null || item.sellerId != live.sellerId) {
       return const Err(RuleFailure(RuleCode.notFound));
     }
-    if (item.sellingMethod != SellingMethod.fixedPrice) {
+    if (item.sellingMethod != SellingMethod.fixedPrice ||
+        item.status != ItemStatus.active) {
       return const Err(RuleFailure(RuleCode.notForSale));
     }
     if (buyerId == live.sellerId) {

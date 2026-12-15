@@ -17,10 +17,18 @@ _SellerItem _$SellerItemFromJson(Map<String, dynamic> json) => _SellerItem(
   sellingMethod:
       $enumDecodeNullable(_$SellingMethodEnumMap, json['sellingMethod']) ??
       SellingMethod.fixedPrice,
+  status:
+      $enumDecodeNullable(_$ItemStatusEnumMap, json['status']) ??
+      ItemStatus.active,
+  description: json['description'] as String?,
   size: json['size'] as String?,
   color: json['color'] as String?,
-  condition: json['condition'] as String?,
-  photoUrl: json['photoUrl'] as String?,
+  condition: $enumDecodeNullable(_$ItemConditionEnumMap, json['condition']),
+  photoUrls:
+      (json['photoUrls'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  liveOnly: json['liveOnly'] as bool? ?? false,
+  soldCount: (json['soldCount'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$SellerItemToJson(_SellerItem instance) =>
@@ -33,13 +41,28 @@ Map<String, dynamic> _$SellerItemToJson(_SellerItem instance) =>
       'priceMillimes': instance.priceMillimes,
       'stock': instance.stock,
       'sellingMethod': _$SellingMethodEnumMap[instance.sellingMethod]!,
+      'status': _$ItemStatusEnumMap[instance.status]!,
+      'description': instance.description,
       'size': instance.size,
       'color': instance.color,
-      'condition': instance.condition,
-      'photoUrl': instance.photoUrl,
+      'condition': _$ItemConditionEnumMap[instance.condition],
+      'photoUrls': instance.photoUrls,
+      'liveOnly': instance.liveOnly,
+      'soldCount': instance.soldCount,
     };
 
 const _$SellingMethodEnumMap = {
   SellingMethod.fixedPrice: 'fixedPrice',
   SellingMethod.auction: 'auction',
+};
+
+const _$ItemStatusEnumMap = {
+  ItemStatus.draft: 'draft',
+  ItemStatus.active: 'active',
+  ItemStatus.inactive: 'inactive',
+};
+
+const _$ItemConditionEnumMap = {
+  ItemCondition.brandNew: 'brandNew',
+  ItemCondition.secondHand: 'secondHand',
 };

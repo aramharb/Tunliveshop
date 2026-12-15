@@ -2,9 +2,9 @@
 \set ON_ERROR_STOP on
 insert into auth.users values ('00000000-0000-0000-0000-0000000000a1'),('00000000-0000-0000-0000-0000000000b1'),('00000000-0000-0000-0000-0000000000b2'),('00000000-0000-0000-0000-0000000000b3'),('00000000-0000-0000-0000-0000000000b4');
 insert into public.profiles (id, display_name) select id, 'u' from auth.users;
-insert into public.items (id, seller_id, title, category, price_millimes, stock) values
- ('10000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-0000000000a1','Jacket','hwayej',15000,1),
- ('10000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-0000000000a1','Free','hwayej',0,1);
+insert into public.items (id, seller_id, title, category, price_millimes, stock, status) values
+ ('10000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-0000000000a1','Jacket','hwayej',15000,1,'active'),
+ ('10000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-0000000000a1','Free','hwayej',0,1,'draft');
 select code from public.items order by code;
 update public.items set code = 99 where code = 1;
 select code from public.items order by code;

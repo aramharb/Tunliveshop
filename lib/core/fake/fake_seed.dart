@@ -132,7 +132,7 @@ class FakeSeed {
       stock: 3,
       size: 'M',
       color: 'a7mar',
-      condition: 'jdida',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's1-2',
@@ -144,7 +144,7 @@ class FakeSeed {
       stock: 2,
       size: 'L',
       color: 'azra9',
-      condition: 'jdida',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's1-3',
@@ -156,7 +156,7 @@ class FakeSeed {
       stock: 1,
       size: 'XL',
       color: 'ak7el',
-      condition: 'mosta3mel ndhif',
+      condition: ItemCondition.secondHand,
     ),
     SellerItem(
       id: 's1-4',
@@ -167,7 +167,7 @@ class FakeSeed {
       priceMillimes: 25000,
       stock: 5,
       color: 'asfar',
-      condition: 'jdid',
+      condition: ItemCondition.brandNew,
     ),
     // s2: sbabet
     SellerItem(
@@ -180,7 +180,7 @@ class FakeSeed {
       stock: 1,
       size: '42',
       color: 'abyedh',
-      condition: 'mosta3mel ndhif',
+      condition: ItemCondition.secondHand,
     ),
     SellerItem(
       id: 's2-2',
@@ -192,7 +192,7 @@ class FakeSeed {
       stock: 4,
       size: '38',
       color: 'kahwi',
-      condition: 'jdida',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's2-3',
@@ -204,7 +204,7 @@ class FakeSeed {
       stock: 2,
       size: '40',
       color: 'ak7el',
-      condition: 'jdida',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's2-4',
@@ -216,7 +216,7 @@ class FakeSeed {
       stock: 1,
       size: '37',
       color: 'dhahbi',
-      condition: 'jdid',
+      condition: ItemCondition.brandNew,
     ),
     // s3: maquillage
     SellerItem(
@@ -228,7 +228,7 @@ class FakeSeed {
       priceMillimes: 18000,
       stock: 10,
       color: 'a7mar',
-      condition: 'jdid',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's3-2',
@@ -238,7 +238,7 @@ class FakeSeed {
       category: Categories.beauty,
       priceMillimes: 42000,
       stock: 6,
-      condition: 'jdida',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's3-3',
@@ -248,7 +248,7 @@ class FakeSeed {
       category: Categories.beauty,
       priceMillimes: 89000,
       stock: 3,
-      condition: 'jdid',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's3-4',
@@ -258,7 +258,7 @@ class FakeSeed {
       category: Categories.beauty,
       priceMillimes: 32000,
       stock: 8,
-      condition: 'jdida',
+      condition: ItemCondition.brandNew,
     ),
     // s4: electronique
     SellerItem(
@@ -270,7 +270,7 @@ class FakeSeed {
       priceMillimes: 75000,
       stock: 4,
       color: 'ak7el',
-      condition: 'jdid',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's4-2',
@@ -280,7 +280,7 @@ class FakeSeed {
       category: Categories.tech,
       priceMillimes: 25000,
       stock: 12,
-      condition: 'jdid',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's4-3',
@@ -290,7 +290,7 @@ class FakeSeed {
       category: Categories.tech,
       priceMillimes: 110000,
       stock: 2,
-      condition: 'jdida',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's4-4',
@@ -300,7 +300,7 @@ class FakeSeed {
       category: Categories.tech,
       priceMillimes: 48500,
       stock: 5,
-      condition: 'mosta3mel ndhif',
+      condition: ItemCondition.secondHand,
     ),
     // s5: dar
     SellerItem(
@@ -312,7 +312,7 @@ class FakeSeed {
       priceMillimes: 150000,
       stock: 1,
       size: '2x3 m',
-      condition: 'jdid',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's5-2',
@@ -322,7 +322,7 @@ class FakeSeed {
       category: Categories.home,
       priceMillimes: 38000,
       stock: 3,
-      condition: 'jdid',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's5-3',
@@ -332,7 +332,7 @@ class FakeSeed {
       category: Categories.home,
       priceMillimes: 64000,
       stock: 2,
-      condition: 'jdida',
+      condition: ItemCondition.brandNew,
     ),
     SellerItem(
       id: 's5-4',
@@ -342,7 +342,7 @@ class FakeSeed {
       category: Categories.home,
       priceMillimes: 52000,
       stock: 2,
-      condition: 'mosta3mla ndhifa',
+      condition: ItemCondition.secondHand,
     ),
   ];
 

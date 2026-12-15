@@ -30,7 +30,9 @@ class ShopScreen extends ConsumerWidget {
     final shop = ref.watch(shopProvider(sellerId));
     final sellerName = ref.watch(userNameProvider(sellerId));
     final items = (ref.watch(sellerItemsProvider(sellerId)).value ?? [])
-        .where((i) => i.stock > 0)
+        .where(
+          (i) => i.status == ItemStatus.active && !i.liveOnly && i.stock > 0,
+        )
         .toList();
     final lives = (ref.watch(sellerLivesProvider(sellerId)).value ?? [])
         .where((l) => l.status != LiveStatus.ended)

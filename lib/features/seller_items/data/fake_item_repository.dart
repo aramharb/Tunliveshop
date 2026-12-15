@@ -1,12 +1,17 @@
+import 'package:uuid/uuid.dart';
+
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/data/item_repository.dart';
+import 'package:souk_live/features/seller_items/domain/inventory.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 class FakeItemRepository implements ItemRepository {
-  FakeItemRepository(this._db);
+  FakeItemRepository(this._db, {this._uuid = const Uuid()});
 
   final FakeBackend _db;
+  final Uuid _uuid;
 
   @override
   Stream<List<SellerItem>> watchSellerItems(String sellerId) => _db.watch(
@@ -16,16 +21,110 @@ class FakeItemRepository implements ItemRepository {
   @override
   Future<SellerItem?> getItem(String itemId) async => _db.items[itemId];
 
+  int _nextCode(String sellerId) =>
+      _db.items.values
+          .where((i) => i.sellerId == sellerId)
+          .fold(0, (max, i) => i.code > max ? i.code : max) +
+      1;
+
   @override
   Future<Result<SellerItem>> saveItem(SellerItem item) async {
     await _db.delay();
+    final seller = _db.users[item.sellerId];
+    if (seller == null || !seller.isSeller) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
     final existing = _db.items[item.id];
     if (existing != null && existing.sellerId != item.sellerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
     }
+    final checked = validateItem(item);
+    if (checked is! Ok<SellerItem>) return checked;
+    final saved = checked.value.copyWith(
+      code: existing?.code ?? _nextCode(item.sellerId),
+      soldCount: existing?.soldCount ?? 0,
+    );
     _db
-      ..items[item.id] = item
+      ..items[saved.id] = saved
       ..notify();
+    return Ok(saved);
+  }
+
+  Result<SellerItem> _own(String sellerId, String itemId) {
+    final item = _db.items[itemId];
+    if (item == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (item.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
     return Ok(item);
   }
+
+  @override
+  Future<Result<SellerItem>> duplicateItem({
+    required String sellerId,
+    required String itemId,
+  }) async {
+    await _db.delay();
+    final found = _own(sellerId, itemId);
+    if (found is! Ok<SellerItem>) return found;
+    final copy = found.value.copyWith(
+      id: _uuid.v4(),
+      code: _nextCode(sellerId),
+      status: ItemStatus.draft,
+      stock: found.value.stock + found.value.soldCount,
+      soldCount: 0,
+    );
+    _db
+      ..items[copy.id] = copy
+      ..notify();
+    return Ok(copy);
+  }
+
+  @override
+  Future<Result<void>> deleteItem({
+    required String sellerId,
+    required String itemId,
+  }) async {
+    await _db.delay();
+    final SellerItem item;
+    switch (_own(sellerId, itemId)) {
+      case Ok(:final value):
+        item = value;
+      case Err(:final failure):
+        return Err(failure);
+    }
+    final inPurchase = _db.purchases.values.any(
+      (p) => p.itemId == itemId && p.status != PurchaseStatus.released,
+    );
+    if (item.soldCount > 0 || inPurchase) {
+      return const Err(RuleFailure(RuleCode.itemHasSales));
+    }
+    _db.items.remove(itemId);
+    _db.pinned.removeWhere((_, pinnedItem) => pinnedItem == itemId);
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<SellerItem>> setStatus({
+    required String sellerId,
+    required String itemId,
+    required ItemStatus status,
+  }) async {
+    final found = _own(sellerId, itemId);
+    if (found is! Ok<SellerItem>) return found;
+    return saveItem(found.value.copyWith(status: status));
+  }
+
+  @override
+  Stream<Map<String, int>> watchReservedCounts(String sellerId) =>
+      _db.watch(() {
+        final counts = <String, int>{};
+        for (final p in _db.purchases.values) {
+          if (p.sellerId == sellerId && p.status == PurchaseStatus.reserved) {
+            counts[p.itemId] = (counts[p.itemId] ?? 0) + 1;
+          }
+        }
+        return counts;
+      });
 }

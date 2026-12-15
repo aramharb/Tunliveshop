@@ -906,6 +906,210 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Soum el livraison ghalet (men 0 l 100 DT)'**
   String get ruleInvalidFee;
+
+  /// No description provided for @inventoryTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El stock'**
+  String get inventoryTitle;
+
+  /// No description provided for @inventoryNewItem.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Produit jdid'**
+  String get inventoryNewItem;
+
+  /// No description provided for @inventoryEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mafamma 7atta produit hna'**
+  String get inventoryEmpty;
+
+  /// No description provided for @inventorySearchHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lawej b el esm wala el code (#012)'**
+  String get inventorySearchHint;
+
+  /// No description provided for @inventoryCounts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{available} mawjoud · {reserved} m7joz · {sold} mabi3'**
+  String inventoryCounts(int available, int reserved, int sold);
+
+  /// No description provided for @inventorySoldOut.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wfa'**
+  String get inventorySoldOut;
+
+  /// No description provided for @inventoryLowStock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9rib youfa'**
+  String get inventoryLowStock;
+
+  /// No description provided for @stockFilterInStock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mawjoud'**
+  String get stockFilterInStock;
+
+  /// No description provided for @itemStatusDraft.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Brouillon'**
+  String get itemStatusDraft;
+
+  /// No description provided for @itemStatusActive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma7loul'**
+  String get itemStatusActive;
+
+  /// No description provided for @itemStatusInactive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Msaker'**
+  String get itemStatusInactive;
+
+  /// No description provided for @itemActivate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7ell el produit'**
+  String get itemActivate;
+
+  /// No description provided for @itemDeactivate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Saker el produit'**
+  String get itemDeactivate;
+
+  /// No description provided for @itemDuplicate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A3mel nos5a'**
+  String get itemDuplicate;
+
+  /// No description provided for @itemEdit.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Badel'**
+  String get itemEdit;
+
+  /// No description provided for @itemTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esm el produit'**
+  String get itemTitle;
+
+  /// No description provided for @itemPrice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El soum'**
+  String get itemPrice;
+
+  /// No description provided for @itemStartPrice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum el bidaya'**
+  String get itemStartPrice;
+
+  /// No description provided for @itemQuantity.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addech mawjoud'**
+  String get itemQuantity;
+
+  /// No description provided for @itemCategory.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El categorie'**
+  String get itemCategory;
+
+  /// No description provided for @itemSize.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 9yes'**
+  String get itemSize;
+
+  /// No description provided for @itemColor.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El lon'**
+  String get itemColor;
+
+  /// No description provided for @itemDescription.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chwaya kalam 3al produit'**
+  String get itemDescription;
+
+  /// No description provided for @itemLiveOnly.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ken fel live'**
+  String get itemLiveOnly;
+
+  /// No description provided for @itemLiveOnlyHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma yetba3ch men el boutique, ken fel live'**
+  String get itemLiveOnlyHelp;
+
+  /// No description provided for @itemLiveOnlyBadge.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ken fel live'**
+  String get itemLiveOnlyBadge;
+
+  /// No description provided for @itemSaveDraft.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel brouillon'**
+  String get itemSaveDraft;
+
+  /// No description provided for @itemSaved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsajjel {code}'**
+  String itemSaved(String code);
+
+  /// No description provided for @conditionNew.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jdid'**
+  String get conditionNew;
+
+  /// No description provided for @conditionSecondHand.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mosta3mel'**
+  String get conditionSecondHand;
+
+  /// No description provided for @pinMissingActive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'produit mouch ma7loul'**
+  String get pinMissingActive;
+
+  /// No description provided for @ruleItemHasSales.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma tnajjemch tfasakh produit chrah 7ad, sakkru 5ir'**
+  String get ruleItemHasSales;
+
+  /// No description provided for @ruleInvalidItem.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kammel el produit: esm, categorie, soum akther men 0 w 9addech mawjoud'**
+  String get ruleInvalidItem;
+
+  /// No description provided for @studioInventory.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El stock mte3i'**
+  String get studioInventory;
 }
 
 class _AppLocalizationsDelegate

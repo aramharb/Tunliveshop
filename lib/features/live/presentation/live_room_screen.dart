@@ -177,7 +177,8 @@ class _PinnedItemPanelState extends ConsumerState<_PinnedItemPanel> {
                             formatProductCode(item.code),
                             formatMillimes(item.priceMillimes),
                             ?item.size,
-                            ?item.condition,
+                            if (item.condition case final c?)
+                              conditionLabel(l10n, c),
                           ].join(' · '),
                         ),
                         _MyStatus(liveId: widget.liveId, itemId: item.id),

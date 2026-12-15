@@ -16,6 +16,8 @@ import 'package:souk_live/features/profile/presentation/address_form_screen.dart
 import 'package:souk_live/features/profile/presentation/addresses_screen.dart';
 import 'package:souk_live/features/profile/presentation/edit_profile_screen.dart';
 import 'package:souk_live/features/profile/presentation/profile_screen.dart';
+import 'package:souk_live/features/seller_items/presentation/inventory_screen.dart';
+import 'package:souk_live/features/seller_items/presentation/item_form_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
@@ -29,6 +31,8 @@ abstract final class AppRoutes {
   static const String discovery = '/';
   static const String studio = '/studio';
   static const String studioShop = '/studio/shop';
+  static const String inventory = '/studio/stock';
+  static const String newItem = '/studio/stock/new';
   static const String shop = '/shop/:sellerId';
   static const String profile = '/profile';
   static const String editProfile = '/profile/edit';
@@ -43,6 +47,7 @@ abstract final class AppRoutes {
   static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
   static String sellerLiveFor(String liveId) => '/seller/live/$liveId';
   static String shopFor(String sellerId) => '/shop/$sellerId';
+  static String editItemFor(String itemId) => '/studio/stock/$itemId';
   static String editAddressFor(String addressId) =>
       '/profile/addresses/$addressId';
 
@@ -116,6 +121,22 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'shop',
                     builder: (context, state) => const ShopEditScreen(),
+                  ),
+                  GoRoute(
+                    path: 'stock',
+                    builder: (context, state) => const InventoryScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        builder: (context, state) => const ItemFormScreen(),
+                      ),
+                      GoRoute(
+                        path: ':itemId',
+                        builder: (context, state) => ItemFormScreen(
+                          itemId: state.pathParameters['itemId'],
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

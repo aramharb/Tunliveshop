@@ -1,6 +1,7 @@
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/seller_items/domain/inventory.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -25,6 +26,8 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidName => l10n.ruleInvalidName,
         RuleCode.missingAddressField => l10n.ruleMissingAddressField,
         RuleCode.invalidFee => l10n.ruleInvalidFee,
+        RuleCode.itemHasSales => l10n.ruleItemHasSales,
+        RuleCode.invalidItem => l10n.ruleInvalidItem,
       },
     };
 
@@ -59,6 +62,7 @@ String pinReadinessLabel(AppLocalizations l10n, SellerItem item) {
   final missing = blockers
       .map(
         (b) => switch (b) {
+          PinBlocker.notActive => l10n.pinMissingActive,
           PinBlocker.noCode => l10n.pinMissingCode,
           PinBlocker.noPrice => l10n.pinMissingPrice,
           PinBlocker.noStock => l10n.pinMissingStock,
@@ -67,3 +71,24 @@ String pinReadinessLabel(AppLocalizations l10n, SellerItem item) {
       .join(', ');
   return l10n.productMissing(missing);
 }
+
+String conditionLabel(AppLocalizations l10n, ItemCondition condition) =>
+    switch (condition) {
+      ItemCondition.brandNew => l10n.conditionNew,
+      ItemCondition.secondHand => l10n.conditionSecondHand,
+    };
+
+String itemStatusLabel(AppLocalizations l10n, ItemStatus status) =>
+    switch (status) {
+      ItemStatus.draft => l10n.itemStatusDraft,
+      ItemStatus.active => l10n.itemStatusActive,
+      ItemStatus.inactive => l10n.itemStatusInactive,
+    };
+
+String stockFilterLabel(AppLocalizations l10n, StockFilter filter) =>
+    switch (filter) {
+      StockFilter.all => l10n.categoryAll,
+      StockFilter.inStock => l10n.stockFilterInStock,
+      StockFilter.lowStock => l10n.inventoryLowStock,
+      StockFilter.soldOut => l10n.inventorySoldOut,
+    };

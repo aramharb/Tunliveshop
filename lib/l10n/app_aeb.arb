@@ -194,5 +194,59 @@
     }
   },
   "shopOpen": "Chouf el boutique",
-  "ruleInvalidFee": "Soum el livraison ghalet (men 0 l 100 DT)"
+  "ruleInvalidFee": "Soum el livraison ghalet (men 0 l 100 DT)",
+  "inventoryTitle": "El stock",
+  "inventoryNewItem": "Produit jdid",
+  "inventoryEmpty": "Mafamma 7atta produit hna",
+  "inventorySearchHint": "Lawej b el esm wala el code (#012)",
+  "inventoryCounts": "{available} mawjoud · {reserved} m7joz · {sold} mabi3",
+  "@inventoryCounts": {
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "reserved": {
+        "type": "int"
+      },
+      "sold": {
+        "type": "int"
+      }
+    }
+  },
+  "inventorySoldOut": "Wfa",
+  "inventoryLowStock": "9rib youfa",
+  "stockFilterInStock": "Mawjoud",
+  "itemStatusDraft": "Brouillon",
+  "itemStatusActive": "Ma7loul",
+  "itemStatusInactive": "Msaker",
+  "itemActivate": "7ell el produit",
+  "itemDeactivate": "Saker el produit",
+  "itemDuplicate": "A3mel nos5a",
+  "itemEdit": "Badel",
+  "itemTitle": "Esm el produit",
+  "itemPrice": "El soum",
+  "itemStartPrice": "Soum el bidaya",
+  "itemQuantity": "9addech mawjoud",
+  "itemCategory": "El categorie",
+  "itemSize": "El 9yes",
+  "itemColor": "El lon",
+  "itemDescription": "Chwaya kalam 3al produit",
+  "itemLiveOnly": "Ken fel live",
+  "itemLiveOnlyHelp": "Ma yetba3ch men el boutique, ken fel live",
+  "itemLiveOnlyBadge": "Ken fel live",
+  "itemSaveDraft": "Sajjel brouillon",
+  "itemSaved": "Tsajjel {code}",
+  "@itemSaved": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "conditionNew": "Jdid",
+  "conditionSecondHand": "Mosta3mel",
+  "pinMissingActive": "produit mouch ma7loul",
+  "ruleItemHasSales": "Ma tnajjemch tfasakh produit chrah 7ad, sakkru 5ir",
+  "ruleInvalidItem": "Kammel el produit: esm, categorie, soum akther men 0 w 9addech mawjoud",
+  "studioInventory": "El stock mte3i"
 }

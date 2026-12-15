@@ -437,4 +437,112 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get ruleInvalidFee => 'Soum el livraison ghalet (men 0 l 100 DT)';
+
+  @override
+  String get inventoryTitle => 'El stock';
+
+  @override
+  String get inventoryNewItem => 'Produit jdid';
+
+  @override
+  String get inventoryEmpty => 'Mafamma 7atta produit hna';
+
+  @override
+  String get inventorySearchHint => 'Lawej b el esm wala el code (#012)';
+
+  @override
+  String inventoryCounts(int available, int reserved, int sold) {
+    return '$available mawjoud · $reserved m7joz · $sold mabi3';
+  }
+
+  @override
+  String get inventorySoldOut => 'Wfa';
+
+  @override
+  String get inventoryLowStock => '9rib youfa';
+
+  @override
+  String get stockFilterInStock => 'Mawjoud';
+
+  @override
+  String get itemStatusDraft => 'Brouillon';
+
+  @override
+  String get itemStatusActive => 'Ma7loul';
+
+  @override
+  String get itemStatusInactive => 'Msaker';
+
+  @override
+  String get itemActivate => '7ell el produit';
+
+  @override
+  String get itemDeactivate => 'Saker el produit';
+
+  @override
+  String get itemDuplicate => 'A3mel nos5a';
+
+  @override
+  String get itemEdit => 'Badel';
+
+  @override
+  String get itemTitle => 'Esm el produit';
+
+  @override
+  String get itemPrice => 'El soum';
+
+  @override
+  String get itemStartPrice => 'Soum el bidaya';
+
+  @override
+  String get itemQuantity => '9addech mawjoud';
+
+  @override
+  String get itemCategory => 'El categorie';
+
+  @override
+  String get itemSize => 'El 9yes';
+
+  @override
+  String get itemColor => 'El lon';
+
+  @override
+  String get itemDescription => 'Chwaya kalam 3al produit';
+
+  @override
+  String get itemLiveOnly => 'Ken fel live';
+
+  @override
+  String get itemLiveOnlyHelp => 'Ma yetba3ch men el boutique, ken fel live';
+
+  @override
+  String get itemLiveOnlyBadge => 'Ken fel live';
+
+  @override
+  String get itemSaveDraft => 'Sajjel brouillon';
+
+  @override
+  String itemSaved(String code) {
+    return 'Tsajjel $code';
+  }
+
+  @override
+  String get conditionNew => 'Jdid';
+
+  @override
+  String get conditionSecondHand => 'Mosta3mel';
+
+  @override
+  String get pinMissingActive => 'produit mouch ma7loul';
+
+  @override
+  String get ruleItemHasSales =>
+      'Ma tnajjemch tfasakh produit chrah 7ad, sakkru 5ir';
+
+  @override
+  String get ruleInvalidItem =>
+      'Kammel el produit: esm, categorie, soum akther men 0 w 9addech mawjoud';
+
+  @override
+  String get studioInventory => 'El stock mte3i';
 }

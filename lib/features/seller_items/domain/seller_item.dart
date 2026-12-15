@@ -6,10 +6,18 @@ part 'seller_item.g.dart';
 /// How a product is sold in a live (scope 2.3).
 enum SellingMethod { fixedPrice, auction }
 
+/// New or second-hand (scope 2.3).
+enum ItemCondition { brandNew, secondHand }
+
+/// Draft: saved with minimal information, never shown or pinned. Active: on
+/// sale. Inactive: hidden by the seller, kept for later (scope 2.3).
+enum ItemStatus { draft, active, inactive }
+
 /// A product in the seller's inventory. Money is integer millimes (FE-27).
 ///
 /// [code] is generated automatically and unique per seller (scope 2.3); the UI
-/// shows it as `#001`. [stock] is the quantity still available to buy.
+/// shows it as `#001`. [stock] is the quantity still available to buy;
+/// reserved units are counted from purchases, sold units in [soldCount].
 /// For an auction, [priceMillimes] is the starting price.
 @freezed
 abstract class SellerItem with _$SellerItem {
@@ -22,10 +30,16 @@ abstract class SellerItem with _$SellerItem {
     required int priceMillimes,
     required int stock,
     @Default(SellingMethod.fixedPrice) SellingMethod sellingMethod,
+    @Default(ItemStatus.active) ItemStatus status,
+    String? description,
     String? size,
     String? color,
-    String? condition,
-    String? photoUrl,
+    ItemCondition? condition,
+    @Default(<String>[]) List<String> photoUrls,
+
+    /// Sold only during lives, not from the shop page (scope 2.3).
+    @Default(false) bool liveOnly,
+    @Default(0) int soldCount,
   }) = _SellerItem;
 
   factory SellerItem.fromJson(Map<String, dynamic> json) =>
@@ -34,3 +48,6 @@ abstract class SellerItem with _$SellerItem {
 
 /// `#001`, `#025`: how product codes are shown and searched.
 String formatProductCode(int code) => '#${code.toString().padLeft(3, '0')}';
+
+/// Stock at or under this shows a low-stock warning (scope 2.3).
+const int lowStockThreshold = 1;
