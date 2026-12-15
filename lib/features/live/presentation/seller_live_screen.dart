@@ -10,6 +10,7 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/app_logger.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/broadcast_controls.dart';
@@ -170,6 +171,7 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
             ),
           ),
           if (onAir && live != null) _ShowRow(live: live),
+          if (onAir) AuctionPanel(liveId: widget.liveId, asSeller: true),
           Expanded(flex: 2, child: _BuyersPanel(liveId: widget.liveId)),
         ],
       ),

@@ -9,6 +9,7 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
 import 'package:souk_live/features/live/domain/live_shop.dart';
 import 'package:souk_live/features/live/presentation/buy_now_action.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
@@ -276,6 +277,15 @@ class _SellerActions extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (item.sellingMethod == SellingMethod.auction && item.stock > 0)
+          IconButton(
+            key: Key('startAuction-${item.id}'),
+            tooltip: l10n.auctionStart,
+            icon: const Icon(Icons.gavel),
+            onPressed: () => unawaited(
+              startAuctionFlow(context, ref, liveId: liveId, item: item),
+            ),
+          ),
         IconButton(
           key: Key('edit-${item.id}'),
           tooltip: l10n.editProduct,

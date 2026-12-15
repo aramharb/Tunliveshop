@@ -72,6 +72,14 @@ enum RuleCode {
   invalidLive,
   scheduleInPast,
   liveNotEditable,
+
+  /// Auctions (P1-07).
+  invalidAuction,
+  auctionRunning,
+  auctionOver,
+  auctionNotOver,
+  bidTooLow,
+  alreadyHighest,
 }
 
 final class UnknownFailure extends AppFailure {

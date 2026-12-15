@@ -324,5 +324,93 @@
   "unpinButton": "Na77i",
   "nextProduct": "Elli ba3dou",
   "noNextProduct": "Ma famma 7atta produit akher yetwarra",
-  "editProduct": "Baddel"
+  "editProduct": "Baddel",
+  "ruleInvalidAuction": "Soum el bidaya, el zyeda w el wa9t lazem ykounou s7a7",
+  "ruleAuctionRunning": "Famma enchère dayra deja fel live hedha",
+  "ruleAuctionOver": "El enchère wfet",
+  "ruleAuctionNotOver": "El enchère mazelet ma wfetch",
+  "ruleBidTooLow": "El mise sghira barcha",
+  "ruleAlreadyHighest": "Enti deja el a3la",
+  "auctionStart": "Ebda enchère",
+  "auctionStartPrice": "Soum el bidaya (DT)",
+  "auctionIncrement": "A9al zyeda (DT)",
+  "auctionDuration": "El wa9t",
+  "auctionSeconds": "{count} s",
+  "@auctionSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "auctionStandard": "3adi",
+  "auctionSuddenDeath": "Sudden Death",
+  "auctionModeHelp": "3adi: mise fel 10 sec lekhrin tzid 10 sec. Sudden Death: ma tzidch.",
+  "auctionCurrentBid": "A3la mise: {price}",
+  "@auctionCurrentBid": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "auctionNoBid": "Mazel 7atta mise, el bidaya b {price}",
+  "@auctionNoBid": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "auctionBidders": "{count} ymisiw",
+  "@auctionBidders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "auctionLeader": "El a3la: {name}",
+  "@auctionLeader": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "auctionYouLead": "Enti el a3la!",
+  "auctionBidButton": "Mise {price}",
+  "@auctionBidButton": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "auctionCustomBid": "Mise e5er (DT)",
+  "auctionSend": "Ab3ath",
+  "auctionBidPlaced": "Mise mte3ek t9ayyed",
+  "auctionWon": "{name} rba7 b {price}",
+  "@auctionWon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "auctionYouWon": "Mabrouk! Rba7t b {price}, el produit mahjouzlek",
+  "@auctionYouWon": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "auctionUnsold": "Ma tba3ech, rja3 lel stock",
+  "auctionRestart": "3awed el enchère",
+  "auctionExtended": "Zedna fel wa9t!",
+  "auctionStartButton": "Enchère"
 }

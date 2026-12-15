@@ -32,6 +32,12 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidLive => l10n.ruleInvalidLive,
         RuleCode.scheduleInPast => l10n.ruleScheduleInPast,
         RuleCode.liveNotEditable => l10n.ruleLiveNotEditable,
+        RuleCode.invalidAuction => l10n.ruleInvalidAuction,
+        RuleCode.auctionRunning => l10n.ruleAuctionRunning,
+        RuleCode.auctionOver => l10n.ruleAuctionOver,
+        RuleCode.auctionNotOver => l10n.ruleAuctionNotOver,
+        RuleCode.bidTooLow => l10n.ruleBidTooLow,
+        RuleCode.alreadyHighest => l10n.ruleAlreadyHighest,
       },
     };
 

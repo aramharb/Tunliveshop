@@ -1398,6 +1398,180 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Baddel'**
   String get editProduct;
+
+  /// No description provided for @ruleInvalidAuction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum el bidaya, el zyeda w el wa9t lazem ykounou s7a7'**
+  String get ruleInvalidAuction;
+
+  /// No description provided for @ruleAuctionRunning.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Famma enchère dayra deja fel live hedha'**
+  String get ruleAuctionRunning;
+
+  /// No description provided for @ruleAuctionOver.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El enchère wfet'**
+  String get ruleAuctionOver;
+
+  /// No description provided for @ruleAuctionNotOver.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El enchère mazelet ma wfetch'**
+  String get ruleAuctionNotOver;
+
+  /// No description provided for @ruleBidTooLow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El mise sghira barcha'**
+  String get ruleBidTooLow;
+
+  /// No description provided for @ruleAlreadyHighest.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Enti deja el a3la'**
+  String get ruleAlreadyHighest;
+
+  /// No description provided for @auctionStart.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ebda enchère'**
+  String get auctionStart;
+
+  /// No description provided for @auctionStartPrice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum el bidaya (DT)'**
+  String get auctionStartPrice;
+
+  /// No description provided for @auctionIncrement.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A9al zyeda (DT)'**
+  String get auctionIncrement;
+
+  /// No description provided for @auctionDuration.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El wa9t'**
+  String get auctionDuration;
+
+  /// No description provided for @auctionSeconds.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} s'**
+  String auctionSeconds(int count);
+
+  /// No description provided for @auctionStandard.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3adi'**
+  String get auctionStandard;
+
+  /// No description provided for @auctionSuddenDeath.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sudden Death'**
+  String get auctionSuddenDeath;
+
+  /// No description provided for @auctionModeHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3adi: mise fel 10 sec lekhrin tzid 10 sec. Sudden Death: ma tzidch.'**
+  String get auctionModeHelp;
+
+  /// No description provided for @auctionCurrentBid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A3la mise: {price}'**
+  String auctionCurrentBid(String price);
+
+  /// No description provided for @auctionNoBid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazel 7atta mise, el bidaya b {price}'**
+  String auctionNoBid(String price);
+
+  /// No description provided for @auctionBidders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} ymisiw'**
+  String auctionBidders(int count);
+
+  /// No description provided for @auctionLeader.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El a3la: {name}'**
+  String auctionLeader(String name);
+
+  /// No description provided for @auctionYouLead.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Enti el a3la!'**
+  String get auctionYouLead;
+
+  /// No description provided for @auctionBidButton.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mise {price}'**
+  String auctionBidButton(String price);
+
+  /// No description provided for @auctionCustomBid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mise e5er (DT)'**
+  String get auctionCustomBid;
+
+  /// No description provided for @auctionSend.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath'**
+  String get auctionSend;
+
+  /// No description provided for @auctionBidPlaced.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mise mte3ek t9ayyed'**
+  String get auctionBidPlaced;
+
+  /// No description provided for @auctionWon.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{name} rba7 b {price}'**
+  String auctionWon(String name, String price);
+
+  /// No description provided for @auctionYouWon.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mabrouk! Rba7t b {price}, el produit mahjouzlek'**
+  String auctionYouWon(String price);
+
+  /// No description provided for @auctionUnsold.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma tba3ech, rja3 lel stock'**
+  String get auctionUnsold;
+
+  /// No description provided for @auctionRestart.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3awed el enchère'**
+  String get auctionRestart;
+
+  /// No description provided for @auctionExtended.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zedna fel wa9t!'**
+  String get auctionExtended;
+
+  /// No description provided for @auctionStartButton.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Enchère'**
+  String get auctionStartButton;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,48 @@
+// Live auctions (P1-07). One endpoint, three actions:
+//   { action: "start", liveId, itemId, startPrice, increment, durationSeconds, mode }
+//   { action: "bid", bidId, auctionId, amount }
+//   { action: "close", auctionId }
+// Rules (who may start, minimum bid, 10 s extension, winner reservation) live
+// in SQL; the database clock decides the deadline.
+import { adminClient, callerId, corsHeaders, json } from "../_shared/http.ts";
+import { callRule } from "../_shared/rpc.ts";
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const admin = adminClient();
+  const userId = await callerId(req, admin);
+  if (!userId) return json({ error: "unauthorized" }, 401);
+
+  const body = await req.json();
+  switch (body.action) {
+    case "start": {
+      const { liveId, itemId, startPrice, increment, durationSeconds, mode } = body;
+      if (!liveId || !itemId) return json({ error: "badRequest" }, 400);
+      return callRule(admin, "start_auction", {
+        p_live_id: liveId,
+        p_item_id: itemId,
+        p_seller_id: userId,
+        p_start_price: startPrice,
+        p_increment: increment,
+        p_duration_seconds: durationSeconds,
+        p_mode: mode === "suddenDeath" ? "sudden_death" : "standard",
+      });
+    }
+    case "bid": {
+      const { bidId, auctionId, amount } = body;
+      if (!bidId || !auctionId) return json({ error: "badRequest" }, 400);
+      return callRule(admin, "place_bid", {
+        p_id: bidId,
+        p_auction_id: auctionId,
+        p_bidder_id: userId,
+        p_amount: amount,
+      });
+    }
+    case "close": {
+      if (!body.auctionId) return json({ error: "badRequest" }, 400);
+      return callRule(admin, "close_auction", { p_auction_id: body.auctionId });
+    }
+    default:
+      return json({ error: "badRequest" }, 400);
+  }
+});

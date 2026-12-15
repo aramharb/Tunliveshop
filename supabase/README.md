@@ -6,9 +6,10 @@ keys exist.
 
 - `migrations/`: schema, row-level security, the `normalize_arabizi` function
   (same rules as `lib/core/text/arabizi.dart`), the `search_lives` RPC, and
-  Buy Now (`buy_now`, `pass_to_next`, `pin_item`, F-00).
+  Buy Now (`buy_now`, `pass_to_next`, `pin_item`, F-00), and live auctions
+  (`start_auction`, `place_bid`, `close_auction`, P1-07).
 - `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `live-pin`,
-  `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
+  `auction`, `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.
 - `tests/`: SQL checks for a local Postgres 16: run `00_local_auth_stub.sql`, the
   migrations in order, then each `*_test.sql` with `psql -v ON_ERROR_STOP=1`.

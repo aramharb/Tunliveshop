@@ -2,6 +2,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/features/auctions/data/auction_repository.dart';
+import 'package:souk_live/features/auctions/data/fake_auction_repository.dart';
 import 'package:souk_live/features/auth/data/auth_repository.dart';
 import 'package:souk_live/features/auth/data/fake_auth_repository.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
@@ -63,6 +65,20 @@ ProfileRepository profileRepository(Ref ref) =>
 ShopRepository shopRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
     ? FakeShopRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
+
+@Riverpod(keepAlive: true)
+AuctionRepository auctionRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeAuctionRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// The clock the screens count down with: the fake backend's in mock mode,
+/// so tests can move time. The real app uses the phone clock; deadlines are
+/// always decided by the server (scope 4.3).
+@Riverpod(keepAlive: true)
+DateTime Function() appClock(Ref ref) => ref.watch(appEnvProvider).usesFakeData
+    ? ref.watch(fakeBackendProvider).clock
+    : DateTime.now;
 
 /// The signed-in user, or null.
 @Riverpod(keepAlive: true)

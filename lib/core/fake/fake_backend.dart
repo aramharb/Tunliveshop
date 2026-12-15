@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
@@ -36,6 +37,8 @@ class FakeBackend {
   /// liveId -> pinned itemId.
   final Map<String, String> pinned = {};
   final Map<String, Purchase> purchases = {};
+  final Map<String, Auction> auctions = {};
+  final Map<String, Bid> bids = {};
   final Map<String, DeliveryAddress> addresses = {};
 
   /// sellerId -> shop.

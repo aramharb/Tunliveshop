@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Purchase {
 
- String get id; String get liveId; String get itemId; String get buyerId; String get sellerId; int get priceMillimes; int get position; PurchaseStatus get status; DateTime get createdAt;
+ String get id; String get liveId; String get itemId; String get buyerId; String get sellerId; int get priceMillimes; int get position; PurchaseStatus get status; DateTime get createdAt;/// Set when the purchase is an auction win (P1-07).
+ String? get auctionId;
 /// Create a copy of Purchase
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +31,20 @@ $PurchaseCopyWith<Purchase> get copyWith => _$PurchaseCopyWithImpl<Purchase>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as Purchase;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Purchase&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.liveId, _this.liveId) || other.liveId == _this.liveId)&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.buyerId, _this.buyerId) || other.buyerId == _this.buyerId)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.priceMillimes, _this.priceMillimes) || other.priceMillimes == _this.priceMillimes)&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Purchase&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.liveId, _this.liveId) || other.liveId == _this.liveId)&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.buyerId, _this.buyerId) || other.buyerId == _this.buyerId)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.priceMillimes, _this.priceMillimes) || other.priceMillimes == _this.priceMillimes)&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.auctionId, _this.auctionId) || other.auctionId == _this.auctionId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Purchase;
-  return Object.hash(runtimeType,_this.id,_this.liveId,_this.itemId,_this.buyerId,_this.sellerId,_this.priceMillimes,_this.position,_this.status,_this.createdAt);
+  return Object.hash(runtimeType,_this.id,_this.liveId,_this.itemId,_this.buyerId,_this.sellerId,_this.priceMillimes,_this.position,_this.status,_this.createdAt,_this.auctionId);
 }
 
 @override
 String toString() {
   final _this = this as Purchase;
-  return 'Purchase(id: ${_this.id}, liveId: ${_this.liveId}, itemId: ${_this.itemId}, buyerId: ${_this.buyerId}, sellerId: ${_this.sellerId}, priceMillimes: ${_this.priceMillimes}, position: ${_this.position}, status: ${_this.status}, createdAt: ${_this.createdAt})';
+  return 'Purchase(id: ${_this.id}, liveId: ${_this.liveId}, itemId: ${_this.itemId}, buyerId: ${_this.buyerId}, sellerId: ${_this.sellerId}, priceMillimes: ${_this.priceMillimes}, position: ${_this.position}, status: ${_this.status}, createdAt: ${_this.createdAt}, auctionId: ${_this.auctionId})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $PurchaseCopyWith<$Res>  {
   factory $PurchaseCopyWith(Purchase value, $Res Function(Purchase) _then) = _$PurchaseCopyWithImpl;
 @useResult
 $Res call({
- String id, String liveId, String itemId, String buyerId, String sellerId, int priceMillimes, int position, PurchaseStatus status, DateTime createdAt
+ String id, String liveId, String itemId, String buyerId, String sellerId, int priceMillimes, int position, PurchaseStatus status, DateTime createdAt, String? auctionId
 });
 
 
@@ -71,7 +72,7 @@ class _$PurchaseCopyWithImpl<$Res>
 
 /// Create a copy of Purchase
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? liveId = null,Object? itemId = null,Object? buyerId = null,Object? sellerId = null,Object? priceMillimes = null,Object? position = null,Object? status = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? liveId = null,Object? itemId = null,Object? buyerId = null,Object? sellerId = null,Object? priceMillimes = null,Object? position = null,Object? status = null,Object? createdAt = null,Object? auctionId = freezed,}) {
   return _then(Purchase(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
@@ -82,7 +83,8 @@ as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMill
 as int,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
 as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as PurchaseStatus,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,auctionId: freezed == auctionId ? _self.auctionId : auctionId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -167,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String buyerId,  String sellerId,  int priceMillimes,  int position,  PurchaseStatus status,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String buyerId,  String sellerId,  int priceMillimes,  int position,  PurchaseStatus status,  DateTime createdAt,  String? auctionId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Purchase() when $default != null:
-return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,_that.priceMillimes,_that.position,_that.status,_that.createdAt);case _:
+return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,_that.priceMillimes,_that.position,_that.status,_that.createdAt,_that.auctionId);case _:
   return orElse();
 
 }
@@ -188,10 +190,10 @@ return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String buyerId,  String sellerId,  int priceMillimes,  int position,  PurchaseStatus status,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String buyerId,  String sellerId,  int priceMillimes,  int position,  PurchaseStatus status,  DateTime createdAt,  String? auctionId)  $default,) {final _that = this;
 switch (_that) {
 case _Purchase():
-return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,_that.priceMillimes,_that.position,_that.status,_that.createdAt);case _:
+return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,_that.priceMillimes,_that.position,_that.status,_that.createdAt,_that.auctionId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +210,10 @@ return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String liveId,  String itemId,  String buyerId,  String sellerId,  int priceMillimes,  int position,  PurchaseStatus status,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String liveId,  String itemId,  String buyerId,  String sellerId,  int priceMillimes,  int position,  PurchaseStatus status,  DateTime createdAt,  String? auctionId)?  $default,) {final _that = this;
 switch (_that) {
 case _Purchase() when $default != null:
-return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,_that.priceMillimes,_that.position,_that.status,_that.createdAt);case _:
+return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,_that.priceMillimes,_that.position,_that.status,_that.createdAt,_that.auctionId);case _:
   return null;
 
 }
@@ -223,7 +225,7 @@ return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,
 @JsonSerializable()
 
 class _Purchase implements Purchase {
-  const _Purchase({required this.id, required this.liveId, required this.itemId, required this.buyerId, required this.sellerId, required this.priceMillimes, required this.position, required this.status, required this.createdAt});
+  const _Purchase({required this.id, required this.liveId, required this.itemId, required this.buyerId, required this.sellerId, required this.priceMillimes, required this.position, required this.status, required this.createdAt, this.auctionId});
   factory _Purchase.fromJson(Map<String, dynamic> json) => _$PurchaseFromJson(json);
 
 @override final  String id;
@@ -235,6 +237,8 @@ class _Purchase implements Purchase {
 @override final  int position;
 @override final  PurchaseStatus status;
 @override final  DateTime createdAt;
+/// Set when the purchase is an auction win (P1-07).
+@override final  String? auctionId;
 
 /// Create a copy of Purchase
 /// with the given fields replaced by the non-null parameter values.
@@ -249,18 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Purchase&&(identical(other.id, id) || other.id == id)&&(identical(other.liveId, liveId) || other.liveId == liveId)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.buyerId, buyerId) || other.buyerId == buyerId)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.priceMillimes, priceMillimes) || other.priceMillimes == priceMillimes)&&(identical(other.position, position) || other.position == position)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Purchase&&(identical(other.id, id) || other.id == id)&&(identical(other.liveId, liveId) || other.liveId == liveId)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.buyerId, buyerId) || other.buyerId == buyerId)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.priceMillimes, priceMillimes) || other.priceMillimes == priceMillimes)&&(identical(other.position, position) || other.position == position)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.auctionId, auctionId) || other.auctionId == auctionId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,liveId,itemId,buyerId,sellerId,priceMillimes,position,status,createdAt);
+    return Object.hash(runtimeType,id,liveId,itemId,buyerId,sellerId,priceMillimes,position,status,createdAt,auctionId);
 }
 
 @override
 String toString() {
-    return 'Purchase(id: $id, liveId: $liveId, itemId: $itemId, buyerId: $buyerId, sellerId: $sellerId, priceMillimes: $priceMillimes, position: $position, status: $status, createdAt: $createdAt)';
+    return 'Purchase(id: $id, liveId: $liveId, itemId: $itemId, buyerId: $buyerId, sellerId: $sellerId, priceMillimes: $priceMillimes, position: $position, status: $status, createdAt: $createdAt, auctionId: $auctionId)';
 }
 
 
@@ -271,7 +275,7 @@ abstract mixin class _$PurchaseCopyWith<$Res> implements $PurchaseCopyWith<$Res>
   factory _$PurchaseCopyWith(_Purchase value, $Res Function(_Purchase) _then) = __$PurchaseCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String liveId, String itemId, String buyerId, String sellerId, int priceMillimes, int position, PurchaseStatus status, DateTime createdAt
+ String id, String liveId, String itemId, String buyerId, String sellerId, int priceMillimes, int position, PurchaseStatus status, DateTime createdAt, String? auctionId
 });
 
 
@@ -288,7 +292,7 @@ class __$PurchaseCopyWithImpl<$Res>
 
 /// Create a copy of Purchase
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? liveId = null,Object? itemId = null,Object? buyerId = null,Object? sellerId = null,Object? priceMillimes = null,Object? position = null,Object? status = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? liveId = null,Object? itemId = null,Object? buyerId = null,Object? sellerId = null,Object? priceMillimes = null,Object? position = null,Object? status = null,Object? createdAt = null,Object? auctionId = freezed,}) {
   return _then(_Purchase(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
@@ -299,7 +303,8 @@ as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMill
 as int,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
 as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as PurchaseStatus,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,auctionId: freezed == auctionId ? _self.auctionId : auctionId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

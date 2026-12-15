@@ -309,6 +309,111 @@ final class ShopRepositoryProvider
 
 String _$shopRepositoryHash() => r'35a1ac96e15d5c577cc964fd1c374ea8c2961920';
 
+@ProviderFor(auctionRepository)
+final auctionRepositoryProvider = AuctionRepositoryProvider._();
+
+final class AuctionRepositoryProvider
+    extends
+        $FunctionalProvider<
+          AuctionRepository,
+          AuctionRepository,
+          AuctionRepository
+        >
+    with $Provider<AuctionRepository> {
+  AuctionRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'auctionRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$auctionRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AuctionRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AuctionRepository create(Ref ref) {
+    return auctionRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AuctionRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuctionRepository>(value),
+    );
+  }
+}
+
+String _$auctionRepositoryHash() => r'81d9ee0fd2f1c8592a3c70e76621eefac1f02735';
+
+/// The clock the screens count down with: the fake backend's in mock mode,
+/// so tests can move time. The real app uses the phone clock; deadlines are
+/// always decided by the server (scope 4.3).
+
+@ProviderFor(appClock)
+final appClockProvider = AppClockProvider._();
+
+/// The clock the screens count down with: the fake backend's in mock mode,
+/// so tests can move time. The real app uses the phone clock; deadlines are
+/// always decided by the server (scope 4.3).
+
+final class AppClockProvider
+    extends
+        $FunctionalProvider<
+          DateTime Function(),
+          DateTime Function(),
+          DateTime Function()
+        >
+    with $Provider<DateTime Function()> {
+  /// The clock the screens count down with: the fake backend's in mock mode,
+  /// so tests can move time. The real app uses the phone clock; deadlines are
+  /// always decided by the server (scope 4.3).
+  AppClockProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appClockProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appClockHash();
+
+  @$internal
+  @override
+  $ProviderElement<DateTime Function()> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DateTime Function() create(Ref ref) {
+    return appClock(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DateTime Function() value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DateTime Function()>(value),
+    );
+  }
+}
+
+String _$appClockHash() => r'46c668423bb495657a5c04905c1ec0ebe3740d49';
+
 /// The signed-in user, or null.
 
 @ProviderFor(currentUser)

@@ -25,6 +25,9 @@ abstract class Purchase with _$Purchase {
     required int position,
     required PurchaseStatus status,
     required DateTime createdAt,
+
+    /// Set when the purchase is an auction win (P1-07).
+    String? auctionId,
   }) = _Purchase;
 
   factory Purchase.fromJson(Map<String, dynamic> json) =>

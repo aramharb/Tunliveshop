@@ -701,4 +701,109 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get editProduct => 'Baddel';
+
+  @override
+  String get ruleInvalidAuction =>
+      'Soum el bidaya, el zyeda w el wa9t lazem ykounou s7a7';
+
+  @override
+  String get ruleAuctionRunning => 'Famma enchère dayra deja fel live hedha';
+
+  @override
+  String get ruleAuctionOver => 'El enchère wfet';
+
+  @override
+  String get ruleAuctionNotOver => 'El enchère mazelet ma wfetch';
+
+  @override
+  String get ruleBidTooLow => 'El mise sghira barcha';
+
+  @override
+  String get ruleAlreadyHighest => 'Enti deja el a3la';
+
+  @override
+  String get auctionStart => 'Ebda enchère';
+
+  @override
+  String get auctionStartPrice => 'Soum el bidaya (DT)';
+
+  @override
+  String get auctionIncrement => 'A9al zyeda (DT)';
+
+  @override
+  String get auctionDuration => 'El wa9t';
+
+  @override
+  String auctionSeconds(int count) {
+    return '$count s';
+  }
+
+  @override
+  String get auctionStandard => '3adi';
+
+  @override
+  String get auctionSuddenDeath => 'Sudden Death';
+
+  @override
+  String get auctionModeHelp =>
+      '3adi: mise fel 10 sec lekhrin tzid 10 sec. Sudden Death: ma tzidch.';
+
+  @override
+  String auctionCurrentBid(String price) {
+    return 'A3la mise: $price';
+  }
+
+  @override
+  String auctionNoBid(String price) {
+    return 'Mazel 7atta mise, el bidaya b $price';
+  }
+
+  @override
+  String auctionBidders(int count) {
+    return '$count ymisiw';
+  }
+
+  @override
+  String auctionLeader(String name) {
+    return 'El a3la: $name';
+  }
+
+  @override
+  String get auctionYouLead => 'Enti el a3la!';
+
+  @override
+  String auctionBidButton(String price) {
+    return 'Mise $price';
+  }
+
+  @override
+  String get auctionCustomBid => 'Mise e5er (DT)';
+
+  @override
+  String get auctionSend => 'Ab3ath';
+
+  @override
+  String get auctionBidPlaced => 'Mise mte3ek t9ayyed';
+
+  @override
+  String auctionWon(String name, String price) {
+    return '$name rba7 b $price';
+  }
+
+  @override
+  String auctionYouWon(String price) {
+    return 'Mabrouk! Rba7t b $price, el produit mahjouzlek';
+  }
+
+  @override
+  String get auctionUnsold => 'Ma tba3ech, rja3 lel stock';
+
+  @override
+  String get auctionRestart => '3awed el enchère';
+
+  @override
+  String get auctionExtended => 'Zedna fel wa9t!';
+
+  @override
+  String get auctionStartButton => 'Enchère';
 }

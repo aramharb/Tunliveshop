@@ -2,6 +2,7 @@ import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/data/item_repository.dart';
 import 'package:souk_live/features/seller_items/domain/inventory.dart';
@@ -37,6 +38,13 @@ class FakeItemRepository implements ItemRepository {
     final existing = _db.items[item.id];
     if (existing != null && existing.sellerId != item.sellerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    // No price or quantity change while the product is being auctioned.
+    if (existing != null &&
+        _db.auctions.values.any(
+          (a) => a.itemId == item.id && a.status == AuctionStatus.running,
+        )) {
+      return const Err(RuleFailure(RuleCode.auctionRunning));
     }
     final checked = validateItem(item);
     if (checked is! Ok<SellerItem>) return checked;

@@ -11,6 +11,8 @@ erDiagram
   lives ||--o{ purchases : receives
   items ||--o{ purchases : "bought as"
   profiles ||--o{ purchases : makes
+  lives ||--o{ auctions : runs
+  auctions ||--o{ bids : receives
   profiles ||--o{ follows : follows
   profiles ||--o{ reports : files
   profiles ||--o{ device_tokens : owns
@@ -26,7 +28,9 @@ erDiagram
 | `shops` | `seller_id` (PK), `name`, `description`, `logo_path`, `cover_path`, `categories`, `contact_phone`, `governorate`, `city`, `default_delivery_fee_millimes`, policies |
 | `shop_delivery_fees` | `seller_id`, `governorate`, `fee_millimes` (`delivery_fee_for()` falls back to the default) |
 | `live_items` | `live_id`, `item_id`, `position` (presentation order), `pinned_at` |
-| `purchases` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `seller_id`, `price_millimes` (at the time of pressing), `position`, `status` (`reserved`/`backup`/`released`), `created_at`, `released_at` |
+| `purchases` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `seller_id`, `price_millimes` (at the time of pressing), `position`, `status` (`reserved`/`backup`/`released`), `auction_id` (set for an auction win; the one-per-buyer rule covers Buy Now only), `created_at`, `released_at` |
+| `auctions` | `id`, `live_id`, `item_id`, `seller_id`, `start_price_millimes`, `min_increment_millimes`, `mode` (`standard`/`sudden_death`), `started_at`, `ends_at`, `status` (`running`/`sold`/`unsold`), `highest_bid_millimes`, `highest_bidder_id`, `bidder_count`, `winner_purchase_id`; one running auction per live (partial unique index) |
+| `bids` | `id` (client UUID, PK, so a retry is stored once), `auction_id`, `bidder_id`, `amount_millimes`, `created_at` |
 | `orders` | Dropped in F-00; comes back with bundling and COD checkout (P1-10, P1-11) |
 | `follows` | `follower_id`, `seller_id` |
 | `reports` / `blocks` | reporter, target (user/live/item), reason |
@@ -41,7 +45,13 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - `live_items`: only the live's seller writes, with their own non-draft products; products can be added while scheduled or live (next position given automatically), other changes only while scheduled.
 - `lives`: edited by the seller only while scheduled; `cancel_live()` cancels a scheduled live.
 - `purchases`: buyer and seller read their own. **Writes go only through the database
-  functions `buy_now` and `pass_to_next`, called by Edge Functions** (FE-32).
+  functions `buy_now` and `pass_to_next`, called by Edge Functions** (FE-32), and
+  `close_auction` for auction wins.
+- `auctions` and `bids`: everyone signed in reads them; writes go only through
+  `start_auction`, `place_bid` (service role) and `close_auction`. The database clock
+  decides the deadline; a standard-mode bid in the last 10 s moves the end to now + 10 s.
+- While an auction runs, its product's price, quantity, method and status can't change
+  (trigger `items_auction_guard`).
 - The service-role key lives only in Edge Function secrets, never in the app.
 
 ## Edge Functions
@@ -53,6 +63,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `buy-now` | Calls `buy_now`: atomic reservation, up to 2 backups, idempotent on the client UUID | App (buyer) |
 | `purchase-pass` | Calls `pass_to_next`: the next backup gets the unit, or it goes back to stock | App (seller) |
 | `live-pin` | Calls `pin_item` (refuses a product without a code, a price and a quantity), or `unpin_item` when `itemId` is null | App (seller) |
+| `auction` | `start` (seller: start price, increment, duration, mode; pins the product), `bid` (buyer, idempotent on the bid id), `close` (anyone; refused before the deadline; the highest bidder gets a reservation at the bid price) | App |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
 | `notify` | Sends FCM pushes (live started for followers, purchase updates) | Other functions |
 
