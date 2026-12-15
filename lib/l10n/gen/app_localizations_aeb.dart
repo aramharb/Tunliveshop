@@ -2884,4 +2884,62 @@ class AppLocalizationsAeb extends AppLocalizations {
   String liveConversionShort(String percent) {
     return '$percent chraw';
   }
+
+  @override
+  String get ruleReservationLimit =>
+      '3andek barcha 7ajet mazelt ma tconfirmach. Confirmi commandetek 9bal';
+
+  @override
+  String get ruleAccountRestricted => 'Hesabek mamnou3 mel chri tawa';
+
+  @override
+  String get ruleTooManyRequests => 'Barcha fard wa9t, stanna chwaya w 3awed';
+
+  @override
+  String get ruleInvalidAppeal => 'Ekteb mel 10 lel 500 7arf';
+
+  @override
+  String get ruleAppealOpen => '3andek talab mazel ma jewbouch';
+
+  @override
+  String get trustTile => 'Hesabi w chri';
+
+  @override
+  String trustReservations(int open, int limit) {
+    return '$open/$limit 7ajet mestanyin confirmation';
+  }
+
+  @override
+  String get trustGood => 'Hesabek mrigel';
+
+  @override
+  String get trustRestricted =>
+      'Hesabek m7added: tnajjem t7ajez 7aja 9lila barka 9bal ma tconfirmi';
+
+  @override
+  String get trustBlocked => 'Hesabek mamnou3 mel chri, el mzeyda w el offres';
+
+  @override
+  String trustUntil(String date) {
+    return '7atta $date';
+  }
+
+  @override
+  String get trustWhy =>
+      'El 7add ytla3 ki el colis yetrafadh wala commande ma tetconfirmach. Confirmi commandetek w 9ou3d el colis bech yarja3 el 7add.';
+
+  @override
+  String get trustAppeal => 'Nchouf ghalta? Ab3ath talab';
+
+  @override
+  String get trustAppealHint => '9olna 3lech t7eb nrajj3ou el 7add';
+
+  @override
+  String get trustAppealSend => 'Ab3ath';
+
+  @override
+  String get trustAppealOpen => 'Talabek wsel, nraj3ouh fi a9rab wa9t';
+
+  @override
+  String get trustAppealAnswered => 'Jewbna 3la talabek';
 }

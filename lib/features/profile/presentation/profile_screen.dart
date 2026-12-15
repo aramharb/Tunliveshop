@@ -14,6 +14,7 @@ import 'package:souk_live/features/notifications/presentation/notification_provi
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_application/domain/seller_application.dart';
 import 'package:souk_live/features/seller_application/presentation/seller_application_providers.dart';
+import 'package:souk_live/features/trust/presentation/trust_sheet.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// The signed-in account: picture, name, username, phone, role, links to
@@ -75,6 +76,7 @@ class ProfileScreen extends ConsumerWidget {
                 : null,
             onTap: () => unawaited(context.push(AppRoutes.notifications)),
           ),
+          const TrustTile(),
           ListTile(
             key: const Key('loyalty'),
             leading: const Icon(Icons.workspace_premium_outlined),

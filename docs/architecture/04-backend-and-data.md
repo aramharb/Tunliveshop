@@ -149,6 +149,33 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - Everything else (on-air numbers, conversion per live, top products, the CSV export)
   is worked out in the app from data the seller already reads.
 
+### Trust and fraud (P3-12)
+
+- `trust_settings` (one row, owner edits it): open reservations allowed (10), for a
+  restricted buyer (2), and the history window (180 days).
+- `buyer_level(uid)`: `new`, `good`, `watch` (1 refused delivery or 2 unconfirmed
+  orders), `restricted` (2 refusals or 3 unconfirmed orders) or `blocked`. Refusals are
+  read from `order_events`, so a refused order that moved on to returned still counts.
+- `account_restrictions` (owner writes, person reads own): `limited`, `blocked`, or
+  `none` to lift an automatic restriction; optional end date.
+- `check_reservation`: triggers on `purchases` (Buy Now and accepted offers, not
+  auction wins) and `bids` refuse `accountRestricted` and `reservationLimit`. Open
+  reservations are reserved or backup purchases whose order is still open or awaiting
+  the seller. `price_offers` refuses blocked accounts.
+- `rate_hits` + `take_rate`: per person and action, a fixed window, refused with
+  `tooManyRequests`: purchases 20/min, bids 30/min, comments 20/min, private
+  messages 30/min, offers 10/min, reports 10/hour.
+- `fraud_flags` (owner only): `new_account_bid` (account under 24 h), `risky_bidder`
+  (watch or restricted level), `one_seller_bidder` (bids on 3+ auctions of one seller
+  in 30 days, none elsewhere, never bought) and `shared_phone` (an address phone used
+  by another account). Flags never stop anything.
+- `audit_log` (owner only): purchases (created, status), auctions (created, result)
+  and restrictions. Order steps are already in `order_events`.
+- `restriction_appeals`: a restricted or blocked person writes one (10 to 500
+  characters, one open at a time); the owner answers in SQL.
+- `my_trust()`: the person's level, open reservations, limit, restriction end and
+  latest appeal status.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.

@@ -5172,6 +5172,108 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'{percent} chraw'**
   String liveConversionShort(String percent);
+
+  /// No description provided for @ruleReservationLimit.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3andek barcha 7ajet mazelt ma tconfirmach. Confirmi commandetek 9bal'**
+  String get ruleReservationLimit;
+
+  /// No description provided for @ruleAccountRestricted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabek mamnou3 mel chri tawa'**
+  String get ruleAccountRestricted;
+
+  /// No description provided for @ruleTooManyRequests.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Barcha fard wa9t, stanna chwaya w 3awed'**
+  String get ruleTooManyRequests;
+
+  /// No description provided for @ruleInvalidAppeal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekteb mel 10 lel 500 7arf'**
+  String get ruleInvalidAppeal;
+
+  /// No description provided for @ruleAppealOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3andek talab mazel ma jewbouch'**
+  String get ruleAppealOpen;
+
+  /// No description provided for @trustTile.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabi w chri'**
+  String get trustTile;
+
+  /// No description provided for @trustReservations.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{open}/{limit} 7ajet mestanyin confirmation'**
+  String trustReservations(int open, int limit);
+
+  /// No description provided for @trustGood.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabek mrigel'**
+  String get trustGood;
+
+  /// No description provided for @trustRestricted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabek m7added: tnajjem t7ajez 7aja 9lila barka 9bal ma tconfirmi'**
+  String get trustRestricted;
+
+  /// No description provided for @trustBlocked.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabek mamnou3 mel chri, el mzeyda w el offres'**
+  String get trustBlocked;
+
+  /// No description provided for @trustUntil.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7atta {date}'**
+  String trustUntil(String date);
+
+  /// No description provided for @trustWhy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 7add ytla3 ki el colis yetrafadh wala commande ma tetconfirmach. Confirmi commandetek w 9ou3d el colis bech yarja3 el 7add.'**
+  String get trustWhy;
+
+  /// No description provided for @trustAppeal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nchouf ghalta? Ab3ath talab'**
+  String get trustAppeal;
+
+  /// No description provided for @trustAppealHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9olna 3lech t7eb nrajj3ou el 7add'**
+  String get trustAppealHint;
+
+  /// No description provided for @trustAppealSend.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath'**
+  String get trustAppealSend;
+
+  /// No description provided for @trustAppealOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talabek wsel, nraj3ouh fi a9rab wa9t'**
+  String get trustAppealOpen;
+
+  /// No description provided for @trustAppealAnswered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jewbna 3la talabek'**
+  String get trustAppealAnswered;
 }
 
 class _AppLocalizationsDelegate

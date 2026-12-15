@@ -79,6 +79,11 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidPoll => l10n.ruleInvalidPoll,
         RuleCode.pollOpen => l10n.rulePollOpen,
         RuleCode.pollClosed => l10n.rulePollClosed,
+        RuleCode.reservationLimit => l10n.ruleReservationLimit,
+        RuleCode.accountRestricted => l10n.ruleAccountRestricted,
+        RuleCode.tooManyRequests => l10n.ruleTooManyRequests,
+        RuleCode.invalidAppeal => l10n.ruleInvalidAppeal,
+        RuleCode.appealOpen => l10n.ruleAppealOpen,
       },
     };
 

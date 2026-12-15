@@ -4,6 +4,7 @@ import 'package:souk_live/features/audience/data/fake_audience_repository.dart';
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
 import 'package:souk_live/features/auctions/data/auction_repository.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -90,6 +91,9 @@ class FakeAuctionRepository implements AuctionRepository {
     if (auction == null) return const Err(RuleFailure(RuleCode.notFound));
     if (_db.bids.containsKey(bidId)) return Ok(auction);
     if (fakeBuyerRefusal(_db, auction.liveId, bidderId) case final code?) {
+      return Err(RuleFailure(code));
+    }
+    if (fakeReservationRefusal(_db, bidderId) case final code?) {
       return Err(RuleFailure(code));
     }
     final decided = decideBid(

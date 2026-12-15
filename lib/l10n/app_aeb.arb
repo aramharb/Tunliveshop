@@ -1790,5 +1790,39 @@
         "type": "String"
       }
     }
-  }
+  },
+  "ruleReservationLimit": "3andek barcha 7ajet mazelt ma tconfirmach. Confirmi commandetek 9bal",
+  "ruleAccountRestricted": "Hesabek mamnou3 mel chri tawa",
+  "ruleTooManyRequests": "Barcha fard wa9t, stanna chwaya w 3awed",
+  "ruleInvalidAppeal": "Ekteb mel 10 lel 500 7arf",
+  "ruleAppealOpen": "3andek talab mazel ma jewbouch",
+  "trustTile": "Hesabi w chri",
+  "trustReservations": "{open}/{limit} 7ajet mestanyin confirmation",
+  "@trustReservations": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "trustGood": "Hesabek mrigel",
+  "trustRestricted": "Hesabek m7added: tnajjem t7ajez 7aja 9lila barka 9bal ma tconfirmi",
+  "trustBlocked": "Hesabek mamnou3 mel chri, el mzeyda w el offres",
+  "trustUntil": "7atta {date}",
+  "@trustUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trustWhy": "El 7add ytla3 ki el colis yetrafadh wala commande ma tetconfirmach. Confirmi commandetek w 9ou3d el colis bech yarja3 el 7add.",
+  "trustAppeal": "Nchouf ghalta? Ab3ath talab",
+  "trustAppealHint": "9olna 3lech t7eb nrajj3ou el 7add",
+  "trustAppealSend": "Ab3ath",
+  "trustAppealOpen": "Talabek wsel, nraj3ouh fi a9rab wa9t",
+  "trustAppealAnswered": "Jewbna 3la talabek"
 }

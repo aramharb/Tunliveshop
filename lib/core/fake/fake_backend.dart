@@ -22,6 +22,7 @@ import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/social/domain/social.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
+import 'package:souk_live/features/trust/domain/trust.dart';
 
 /// In-memory stand-in for Supabase in mock mode. All fake repositories share
 /// one instance, so a buyer's Buy Now shows up on the seller's screen.
@@ -79,6 +80,11 @@ class FakeBackend {
   /// shared each live.
   final Map<(String, String), DateTime> followedAt = {};
   final Map<String, Set<String>> liveShares = {};
+
+  /// Trust (P3-12): the owner's numbers, overrides and appeals.
+  TrustSettings trustSettings = const TrustSettings();
+  final Map<String, AccountRestriction> restrictions = {};
+  final List<RestrictionAppeal> appeals = [];
   final Map<String, Bid> bids = {};
   final Map<String, DeliveryAddress> addresses = {};
 

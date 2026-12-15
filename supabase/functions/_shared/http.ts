@@ -77,7 +77,12 @@ export type RuleCode =
   | "verifiedBuyersOnly"
   | "invalidPoll"
   | "pollOpen"
-  | "pollClosed";
+  | "pollClosed"
+  | "reservationLimit"
+  | "accountRestricted"
+  | "tooManyRequests"
+  | "invalidAppeal"
+  | "appealOpen";
 
 /** Every code, kept in step with `RuleCode` in lib/core/result.dart. */
 export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
@@ -144,6 +149,11 @@ export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
   "invalidPoll",
   "pollOpen",
   "pollClosed",
+  "reservationLimit",
+  "accountRestricted",
+  "tooManyRequests",
+  "invalidAppeal",
+  "appealOpen",
 ]);
 
 export function rule(code: RuleCode, status = 409): Response {

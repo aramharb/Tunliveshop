@@ -203,6 +203,21 @@ enum RuleCode {
 
   /// Audience (P3-10): the poll is closed or the live is over.
   pollClosed,
+
+  /// Trust (P3-12): too many purchases or bids still waiting on a seller.
+  reservationLimit,
+
+  /// Trust (P3-12): the owner blocked this account from buying.
+  accountRestricted,
+
+  /// Trust (P3-12): too many actions in a short time.
+  tooManyRequests,
+
+  /// Trust (P3-12): an appeal needs 10 to 500 characters and a restriction.
+  invalidAppeal,
+
+  /// Trust (P3-12): an appeal is already waiting for an answer.
+  appealOpen,
 }
 
 final class UnknownFailure extends AppFailure {

@@ -35,6 +35,8 @@ import 'package:souk_live/features/coupons/data/fake_coupon_repository.dart';
 import 'package:souk_live/features/audience/data/audience_repository.dart';
 import 'package:souk_live/features/audience/data/fake_audience_repository.dart';
 import 'package:souk_live/features/loyalty/data/fake_loyalty_repository.dart';
+import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
+import 'package:souk_live/features/trust/data/trust_repository.dart';
 import 'package:souk_live/features/loyalty/data/loyalty_repository.dart';
 import 'package:souk_live/features/offers/data/fake_offer_repository.dart';
 import 'package:souk_live/features/offers/data/offer_repository.dart';
@@ -137,6 +139,13 @@ CouponRepository couponRepository(Ref ref) =>
 LoyaltyRepository loyaltyRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData
     ? FakeLoyaltyRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// The person's own standing and appeals (P3-12).
+@Riverpod(keepAlive: true)
+TrustRepository trustRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeTrustRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// Audience tools in a live (P3-10).

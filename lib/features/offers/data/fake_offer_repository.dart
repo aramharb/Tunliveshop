@@ -1,6 +1,8 @@
 import 'package:souk_live/features/audience/data/fake_audience_repository.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
+import 'package:souk_live/features/trust/domain/trust.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/features/offers/data/offer_repository.dart';
@@ -84,6 +86,9 @@ class FakeOfferRepository implements OfferRepository {
     if (_blocked(buyerId, live.sellerId)) {
       return const Err(RuleFailure(RuleCode.blocked));
     }
+    if (fakeTrustLevel(_db, buyerId) == TrustLevel.blocked) {
+      return const Err(RuleFailure(RuleCode.accountRestricted));
+    }
     if (_holds(buyerId, liveId, itemId)) {
       return const Err(RuleFailure(RuleCode.notForSale));
     }
@@ -130,6 +135,9 @@ class FakeOfferRepository implements OfferRepository {
     }
     if (item.stock <= 0) return const Err(RuleFailure(RuleCode.soldOut));
     if (fakeBuyerRefusal(_db, o.liveId, o.buyerId) case final code?) {
+      return Err(RuleFailure(code));
+    }
+    if (fakeReservationRefusal(_db, o.buyerId) case final code?) {
       return Err(RuleFailure(code));
     }
     if (_holds(o.buyerId, o.liveId, o.itemId)) {

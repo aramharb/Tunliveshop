@@ -645,6 +645,53 @@ final class LoyaltyRepositoryProvider
 
 String _$loyaltyRepositoryHash() => r'5b5207e1c14d87989d0355442fa4f37773a7a6a0';
 
+/// The person's own standing and appeals (P3-12).
+
+@ProviderFor(trustRepository)
+final trustRepositoryProvider = TrustRepositoryProvider._();
+
+/// The person's own standing and appeals (P3-12).
+
+final class TrustRepositoryProvider
+    extends
+        $FunctionalProvider<TrustRepository, TrustRepository, TrustRepository>
+    with $Provider<TrustRepository> {
+  /// The person's own standing and appeals (P3-12).
+  TrustRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'trustRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$trustRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<TrustRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TrustRepository create(Ref ref) {
+    return trustRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TrustRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TrustRepository>(value),
+    );
+  }
+}
+
+String _$trustRepositoryHash() => r'b15dc9e482efb2c91d2ee081c8555606aafbdc98';
+
 /// Audience tools in a live (P3-10).
 
 @ProviderFor(audienceRepository)

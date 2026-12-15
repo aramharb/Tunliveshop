@@ -36,7 +36,16 @@ keys exist.
   `seller_loyalty_stats`, personal reward codes, P3-09), and audience tools
   (`live_viewers`, `live_viewer_list`, hidden comments, `chat_blocked_words`,
   `live_mutes`, verified-only lives, `live_polls`, P3-10), and live stats
-  (`live_shares`, sellers reading their followers, P3-11).
+  (`live_shares`, sellers reading their followers, P3-11), and trust and fraud
+  (`trust_settings`, `account_restrictions`, reservation limits, `rate_hits`,
+  `fraud_flags`, `audit_log`, `restriction_appeals`, `my_trust`, P3-12).
+
+  Trust work for the owner (SQL editor):
+  `select * from fraud_flags where not reviewed order by created_at desc;`,
+  `select * from restriction_appeals where status = 'open';`, then
+  `insert into account_restrictions (user_id, level, reason) values ('<user id>', 'none', 'Appeal accepted') on conflict (user_id) do update set level = excluded.level, reason = excluded.reason, set_at = now();`
+  and `update restriction_appeals set status = 'answered', answer = '...' where id = '<appeal id>';`.
+  Limits: `update trust_settings set max_open_reservations = 10;`.
 
   To hide a reported review (owner, SQL editor):
   `select * from reports where target_type = 'review';` then
