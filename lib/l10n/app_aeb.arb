@@ -27,8 +27,6 @@
   "loginGoogleSoon": "Google yemchi ki nzidou el mfeti7",
   "loginDevBuyer": "Odkhol ka chari (test)",
   "loginDevSeller": "Odkhol ka bayya3 (test)",
-  "navLives": "Lives",
-  "navStudio": "Studio",
   "navProfile": "Profil",
   "categoryAll": "Kol chay",
   "categoryClothes": "7wayej",
@@ -588,5 +586,17 @@
       }
     }
   },
-  "profileMyOrders": "Commandeti"
+  "profileMyOrders": "Commandeti",
+  "navHome": "Accueil",
+  "navDiscover": "Lawwej",
+  "navFollowing": "Nitba3",
+  "navOrders": "Commandes",
+  "navHub": "Hub",
+  "navStock": "Stock",
+  "navGoLive": "Go Live",
+  "homeLiveNow": "Live taw",
+  "homeUpcoming": "Jeyin",
+  "followingEmpty": "Mazelt ma tab3t 7atta boutique. Lawwej 3la boutiquet t7ebha.",
+  "switchToBuying": "Chri",
+  "switchToSelling": "Arja3 lel Seller Hub"
 }

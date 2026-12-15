@@ -94,7 +94,7 @@ void main() {
     sold('s1-3', 'b1', 8000);
 
     await pumpApp(tester, db, signInAsSeller: true);
-    await tester.tap(find.text('Studio'));
+    await tester.tap(find.text('Hub'));
     await tester.pumpAndSettle();
     await scrollTo(tester, find.byKey(const Key('openOrders')));
     await tester.tap(find.byKey(const Key('openOrders')));
@@ -141,7 +141,7 @@ void main() {
     await repo.checkout(orderId: mine, buyerId: 'b1', addressId: 'a-b1-1');
 
     await pumpApp(tester, db, signInAsSeller: true);
-    await tester.tap(find.text('Studio'));
+    await tester.tap(find.text('Hub'));
     await tester.pumpAndSettle();
     await scrollTo(tester, find.byKey(const Key('openOrders')));
     await tester.tap(find.byKey(const Key('openOrders')));
@@ -182,7 +182,7 @@ void main() {
     expect(find.textContaining('Ma jawbech 3al telifoun'), findsOneWidget);
   });
 
-  testWidgets('buyer finds their orders in the profile', (tester) async {
+  testWidgets('buyer finds their orders in the Orders tab', (tester) async {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
     await pumpApp(tester, db, signInAsSeller: false);
@@ -195,9 +195,7 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Profil'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('myOrders')));
+    await tester.tap(find.text('Commandes'));
     await tester.pumpAndSettle();
     final id = db.orders.keys.single;
     expect(find.byKey(Key('myOrder-$id')), findsOneWidget);
@@ -208,6 +206,7 @@ void main() {
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('buyerBar')), findsOneWidget);
     await tester.tap(find.byKey(const Key('ordersPast')));
     await tester.pumpAndSettle();
     expect(find.text('Ma 3andek 7atta commande houni'), findsOneWidget);

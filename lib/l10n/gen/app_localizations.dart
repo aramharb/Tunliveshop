@@ -211,18 +211,6 @@ abstract class AppLocalizations {
   /// **'Odkhol ka bayya3 (test)'**
   String get loginDevSeller;
 
-  /// No description provided for @navLives.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Lives'**
-  String get navLives;
-
-  /// No description provided for @navStudio.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Studio'**
-  String get navStudio;
-
   /// No description provided for @navProfile.
   ///
   /// In aeb, this message translates to:
@@ -1974,6 +1962,78 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Commandeti'**
   String get profileMyOrders;
+
+  /// No description provided for @navHome.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Accueil'**
+  String get navHome;
+
+  /// No description provided for @navDiscover.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lawwej'**
+  String get navDiscover;
+
+  /// No description provided for @navFollowing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nitba3'**
+  String get navFollowing;
+
+  /// No description provided for @navOrders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandes'**
+  String get navOrders;
+
+  /// No description provided for @navHub.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hub'**
+  String get navHub;
+
+  /// No description provided for @navStock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Stock'**
+  String get navStock;
+
+  /// No description provided for @navGoLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Go Live'**
+  String get navGoLive;
+
+  /// No description provided for @homeLiveNow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live taw'**
+  String get homeLiveNow;
+
+  /// No description provided for @homeUpcoming.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jeyin'**
+  String get homeUpcoming;
+
+  /// No description provided for @followingEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma tab3t 7atta boutique. Lawwej 3la boutiquet t7ebha.'**
+  String get followingEmpty;
+
+  /// No description provided for @switchToBuying.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chri'**
+  String get switchToBuying;
+
+  /// No description provided for @switchToSelling.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Arja3 lel Seller Hub'**
+  String get switchToSelling;
 }
 
 class _AppLocalizationsDelegate

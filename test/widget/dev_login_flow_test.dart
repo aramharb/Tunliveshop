@@ -34,7 +34,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Seller sees the Studio tab.
-    await tester.tap(find.text('Studio'));
+    await tester.tap(find.text('Go Live'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('newLive')));
     await tester.pumpAndSettle();
@@ -98,7 +98,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('devLoginBuyer')));
     await tester.pumpAndSettle();
-    expect(find.text('Studio'), findsNothing);
+    expect(find.text('Hub'), findsNothing);
     expect(find.text('Sbadri jdod w mosta3mlin, soum mezyen'), findsOneWidget);
   });
 }

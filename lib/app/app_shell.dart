@@ -3,10 +3,28 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// Bottom navigation. Branches are Lives (0), Studio (1) and Profil (2);
-/// buyers do not see the Studio tab.
+/// Shell branch indexes (see the router).
+abstract final class Tabs {
+  static const int home = 0;
+  static const int discover = 1;
+  static const int following = 2;
+  static const int orders = 3;
+  static const int profile = 4;
+  static const int hub = 5;
+  static const int stock = 6;
+  static const int goLive = 7;
+  static const int sales = 8;
+
+  static const List<int> buyer = [home, discover, following, orders, profile];
+  static const List<int> seller = [hub, stock, goLive, sales, profile];
+}
+
+/// Bottom navigation per scope section 14. Buyers: Home, Discover, Following,
+/// Orders, Profile. Sellers: Hub, Stock, Go Live, Orders, Profile, and they
+/// can switch to the buyer bar to shop.
 class AppShell extends ConsumerWidget {
   const AppShell({required this.shell, super.key});
 
@@ -18,35 +36,62 @@ class AppShell extends ConsumerWidget {
     final isSeller =
         ref.watch(currentUserProvider.select((u) => u.value?.isSeller)) ??
         false;
-    final branches = isSeller ? const [0, 1, 2] : const [0, 2];
-    final selected = branches.indexOf(shell.currentIndex);
+    final shopping = ref.watch(shoppingModeProvider);
+    final index = shell.currentIndex;
+    final sellerBar = isSeller && !shopping;
+    final tabs = sellerBar ? Tabs.seller : Tabs.buyer;
+    if (sellerBar && !tabs.contains(index)) {
+      // A seller in Hub mode on a buyer tab (the app opens on Home): go to
+      // the Hub.
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => shell.goBranch(Tabs.hub),
+      );
+    }
+    final selected = tabs.indexOf(index);
+    final destinations = sellerBar
+        ? [
+            _dest(Icons.dashboard_outlined, Icons.dashboard, l10n.navHub),
+            _dest(Icons.inventory_2_outlined, Icons.inventory_2, l10n.navStock),
+            _dest(Icons.videocam_outlined, Icons.videocam, l10n.navGoLive),
+            _dest(
+              Icons.receipt_long_outlined,
+              Icons.receipt_long,
+              l10n.navOrders,
+            ),
+            _dest(Icons.person_outline, Icons.person, l10n.navProfile),
+          ]
+        : [
+            _dest(Icons.home_outlined, Icons.home, l10n.navHome),
+            _dest(Icons.search_outlined, Icons.search, l10n.navDiscover),
+            _dest(Icons.favorite_outline, Icons.favorite, l10n.navFollowing),
+            _dest(
+              Icons.receipt_long_outlined,
+              Icons.receipt_long,
+              l10n.navOrders,
+            ),
+            _dest(Icons.person_outline, Icons.person, l10n.navProfile),
+          ];
     return Scaffold(
       body: shell,
       bottomNavigationBar: NavigationBar(
+        key: Key(sellerBar ? 'sellerBar' : 'buyerBar'),
         selectedIndex: selected < 0 ? 0 : selected,
         onDestinationSelected: (i) => shell.goBranch(
-          branches[i],
-          initialLocation: branches[i] == shell.currentIndex,
+          tabs[i],
+          initialLocation: tabs[i] == shell.currentIndex,
         ),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.live_tv_outlined),
-            selectedIcon: const Icon(Icons.live_tv),
-            label: l10n.navLives,
-          ),
-          if (isSeller)
-            NavigationDestination(
-              icon: const Icon(Icons.storefront_outlined),
-              selectedIcon: const Icon(Icons.storefront),
-              label: l10n.navStudio,
-            ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: const Icon(Icons.person),
-            label: l10n.navProfile,
-          ),
-        ],
+        destinations: destinations,
       ),
     );
   }
+
+  static NavigationDestination _dest(
+    IconData icon,
+    IconData selected,
+    String label,
+  ) => NavigationDestination(
+    icon: Icon(icon),
+    selectedIcon: Icon(selected),
+    label: label,
+  );
 }

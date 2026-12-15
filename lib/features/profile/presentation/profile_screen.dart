@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/media/photo_image.dart';
@@ -21,6 +22,7 @@ class ProfileScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final user = ref.watch(currentUserProvider).value;
     final env = ref.watch(appEnvProvider);
+    final shopping = ref.watch(shoppingModeProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navProfile)),
       body: ListView(
@@ -53,12 +55,24 @@ class ProfileScreen extends ConsumerWidget {
             title: Text(l10n.profileEdit),
             onTap: () => unawaited(context.push(AppRoutes.editProfile)),
           ),
-          ListTile(
-            key: const Key('myOrders'),
-            leading: const Icon(Icons.receipt_long_outlined),
-            title: Text(l10n.profileMyOrders),
-            onTap: () => unawaited(context.push(AppRoutes.myOrders)),
-          ),
+          if (user?.isSeller ?? false)
+            ListTile(
+              key: Key(shopping ? 'switchToSelling' : 'switchToBuying'),
+              leading: Icon(
+                shopping
+                    ? Icons.dashboard_outlined
+                    : Icons.shopping_bag_outlined,
+              ),
+              title: Text(
+                shopping ? l10n.switchToSelling : l10n.switchToBuying,
+              ),
+              onTap: () {
+                ref
+                    .read(shoppingModeProvider.notifier)
+                    .set(shopping: !shopping);
+                context.go(shopping ? AppRoutes.studio : AppRoutes.discovery);
+              },
+            ),
           ListTile(
             key: const Key('addresses'),
             leading: const Icon(Icons.home_outlined),

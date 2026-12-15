@@ -14,7 +14,7 @@ void main() {
     addTearDown(db.dispose);
     await pumpApp(tester, db, signInAsSeller: true);
 
-    await tester.tap(find.text('Studio'));
+    await tester.tap(find.text('Go Live'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('newLive')));
     await tester.pumpAndSettle();

@@ -72,12 +72,6 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get loginDevSeller => 'Odkhol ka bayya3 (test)';
 
   @override
-  String get navLives => 'Lives';
-
-  @override
-  String get navStudio => 'Studio';
-
-  @override
   String get navProfile => 'Profil';
 
   @override
@@ -1050,4 +1044,41 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get profileMyOrders => 'Commandeti';
+
+  @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navDiscover => 'Lawwej';
+
+  @override
+  String get navFollowing => 'Nitba3';
+
+  @override
+  String get navOrders => 'Commandes';
+
+  @override
+  String get navHub => 'Hub';
+
+  @override
+  String get navStock => 'Stock';
+
+  @override
+  String get navGoLive => 'Go Live';
+
+  @override
+  String get homeLiveNow => 'Live taw';
+
+  @override
+  String get homeUpcoming => 'Jeyin';
+
+  @override
+  String get followingEmpty =>
+      'Mazelt ma tab3t 7atta boutique. Lawwej 3la boutiquet t7ebha.';
+
+  @override
+  String get switchToBuying => 'Chri';
+
+  @override
+  String get switchToSelling => 'Arja3 lel Seller Hub';
 }

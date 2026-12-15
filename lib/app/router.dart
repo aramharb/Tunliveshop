@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -23,6 +23,9 @@ import 'package:souk_live/features/seller_items/presentation/prepare_live_screen
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
 import 'package:souk_live/features/orders/presentation/checkout_screen.dart';
+import 'package:souk_live/features/studio/presentation/go_live_screen.dart';
+import 'package:souk_live/features/following/presentation/following_screen.dart';
+import 'package:souk_live/features/discovery/presentation/home_screen.dart';
 import 'package:souk_live/features/orders/presentation/my_orders_screen.dart';
 import 'package:souk_live/features/orders/presentation/order_details_screen.dart';
 import 'package:souk_live/features/orders/presentation/seller_orders_screen.dart';
@@ -33,13 +36,19 @@ part 'router.g.dart';
 /// Route paths. Declare every route here and nowhere else.
 abstract final class AppRoutes {
   static const String login = '/login';
+  // Buyer tabs (scope 14): Home, Discover, Following, Orders, Profile.
   static const String discovery = '/';
+  static const String discover = '/discover';
+  static const String following = '/following';
+
+  // Seller tabs (Seller Hub): Hub, Stock, Go Live, Orders, Profile.
   static const String studio = '/studio';
   static const String studioShop = '/studio/shop';
-  static const String inventory = '/studio/stock';
-  static const String sellerOrders = '/studio/orders';
-  static const String newItem = '/studio/stock/new';
-  static const String newLive = '/studio/live/new';
+  static const String inventory = '/stock';
+  static const String goLive = '/golive';
+  static const String sellerOrders = '/sales';
+  static const String newItem = '/stock/new';
+  static const String newLive = '/golive/new';
   static const String shop = '/shop/:sellerId';
   static const String profile = '/profile';
   static const String editProfile = '/profile/edit';
@@ -65,14 +74,19 @@ abstract final class AppRoutes {
   static String liveEditItemFor(String liveId, String itemId) =>
       '/seller/live/$liveId/item/$itemId';
   static String shopFor(String sellerId) => '/shop/$sellerId';
-  static String editItemFor(String itemId) => '/studio/stock/$itemId';
-  static String editLiveFor(String liveId) => '/studio/live/$liveId';
+  static String editItemFor(String itemId) => '/stock/$itemId';
+  static String editLiveFor(String liveId) => '/golive/$liveId';
   static String editAddressFor(String addressId) =>
       '/profile/addresses/$addressId';
 
   /// Paths only sellers may open.
-  static bool isSellerOnly(String location) =>
-      location.startsWith(studio) || location.startsWith('/seller');
+  static bool isSellerOnly(String location) => [
+    studio,
+    '/seller',
+    inventory,
+    goLive,
+    sellerOrders,
+  ].any(location.startsWith);
 }
 
 /// Tells the router to re-run its redirect whenever the user changes.
@@ -123,57 +137,11 @@ GoRouter appRouter(Ref ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.discovery,
-                builder: (context, state) => const DiscoveryScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.studio,
-                builder: (context, state) => const StudioScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'shop',
-                    builder: (context, state) => const ShopEditScreen(),
-                  ),
-                  GoRoute(
-                    path: 'live/new',
-                    builder: (context, state) => const LiveFormScreen(),
-                  ),
-                  GoRoute(
-                    path: 'live/:liveId',
-                    builder: (context, state) =>
-                        LiveFormScreen(liveId: state.pathParameters['liveId']),
-                  ),
-                  GoRoute(
-                    path: 'orders',
-                    builder: (context, state) => const SellerOrdersScreen(),
-                  ),
-                  GoRoute(
-                    path: 'stock',
-                    builder: (context, state) => const InventoryScreen(),
-                    routes: [
-                      GoRoute(
-                        path: 'new',
-                        builder: (context, state) => const ItemFormScreen(),
-                      ),
-                      GoRoute(
-                        path: ':itemId',
-                        builder: (context, state) => ItemFormScreen(
-                          itemId: state.pathParameters['itemId'],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
+          // Branch indexes are used by AppShell: buyer 0 to 4, seller 5 to 8.
+          _branch(AppRoutes.discovery, (_) => const HomeScreen()),
+          _branch(AppRoutes.discover, (_) => const DiscoveryScreen()),
+          _branch(AppRoutes.following, (_) => const FollowingScreen()),
+          _branch(AppRoutes.myOrders, (_) => const MyOrdersScreen()),
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -204,16 +172,65 @@ GoRouter appRouter(Ref ref) {
               ),
             ],
           ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.studio,
+                builder: (context, state) => const StudioScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'shop',
+                    builder: (context, state) => const ShopEditScreen(),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.inventory,
+                builder: (context, state) => const InventoryScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    builder: (context, state) => const ItemFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':itemId',
+                    builder: (context, state) =>
+                        ItemFormScreen(itemId: state.pathParameters['itemId']),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.goLive,
+                builder: (context, state) => const GoLiveScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    builder: (context, state) => const LiveFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':liveId',
+                    builder: (context, state) =>
+                        LiveFormScreen(liveId: state.pathParameters['liveId']),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          _branch(AppRoutes.sellerOrders, (_) => const SellerOrdersScreen()),
         ],
       ),
       GoRoute(
         path: AppRoutes.shop,
         builder: (context, state) =>
             ShopScreen(sellerId: state.pathParameters['sellerId']!),
-      ),
-      GoRoute(
-        path: AppRoutes.myOrders,
-        builder: (context, state) => const MyOrdersScreen(),
       ),
       GoRoute(
         path: AppRoutes.order,
@@ -266,3 +283,8 @@ GoRouter appRouter(Ref ref) {
   });
   return router;
 }
+
+StatefulShellBranch _branch(String path, Widget Function(GoRouterState) page) =>
+    StatefulShellBranch(
+      routes: [GoRoute(path: path, builder: (context, state) => page(state))],
+    );

@@ -12,7 +12,7 @@ void main() {
     addTearDown(db.dispose);
     await pumpApp(tester, db, signInAsSeller: true);
 
-    await tester.tap(find.text('Studio'));
+    await tester.tap(find.text('Hub'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('inventory')));
     await tester.pumpAndSettle();

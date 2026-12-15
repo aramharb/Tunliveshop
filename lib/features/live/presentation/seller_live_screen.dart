@@ -95,7 +95,7 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
     if (!mounted) return;
     switch (result) {
       case Ok():
-        context.go(AppRoutes.studio);
+        context.go(AppRoutes.goLive);
       case Err(:final failure):
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
