@@ -1,3 +1,4 @@
+import 'package:souk_live/features/audience/data/fake_audience_repository.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -128,6 +129,9 @@ class FakeOfferRepository implements OfferRepository {
       return const Err(RuleFailure(RuleCode.notForSale));
     }
     if (item.stock <= 0) return const Err(RuleFailure(RuleCode.soldOut));
+    if (fakeBuyerRefusal(_db, o.liveId, o.buyerId) case final code?) {
+      return Err(RuleFailure(code));
+    }
     if (_holds(o.buyerId, o.liveId, o.itemId)) {
       return const Err(RuleFailure(RuleCode.offerClosed));
     }

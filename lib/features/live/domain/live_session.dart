@@ -32,6 +32,9 @@ abstract class LiveSession with _$LiveSession {
 
     /// Products to present, in presentation order (scope 2.4).
     @Default(<String>[]) List<String> productIds,
+
+    /// Only buyers who already received an order may buy or bid (P3-10).
+    @Default(false) bool verifiedBuyersOnly,
   }) = _LiveSession;
 
   factory LiveSession.fromJson(Map<String, dynamic> json) =>

@@ -1683,5 +1683,87 @@
         "type": "String"
       }
     }
-  }
+  },
+  "ruleMuted": "Il bayya3 sakkatek chwaya, ma tnajjemch tekteb tawa",
+  "ruleBlockedWord": "Fama kelma mamnou3a fi commentaire mte3ek",
+  "ruleInvalidBlockedWord": "Kelma wa7da, men 2 l 30 7arf",
+  "ruleInvalidMute": "Ekhtar 5, 15 wala 60 d9i9a",
+  "ruleVerifiedBuyersOnly": "Hal live lel clients elli wosletlhom commande 9bal bark",
+  "ruleInvalidPoll": "Sou2al w men 2 l 4 ejweba (40 7arf l kol jweb)",
+  "rulePollOpen": "Fama sondage ma7loul, sakkru 9bal",
+  "rulePollClosed": "Sondage tsakkar",
+  "audienceTab": "Jomhour",
+  "viewersTitle": "Elli ytfarrjou ({count})",
+  "@viewersTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewersEmpty": "7atta 7ad ma da5el tawa",
+  "viewerVerified": "Mwatha9",
+  "viewerMutedUntil": "Msakket 7atta {time}",
+  "@viewerMutedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "muteFor": "Sakket {minutes} d9aye9",
+  "@muteFor": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unmuteViewer": "Na77i el taskit",
+  "blockViewer": "Bloki",
+  "viewerBlockedDone": "Tbloka: ma ynajjemch yekteb wala yechri",
+  "verifiedOnlyTitle": "El chra lel clients el mwath9in bark",
+  "verifiedOnlySubtitle": "Elli wosletlhom commande 9bal",
+  "blockedWordsButton": "Klem mamnou3a",
+  "blockedWordsTitle": "Klem mamnou3a fil chat",
+  "blockedWordHint": "Kelma",
+  "blockedWordAdd": "Zid",
+  "blockedWordsEmpty": "Ma famma 7atta kelma",
+  "newPollButton": "Sondage jdid",
+  "pollQuestionLabel": "Es-sou2al",
+  "pollOptionLabel": "Jweb {n}",
+  "@pollOptionLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pollAddOption": "Zid jweb",
+  "pollStart": "Ab3ath",
+  "pollClose": "Sakker",
+  "pollVotes": "{count} vote",
+  "@pollVotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pollClosedLabel": "Tsakkar",
+  "chatFilterAll": "Kol chay",
+  "chatFilterQuestions": "As2la",
+  "chatFilterBuyers": "Elli chraw",
+  "hideMessage": "Khabbi",
+  "showMessage": "Warri",
+  "hiddenLabel": "makhfi",
+  "mutedNotice": "El bayya3 sakkatek 7atta {time}",
+  "@mutedNotice": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "verifiedOnlyNotice": "El chra lel clients elli wosletlhom commande 9bal"
 }

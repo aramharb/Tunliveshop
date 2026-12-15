@@ -645,6 +645,59 @@ final class LoyaltyRepositoryProvider
 
 String _$loyaltyRepositoryHash() => r'5b5207e1c14d87989d0355442fa4f37773a7a6a0';
 
+/// Audience tools in a live (P3-10).
+
+@ProviderFor(audienceRepository)
+final audienceRepositoryProvider = AudienceRepositoryProvider._();
+
+/// Audience tools in a live (P3-10).
+
+final class AudienceRepositoryProvider
+    extends
+        $FunctionalProvider<
+          AudienceRepository,
+          AudienceRepository,
+          AudienceRepository
+        >
+    with $Provider<AudienceRepository> {
+  /// Audience tools in a live (P3-10).
+  AudienceRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'audienceRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$audienceRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AudienceRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AudienceRepository create(Ref ref) {
+    return audienceRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AudienceRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AudienceRepository>(value),
+    );
+  }
+}
+
+String _$audienceRepositoryHash() =>
+    r'de9f92bdf73a5a039c47b04cfe8f7a8dd0293464';
+
 /// Buyer price offers in a live (P3-07).
 
 @ProviderFor(offerRepository)

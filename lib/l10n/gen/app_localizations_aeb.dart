@@ -2693,4 +2693,139 @@ class AppLocalizationsAeb extends AppLocalizations {
   String notifLoyaltyReward(String shop, String code) {
     return 'Cadeau men $shop: code $code';
   }
+
+  @override
+  String get ruleMuted => 'Il bayya3 sakkatek chwaya, ma tnajjemch tekteb tawa';
+
+  @override
+  String get ruleBlockedWord => 'Fama kelma mamnou3a fi commentaire mte3ek';
+
+  @override
+  String get ruleInvalidBlockedWord => 'Kelma wa7da, men 2 l 30 7arf';
+
+  @override
+  String get ruleInvalidMute => 'Ekhtar 5, 15 wala 60 d9i9a';
+
+  @override
+  String get ruleVerifiedBuyersOnly =>
+      'Hal live lel clients elli wosletlhom commande 9bal bark';
+
+  @override
+  String get ruleInvalidPoll =>
+      'Sou2al w men 2 l 4 ejweba (40 7arf l kol jweb)';
+
+  @override
+  String get rulePollOpen => 'Fama sondage ma7loul, sakkru 9bal';
+
+  @override
+  String get rulePollClosed => 'Sondage tsakkar';
+
+  @override
+  String get audienceTab => 'Jomhour';
+
+  @override
+  String viewersTitle(int count) {
+    return 'Elli ytfarrjou ($count)';
+  }
+
+  @override
+  String get viewersEmpty => '7atta 7ad ma da5el tawa';
+
+  @override
+  String get viewerVerified => 'Mwatha9';
+
+  @override
+  String viewerMutedUntil(String time) {
+    return 'Msakket 7atta $time';
+  }
+
+  @override
+  String muteFor(int minutes) {
+    return 'Sakket $minutes d9aye9';
+  }
+
+  @override
+  String get unmuteViewer => 'Na77i el taskit';
+
+  @override
+  String get blockViewer => 'Bloki';
+
+  @override
+  String get viewerBlockedDone => 'Tbloka: ma ynajjemch yekteb wala yechri';
+
+  @override
+  String get verifiedOnlyTitle => 'El chra lel clients el mwath9in bark';
+
+  @override
+  String get verifiedOnlySubtitle => 'Elli wosletlhom commande 9bal';
+
+  @override
+  String get blockedWordsButton => 'Klem mamnou3a';
+
+  @override
+  String get blockedWordsTitle => 'Klem mamnou3a fil chat';
+
+  @override
+  String get blockedWordHint => 'Kelma';
+
+  @override
+  String get blockedWordAdd => 'Zid';
+
+  @override
+  String get blockedWordsEmpty => 'Ma famma 7atta kelma';
+
+  @override
+  String get newPollButton => 'Sondage jdid';
+
+  @override
+  String get pollQuestionLabel => 'Es-sou2al';
+
+  @override
+  String pollOptionLabel(int n) {
+    return 'Jweb $n';
+  }
+
+  @override
+  String get pollAddOption => 'Zid jweb';
+
+  @override
+  String get pollStart => 'Ab3ath';
+
+  @override
+  String get pollClose => 'Sakker';
+
+  @override
+  String pollVotes(int count) {
+    return '$count vote';
+  }
+
+  @override
+  String get pollClosedLabel => 'Tsakkar';
+
+  @override
+  String get chatFilterAll => 'Kol chay';
+
+  @override
+  String get chatFilterQuestions => 'As2la';
+
+  @override
+  String get chatFilterBuyers => 'Elli chraw';
+
+  @override
+  String get hideMessage => 'Khabbi';
+
+  @override
+  String get showMessage => 'Warri';
+
+  @override
+  String get hiddenLabel => 'makhfi';
+
+  @override
+  String mutedNotice(String time) {
+    return 'El bayya3 sakkatek 7atta $time';
+  }
+
+  @override
+  String get verifiedOnlyNotice =>
+      'El chra lel clients elli wosletlhom commande 9bal';
 }

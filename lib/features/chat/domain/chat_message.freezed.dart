@@ -20,7 +20,9 @@ mixin _$ChatMessage {
  String get authorName; ChatKind get kind; DateTime get createdAt;/// The text of a comment or a seller message.
  String get body;/// The product of a sale event, and its code as shown (#024).
  String? get itemId; int? get itemCode;/// The bid, or the winning price.
- int? get amountMillimes;
+ int? get amountMillimes;/// Hidden by the seller (P3-10): shown only to its author and the
+/// seller. The server leaves it out for everyone else.
+ bool get hidden;
 /// Create a copy of ChatMessage
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -32,20 +34,20 @@ $ChatMessageCopyWith<ChatMessage> get copyWith => _$ChatMessageCopyWithImpl<Chat
 @override
 bool operator ==(Object other) {
   final _this = this as ChatMessage;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.liveId, _this.liveId) || other.liveId == _this.liveId)&&(identical(other.authorId, _this.authorId) || other.authorId == _this.authorId)&&(identical(other.authorName, _this.authorName) || other.authorName == _this.authorName)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.itemCode, _this.itemCode) || other.itemCode == _this.itemCode)&&(identical(other.amountMillimes, _this.amountMillimes) || other.amountMillimes == _this.amountMillimes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.liveId, _this.liveId) || other.liveId == _this.liveId)&&(identical(other.authorId, _this.authorId) || other.authorId == _this.authorId)&&(identical(other.authorName, _this.authorName) || other.authorName == _this.authorName)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.itemCode, _this.itemCode) || other.itemCode == _this.itemCode)&&(identical(other.amountMillimes, _this.amountMillimes) || other.amountMillimes == _this.amountMillimes)&&(identical(other.hidden, _this.hidden) || other.hidden == _this.hidden));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ChatMessage;
-  return Object.hash(runtimeType,_this.id,_this.liveId,_this.authorId,_this.authorName,_this.kind,_this.createdAt,_this.body,_this.itemId,_this.itemCode,_this.amountMillimes);
+  return Object.hash(runtimeType,_this.id,_this.liveId,_this.authorId,_this.authorName,_this.kind,_this.createdAt,_this.body,_this.itemId,_this.itemCode,_this.amountMillimes,_this.hidden);
 }
 
 @override
 String toString() {
   final _this = this as ChatMessage;
-  return 'ChatMessage(id: ${_this.id}, liveId: ${_this.liveId}, authorId: ${_this.authorId}, authorName: ${_this.authorName}, kind: ${_this.kind}, createdAt: ${_this.createdAt}, body: ${_this.body}, itemId: ${_this.itemId}, itemCode: ${_this.itemCode}, amountMillimes: ${_this.amountMillimes})';
+  return 'ChatMessage(id: ${_this.id}, liveId: ${_this.liveId}, authorId: ${_this.authorId}, authorName: ${_this.authorName}, kind: ${_this.kind}, createdAt: ${_this.createdAt}, body: ${_this.body}, itemId: ${_this.itemId}, itemCode: ${_this.itemCode}, amountMillimes: ${_this.amountMillimes}, hidden: ${_this.hidden})';
 }
 
 
@@ -56,7 +58,7 @@ abstract mixin class $ChatMessageCopyWith<$Res>  {
   factory $ChatMessageCopyWith(ChatMessage value, $Res Function(ChatMessage) _then) = _$ChatMessageCopyWithImpl;
 @useResult
 $Res call({
- String id, String liveId, String authorId, String authorName, ChatKind kind, DateTime createdAt, String body, String? itemId, int? itemCode, int? amountMillimes
+ String id, String liveId, String authorId, String authorName, ChatKind kind, DateTime createdAt, String body, String? itemId, int? itemCode, int? amountMillimes, bool hidden
 });
 
 
@@ -73,7 +75,7 @@ class _$ChatMessageCopyWithImpl<$Res>
 
 /// Create a copy of ChatMessage
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? liveId = null,Object? authorId = null,Object? authorName = null,Object? kind = null,Object? createdAt = null,Object? body = null,Object? itemId = freezed,Object? itemCode = freezed,Object? amountMillimes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? liveId = null,Object? authorId = null,Object? authorName = null,Object? kind = null,Object? createdAt = null,Object? body = null,Object? itemId = freezed,Object? itemCode = freezed,Object? amountMillimes = freezed,Object? hidden = null,}) {
   return _then(ChatMessage(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
@@ -85,7 +87,8 @@ as DateTime,body: null == body ? _self.body : body // ignore: cast_nullable_to_n
 as String,itemId: freezed == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
 as String?,itemCode: freezed == itemCode ? _self.itemCode : itemCode // ignore: cast_nullable_to_non_nullable
 as int?,amountMillimes: freezed == amountMillimes ? _self.amountMillimes : amountMillimes // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,hidden: null == hidden ? _self.hidden : hidden // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -170,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String liveId,  String authorId,  String authorName,  ChatKind kind,  DateTime createdAt,  String body,  String? itemId,  int? itemCode,  int? amountMillimes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String liveId,  String authorId,  String authorName,  ChatKind kind,  DateTime createdAt,  String body,  String? itemId,  int? itemCode,  int? amountMillimes,  bool hidden)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ChatMessage() when $default != null:
-return $default(_that.id,_that.liveId,_that.authorId,_that.authorName,_that.kind,_that.createdAt,_that.body,_that.itemId,_that.itemCode,_that.amountMillimes);case _:
+return $default(_that.id,_that.liveId,_that.authorId,_that.authorName,_that.kind,_that.createdAt,_that.body,_that.itemId,_that.itemCode,_that.amountMillimes,_that.hidden);case _:
   return orElse();
 
 }
@@ -191,10 +194,10 @@ return $default(_that.id,_that.liveId,_that.authorId,_that.authorName,_that.kind
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String liveId,  String authorId,  String authorName,  ChatKind kind,  DateTime createdAt,  String body,  String? itemId,  int? itemCode,  int? amountMillimes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String liveId,  String authorId,  String authorName,  ChatKind kind,  DateTime createdAt,  String body,  String? itemId,  int? itemCode,  int? amountMillimes,  bool hidden)  $default,) {final _that = this;
 switch (_that) {
 case _ChatMessage():
-return $default(_that.id,_that.liveId,_that.authorId,_that.authorName,_that.kind,_that.createdAt,_that.body,_that.itemId,_that.itemCode,_that.amountMillimes);case _:
+return $default(_that.id,_that.liveId,_that.authorId,_that.authorName,_that.kind,_that.createdAt,_that.body,_that.itemId,_that.itemCode,_that.amountMillimes,_that.hidden);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -211,10 +214,10 @@ return $default(_that.id,_that.liveId,_that.authorId,_that.authorName,_that.kind
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String liveId,  String authorId,  String authorName,  ChatKind kind,  DateTime createdAt,  String body,  String? itemId,  int? itemCode,  int? amountMillimes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String liveId,  String authorId,  String authorName,  ChatKind kind,  DateTime createdAt,  String body,  String? itemId,  int? itemCode,  int? amountMillimes,  bool hidden)?  $default,) {final _that = this;
 switch (_that) {
 case _ChatMessage() when $default != null:
-return $default(_that.id,_that.liveId,_that.authorId,_that.authorName,_that.kind,_that.createdAt,_that.body,_that.itemId,_that.itemCode,_that.amountMillimes);case _:
+return $default(_that.id,_that.liveId,_that.authorId,_that.authorName,_that.kind,_that.createdAt,_that.body,_that.itemId,_that.itemCode,_that.amountMillimes,_that.hidden);case _:
   return null;
 
 }
@@ -226,7 +229,7 @@ return $default(_that.id,_that.liveId,_that.authorId,_that.authorName,_that.kind
 
 
 class _ChatMessage implements ChatMessage {
-  const _ChatMessage({required this.id, required this.liveId, required this.authorId, required this.authorName, required this.kind, required this.createdAt, this.body = '', this.itemId, this.itemCode, this.amountMillimes});
+  const _ChatMessage({required this.id, required this.liveId, required this.authorId, required this.authorName, required this.kind, required this.createdAt, this.body = '', this.itemId, this.itemCode, this.amountMillimes, this.hidden = false});
   
 
 /// From the phone for comments, so a retry is stored once (FE-15).
@@ -244,6 +247,9 @@ class _ChatMessage implements ChatMessage {
 @override final  int? itemCode;
 /// The bid, or the winning price.
 @override final  int? amountMillimes;
+/// Hidden by the seller (P3-10): shown only to its author and the
+/// seller. The server leaves it out for everyone else.
+@override@JsonKey() final  bool hidden;
 
 /// Create a copy of ChatMessage
 /// with the given fields replaced by the non-null parameter values.
@@ -255,18 +261,18 @@ _$ChatMessageCopyWith<_ChatMessage> get copyWith => __$ChatMessageCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.liveId, liveId) || other.liveId == liveId)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.authorName, authorName) || other.authorName == authorName)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.body, body) || other.body == body)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.itemCode, itemCode) || other.itemCode == itemCode)&&(identical(other.amountMillimes, amountMillimes) || other.amountMillimes == amountMillimes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatMessage&&(identical(other.id, id) || other.id == id)&&(identical(other.liveId, liveId) || other.liveId == liveId)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.authorName, authorName) || other.authorName == authorName)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.body, body) || other.body == body)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.itemCode, itemCode) || other.itemCode == itemCode)&&(identical(other.amountMillimes, amountMillimes) || other.amountMillimes == amountMillimes)&&(identical(other.hidden, hidden) || other.hidden == hidden));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,liveId,authorId,authorName,kind,createdAt,body,itemId,itemCode,amountMillimes);
+    return Object.hash(runtimeType,id,liveId,authorId,authorName,kind,createdAt,body,itemId,itemCode,amountMillimes,hidden);
 }
 
 @override
 String toString() {
-    return 'ChatMessage(id: $id, liveId: $liveId, authorId: $authorId, authorName: $authorName, kind: $kind, createdAt: $createdAt, body: $body, itemId: $itemId, itemCode: $itemCode, amountMillimes: $amountMillimes)';
+    return 'ChatMessage(id: $id, liveId: $liveId, authorId: $authorId, authorName: $authorName, kind: $kind, createdAt: $createdAt, body: $body, itemId: $itemId, itemCode: $itemCode, amountMillimes: $amountMillimes, hidden: $hidden)';
 }
 
 
@@ -277,7 +283,7 @@ abstract mixin class _$ChatMessageCopyWith<$Res> implements $ChatMessageCopyWith
   factory _$ChatMessageCopyWith(_ChatMessage value, $Res Function(_ChatMessage) _then) = __$ChatMessageCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String liveId, String authorId, String authorName, ChatKind kind, DateTime createdAt, String body, String? itemId, int? itemCode, int? amountMillimes
+ String id, String liveId, String authorId, String authorName, ChatKind kind, DateTime createdAt, String body, String? itemId, int? itemCode, int? amountMillimes, bool hidden
 });
 
 
@@ -294,7 +300,7 @@ class __$ChatMessageCopyWithImpl<$Res>
 
 /// Create a copy of ChatMessage
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? liveId = null,Object? authorId = null,Object? authorName = null,Object? kind = null,Object? createdAt = null,Object? body = null,Object? itemId = freezed,Object? itemCode = freezed,Object? amountMillimes = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? liveId = null,Object? authorId = null,Object? authorName = null,Object? kind = null,Object? createdAt = null,Object? body = null,Object? itemId = freezed,Object? itemCode = freezed,Object? amountMillimes = freezed,Object? hidden = null,}) {
   return _then(_ChatMessage(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
@@ -306,7 +312,8 @@ as DateTime,body: null == body ? _self.body : body // ignore: cast_nullable_to_n
 as String,itemId: freezed == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
 as String?,itemCode: freezed == itemCode ? _self.itemCode : itemCode // ignore: cast_nullable_to_non_nullable
 as int?,amountMillimes: freezed == amountMillimes ? _self.amountMillimes : amountMillimes // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,hidden: null == hidden ? _self.hidden : hidden // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

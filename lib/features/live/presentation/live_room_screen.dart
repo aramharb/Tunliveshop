@@ -8,6 +8,7 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/audience/presentation/audience_widgets.dart';
 import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
 import 'package:souk_live/features/flash_sales/presentation/flash_sale_widgets.dart';
 import 'package:souk_live/features/offers/presentation/offer_widgets.dart';
@@ -44,6 +45,7 @@ class LiveRoomScreen extends ConsumerWidget {
         children: [
           RepaintBoundary(child: LiveVideoView(liveId: liveId)),
           if (!ended) ReactionLayer(liveId: liveId),
+          if (!ended) ViewerHeartbeat(liveId: liveId),
           SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -87,8 +89,10 @@ class LiveRoomScreen extends ConsumerWidget {
                   ),
                 if (!ended) AuctionPanel(liveId: liveId, asSeller: false),
                 if (!ended) FlashSalePanel(liveId: liveId, asSeller: false),
+                if (!ended) PollCard(liveId: liveId, asSeller: false),
                 if (!ended) BuyerOffersPanel(liveId: liveId),
                 if (!ended) _PinnedItemPanel(liveId: liveId),
+                if (!ended) ViewerNotices(liveId: liveId),
                 if (!ended) ChatInput(liveId: liveId, onVideo: true),
               ],
             ),

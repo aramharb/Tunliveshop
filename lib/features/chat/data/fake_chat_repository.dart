@@ -1,3 +1,4 @@
+import 'package:souk_live/features/audience/data/fake_audience_repository.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
@@ -29,6 +30,9 @@ class FakeChatRepository implements ChatRepository {
     final checked = validateComment(text);
     if (checked case Err(:final failure)) return Err(failure);
     final body = (checked as Ok<String>).value;
+    if (fakeCommentRefusal(_db, live, authorId, body) case final code?) {
+      return Err(RuleFailure(code));
+    }
     final message = ChatMessage(
       id: messageId,
       liveId: liveId,

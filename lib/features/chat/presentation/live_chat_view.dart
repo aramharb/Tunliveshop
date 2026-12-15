@@ -9,14 +9,17 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/audience/domain/audience.dart';
 import 'package:souk_live/features/chat/domain/chat_message.dart';
 import 'package:souk_live/features/chat/presentation/chat_providers.dart';
+import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// The chat lines with the pinned message on top (scope 2.12, 3.4). Over the
 /// video the text is white; the seller can pin a typed line with a long press.
-class LiveChatList extends ConsumerWidget {
+class LiveChatList extends ConsumerStatefulWidget {
   const LiveChatList({
     required this.liveId,
     required this.asSeller,
@@ -28,11 +31,18 @@ class LiveChatList extends ConsumerWidget {
   final bool asSeller;
   final bool onVideo;
 
-  Future<void> _pin(
-    BuildContext context,
-    WidgetRef ref,
-    String? messageId,
-  ) async {
+  @override
+  ConsumerState<LiveChatList> createState() => _LiveChatListState();
+}
+
+/// The seller can also filter the chat (questions, buyers) and hide a
+/// comment with the same long press (P3-10).
+class _LiveChatListState extends ConsumerState<LiveChatList> {
+  ChatFilter _filter = ChatFilter.all;
+
+  String get liveId => widget.liveId;
+
+  Future<void> _pin(String? messageId) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final user = ref.read(currentUserProvider).value;
@@ -47,31 +57,87 @@ class LiveChatList extends ConsumerWidget {
     }
   }
 
-  Future<void> _askPin(
-    BuildContext context,
-    WidgetRef ref,
-    ChatMessage message,
-  ) async {
+  Future<void> _hide(ChatMessage message) async {
     final l10n = AppLocalizations.of(context);
-    final pin = await showModalBottomSheet<bool>(
+    final messenger = ScaffoldMessenger.of(context);
+    final user = ref.read(currentUserProvider).value;
+    if (user == null) return;
+    final result = await ref
+        .read(audienceRepositoryProvider)
+        .hideMessage(
+          sellerId: user.id,
+          messageId: message.id,
+          hidden: !message.hidden,
+        );
+    if (result case Err(:final failure)) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(failureText(l10n, failure))),
+      );
+    }
+  }
+
+  Future<void> _actions(ChatMessage message) async {
+    final l10n = AppLocalizations.of(context);
+    final action = await showModalBottomSheet<String>(
       context: context,
       builder: (context) => SafeArea(
-        child: ListTile(
-          key: const Key('pinMessage'),
-          leading: const Icon(Icons.push_pin),
-          title: Text(l10n.pinMessage),
-          onTap: () => Navigator.of(context).pop(true),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!message.hidden)
+              ListTile(
+                key: const Key('pinMessage'),
+                leading: const Icon(Icons.push_pin),
+                title: Text(l10n.pinMessage),
+                onTap: () => Navigator.of(context).pop('pin'),
+              ),
+            if (message.kind == ChatKind.comment)
+              ListTile(
+                key: Key(message.hidden ? 'showMessage' : 'hideMessage'),
+                leading: Icon(
+                  message.hidden ? Icons.visibility : Icons.visibility_off,
+                ),
+                title: Text(
+                  message.hidden ? l10n.showMessage : l10n.hideMessage,
+                ),
+                onTap: () => Navigator.of(context).pop('hide'),
+              ),
+          ],
         ),
       ),
     );
-    if (pin == true && context.mounted) await _pin(context, ref, message.id);
+    if (!mounted) return;
+    switch (action) {
+      case 'pin':
+        await _pin(message.id);
+      case 'hide':
+        await _hide(message);
+    }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final asSeller = widget.asSeller;
+    final onVideo = widget.onVideo;
     final chat = ref.watch(liveChatProvider(liveId)).value ?? const LiveChat();
-    final lines = chat.messages;
+    final viewerId = ref.watch(currentUserProvider).value?.id;
+    final buyerIds = asSeller && _filter == ChatFilter.buyers
+        ? <String>{
+            for (final p
+                in ref.watch(livePurchasesProvider(liveId)).value ??
+                    const <Purchase>[])
+              p.buyerId,
+          }
+        : const <String>{};
+    final lines = filterChat(
+      [
+        for (final m in chat.messages)
+          if (showsTo(m, viewerId: viewerId, asSeller: asSeller)) m,
+      ],
+      _filter,
+      buyerIds,
+    );
     final textColor = onVideo ? Colors.white : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -90,9 +156,37 @@ class LiveChatList extends ConsumerWidget {
                       key: const Key('unpinMessage'),
                       tooltip: l10n.unpinMessage,
                       icon: const Icon(Icons.close),
-                      onPressed: () => unawaited(_pin(context, ref, null)),
+                      onPressed: () => unawaited(_pin(null)),
                     )
                   : null,
+            ),
+          ),
+        if (asSeller)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
+              children: [
+                // The reaction total shares the row, to keep the chat tall.
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 6),
+                  child: ReactionTotal(liveId: liveId),
+                ),
+                for (final f in ChatFilter.values)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 6),
+                    child: ChoiceChip(
+                      key: Key('chatFilter-${f.name}'),
+                      label: Text(switch (f) {
+                        ChatFilter.all => l10n.chatFilterAll,
+                        ChatFilter.questions => l10n.chatFilterQuestions,
+                        ChatFilter.buyers => l10n.chatFilterBuyers,
+                      }),
+                      selected: _filter == f,
+                      onSelected: (_) => setState(() => _filter = f),
+                    ),
+                  ),
+              ],
             ),
           ),
         Expanded(
@@ -120,7 +214,7 @@ class LiveChatList extends ConsumerWidget {
                       message: message,
                       onVideo: onVideo,
                       onLongPress: asSeller && message.isTyped
-                          ? () => unawaited(_askPin(context, ref, message))
+                          ? () => unawaited(_actions(message))
                           : null,
                     );
                   },
@@ -210,7 +304,21 @@ class _ChatLine extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
-        child: text,
+        child: message.hidden
+            ? Opacity(
+                opacity: 0.5,
+                child: Row(
+                  children: [
+                    Expanded(child: text),
+                    Text(
+                      l10n.hiddenLabel,
+                      key: const Key('hiddenLabel'),
+                      style: base.copyWith(fontSize: 11),
+                    ),
+                  ],
+                ),
+              )
+            : text,
       ),
     );
   }

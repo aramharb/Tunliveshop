@@ -10,6 +10,7 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/app_logger.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/audience/presentation/audience_widgets.dart';
 import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
 import 'package:souk_live/features/flash_sales/presentation/flash_sale_widgets.dart';
 import 'package:souk_live/features/offers/domain/price_offer.dart';
@@ -282,7 +283,7 @@ class _BottomTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Column(
         children: [
           TabBar(
@@ -290,6 +291,7 @@ class _BottomTabs extends StatelessWidget {
               Tab(key: const Key('tab-buyers'), text: l10n.buyersPanelTitle),
               Tab(key: const Key('tab-offers'), child: _OffersTabLabel(liveId)),
               Tab(key: const Key('tab-chat'), text: l10n.tabChat),
+              Tab(key: const Key('tab-audience'), text: l10n.audienceTab),
             ],
           ),
           Expanded(
@@ -300,16 +302,13 @@ class _BottomTabs extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: ReactionTotal(liveId: liveId),
-                    ),
                     Expanded(
                       child: LiveChatList(liveId: liveId, asSeller: true),
                     ),
                     if (onAir) ChatInput(liveId: liveId),
                   ],
                 ),
+                AudiencePanel(liveId: liveId, onAir: onAir),
               ],
             ),
           ),

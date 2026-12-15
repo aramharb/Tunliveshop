@@ -4824,6 +4824,246 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Cadeau men {shop}: code {code}'**
   String notifLoyaltyReward(String shop, String code);
+
+  /// No description provided for @ruleMuted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Il bayya3 sakkatek chwaya, ma tnajjemch tekteb tawa'**
+  String get ruleMuted;
+
+  /// No description provided for @ruleBlockedWord.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fama kelma mamnou3a fi commentaire mte3ek'**
+  String get ruleBlockedWord;
+
+  /// No description provided for @ruleInvalidBlockedWord.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kelma wa7da, men 2 l 30 7arf'**
+  String get ruleInvalidBlockedWord;
+
+  /// No description provided for @ruleInvalidMute.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekhtar 5, 15 wala 60 d9i9a'**
+  String get ruleInvalidMute;
+
+  /// No description provided for @ruleVerifiedBuyersOnly.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hal live lel clients elli wosletlhom commande 9bal bark'**
+  String get ruleVerifiedBuyersOnly;
+
+  /// No description provided for @ruleInvalidPoll.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sou2al w men 2 l 4 ejweba (40 7arf l kol jweb)'**
+  String get ruleInvalidPoll;
+
+  /// No description provided for @rulePollOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fama sondage ma7loul, sakkru 9bal'**
+  String get rulePollOpen;
+
+  /// No description provided for @rulePollClosed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sondage tsakkar'**
+  String get rulePollClosed;
+
+  /// No description provided for @audienceTab.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jomhour'**
+  String get audienceTab;
+
+  /// No description provided for @viewersTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Elli ytfarrjou ({count})'**
+  String viewersTitle(int count);
+
+  /// No description provided for @viewersEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7atta 7ad ma da5el tawa'**
+  String get viewersEmpty;
+
+  /// No description provided for @viewerVerified.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mwatha9'**
+  String get viewerVerified;
+
+  /// No description provided for @viewerMutedUntil.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Msakket 7atta {time}'**
+  String viewerMutedUntil(String time);
+
+  /// No description provided for @muteFor.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sakket {minutes} d9aye9'**
+  String muteFor(int minutes);
+
+  /// No description provided for @unmuteViewer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i el taskit'**
+  String get unmuteViewer;
+
+  /// No description provided for @blockViewer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bloki'**
+  String get blockViewer;
+
+  /// No description provided for @viewerBlockedDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tbloka: ma ynajjemch yekteb wala yechri'**
+  String get viewerBlockedDone;
+
+  /// No description provided for @verifiedOnlyTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El chra lel clients el mwath9in bark'**
+  String get verifiedOnlyTitle;
+
+  /// No description provided for @verifiedOnlySubtitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Elli wosletlhom commande 9bal'**
+  String get verifiedOnlySubtitle;
+
+  /// No description provided for @blockedWordsButton.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Klem mamnou3a'**
+  String get blockedWordsButton;
+
+  /// No description provided for @blockedWordsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Klem mamnou3a fil chat'**
+  String get blockedWordsTitle;
+
+  /// No description provided for @blockedWordHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kelma'**
+  String get blockedWordHint;
+
+  /// No description provided for @blockedWordAdd.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid'**
+  String get blockedWordAdd;
+
+  /// No description provided for @blockedWordsEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma famma 7atta kelma'**
+  String get blockedWordsEmpty;
+
+  /// No description provided for @newPollButton.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sondage jdid'**
+  String get newPollButton;
+
+  /// No description provided for @pollQuestionLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Es-sou2al'**
+  String get pollQuestionLabel;
+
+  /// No description provided for @pollOptionLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jweb {n}'**
+  String pollOptionLabel(int n);
+
+  /// No description provided for @pollAddOption.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid jweb'**
+  String get pollAddOption;
+
+  /// No description provided for @pollStart.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath'**
+  String get pollStart;
+
+  /// No description provided for @pollClose.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sakker'**
+  String get pollClose;
+
+  /// No description provided for @pollVotes.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} vote'**
+  String pollVotes(int count);
+
+  /// No description provided for @pollClosedLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsakkar'**
+  String get pollClosedLabel;
+
+  /// No description provided for @chatFilterAll.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kol chay'**
+  String get chatFilterAll;
+
+  /// No description provided for @chatFilterQuestions.
+  ///
+  /// In aeb, this message translates to:
+  /// **'As2la'**
+  String get chatFilterQuestions;
+
+  /// No description provided for @chatFilterBuyers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Elli chraw'**
+  String get chatFilterBuyers;
+
+  /// No description provided for @hideMessage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Khabbi'**
+  String get hideMessage;
+
+  /// No description provided for @showMessage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Warri'**
+  String get showMessage;
+
+  /// No description provided for @hiddenLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'makhfi'**
+  String get hiddenLabel;
+
+  /// No description provided for @mutedNotice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El bayya3 sakkatek 7atta {time}'**
+  String mutedNotice(String time);
+
+  /// No description provided for @verifiedOnlyNotice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El chra lel clients elli wosletlhom commande 9bal'**
+  String get verifiedOnlyNotice;
 }
 
 class _AppLocalizationsDelegate

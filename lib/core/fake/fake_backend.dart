@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/features/messages/domain/direct_message.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
+import 'package:souk_live/features/audience/domain/audience.dart';
 import 'package:souk_live/features/coupons/domain/coupon.dart';
 import 'package:souk_live/features/loyalty/domain/loyalty.dart';
 import 'package:souk_live/features/offers/domain/price_offer.dart';
@@ -64,6 +65,15 @@ class FakeBackend {
   /// Loyalty points history and seller programs by seller (P3-09).
   final List<LoyaltyEntry> loyaltyPoints = [];
   final Map<String, LoyaltyProgram> loyaltyPrograms = {};
+
+  /// Audience tools (P3-10): liveId -> userId -> (joined, last seen);
+  /// (live, user) -> mute end; sellerId -> blocked words; polls by id and
+  /// votes by (poll, user).
+  final Map<String, Map<String, (DateTime, DateTime)>> liveViewers = {};
+  final Map<(String, String), DateTime> mutes = {};
+  final Map<String, Set<String>> blockedWords = {};
+  final Map<String, LivePoll> polls = {};
+  final Map<(String, String), int> pollVotes = {};
   final Map<String, Bid> bids = {};
   final Map<String, DeliveryAddress> addresses = {};
 

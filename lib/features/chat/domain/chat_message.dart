@@ -41,6 +41,10 @@ abstract class ChatMessage with _$ChatMessage {
 
     /// The bid, or the winning price.
     int? amountMillimes,
+
+    /// Hidden by the seller (P3-10): shown only to its author and the
+    /// seller. The server leaves it out for everyone else.
+    @Default(false) bool hidden,
   }) = _ChatMessage;
 }
 

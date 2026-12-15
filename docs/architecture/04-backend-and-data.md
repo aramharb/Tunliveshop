@@ -126,6 +126,20 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   a completed order in the shop.
 - `seller_loyalty_stats()`: returning-buyer numbers for `auth.uid()`.
 
+### Audience tools (P3-10)
+
+- `live_viewers`: the app upserts its own row when a live opens and every 30 seconds
+  (server times). `live_viewer_list(live)` gives the live's seller who was seen in the
+  last 60 seconds, verified or not, and any mute.
+- `live_messages.hidden`: a hidden comment is read only by its author and the seller.
+- `chat_blocked_words` (100 per seller, one word each), `live_mutes` (5, 15 or 60
+  minutes per live): `check_chat_message` refuses `blockedWord`, `muted`, and `blocked`
+  when the seller and the viewer blocked each other (message blocks, P3-04).
+- `lives.verified_buyers_only`: triggers on `purchases` and `bids` refuse `blocked` and
+  `verifiedBuyersOnly`. A verified buyer has a delivered or completed order.
+- `live_polls` (2 to 4 answers, counts kept on the row, one open poll per live, closed
+  when the live ends) and `live_poll_votes` (one per viewer, can move).
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
@@ -223,6 +237,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `coupon` | `create`, `setActive` (seller) and `preview` (buyer, at checkout): calls `create_coupon`, `set_coupon_active` and `preview_coupon` (P3-07) | App |
 | `offers` | `make` (buyer) and `answer` (accept, reject, counter, withdraw): calls `make_offer` and `answer_offer` (P3-07) | App |
 | `loyalty` | `setProgram` (seller): calls `set_loyalty_program` (P3-09) | App (seller) |
+| `audience` | `hide`, `mute`, `addWord`, `removeWord`, `verifiedOnly`, `startPoll`, `closePoll` (seller) and `vote` (viewer) (P3-10) | App |
 | `messages` | `send` (idempotent on the client id) and `read`: calls `send_message` and `read_conversation` (P3-04) | App |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
 | `notify` | Sends the FCM push for each new `notifications` row and sets `pushed_at` (waits for the Firebase keys) | Database webhook |

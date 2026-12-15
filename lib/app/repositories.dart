@@ -32,6 +32,8 @@ import 'package:souk_live/features/purchases/data/purchase_repository.dart';
 import 'package:souk_live/features/seller_items/data/fake_item_repository.dart';
 import 'package:souk_live/features/coupons/data/coupon_repository.dart';
 import 'package:souk_live/features/coupons/data/fake_coupon_repository.dart';
+import 'package:souk_live/features/audience/data/audience_repository.dart';
+import 'package:souk_live/features/audience/data/fake_audience_repository.dart';
 import 'package:souk_live/features/loyalty/data/fake_loyalty_repository.dart';
 import 'package:souk_live/features/loyalty/data/loyalty_repository.dart';
 import 'package:souk_live/features/offers/data/fake_offer_repository.dart';
@@ -135,6 +137,13 @@ CouponRepository couponRepository(Ref ref) =>
 LoyaltyRepository loyaltyRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData
     ? FakeLoyaltyRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// Audience tools in a live (P3-10).
+@Riverpod(keepAlive: true)
+AudienceRepository audienceRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeAudienceRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// Buyer price offers in a live (P3-07).

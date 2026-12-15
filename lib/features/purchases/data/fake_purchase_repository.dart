@@ -1,3 +1,4 @@
+import 'package:souk_live/features/audience/data/fake_audience_repository.dart';
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
@@ -47,6 +48,9 @@ class FakePurchaseRepository implements PurchaseRepository {
     }
     if (buyerId == live.sellerId) {
       return const Err(RuleFailure(RuleCode.notForSale));
+    }
+    if (fakeBuyerRefusal(_db, liveId, buyerId) case final code?) {
+      return Err(RuleFailure(code));
     }
 
     switch (decideBuyNow(

@@ -179,6 +179,30 @@ enum RuleCode {
 
   /// Loyalty program settings out of range (P3-09).
   invalidLoyalty,
+
+  /// Audience (P3-10): the seller muted this viewer for a while.
+  muted,
+
+  /// Audience (P3-10): the comment has a word the seller blocked.
+  blockedWord,
+
+  /// Audience (P3-10): a blocked word must be one word of 2 to 30 characters.
+  invalidBlockedWord,
+
+  /// Audience (P3-10): mute for 5, 15 or 60 minutes, never the seller.
+  invalidMute,
+
+  /// Audience (P3-10): this live sells to verified buyers only.
+  verifiedBuyersOnly,
+
+  /// Audience (P3-10): a poll needs a question and 2 to 4 answers.
+  invalidPoll,
+
+  /// Audience (P3-10): another poll is open in this live.
+  pollOpen,
+
+  /// Audience (P3-10): the poll is closed or the live is over.
+  pollClosed,
 }
 
 final class UnknownFailure extends AppFailure {

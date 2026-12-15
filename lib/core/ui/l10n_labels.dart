@@ -71,6 +71,14 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.offerAlreadyOpen => l10n.ruleOfferAlreadyOpen,
         RuleCode.couponReturningOnly => l10n.ruleCouponReturningOnly,
         RuleCode.invalidLoyalty => l10n.ruleInvalidLoyalty,
+        RuleCode.muted => l10n.ruleMuted,
+        RuleCode.blockedWord => l10n.ruleBlockedWord,
+        RuleCode.invalidBlockedWord => l10n.ruleInvalidBlockedWord,
+        RuleCode.invalidMute => l10n.ruleInvalidMute,
+        RuleCode.verifiedBuyersOnly => l10n.ruleVerifiedBuyersOnly,
+        RuleCode.invalidPoll => l10n.ruleInvalidPoll,
+        RuleCode.pollOpen => l10n.rulePollOpen,
+        RuleCode.pollClosed => l10n.rulePollClosed,
       },
     };
 

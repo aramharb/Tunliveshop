@@ -33,7 +33,9 @@ keys exist.
   `create_coupon`, `check_coupon`, the code in `checkout_order`, P3-07), and buyer price offers
   (`price_offers`, `make_offer`, `answer_offer`, P3-07), and loyalty
   (`loyalty_points`, `loyalty_programs`, `set_loyalty_program`,
-  `seller_loyalty_stats`, personal reward codes, P3-09).
+  `seller_loyalty_stats`, personal reward codes, P3-09), and audience tools
+  (`live_viewers`, `live_viewer_list`, hidden comments, `chat_blocked_words`,
+  `live_mutes`, verified-only lives, `live_polls`, P3-10).
 
   To hide a reported review (owner, SQL editor):
   `select * from reports where target_type = 'review';` then
