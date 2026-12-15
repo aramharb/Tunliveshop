@@ -23,13 +23,18 @@ keys exist.
   viewer count (`lives.peak_viewer_count`, P2-09), and notifications written by
   triggers (`notifications`, `notification_prefs`, `notify_user`, P2-10), and follows,
   bookmarks and saved searches (`shops.follower_count`, `bookmarks`, `saved_searches`,
-  P3-01).
+  P3-01), and reviews (`reviews`, `submit_review`, `reply_review`, `shops.rating_avg`,
+  P3-05).
+
+  To hide a reported review (owner, SQL editor):
+  `select * from reports where target_type = 'review';` then
+  `update reviews set hidden = true where id = '<review id>';`.
 
   To review an application (owner, SQL editor):
   `select * from seller_applications where status = 'pending';` then
   `select review_seller_application('<id>', true);` to approve, or
   `select review_seller_application('<id>', false, 'reason shown to the user');`.
-- `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `order-confirm`, `order-cancel`, `order-advance`, `order-receipt`, `order-settle`, `order-line-cancel`, `order-shipment`, `settlement-record`, `order-request`, `order-request-answer`, `seller-application`, `live-pin`,
+- `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `order-confirm`, `order-cancel`, `order-advance`, `order-receipt`, `order-settle`, `order-line-cancel`, `order-shipment`, `settlement-record`, `order-request`, `order-request-answer`, `seller-application`, `review`, `live-pin`,
   `auction`, `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.
 - `tests/`: SQL checks for a local Postgres 16. `tests/run.sh` creates a fresh

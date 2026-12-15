@@ -14,6 +14,7 @@ import 'package:souk_live/features/live/presentation/live_form_screen.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
 import 'package:souk_live/features/live/presentation/seller_live_screen.dart';
 import 'package:souk_live/features/notifications/presentation/notifications_screen.dart';
+import 'package:souk_live/features/reviews/presentation/review_screen.dart';
 import 'package:souk_live/features/profile/presentation/address_form_screen.dart';
 import 'package:souk_live/features/profile/presentation/addresses_screen.dart';
 import 'package:souk_live/features/profile/presentation/edit_profile_screen.dart';
@@ -78,6 +79,7 @@ abstract final class AppRoutes {
   static String liveRoomFor(String liveId) => '/live/$liveId';
   static String checkoutFor(String orderId) => '/checkout/$orderId';
   static String orderFor(String orderId) => '/orders/$orderId';
+  static String reviewFor(String orderId) => '/orders/$orderId/review';
   static String newRequestFor(String orderId, {required bool report}) =>
       '/orders/$orderId/request?kind=${report ? 'report' : 'cancel'}';
   static String requestMessagesFor(String orderId, String requestId) =>
@@ -290,6 +292,12 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state) =>
             OrderDetailsScreen(orderId: state.pathParameters['orderId']!),
         routes: [
+          // The buyer's review (P3-05).
+          GoRoute(
+            path: 'review',
+            builder: (context, state) =>
+                ReviewScreen(orderId: state.pathParameters['orderId']!),
+          ),
           // Buyer requests (P2-06).
           GoRoute(
             path: 'request',

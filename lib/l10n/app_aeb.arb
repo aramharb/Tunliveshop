@@ -1206,5 +1206,61 @@
   "saveSearch": "Sajjel el recherche",
   "saveSearchName": "Esm el recherche",
   "saveSearchDone": "Tsajjlet",
-  "deleteSavedSearch": "Na77i"
+  "deleteSavedSearch": "Na77i",
+  "ruleAlreadyReviewed": "3titou ra2yek 3al commande hedhi 9bal",
+  "ruleInvalidReview": "Thabbet: najmet men 1 l 5, 1000 7arf w 3 tsawer akther 7aja",
+  "notifReviewReceived": "Avis jdid {stars}★ 3la commande {number}",
+  "@notifReviewReceived": {
+    "placeholders": {
+      "stars": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewsTitle": "Avis",
+  "reviewNone": "Mazel 7atta avis",
+  "reviewAverage": "{average} ({count} avis)",
+  "@reviewAverage": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewVerifiedBuyer": "{name} · chrat w wsoltlou",
+  "@reviewVerifiedBuyer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewSellerReply": "Jweb el vendeur: {reply}",
+  "@reviewSellerReply": {
+    "placeholders": {
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReply": "Jaweb",
+  "reviewReplyDone": "Tba3ath el jweb",
+  "reviewReport": "Signali",
+  "reviewReportDone": "Wsel lel equipe, ychoufouh",
+  "reviewWrite": "9ayyem el commande",
+  "reviewMine": "Ra2yek",
+  "reviewStars": "Najmet (lazem)",
+  "reviewQuality": "Qualité el produit",
+  "reviewCommunication": "Ta3amol el vendeur",
+  "reviewPackaging": "Tghlif",
+  "reviewAccuracy": "Kima fel description",
+  "reviewBody": "Ktib ra2yek (ikhtiyari)",
+  "reviewSend": "Ab3ath",
+  "reviewDone": "Ya3tik sa77a 3la ra2yek"
 }

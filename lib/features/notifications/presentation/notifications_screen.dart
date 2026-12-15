@@ -120,6 +120,7 @@ IconData _icon(NotificationKind kind) => switch (kind) {
   NotificationKind.requestUpdate => Icons.support_agent,
   NotificationKind.lowStock => Icons.inventory_2_outlined,
   NotificationKind.applicationReviewed => Icons.verified_outlined,
+  NotificationKind.reviewReceived => Icons.star_outline,
 };
 
 String _str(AppNotification n, String key) => '${n.data[key] ?? ''}';
@@ -143,6 +144,10 @@ String notificationText(AppLocalizations l10n, AppNotification n) =>
       NotificationKind.lowStock => l10n.notifLowStock(
         _str(n, 'title'),
         _str(n, 'stock'),
+      ),
+      NotificationKind.reviewReceived => l10n.notifReviewReceived(
+        _str(n, 'stars'),
+        _str(n, 'number'),
       ),
       NotificationKind.applicationReviewed =>
         _str(n, 'status') == 'approved'
@@ -169,6 +174,8 @@ String? notificationTarget(AppNotification n) {
       AppRoutes.orderFor(order),
     NotificationKind.lowStock => AppRoutes.inventory,
     NotificationKind.applicationReviewed => AppRoutes.sellerApplication,
+    NotificationKind.reviewReceived when n.data['seller_id'] is String =>
+      AppRoutes.shopFor(n.data['seller_id']! as String),
     _ => null,
   };
 }

@@ -125,6 +125,13 @@ enum RuleCode {
 
   /// A per-person limit is reached, such as 20 saved searches (P3-01).
   limitReached,
+
+  /// Reviews (P3-05): this order already has a review.
+  alreadyReviewed,
+
+  /// Reviews (P3-05): stars outside 1 to 5, a text over 1000 characters,
+  /// more than 3 photos, or an empty answer.
+  invalidReview,
 }
 
 final class UnknownFailure extends AppFailure {

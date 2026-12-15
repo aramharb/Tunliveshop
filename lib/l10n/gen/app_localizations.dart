@@ -3828,6 +3828,138 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Na77i'**
   String get deleteSavedSearch;
+
+  /// No description provided for @ruleAlreadyReviewed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3titou ra2yek 3al commande hedhi 9bal'**
+  String get ruleAlreadyReviewed;
+
+  /// No description provided for @ruleInvalidReview.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Thabbet: najmet men 1 l 5, 1000 7arf w 3 tsawer akther 7aja'**
+  String get ruleInvalidReview;
+
+  /// No description provided for @notifReviewReceived.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Avis jdid {stars}★ 3la commande {number}'**
+  String notifReviewReceived(String stars, String number);
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Avis'**
+  String get reviewsTitle;
+
+  /// No description provided for @reviewNone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazel 7atta avis'**
+  String get reviewNone;
+
+  /// No description provided for @reviewAverage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{average} ({count} avis)'**
+  String reviewAverage(String average, String count);
+
+  /// No description provided for @reviewVerifiedBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{name} · chrat w wsoltlou'**
+  String reviewVerifiedBuyer(String name);
+
+  /// No description provided for @reviewSellerReply.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jweb el vendeur: {reply}'**
+  String reviewSellerReply(String reply);
+
+  /// No description provided for @reviewReply.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jaweb'**
+  String get reviewReply;
+
+  /// No description provided for @reviewReplyDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tba3ath el jweb'**
+  String get reviewReplyDone;
+
+  /// No description provided for @reviewReport.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Signali'**
+  String get reviewReport;
+
+  /// No description provided for @reviewReportDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wsel lel equipe, ychoufouh'**
+  String get reviewReportDone;
+
+  /// No description provided for @reviewWrite.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9ayyem el commande'**
+  String get reviewWrite;
+
+  /// No description provided for @reviewMine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ra2yek'**
+  String get reviewMine;
+
+  /// No description provided for @reviewStars.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Najmet (lazem)'**
+  String get reviewStars;
+
+  /// No description provided for @reviewQuality.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Qualité el produit'**
+  String get reviewQuality;
+
+  /// No description provided for @reviewCommunication.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ta3amol el vendeur'**
+  String get reviewCommunication;
+
+  /// No description provided for @reviewPackaging.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tghlif'**
+  String get reviewPackaging;
+
+  /// No description provided for @reviewAccuracy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kima fel description'**
+  String get reviewAccuracy;
+
+  /// No description provided for @reviewBody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ktib ra2yek (ikhtiyari)'**
+  String get reviewBody;
+
+  /// No description provided for @reviewSend.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath'**
+  String get reviewSend;
+
+  /// No description provided for @reviewDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ya3tik sa77a 3la ra2yek'**
+  String get reviewDone;
 }
 
 class _AppLocalizationsDelegate

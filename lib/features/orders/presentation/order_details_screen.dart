@@ -17,6 +17,7 @@ import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/features/orders/presentation/order_request_screens.dart';
 import 'package:souk_live/features/orders/presentation/order_widgets.dart';
 import 'package:souk_live/features/orders/presentation/shipping_label.dart';
+import 'package:souk_live/features/reviews/presentation/review_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// One order, for its buyer (scope 3.10) or its seller (scope 2.15): status,
@@ -213,6 +214,7 @@ class OrderDetailsScreen extends ConsumerWidget {
               onPressed: () => unawaited(_cancel(context, ref, me!)),
               child: Text(l10n.sellerCancelOrder),
             ),
+          if (me != null) OrderReviewSection(order: order, userId: me),
           if (me != null &&
               (summary.requests.isNotEmpty || order.buyerId == me))
             OrderRequestsSection(summary: summary, userId: me),

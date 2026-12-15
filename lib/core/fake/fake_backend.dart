@@ -15,6 +15,7 @@ import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/social/domain/social.dart';
+import 'package:souk_live/features/reviews/domain/review.dart';
 
 /// In-memory stand-in for Supabase in mock mode. All fake repositories share
 /// one instance, so a buyer's Buy Now shows up on the seller's screen.
@@ -63,6 +64,13 @@ class FakeBackend {
   /// Buyer requests on orders, by id (P2-06).
   final Map<String, OrderRequest> orderRequests = {};
   final List<RequestMessage> requestMessages = [];
+
+  /// Reviews by id (P3-05) and reports sent to the owner.
+  final Map<String, Review> reviews = {};
+  final List<
+    ({String reporterId, String targetType, String targetId, String reason})
+  >
+  reports = [];
 
   /// Follows (follower -> sellers), bookmarks and saved searches (P3-01).
   final Map<String, Set<String>> follows = {};

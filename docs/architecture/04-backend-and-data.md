@@ -61,6 +61,14 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - `saved_searches(id, user_id, name, filter jsonb)`: the discovery filter as the app
   sends it, 20 per person (`limitReached`). All three are private to their owner.
 
+### Reviews (P3-05)
+
+- `reviews`: one per order, written by `submit_review` (only its buyer, only once the
+  order is delivered or completed), answered by the seller with `reply_review`. Shown
+  to everyone unless the owner hid it after a report (`reports.target_type = 'review'`).
+- `shops.rating_avg` and `rating_count`: the average of shown reviews, kept by triggers;
+  a seller's own edit of the shop leaves them alone.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.

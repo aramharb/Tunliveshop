@@ -15,6 +15,7 @@ import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
+import 'package:souk_live/features/reviews/presentation/review_widgets.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -58,9 +59,15 @@ class ShopScreen extends ConsumerWidget {
             if (value != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: FollowButton(sellerId: sellerId),
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ShopRatingLine(sellerId: sellerId),
+                    FollowButton(sellerId: sellerId),
+                  ],
                 ),
               ),
             if (value != null) _Details(shop: value),
@@ -84,6 +91,13 @@ class ShopScreen extends ConsumerWidget {
               ListTile(title: Text(l10n.shopNoProducts))
             else
               for (final item in items) _ProductTile(item: item),
+            ListTile(
+              title: Text(
+                l10n.reviewsTitle,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            ShopReviews(sellerId: sellerId),
             const SizedBox(height: 24),
           ],
         ),

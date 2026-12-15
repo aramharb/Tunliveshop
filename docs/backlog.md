@@ -55,7 +55,7 @@ until the owner gives real keys (P1-15).
 | P3-02 | Home feed and discovery: live now, upcoming, popular, trending and new sellers, categories, filters by location, rating, format | 3.2 | P3-01 | Filters run on the server, paginated | todo |
 | P3-03 | Recommendations and seller ranking | 4.4, 2.19 | P3-02, P3-05 | Ranking uses rating, deliveries, cancellations | todo |
 | P3-04 | Private messaging between buyers and sellers, block and report | 2.20, 3.14 | P1-12 | Conversation per order works | todo |
-| P3-05 | Ratings and reviews after delivery, seller replies, reports | 3.12, 2.19 | P2-01 | Review only after delivery (test) | todo |
+| P3-05 | Ratings and reviews after delivery, seller replies, reports | 3.12, 2.19 | P2-01 | Review only after delivery (test) | done (owner hides reported reviews by hand) |
 | P3-06 | Flash sales | 2.10 | P1-06 | Price returns when the timer ends (test) | todo |
 | P3-07 | Coupons and buyer price offers (accept, reject, counter) | 2.10, 3.5 | P1-10 | Coupon rules checked on the server | todo |
 | P3-08 | Giveaways | 2.11 | P1-08 | Rules need the owner's legal check (section 17) | blocked: owner decision |

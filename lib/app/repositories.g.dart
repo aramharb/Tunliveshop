@@ -439,6 +439,57 @@ final class OrderRepositoryProvider
 
 String _$orderRepositoryHash() => r'e6eb254f5a80636e49d3080717e976908947422b';
 
+/// Reviews of sellers (P3-05).
+
+@ProviderFor(reviewRepository)
+final reviewRepositoryProvider = ReviewRepositoryProvider._();
+
+/// Reviews of sellers (P3-05).
+
+final class ReviewRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ReviewRepository,
+          ReviewRepository,
+          ReviewRepository
+        >
+    with $Provider<ReviewRepository> {
+  /// Reviews of sellers (P3-05).
+  ReviewRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'reviewRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$reviewRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ReviewRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ReviewRepository create(Ref ref) {
+    return reviewRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ReviewRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ReviewRepository>(value),
+    );
+  }
+}
+
+String _$reviewRepositoryHash() => r'960799e2244ffec1385e8f48fb5a5657bae511f2';
+
 /// Follows, bookmarks and saved searches (P3-01).
 
 @ProviderFor(socialRepository)

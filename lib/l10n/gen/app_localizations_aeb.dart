@@ -2106,4 +2106,79 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get deleteSavedSearch => 'Na77i';
+
+  @override
+  String get ruleAlreadyReviewed => '3titou ra2yek 3al commande hedhi 9bal';
+
+  @override
+  String get ruleInvalidReview =>
+      'Thabbet: najmet men 1 l 5, 1000 7arf w 3 tsawer akther 7aja';
+
+  @override
+  String notifReviewReceived(String stars, String number) {
+    return 'Avis jdid $stars★ 3la commande $number';
+  }
+
+  @override
+  String get reviewsTitle => 'Avis';
+
+  @override
+  String get reviewNone => 'Mazel 7atta avis';
+
+  @override
+  String reviewAverage(String average, String count) {
+    return '$average ($count avis)';
+  }
+
+  @override
+  String reviewVerifiedBuyer(String name) {
+    return '$name · chrat w wsoltlou';
+  }
+
+  @override
+  String reviewSellerReply(String reply) {
+    return 'Jweb el vendeur: $reply';
+  }
+
+  @override
+  String get reviewReply => 'Jaweb';
+
+  @override
+  String get reviewReplyDone => 'Tba3ath el jweb';
+
+  @override
+  String get reviewReport => 'Signali';
+
+  @override
+  String get reviewReportDone => 'Wsel lel equipe, ychoufouh';
+
+  @override
+  String get reviewWrite => '9ayyem el commande';
+
+  @override
+  String get reviewMine => 'Ra2yek';
+
+  @override
+  String get reviewStars => 'Najmet (lazem)';
+
+  @override
+  String get reviewQuality => 'Qualité el produit';
+
+  @override
+  String get reviewCommunication => 'Ta3amol el vendeur';
+
+  @override
+  String get reviewPackaging => 'Tghlif';
+
+  @override
+  String get reviewAccuracy => 'Kima fel description';
+
+  @override
+  String get reviewBody => 'Ktib ra2yek (ikhtiyari)';
+
+  @override
+  String get reviewSend => 'Ab3ath';
+
+  @override
+  String get reviewDone => 'Ya3tik sa77a 3la ra2yek';
 }
