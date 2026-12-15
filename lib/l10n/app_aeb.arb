@@ -1871,5 +1871,29 @@
   "openControlsHelp": "Telifoun theni: pin, mzeydet w commandes, bla camera",
   "controlsBanner": "Télécommande · el camera fi telifoun e5er",
   "liveOrdersTab": "Commandes",
-  "liveOrdersEmpty": "Mazelt 7atta commande fel live hedha"
+  "liveOrdersEmpty": "Mazelt 7atta commande fel live hedha",
+  "checkoutJoinsPackage": "Yemchi m3a {number} fel colis wa7ed: livraison bla flous",
+  "@checkoutJoinsPackage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDeliveryInPackage": "Livraison (m3a {number})",
+  "@orderDeliveryInPackage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "packageWith": "Colis m3a {number}",
+  "@packageWith": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
 }

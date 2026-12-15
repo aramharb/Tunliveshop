@@ -22,9 +22,8 @@ void main() {
       startedAt: db.clock().subtract(const Duration(minutes: 3)),
     );
     db.pinned.remove('l9');
-    await FakePurchaseRepository(
-      db,
-    ).buyNow(purchaseId: 'p1', liveId: 'l9', itemId: 's1-1', buyerId: 'b1');
+    await FakePurchaseRepository(db)
+        .buyNow(purchaseId: 'p1', liveId: 'l9', itemId: 's1-1', buyerId: 'b1');
     final orderId = (await FakeOrderRepository(
       db,
     ).watchBuyerOrders('b1').first).single.order.id;

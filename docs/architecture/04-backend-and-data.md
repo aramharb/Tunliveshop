@@ -207,6 +207,22 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   oldest first, deletes the pre-bids and calls `resolve_auto_bids`: the best pre-bid
   is the opening bid.
 
+### Delivery packages across lives (P4-05)
+
+- `orders.package_lead_id`: the order whose package this one travels in. At checkout
+  (`open` -> `awaiting_seller`) the trigger `orders_join_package` looks for the
+  buyer's oldest order of the same seller that leads its own package, has not left
+  yet (awaiting the seller, confirmed, preparing, ready) and goes to the same address
+  (`same_delivery_address`: governorate, delegation, street, phone, ignoring case and
+  spaces). If one is found, the order joins it, pays no delivery fee and takes its
+  carrier and tracking number.
+- `orders_package_after`: a lead that goes back to open, is cancelled or expires
+  before it leaves hands the package to its oldest joined order, which now pays the
+  delivery fee (`checkout_fee`); a lead's carrier, tracking number and package count
+  are copied to its joined orders.
+- The app reads `package_lead_id` from `orders` (the `order_summaries` view was not
+  rebuilt). Each order still moves through its own steps.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.

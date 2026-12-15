@@ -151,7 +151,13 @@ class OrderLines extends StatelessWidget {
             amountKey: const Key('orderDiscount'),
           ),
         if (order.order.deliveryFeeMillimes case final fee?) ...[
-          _AmountRow(label: l10n.orderDelivery, amount: fee),
+          _AmountRow(
+            label: switch (order.packageLeadNumber) {
+              final n? => l10n.orderDeliveryInPackage(formatOrderNumber(n)),
+              null => l10n.orderDelivery,
+            },
+            amount: fee,
+          ),
           _AmountRow(
             label: l10n.orderCashTotal,
             amount: order.totalMillimes,

@@ -286,8 +286,15 @@ class _GroupedOrders extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 subtitle: Text(
-                  '${orderStatusLabel(l10n, o.order.status)} · '
-                  '${l10n.orderRunning(o.itemCount, formatMillimes(o.subtotalMillimes))}',
+                  [
+                    orderStatusLabel(l10n, o.order.status),
+                    l10n.orderRunning(
+                      o.itemCount,
+                      formatMillimes(o.subtotalMillimes),
+                    ),
+                    if (o.packageLeadNumber case final n?)
+                      l10n.packageWith(formatOrderNumber(n)),
+                  ].join(' · '),
                 ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,

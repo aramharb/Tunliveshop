@@ -10,6 +10,7 @@ import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
+import 'package:souk_live/features/orders/domain/order_package.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/features/orders/presentation/order_widgets.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
@@ -94,8 +95,17 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         unawaited(Future.microtask(_applyCoupon));
       }
     }
+    // Joins the package of an order to the same address (P4-05).
+    final lead = chosen == null || order == null
+        ? null
+        : packageLeadFor(order.order, OrderDelivery.fromAddress(chosen), [
+            for (final o in ref.watch(buyerOrdersProvider).value ?? const [])
+              o.order,
+          ]);
     final fee = chosen == null || order == null
         ? null
+        : lead != null
+        ? 0
         : checkoutFee(
             shop ?? Shop(sellerId: order.order.sellerId, name: ''),
             chosen.governorate,
@@ -195,6 +205,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     fee == null ? '—' : formatMillimes(fee),
                     key: const Key('checkoutFee'),
                   ),
+                  subtitle: lead == null
+                      ? null
+                      : Text(
+                          l10n.checkoutJoinsPackage(
+                            formatOrderNumber(lead.number),
+                          ),
+                          key: const Key('checkoutPackage'),
+                        ),
                 ),
                 Row(
                   children: [

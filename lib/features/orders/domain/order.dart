@@ -122,6 +122,11 @@ abstract class Order with _$Order {
     /// The settlement that paid its cash to the seller (P2-03).
     String? settlementId,
 
+    /// The order whose package this one travels in (P4-05): set at checkout
+    /// when the buyer has an order of the same seller to the same address
+    /// that has not left yet. A joined order pays no delivery fee.
+    String? packageLeadId,
+
     /// The discount code used at checkout and its settings at that time
     /// (P3-07), so the discount follows the subtotal.
     String? couponId,
@@ -445,6 +450,9 @@ abstract class OrderSummary with _$OrderSummary {
 
     /// Until when the buyer can report a problem after delivery (P2-06).
     DateTime? reportUntil,
+
+    /// The number of the order whose package this one travels in (P4-05).
+    int? packageLeadNumber,
   }) = _OrderSummary;
 
   const OrderSummary._();

@@ -6,6 +6,7 @@ import 'package:souk_live/features/coupons/data/fake_coupon_repository.dart';
 import 'package:souk_live/features/coupons/domain/coupon.dart';
 import 'package:souk_live/features/orders/data/order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
+import 'package:souk_live/features/orders/domain/order_package.dart';
 import 'package:souk_live/features/orders/domain/order_request.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
@@ -93,17 +94,26 @@ class FakeOrderRepository implements OrderRepository {
     }
     final shop =
         _db.shops[order.sellerId] ?? Shop(sellerId: order.sellerId, name: '');
+    final delivery = OrderDelivery.fromAddress(address);
+    // Joins the package of an order to the same address (P4-05).
+    final lead = packageLeadFor(order, delivery, _db.orders.values);
     putFakeOrder(
       _db,
       actorId: buyerId,
       order.copyWith(
         status: OrderStatus.awaitingSeller,
-        delivery: OrderDelivery.fromAddress(address),
-        deliveryFeeMillimes: checkoutFee(
-          shop,
-          address.governorate,
-          summary.single.subtotalMillimes,
-        ),
+        delivery: delivery,
+        packageLeadId: lead?.id,
+        carrier: lead?.carrier ?? order.carrier,
+        trackingNumber: lead?.trackingNumber ?? order.trackingNumber,
+        packageCount: lead?.packageCount ?? order.packageCount,
+        deliveryFeeMillimes: lead != null
+            ? 0
+            : checkoutFee(
+                shop,
+                address.governorate,
+                summary.single.subtotalMillimes,
+              ),
         checkedOutAt: _db.clock(),
         confirmedSubtotalMillimes: summary.single.subtotalMillimes,
         couponId: coupon?.id,
@@ -362,10 +372,14 @@ class FakeOrderRepository implements OrderRepository {
         t.runes.length > 60) {
       return const Err(RuleFailure(RuleCode.invalidShipment));
     }
-    _db.orders[orderId] = order.copyWith(
-      carrier: c.isEmpty ? null : c,
-      trackingNumber: t.isEmpty ? null : t,
-      packageCount: packages,
+    // Through putFakeOrder, so a lead's shipment reaches its package.
+    putFakeOrder(
+      _db,
+      order.copyWith(
+        carrier: c.isEmpty ? null : c,
+        trackingNumber: t.isEmpty ? null : t,
+        packageCount: packages,
+      ),
     );
     _db.notify();
     return const Ok(null);
@@ -834,6 +848,7 @@ class FakeOrderRepository implements OrderRepository {
             _db.shops[order.sellerId]?.returnWindowDays ??
                 defaultReturnWindowDays,
           ),
+          packageLeadNumber: _db.orders[order.packageLeadId]?.number,
         ),
       );
     }
@@ -910,8 +925,12 @@ void syncFakeOrders(FakeBackend db) {
 /// status, and a new status lands in the history with [actorId].
 void putFakeOrder(FakeBackend db, Order order, {String? actorId}) {
   final before = db.orders[order.id];
-  final next = withCashRules(order);
+  var next = withCashRules(order);
+  if (leavesPackage(next.status) && before?.status != next.status) {
+    next = next.copyWith(packageLeadId: null);
+  }
   db.orders[order.id] = next;
+  if (before != null) _fakePackageAfter(db, before, next);
   if (before?.status != next.status) {
     fakeLoyaltyOnOrder(db, before, next);
     db.addOrderEvent(
@@ -927,6 +946,53 @@ void putFakeOrder(FakeBackend db, Order order, {String? actorId}) {
         actorId: actorId,
       ),
     );
+  }
+}
+
+/// `orders_package_after()` in SQL (P4-05): a lead leaving before its
+/// package hands it to the oldest joined order, which pays the delivery fee;
+/// a lead's shipment goes to the whole package.
+void _fakePackageAfter(FakeBackend db, Order before, Order next) {
+  if (before.packageLeadId == null &&
+      isPackageOpen(before.status) &&
+      leavesPackage(next.status)) {
+    final heir = nextPackageLead(before, db.orders.values);
+    if (heir != null) {
+      final shop =
+          db.shops[heir.sellerId] ?? Shop(sellerId: heir.sellerId, name: '');
+      final subtotal =
+          heir.confirmedSubtotalMillimes ??
+          orderPurchases(
+            db.purchases.values,
+            heir.id,
+          ).fold<int>(0, (s, p) => s + p.priceMillimes);
+      db.orders[heir.id] = heir.copyWith(
+        packageLeadId: null,
+        deliveryFeeMillimes: checkoutFee(
+          shop,
+          heir.delivery!.governorate,
+          subtotal,
+        ),
+      );
+      for (final o in db.orders.values.toList()) {
+        if (o.packageLeadId == before.id) {
+          db.orders[o.id] = o.copyWith(packageLeadId: heir.id);
+        }
+      }
+    }
+  }
+  if (next.packageLeadId == null &&
+      (next.carrier, next.trackingNumber, next.packageCount) !=
+          (before.carrier, before.trackingNumber, before.packageCount)) {
+    for (final o in db.orders.values.toList()) {
+      if (o.packageLeadId == next.id) {
+        db.orders[o.id] = o.copyWith(
+          carrier: next.carrier,
+          trackingNumber: next.trackingNumber,
+          packageCount: next.packageCount,
+        );
+      }
+    }
   }
 }
 

@@ -3030,4 +3030,19 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get liveOrdersEmpty => 'Mazelt 7atta commande fel live hedha';
+
+  @override
+  String checkoutJoinsPackage(String number) {
+    return 'Yemchi m3a $number fel colis wa7ed: livraison bla flous';
+  }
+
+  @override
+  String orderDeliveryInPackage(String number) {
+    return 'Livraison (m3a $number)';
+  }
+
+  @override
+  String packageWith(String number) {
+    return 'Colis m3a $number';
+  }
 }

@@ -5430,6 +5430,24 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Mazelt 7atta commande fel live hedha'**
   String get liveOrdersEmpty;
+
+  /// No description provided for @checkoutJoinsPackage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Yemchi m3a {number} fel colis wa7ed: livraison bla flous'**
+  String checkoutJoinsPackage(String number);
+
+  /// No description provided for @orderDeliveryInPackage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Livraison (m3a {number})'**
+  String orderDeliveryInPackage(String number);
+
+  /// No description provided for @packageWith.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Colis m3a {number}'**
+  String packageWith(String number);
 }
 
 class _AppLocalizationsDelegate
