@@ -9,6 +9,7 @@ import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/live/domain/live_plan.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 /// Mock-mode lives. Applies the same rules the Edge Functions will enforce.
 class FakeLiveRepository implements LiveRepository {
@@ -209,6 +210,62 @@ class FakeLiveRepository implements LiveRepository {
       ..pinned[liveId] = itemId
       ..notify();
     return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> unpinItem({required String liveId}) async {
+    if (_db.lives[liveId] == null) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    _db
+      ..pinned.remove(liveId)
+      ..notify();
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<LiveSession>> addProductsToLive({
+    required String callerId,
+    required String liveId,
+    required List<String> itemIds,
+  }) async {
+    await _db.delay();
+    final live = _db.lives[liveId];
+    if (live == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (live.sellerId != callerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (live.status != LiveStatus.scheduled && live.status != LiveStatus.live) {
+      return const Err(RuleFailure(RuleCode.liveNotEditable));
+    }
+    // A live that showed every product keeps showing them, plus the new ones.
+    final base = live.productIds.isEmpty
+        ? [
+            for (final i
+                in _db.items.values
+                    .where(
+                      (i) =>
+                          i.sellerId == live.sellerId &&
+                          i.status == ItemStatus.active,
+                    )
+                    .toList()
+                  ..sort((a, b) => a.code.compareTo(b.code)))
+              i.id,
+          ]
+        : live.productIds;
+    final checked = validateLivePlan(
+      live.copyWith(productIds: [...base, ...itemIds], scheduledAt: null),
+      now: _db.clock(),
+      items: _db.items,
+    );
+    switch (checked) {
+      case Ok(:final value):
+        final updated = live.copyWith(productIds: value.productIds);
+        _db.addLive(updated);
+        return Ok(updated);
+      case Err(:final failure):
+        return Err(failure);
+    }
   }
 
   @override

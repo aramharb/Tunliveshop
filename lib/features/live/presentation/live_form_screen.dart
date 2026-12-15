@@ -16,6 +16,7 @@ import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/domain/live_plan.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/live/presentation/product_picker.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -105,7 +106,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
     final chosen = await showModalBottomSheet<List<String>>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _ProductPicker(
+      builder: (_) => ProductPicker(
         items: all.where((i) => i.status != ItemStatus.draft).toList()
           ..sort((a, b) => a.code.compareTo(b.code)),
         selected: _productIds,
@@ -315,64 +316,6 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ProductPicker extends StatefulWidget {
-  const _ProductPicker({required this.items, required this.selected});
-
-  final List<SellerItem> items;
-  final List<String> selected;
-
-  @override
-  State<_ProductPicker> createState() => _ProductPickerState();
-}
-
-class _ProductPickerState extends State<_ProductPicker> {
-  late List<String> _chosen = [...widget.selected];
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                for (final item in widget.items)
-                  CheckboxListTile(
-                    key: Key('pick-${item.id}'),
-                    value: _chosen.contains(item.id),
-                    title: Text(
-                      '${formatProductCode(item.code)} · ${item.title}',
-                    ),
-                    subtitle: Text(
-                      '${formatMillimes(item.priceMillimes)} · '
-                      '${l10n.itemStock(item.stock)}',
-                    ),
-                    onChanged: (on) => setState(
-                      () => _chosen = on ?? false
-                          ? [..._chosen, item.id]
-                          : ([..._chosen]..remove(item.id)),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: FilledButton(
-              key: const Key('pickDone'),
-              onPressed: () => Navigator.of(context).pop(_chosen),
-              child: Text(l10n.liveProductsDone(_chosen.length)),
-            ),
-          ),
-        ],
       ),
     );
   }

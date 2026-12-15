@@ -50,5 +50,16 @@ abstract interface class LiveRepository {
     required String itemId,
   });
 
+  /// Stops showing a product; buyers can still buy from the live shop.
+  Future<Result<void>> unpinItem({required String liveId});
+
+  /// Adds existing products to a scheduled or running live, at the end of
+  /// the presentation order (scope 2.7, import during the live).
+  Future<Result<LiveSession>> addProductsToLive({
+    required String callerId,
+    required String liveId,
+    required List<String> itemIds,
+  });
+
   Stream<String?> watchPinnedItem(String liveId);
 }

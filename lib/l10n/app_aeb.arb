@@ -303,5 +303,26 @@
         "type": "String"
       }
     }
-  }
+  },
+  "liveShop": "El boutique",
+  "liveShopBuyNow": "Echri taw",
+  "liveShopAuction": "Enchères",
+  "liveShopSold": "Wfew",
+  "liveShopEmpty": "Ma famma 7atta produit houni",
+  "liveShopAvailable": "{count} mawjoudin",
+  "@liveShopAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveShopAuctionSoon": "El enchère tebda ki ywarrih el bayya3",
+  "liveShopImport": "Zid men el stock",
+  "liveShopNewProduct": "Produit jdid",
+  "liveShopAdded": "Tzed lel live",
+  "unpinButton": "Na77i",
+  "nextProduct": "Elli ba3dou",
+  "noNextProduct": "Ma famma 7atta produit akher yetwarra",
+  "editProduct": "Baddel"
 }

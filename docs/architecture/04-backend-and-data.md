@@ -38,7 +38,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
 - Only the owner writes their `profiles` row, `items` and `lives`.
-- `live_items`: only the live's seller writes, with their own non-draft products, and only while the live is scheduled.
+- `live_items`: only the live's seller writes, with their own non-draft products; products can be added while scheduled or live (next position given automatically), other changes only while scheduled.
 - `lives`: edited by the seller only while scheduled; `cancel_live()` cancels a scheduled live.
 - `purchases`: buyer and seller read their own. **Writes go only through the database
   functions `buy_now` and `pass_to_next`, called by Edge Functions** (FE-32).
@@ -52,7 +52,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `livekit-webhook` | Verifies LiveKit's signature; updates `lives.status`, `viewer_count` | LiveKit |
 | `buy-now` | Calls `buy_now`: atomic reservation, up to 2 backups, idempotent on the client UUID | App (buyer) |
 | `purchase-pass` | Calls `pass_to_next`: the next backup gets the unit, or it goes back to stock | App (seller) |
-| `live-pin` | Calls `pin_item`: refuses a product without a code, a price and a quantity | App (seller) |
+| `live-pin` | Calls `pin_item` (refuses a product without a code, a price and a quantity), or `unpin_item` when `itemId` is null | App (seller) |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
 | `notify` | Sends FCM pushes (live started for followers, purchase updates) | Other functions |
 

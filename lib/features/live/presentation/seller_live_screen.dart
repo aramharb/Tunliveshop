@@ -14,10 +14,11 @@ import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/broadcast_controls.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/live/domain/live_shop.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
+import 'package:souk_live/features/live/presentation/live_shop_sheet.dart';
 import 'package:souk_live/features/live/presentation/live_video_view.dart';
 import 'package:souk_live/features/purchases/presentation/product_line_card.dart';
-import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -168,8 +169,7 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
               ],
             ),
           ),
-          if (onAir && live != null)
-            _PinRow(liveId: widget.liveId, sellerId: live.sellerId),
+          if (onAir && live != null) _ShowRow(live: live),
           Expanded(flex: 2, child: _BuyersPanel(liveId: widget.liveId)),
         ],
       ),
@@ -177,77 +177,82 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
   }
 }
 
-/// The seller's products; tapping one shows it to buyers. Products missing a
-/// code, a price or a quantity are greyed out and cannot be pinned (FE-31).
-class _PinRow extends ConsumerWidget {
-  const _PinRow({required this.liveId, required this.sellerId});
+/// The product on show, with the live shop, unpin and next product
+/// (scope 2.7). The shop opens over the video, which keeps playing.
+class _ShowRow extends ConsumerWidget {
+  const _ShowRow({required this.live});
 
-  final String liveId;
-  final String sellerId;
+  final LiveSession live;
+
+  Future<void> _next(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final items = ref.read(sellerItemsProvider(live.sellerId)).value ?? [];
+    final current = ref.read(pinnedItemProvider(live.id)).value?.id;
+    final next = nextToPin(liveShopProducts(live, items), current);
+    if (next == null) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.noNextProduct)));
+      return;
+    }
+    final result = await ref
+        .read(liveRepositoryProvider)
+        .pinItem(liveId: live.id, itemId: next.id);
+    if (result case Err(:final failure)) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(failureText(l10n, failure))),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final items = [...?ref.watch(sellerItemsProvider(sellerId)).value]
-      ..sort((a, b) => a.code.compareTo(b.code));
-    final pinned = ref.watch(pinnedItemProvider(liveId)).value;
-    return SizedBox(
-      height: 56,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    final pinned = ref.watch(pinnedItemProvider(live.id)).value;
+    // Kept warm so "next" knows the products at once.
+    ref.watch(sellerItemsProvider(live.sellerId));
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Row(
         children: [
-          for (final item in items)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: _PinChip(
-                liveId: liveId,
-                item: item,
-                pinned: pinned?.id == item.id,
-                l10n: l10n,
-              ),
+          FilledButton.tonalIcon(
+            key: const Key('openLiveShop'),
+            icon: const Icon(Icons.storefront),
+            label: Text(l10n.liveShop),
+            onPressed: () => unawaited(
+              showLiveShop(context, liveId: live.id, asSeller: true),
             ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: pinned == null
+                ? Text(l10n.requestNoPinned, overflow: TextOverflow.ellipsis)
+                : InputChip(
+                    key: const Key('pinnedChip'),
+                    avatar: const Icon(Icons.push_pin, size: 18),
+                    label: Text(
+                      '${formatProductCode(pinned.code)} ${pinned.title}',
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    deleteIcon: const Icon(
+                      Icons.close,
+                      key: Key('unpinItem'),
+                      size: 18,
+                    ),
+                    deleteButtonTooltipMessage: l10n.unpinButton,
+                    onDeleted: () => unawaited(
+                      ref
+                          .read(liveRepositoryProvider)
+                          .unpinItem(liveId: live.id),
+                    ),
+                  ),
+          ),
+          IconButton(
+            key: const Key('nextProduct'),
+            tooltip: l10n.nextProduct,
+            icon: const Icon(Icons.skip_next),
+            onPressed: () => unawaited(_next(context, ref)),
+          ),
         ],
-      ),
-    );
-  }
-}
-
-class _PinChip extends ConsumerWidget {
-  const _PinChip({
-    required this.liveId,
-    required this.item,
-    required this.pinned,
-    required this.l10n,
-  });
-
-  final String liveId;
-  final SellerItem item;
-  final bool pinned;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final ready = canPin(item);
-    return ChoiceChip(
-      key: Key('pin-${item.id}'),
-      avatar: Icon(pinned ? Icons.push_pin : Icons.push_pin_outlined, size: 18),
-      label: Text('${formatProductCode(item.code)} ${item.title}'),
-      tooltip: ready
-          ? (pinned ? l10n.pinnedLabel : l10n.pinButton)
-          : pinReadinessLabel(l10n, item),
-      selected: pinned,
-      onSelected: (_) => unawaited(
-        ref
-            .read(liveRepositoryProvider)
-            .pinItem(liveId: liveId, itemId: item.id)
-            .then((result) {
-              if (result case Err(:final failure) when context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(failureText(l10n, failure))),
-                );
-              }
-            }),
       ),
     );
   }

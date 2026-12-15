@@ -125,7 +125,8 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
             content: Text(l10n.itemSaved(formatProductCode(value.code))),
           ),
         );
-        context.pop();
+        // The new product's id, for screens that add it somewhere (live shop).
+        context.pop(value.id);
       case Err(:final failure):
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(failureText(l10n, failure))));

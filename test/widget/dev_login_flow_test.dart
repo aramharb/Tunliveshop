@@ -58,7 +58,12 @@ void main() {
     await tester.pumpAndSettle();
 
     // The seller pins a product, then a buyer's Buy Now shows in order.
+    await tester.tap(find.byKey(const Key('openLiveShop')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('pin-s1-1')));
+    await tester.pumpAndSettle();
+    // Close the shop by tapping above it, on the video.
+    await tester.tapAt(const Offset(180, 60));
     await tester.pumpAndSettle();
     final liveId = db.lives.values.singleWhere((l) => l.sellerId == 's1').id;
     expect(db.pinned[liveId], 's1-1');

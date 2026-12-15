@@ -657,4 +657,48 @@ class AppLocalizationsAeb extends AppLocalizations {
   String elapsedLabel(String time) {
     return 'Wa9t el live $time';
   }
+
+  @override
+  String get liveShop => 'El boutique';
+
+  @override
+  String get liveShopBuyNow => 'Echri taw';
+
+  @override
+  String get liveShopAuction => 'Enchères';
+
+  @override
+  String get liveShopSold => 'Wfew';
+
+  @override
+  String get liveShopEmpty => 'Ma famma 7atta produit houni';
+
+  @override
+  String liveShopAvailable(int count) {
+    return '$count mawjoudin';
+  }
+
+  @override
+  String get liveShopAuctionSoon => 'El enchère tebda ki ywarrih el bayya3';
+
+  @override
+  String get liveShopImport => 'Zid men el stock';
+
+  @override
+  String get liveShopNewProduct => 'Produit jdid';
+
+  @override
+  String get liveShopAdded => 'Tzed lel live';
+
+  @override
+  String get unpinButton => 'Na77i';
+
+  @override
+  String get nextProduct => 'Elli ba3dou';
+
+  @override
+  String get noNextProduct => 'Ma famma 7atta produit akher yetwarra';
+
+  @override
+  String get editProduct => 'Baddel';
 }

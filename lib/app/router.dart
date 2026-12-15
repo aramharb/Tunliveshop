@@ -48,6 +48,10 @@ abstract final class AppRoutes {
   static String liveRoomFor(String liveId) => '/live/$liveId';
   static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
   static String sellerLiveFor(String liveId) => '/seller/live/$liveId';
+  static String liveNewItemFor(String liveId) =>
+      '/seller/live/$liveId/item/new';
+  static String liveEditItemFor(String liveId, String itemId) =>
+      '/seller/live/$liveId/item/$itemId';
   static String shopFor(String sellerId) => '/shop/$sellerId';
   static String editItemFor(String itemId) => '/studio/stock/$itemId';
   static String editLiveFor(String liveId) => '/studio/live/$liveId';
@@ -205,6 +209,18 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.sellerLive,
         builder: (context, state) =>
             SellerLiveScreen(liveId: state.pathParameters['liveId']!),
+        routes: [
+          // Add or edit a product without leaving the live (scope 2.7).
+          GoRoute(
+            path: 'item/new',
+            builder: (context, state) => const ItemFormScreen(),
+          ),
+          GoRoute(
+            path: 'item/:itemId',
+            builder: (context, state) =>
+                ItemFormScreen(itemId: state.pathParameters['itemId']),
+          ),
+        ],
       ),
     ],
   );

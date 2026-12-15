@@ -1314,6 +1314,90 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Wa9t el live {time}'**
   String elapsedLabel(String time);
+
+  /// No description provided for @liveShop.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El boutique'**
+  String get liveShop;
+
+  /// No description provided for @liveShopBuyNow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Echri taw'**
+  String get liveShopBuyNow;
+
+  /// No description provided for @liveShopAuction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Enchères'**
+  String get liveShopAuction;
+
+  /// No description provided for @liveShopSold.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wfew'**
+  String get liveShopSold;
+
+  /// No description provided for @liveShopEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma famma 7atta produit houni'**
+  String get liveShopEmpty;
+
+  /// No description provided for @liveShopAvailable.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} mawjoudin'**
+  String liveShopAvailable(int count);
+
+  /// No description provided for @liveShopAuctionSoon.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El enchère tebda ki ywarrih el bayya3'**
+  String get liveShopAuctionSoon;
+
+  /// No description provided for @liveShopImport.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid men el stock'**
+  String get liveShopImport;
+
+  /// No description provided for @liveShopNewProduct.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Produit jdid'**
+  String get liveShopNewProduct;
+
+  /// No description provided for @liveShopAdded.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tzed lel live'**
+  String get liveShopAdded;
+
+  /// No description provided for @unpinButton.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i'**
+  String get unpinButton;
+
+  /// No description provided for @nextProduct.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Elli ba3dou'**
+  String get nextProduct;
+
+  /// No description provided for @noNextProduct.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma famma 7atta produit akher yetwarra'**
+  String get noNextProduct;
+
+  /// No description provided for @editProduct.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Baddel'**
+  String get editProduct;
 }
 
 class _AppLocalizationsDelegate

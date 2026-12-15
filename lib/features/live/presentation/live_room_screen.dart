@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
-import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/live/presentation/buy_now_action.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/live/presentation/live_shop_sheet.dart';
 import 'package:souk_live/features/live/presentation/live_video_view.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -48,6 +48,25 @@ class LiveRoomScreen extends ConsumerWidget {
                       : connection ?? const LiveConnecting(),
                 ),
                 const Spacer(),
+                if (!ended)
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: FilledButton.tonalIcon(
+                        key: const Key('openLiveShop'),
+                        icon: const Icon(Icons.storefront),
+                        label: Text(AppLocalizations.of(context).liveShop),
+                        onPressed: () => unawaited(
+                          showLiveShop(
+                            context,
+                            liveId: liveId,
+                            asSeller: false,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 if (!ended) _PinnedItemPanel(liveId: liveId),
               ],
             ),
@@ -125,27 +144,9 @@ class _PinnedItemPanelState extends ConsumerState<_PinnedItemPanel> {
   bool _sending = false;
 
   Future<void> _buyNow(SellerItem item) async {
-    final user = ref.read(currentUserProvider).value;
-    if (user == null) return;
     setState(() => _sending = true);
-    // One id per tap: a network retry reuses it and never buys twice (FE-15).
-    final result = await ref
-        .read(purchaseRepositoryProvider)
-        .buyNow(
-          purchaseId: const Uuid().v4(),
-          liveId: widget.liveId,
-          itemId: item.id,
-          buyerId: user.id,
-        );
-    if (!mounted) return;
-    setState(() => _sending = false);
-    final l10n = AppLocalizations.of(context);
-    final text = switch (result) {
-      Ok(value: Purchase(status: PurchaseStatus.reserved)) => l10n.buyReserved,
-      Ok(value: final p) => l10n.buyBackup(p.position),
-      Err(:final failure) => failureText(l10n, failure),
-    };
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    await buyNowAndTell(context, ref, liveId: widget.liveId, itemId: item.id);
+    if (mounted) setState(() => _sending = false);
   }
 
   @override
