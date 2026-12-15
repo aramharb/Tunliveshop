@@ -3045,4 +3045,117 @@ class AppLocalizationsAeb extends AppLocalizations {
   String packageWith(String number) {
     return 'Colis m3a $number';
   }
+
+  @override
+  String get techCheck => 'Test 9bal el live';
+
+  @override
+  String get checkTitle => 'Test 9bal el live';
+
+  @override
+  String get checkFrontCamera => 'Camera eli 9odemek';
+
+  @override
+  String get checkBackCamera => 'Camera eli lteli';
+
+  @override
+  String get checkCamera => 'Camera';
+
+  @override
+  String get checkMic => 'Micro';
+
+  @override
+  String get checkNetwork => 'Connexion';
+
+  @override
+  String get checkProducts => 'Produits';
+
+  @override
+  String get checkProductsHelp =>
+      'Zid produits lel live walla kammel ma3louméthom';
+
+  @override
+  String checkQuality(String preset) {
+    return 'Qualité: $preset';
+  }
+
+  @override
+  String get checkWeakNetwork =>
+      'Connexion dh3ifa: el live ynajjem yo9ef. 9arreb mel wifi walla badel blasa.';
+
+  @override
+  String get checkNoNetwork =>
+      'Ma famech connexion: ma tnajjemch tebda el live.';
+
+  @override
+  String get checkAgain => '3awed el test';
+
+  @override
+  String get checkChecking => '9a3ed ntesti';
+
+  @override
+  String get checkOk => 'Behi';
+
+  @override
+  String get checkWarning => 'Ratte7';
+
+  @override
+  String get checkFailed => 'Mouch 5adem';
+
+  @override
+  String get checkNoPreview => 'Ma famech apercu lel camera';
+
+  @override
+  String get rehearsalButton => 'Prova';
+
+  @override
+  String get rehearsalTitle => 'Prova khassa';
+
+  @override
+  String get rehearsalBanner =>
+      'Prova khassa: 7add ma ychoufek, w el bi3 test barka. 7atta commande ma tetsna3.';
+
+  @override
+  String get rehearsalBuy => 'Client test yechri';
+
+  @override
+  String get rehearsalPin => 'Pin';
+
+  @override
+  String get rehearsalStartAuction => 'Mzeyda test';
+
+  @override
+  String get rehearsalBid => 'Client test yzid';
+
+  @override
+  String get rehearsalClose => 'Sakker';
+
+  @override
+  String get rehearsalNoBid => '7atta 7ad ma zed';
+
+  @override
+  String rehearsalLeader(String buyer) {
+    return 'El louwel: $buyer';
+  }
+
+  @override
+  String rehearsalSoldTo(String buyer) {
+    return 'Tba3 l $buyer';
+  }
+
+  @override
+  String get rehearsalUnsold => 'Ma tba3ch';
+
+  @override
+  String rehearsalBuyer(int n) {
+    return 'Client test $n';
+  }
+
+  @override
+  String rehearsalSales(int count) {
+    return '$count bi3a test';
+  }
+
+  @override
+  String get rehearsalEnd => 'Kammel el prova';
 }

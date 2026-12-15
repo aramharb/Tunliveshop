@@ -1895,5 +1895,73 @@
         "type": "String"
       }
     }
-  }
+  },
+  "techCheck": "Test 9bal el live",
+  "checkTitle": "Test 9bal el live",
+  "checkFrontCamera": "Camera eli 9odemek",
+  "checkBackCamera": "Camera eli lteli",
+  "checkCamera": "Camera",
+  "checkMic": "Micro",
+  "checkNetwork": "Connexion",
+  "checkProducts": "Produits",
+  "checkProductsHelp": "Zid produits lel live walla kammel ma3louméthom",
+  "checkQuality": "Qualité: {preset}",
+  "@checkQuality": {
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      }
+    }
+  },
+  "checkWeakNetwork": "Connexion dh3ifa: el live ynajjem yo9ef. 9arreb mel wifi walla badel blasa.",
+  "checkNoNetwork": "Ma famech connexion: ma tnajjemch tebda el live.",
+  "checkAgain": "3awed el test",
+  "checkChecking": "9a3ed ntesti",
+  "checkOk": "Behi",
+  "checkWarning": "Ratte7",
+  "checkFailed": "Mouch 5adem",
+  "checkNoPreview": "Ma famech apercu lel camera",
+  "rehearsalButton": "Prova",
+  "rehearsalTitle": "Prova khassa",
+  "rehearsalBanner": "Prova khassa: 7add ma ychoufek, w el bi3 test barka. 7atta commande ma tetsna3.",
+  "rehearsalBuy": "Client test yechri",
+  "rehearsalPin": "Pin",
+  "rehearsalStartAuction": "Mzeyda test",
+  "rehearsalBid": "Client test yzid",
+  "rehearsalClose": "Sakker",
+  "rehearsalNoBid": "7atta 7ad ma zed",
+  "rehearsalLeader": "El louwel: {buyer}",
+  "@rehearsalLeader": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "rehearsalSoldTo": "Tba3 l {buyer}",
+  "@rehearsalSoldTo": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      }
+    }
+  },
+  "rehearsalUnsold": "Ma tba3ch",
+  "rehearsalBuyer": "Client test {n}",
+  "@rehearsalBuyer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rehearsalSales": "{count} bi3a test",
+  "@rehearsalSales": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rehearsalEnd": "Kammel el prova"
 }

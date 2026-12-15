@@ -100,3 +100,15 @@ added, bids are accepted only by an Edge Function, never by the app.
   `role: "control"`: identity `<seller>:control` (never the camera's identity, so it
   cannot replace the camera), no publishing, hidden. `livekit-webhook` leaves it out
   of the viewer count.
+
+## Pre-live test and rehearsal (P4-06)
+
+- `DeviceCheckService` opens a local camera preview and the microphone, and
+  times a request to the backend's `/auth/v1/health`. It never joins a LiveKit
+  room. Mock mode uses `FakeDeviceCheckService`.
+- The test picks the camera side and the starting capture size (720p, 540p or
+  360p from the round trip) and keeps them in `liveCaptureProvider(liveId)`;
+  `LiveKitStreamService` publishes with them. Simulcast, dynacast and adaptive
+  stream still adapt the quality during the live.
+- Rehearsal is client-only state (`Rehearsal` notifier over the pure functions
+  in `live/domain/rehearsal.dart`): no repository, no data channel, no server.

@@ -100,6 +100,119 @@ final class FakeBuyerIntervalProvider
 
 String _$fakeBuyerIntervalHash() => r'3ee0dc6d2ef0cfbc46b626e33d9ee02c9f3a749b';
 
+/// The camera and starting quality the pre-live check chose for a live
+/// (P4-06). Kept until the app closes so the live screen can read it.
+
+@ProviderFor(LiveCapture)
+final liveCaptureProvider = LiveCaptureFamily._();
+
+/// The camera and starting quality the pre-live check chose for a live
+/// (P4-06). Kept until the app closes so the live screen can read it.
+final class LiveCaptureProvider
+    extends $NotifierProvider<LiveCapture, CaptureChoice> {
+  /// The camera and starting quality the pre-live check chose for a live
+  /// (P4-06). Kept until the app closes so the live screen can read it.
+  LiveCaptureProvider._({
+    required LiveCaptureFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'liveCaptureProvider',
+         isAutoDispose: false,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$liveCaptureHash();
+
+  @override
+  String toString() {
+    return r'liveCaptureProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  LiveCapture create() => LiveCapture();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CaptureChoice value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CaptureChoice>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is LiveCaptureProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$liveCaptureHash() => r'5b5b4c7af522200482c743d9c9d65d75d302d9b0';
+
+/// The camera and starting quality the pre-live check chose for a live
+/// (P4-06). Kept until the app closes so the live screen can read it.
+
+final class LiveCaptureFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          LiveCapture,
+          CaptureChoice,
+          CaptureChoice,
+          CaptureChoice,
+          String
+        > {
+  LiveCaptureFamily._()
+    : super(
+        retry: null,
+        name: r'liveCaptureProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: false,
+      );
+
+  /// The camera and starting quality the pre-live check chose for a live
+  /// (P4-06). Kept until the app closes so the live screen can read it.
+
+  LiveCaptureProvider call(String liveId) =>
+      LiveCaptureProvider._(argument: liveId, from: this);
+
+  @override
+  String toString() => r'liveCaptureProvider';
+}
+
+/// The camera and starting quality the pre-live check chose for a live
+/// (P4-06). Kept until the app closes so the live screen can read it.
+
+abstract class _$LiveCapture extends $Notifier<CaptureChoice> {
+  late final _$args = ref.$arg as String;
+  String get liveId => _$args;
+
+  CaptureChoice build(String liveId);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<CaptureChoice, CaptureChoice>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<CaptureChoice, CaptureChoice>,
+              CaptureChoice,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}
+
 /// One stream connection per live screen, closed when the screen goes.
 
 @ProviderFor(liveStreamService)
@@ -168,7 +281,7 @@ final class LiveStreamServiceProvider
   }
 }
 
-String _$liveStreamServiceHash() => r'447e90040446b71f421b2c51a8038c8e8e1ad1a1';
+String _$liveStreamServiceHash() => r'f84db7c322ab3dfd1a7ed540f3b7472fcf515da3';
 
 /// One stream connection per live screen, closed when the screen goes.
 
@@ -1157,7 +1270,7 @@ final class BroadcastProvider
   }
 }
 
-String _$broadcastHash() => r'329c763093dde4b85e91fdb983174b93790c9614';
+String _$broadcastHash() => r'8b6c99a4bf7ab41e5688ff1e12c39173badd8409';
 
 /// The seller's mic, camera and camera side for one live (scope 2.6). Every
 /// change goes to the stream; the app going to the background only mutes the

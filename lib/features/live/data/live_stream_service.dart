@@ -8,6 +8,7 @@ import 'package:souk_live/features/live/data/media_permissions.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_sync.dart';
+import 'package:souk_live/features/live/domain/pre_live_check.dart';
 
 /// One live connection. One instance per live screen (rule FE-10).
 abstract interface class LiveStreamService {
@@ -47,7 +48,7 @@ abstract interface class LiveStreamService {
 
 /// Real streaming over LiveKit (used once keys exist, Milestone 4).
 class LiveKitStreamService implements LiveStreamService {
-  LiveKitStreamService()
+  LiveKitStreamService({this.capture = defaultCapture})
     : room = Room(
         roomOptions: const RoomOptions(
           adaptiveStream: true,
@@ -78,6 +79,10 @@ class LiveKitStreamService implements LiveStreamService {
   }
 
   final Room room;
+
+  /// The camera and starting quality the pre-live check chose (P4-06).
+  /// LiveKit then adapts the quality to the network on its own.
+  final CaptureChoice capture;
 
   late final EventsListener<RoomEvent> _listener;
   final StreamController<LiveConnectionState> _states =
@@ -125,7 +130,15 @@ class LiveKitStreamService implements LiveStreamService {
       await room.connect(url, token);
       if (asSeller) {
         final local = room.localParticipant;
-        await local?.setCameraEnabled(true);
+        await local?.setCameraEnabled(
+          true,
+          cameraCaptureOptions: CameraCaptureOptions(
+            cameraPosition: capture.front
+                ? CameraPosition.front
+                : CameraPosition.back,
+            params: videoParametersFor(capture.preset),
+          ),
+        );
         await local?.setMicrophoneEnabled(true);
         _video.value = local?.videoTrackPublications
             .where((p) => p.source == TrackSource.camera)
@@ -190,4 +203,11 @@ LinkQuality linkQualityOf(ConnectionQuality quality) => switch (quality) {
   ConnectionQuality.poor => LinkQuality.poor,
   ConnectionQuality.good => LinkQuality.good,
   ConnectionQuality.excellent => LinkQuality.excellent,
+};
+
+/// The LiveKit capture size for a starting quality.
+VideoParameters videoParametersFor(StreamPreset preset) => switch (preset) {
+  StreamPreset.p720 => VideoParametersPresets.h720_169,
+  StreamPreset.p540 => VideoParametersPresets.h540_169,
+  StreamPreset.p360 => VideoParametersPresets.h360_169,
 };

@@ -12,6 +12,7 @@ import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/domain/live_sync.dart';
+import 'package:souk_live/features/live/domain/pre_live_check.dart';
 import 'package:souk_live/features/purchases/data/fake_buyer_simulator.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -26,12 +27,28 @@ bool useDeviceCamera(Ref ref) => true;
 @Riverpod(keepAlive: true)
 Duration fakeBuyerInterval(Ref ref) => const Duration(seconds: 5);
 
+/// The camera and starting quality the pre-live check chose for a live
+/// (P4-06). Kept until the app closes so the live screen can read it.
+@Riverpod(keepAlive: true)
+class LiveCapture extends _$LiveCapture {
+  @override
+  CaptureChoice build(String liveId) => defaultCapture;
+
+  // A setter would hide the record; the check screen calls this.
+  // ignore: use_setters_to_change_properties
+  void choose(CaptureChoice choice) => state = choice;
+}
+
 /// One stream connection per live screen, closed when the screen goes.
 @riverpod
 LiveStreamService liveStreamService(Ref ref, String liveId) {
+  final capture = ref.read(liveCaptureProvider(liveId));
   final service = ref.watch(appEnvProvider).usesFakeData
-      ? FakeLiveStreamService(useCamera: ref.watch(useDeviceCameraProvider))
-      : LiveKitStreamService();
+      ? FakeLiveStreamService(
+          useCamera: ref.watch(useDeviceCameraProvider),
+          frontCamera: capture.front,
+        )
+      : LiveKitStreamService(capture: capture);
   ref.onDispose(() => unawaited(service.dispose()));
   return service;
 }
@@ -162,7 +179,9 @@ FakeBuyerSimulator? fakeBuyerSimulator(Ref ref, String liveId) {
 @riverpod
 class Broadcast extends _$Broadcast {
   @override
-  BroadcastControls build(String liveId) => const BroadcastControls();
+  BroadcastControls build(String liveId) => BroadcastControls(
+    frontCamera: ref.read(liveCaptureProvider(liveId)).front,
+  );
 
   LiveStreamService get _service => ref.read(liveStreamServiceProvider(liveId));
 

@@ -103,10 +103,28 @@ class _PrepareLiveScreenState extends ConsumerState<PrepareLiveScreen> {
                   ),
                   child: Text(l10n.studioOpenLive),
                 )
-              : FilledButton(
-                  key: const Key('goLive'),
-                  onPressed: _starting ? null : () => unawaited(_goLive()),
-                  child: Text(l10n.goLiveButton),
+              : Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        key: const Key('techCheck'),
+                        onPressed: () => unawaited(
+                          context.push(AppRoutes.liveCheckFor(widget.liveId)),
+                        ),
+                        child: Text(l10n.techCheck),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton(
+                        key: const Key('goLive'),
+                        onPressed: _starting
+                            ? null
+                            : () => unawaited(_goLive()),
+                        child: Text(l10n.goLiveButton),
+                      ),
+                    ),
+                  ],
                 ),
         ),
       ),

@@ -26,6 +26,8 @@ import 'package:souk_live/features/seller_application/presentation/seller_applic
 import 'package:souk_live/features/seller_items/presentation/inventory_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/item_form_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
+import 'package:souk_live/features/live/presentation/pre_live_check_screen.dart';
+import 'package:souk_live/features/live/presentation/rehearsal_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
 import 'package:souk_live/features/analytics/presentation/analytics_screen.dart';
@@ -86,6 +88,8 @@ abstract final class AppRoutes {
   static const String prepareLive = '/seller/prepare/:liveId';
   static const String sellerLive = '/seller/live/:liveId';
   static const String sellerControl = '/seller/control/:liveId';
+  static const String liveCheck = '/seller/check/:liveId';
+  static const String rehearsal = '/seller/rehearsal/:liveId';
   static const String liveSummary = '/seller/summary/:liveId';
 
   static String liveRoomFor(String liveId) => '/live/$liveId';
@@ -101,6 +105,8 @@ abstract final class AppRoutes {
   static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
   static String sellerLiveFor(String liveId) => '/seller/live/$liveId';
   static String sellerControlFor(String liveId) => '/seller/control/$liveId';
+  static String liveCheckFor(String liveId) => '/seller/check/$liveId';
+  static String rehearsalFor(String liveId) => '/seller/rehearsal/$liveId';
   static String liveSummaryFor(String liveId) => '/seller/summary/$liveId';
   static String liveNewItemFor(String liveId) =>
       '/seller/live/$liveId/item/new';
@@ -387,6 +393,18 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.prepareLive,
         builder: (context, state) =>
             PrepareLiveScreen(liveId: state.pathParameters['liveId']!),
+      ),
+      // Camera, microphone and network test before a live (P4-06).
+      GoRoute(
+        path: AppRoutes.liveCheck,
+        builder: (context, state) =>
+            PreLiveCheckScreen(liveId: state.pathParameters['liveId']!),
+      ),
+      // A private rehearsal with test buyers (P4-06).
+      GoRoute(
+        path: AppRoutes.rehearsal,
+        builder: (context, state) =>
+            RehearsalScreen(liveId: state.pathParameters['liveId']!),
       ),
       // The seller's second phone: controls without the camera (P4-04).
       GoRoute(

@@ -21,9 +21,8 @@ void main() {
       status: LiveStatus.live,
       productIds: const ['s2-2'],
     );
-    await FakePurchaseRepository(
-      db,
-    ).buyNow(purchaseId: 'p0', liveId: 'l0', itemId: 's2-2', buyerId: 'b1');
+    await FakePurchaseRepository(db)
+        .buyNow(purchaseId: 'p0', liveId: 'l0', itemId: 's2-2', buyerId: 'b1');
     final repo = FakeOrderRepository(db);
     final first = (await repo.watchBuyerOrders('b1').first).single.order;
     await repo.checkout(orderId: first.id, buyerId: 'b1', addressId: 'a-b1-1');

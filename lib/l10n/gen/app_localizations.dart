@@ -5448,6 +5448,204 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Colis m3a {number}'**
   String packageWith(String number);
+
+  /// No description provided for @techCheck.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Test 9bal el live'**
+  String get techCheck;
+
+  /// No description provided for @checkTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Test 9bal el live'**
+  String get checkTitle;
+
+  /// No description provided for @checkFrontCamera.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Camera eli 9odemek'**
+  String get checkFrontCamera;
+
+  /// No description provided for @checkBackCamera.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Camera eli lteli'**
+  String get checkBackCamera;
+
+  /// No description provided for @checkCamera.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Camera'**
+  String get checkCamera;
+
+  /// No description provided for @checkMic.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Micro'**
+  String get checkMic;
+
+  /// No description provided for @checkNetwork.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Connexion'**
+  String get checkNetwork;
+
+  /// No description provided for @checkProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Produits'**
+  String get checkProducts;
+
+  /// No description provided for @checkProductsHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid produits lel live walla kammel ma3louméthom'**
+  String get checkProductsHelp;
+
+  /// No description provided for @checkQuality.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Qualité: {preset}'**
+  String checkQuality(String preset);
+
+  /// No description provided for @checkWeakNetwork.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Connexion dh3ifa: el live ynajjem yo9ef. 9arreb mel wifi walla badel blasa.'**
+  String get checkWeakNetwork;
+
+  /// No description provided for @checkNoNetwork.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma famech connexion: ma tnajjemch tebda el live.'**
+  String get checkNoNetwork;
+
+  /// No description provided for @checkAgain.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3awed el test'**
+  String get checkAgain;
+
+  /// No description provided for @checkChecking.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9a3ed ntesti'**
+  String get checkChecking;
+
+  /// No description provided for @checkOk.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Behi'**
+  String get checkOk;
+
+  /// No description provided for @checkWarning.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ratte7'**
+  String get checkWarning;
+
+  /// No description provided for @checkFailed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mouch 5adem'**
+  String get checkFailed;
+
+  /// No description provided for @checkNoPreview.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma famech apercu lel camera'**
+  String get checkNoPreview;
+
+  /// No description provided for @rehearsalButton.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Prova'**
+  String get rehearsalButton;
+
+  /// No description provided for @rehearsalTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Prova khassa'**
+  String get rehearsalTitle;
+
+  /// No description provided for @rehearsalBanner.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Prova khassa: 7add ma ychoufek, w el bi3 test barka. 7atta commande ma tetsna3.'**
+  String get rehearsalBanner;
+
+  /// No description provided for @rehearsalBuy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Client test yechri'**
+  String get rehearsalBuy;
+
+  /// No description provided for @rehearsalPin.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Pin'**
+  String get rehearsalPin;
+
+  /// No description provided for @rehearsalStartAuction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeyda test'**
+  String get rehearsalStartAuction;
+
+  /// No description provided for @rehearsalBid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Client test yzid'**
+  String get rehearsalBid;
+
+  /// No description provided for @rehearsalClose.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sakker'**
+  String get rehearsalClose;
+
+  /// No description provided for @rehearsalNoBid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7atta 7ad ma zed'**
+  String get rehearsalNoBid;
+
+  /// No description provided for @rehearsalLeader.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El louwel: {buyer}'**
+  String rehearsalLeader(String buyer);
+
+  /// No description provided for @rehearsalSoldTo.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tba3 l {buyer}'**
+  String rehearsalSoldTo(String buyer);
+
+  /// No description provided for @rehearsalUnsold.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma tba3ch'**
+  String get rehearsalUnsold;
+
+  /// No description provided for @rehearsalBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Client test {n}'**
+  String rehearsalBuyer(int n);
+
+  /// No description provided for @rehearsalSales.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} bi3a test'**
+  String rehearsalSales(int count);
+
+  /// No description provided for @rehearsalEnd.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kammel el prova'**
+  String get rehearsalEnd;
 }
 
 class _AppLocalizationsDelegate

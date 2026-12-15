@@ -16,6 +16,7 @@ class FakeLiveStreamService implements LiveStreamService {
   FakeLiveStreamService({
     this.connectDelay = const Duration(milliseconds: 600),
     this.useCamera = true,
+    this.frontCamera = true,
   });
 
   final Duration connectDelay;
@@ -37,7 +38,7 @@ class FakeLiveStreamService implements LiveStreamService {
   /// Last mute calls, so tests can see what reached the stream.
   bool cameraMuted = false;
   bool micMuted = false;
-  bool frontCamera = true;
+  bool frontCamera;
   bool _disposed = false;
 
   @override
@@ -86,7 +87,13 @@ class FakeLiveStreamService implements LiveStreamService {
   Future<void> _openCamera() async {
     try {
       if (!await ensureCameraAndMic()) return;
-      final track = await LocalVideoTrack.createCameraTrack();
+      final track = await LocalVideoTrack.createCameraTrack(
+        CameraCaptureOptions(
+          cameraPosition: frontCamera
+              ? CameraPosition.front
+              : CameraPosition.back,
+        ),
+      );
       await track.start();
       if (_disposed) {
         await track.stop();
