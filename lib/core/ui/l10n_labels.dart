@@ -58,6 +58,8 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidReview => l10n.ruleInvalidReview,
         RuleCode.blocked => l10n.ruleBlocked,
         RuleCode.invalidMessage => l10n.ruleInvalidMessage,
+        RuleCode.invalidFlashSale => l10n.ruleInvalidFlashSale,
+        RuleCode.flashSaleRunning => l10n.ruleFlashSaleRunning,
       },
     };
 

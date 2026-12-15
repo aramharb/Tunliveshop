@@ -1,6 +1,7 @@
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/flash_sales/data/fake_flash_sale_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/purchases/data/purchase_repository.dart';
@@ -58,16 +59,18 @@ class FakePurchaseRepository implements PurchaseRepository {
       case SoldOut():
         return const Err(RuleFailure(RuleCode.soldOut));
       case NewInLine(:final position, :final status):
+        final flash = claimFlashPrice(_db, liveId, item);
         final purchase = Purchase(
           id: purchaseId,
           liveId: liveId,
           itemId: itemId,
           buyerId: buyerId,
           sellerId: live.sellerId,
-          priceMillimes: item.priceMillimes,
+          priceMillimes: flash.price,
           position: position,
           status: status,
           createdAt: _db.clock(),
+          flashSaleId: flash.saleId,
         );
         _db.purchases[purchaseId] = purchase;
         if (status == PurchaseStatus.reserved) {

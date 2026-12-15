@@ -138,6 +138,12 @@ enum RuleCode {
 
   /// Messages (P3-04): empty or over 1000 characters.
   invalidMessage,
+
+  /// Flash sale settings out of range (P3-06).
+  invalidFlashSale,
+
+  /// Another flash sale is running in the live (P3-06).
+  flashSaleRunning,
 }
 
 final class UnknownFailure extends AppFailure {

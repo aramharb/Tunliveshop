@@ -48,6 +48,16 @@ void main() {
     await tester.tap(find.byKey(const Key('pickDone')));
     await tester.pumpAndSettle();
     expect(db.lives[liveId]!.productIds, ['s1-1', 's1-2', 's1-3']);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('shopItem-s1-3')),
+      100,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const Key('shopList-buyNow')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.byKey(const Key('shopItem-s1-3')), findsOneWidget);
 
     // Search by code.

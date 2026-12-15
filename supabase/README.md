@@ -28,7 +28,8 @@ keys exist.
   seller lists (`search_lives`, `home_sellers`, `shops.created_at`, P3-02), and the
   seller score and live picks (`seller_stats`, `seller_performance`,
   `recommended_lives`, P3-03), and private messages (`conversations`, `messages`,
-  `send_message`, `read_conversation`, P3-04).
+  `send_message`, `read_conversation`, P3-04), and flash sales (`flash_sales`,
+  `start_flash_sale`, `end_flash_sale`, the sale price in `buy_now`, P3-06).
 
   To hide a reported review (owner, SQL editor):
   `select * from reports where target_type = 'review';` then

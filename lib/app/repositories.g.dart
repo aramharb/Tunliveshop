@@ -542,6 +542,59 @@ final class MessageRepositoryProvider
 
 String _$messageRepositoryHash() => r'33cc321676e0f5bb84e1a89d40c084d34f1ab272';
 
+/// Flash sales in a live (P3-06).
+
+@ProviderFor(flashSaleRepository)
+final flashSaleRepositoryProvider = FlashSaleRepositoryProvider._();
+
+/// Flash sales in a live (P3-06).
+
+final class FlashSaleRepositoryProvider
+    extends
+        $FunctionalProvider<
+          FlashSaleRepository,
+          FlashSaleRepository,
+          FlashSaleRepository
+        >
+    with $Provider<FlashSaleRepository> {
+  /// Flash sales in a live (P3-06).
+  FlashSaleRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'flashSaleRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$flashSaleRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<FlashSaleRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  FlashSaleRepository create(Ref ref) {
+    return flashSaleRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FlashSaleRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FlashSaleRepository>(value),
+    );
+  }
+}
+
+String _$flashSaleRepositoryHash() =>
+    r'2b2cdea7f1ad6b579f5a3300dbb85775e6eca1d6';
+
 /// Follows, bookmarks and saved searches (P3-01).
 
 @ProviderFor(socialRepository)

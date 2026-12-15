@@ -4248,6 +4248,102 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'{name}: {preview}'**
   String notifMessage(String name, String preview);
+
+  /// No description provided for @ruleInvalidFlashSale.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El ta5fidh, el kammiya w el wa9t lazem ykounou s7a7'**
+  String get ruleInvalidFlashSale;
+
+  /// No description provided for @ruleFlashSaleRunning.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Famma flash sale dayra deja fel live hedha'**
+  String get ruleFlashSaleRunning;
+
+  /// No description provided for @flashSaleStart.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ebda flash sale'**
+  String get flashSaleStart;
+
+  /// No description provided for @flashKindPercent.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Pourcentage'**
+  String get flashKindPercent;
+
+  /// No description provided for @flashKindAmount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Montant (DT)'**
+  String get flashKindAmount;
+
+  /// No description provided for @flashValuePercent.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addech % tna9es'**
+  String get flashValuePercent;
+
+  /// No description provided for @flashValueAmount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addech tna9es (DT)'**
+  String get flashValueAmount;
+
+  /// No description provided for @flashQuantity.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addech 9it3a bel soum hedha'**
+  String get flashQuantity;
+
+  /// No description provided for @flashDuration.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El wa9t'**
+  String get flashDuration;
+
+  /// No description provided for @flashMinutes.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} d9'**
+  String flashMinutes(int count);
+
+  /// No description provided for @flashPreview.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum jdid: {price}'**
+  String flashPreview(String price);
+
+  /// No description provided for @flashSaleGo.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ebda'**
+  String get flashSaleGo;
+
+  /// No description provided for @flashSaleEnd.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wa9ef'**
+  String get flashSaleEnd;
+
+  /// No description provided for @flashSaleTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Flash: {title}'**
+  String flashSaleTitle(String title);
+
+  /// No description provided for @flashLeft.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} ba9in bel soum hedha'**
+  String flashLeft(int count);
+
+  /// No description provided for @flashOff.
+  ///
+  /// In aeb, this message translates to:
+  /// **'-{percent}%'**
+  String flashOff(int percent);
 }
 
 class _AppLocalizationsDelegate

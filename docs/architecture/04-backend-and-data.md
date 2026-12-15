@@ -82,6 +82,17 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - Reports can point at a message (`reports.target_type = 'message'`); the owner reads
   them in the SQL editor.
 
+### Flash sales (P3-06)
+
+- `flash_sales`: one product of a live at a sale price (percent or amount off), a number
+  of sale pieces, a deadline (1 to 60 minutes) and `ended_at` once the pieces are gone
+  or the seller stops it. One sale at a time per live (`flashSaleRunning`). Readable by
+  signed-in people; written only by `start_flash_sale` and `end_flash_sale`.
+- The product's price never changes. `buy_now` takes the sale price while
+  `running_flash_sale` finds one, records it on the purchase (`flash_sale_id`) and takes
+  one sale piece. So the regular price is back by itself at the deadline: no scheduled
+  job needed.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
@@ -175,6 +186,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `live-pin` | Calls `pin_item` (refuses a product without a code, a price and a quantity), or `unpin_item` when `itemId` is null | App (seller) |
 | `auction` | `start` (seller: start price, increment, duration, mode; pins the product), `bid` (buyer, idempotent on the bid id), `close` (anyone; refused before the deadline; the highest bidder gets a reservation at the bid price) | App |
 | (all of the above) | After the rule passes, tell the live's room what changed over the data channel (`_shared/live_events.ts`, P1-09) | — |
+| `flash-sale` | `start` (seller: discount, sale pieces, minutes; pins the product) and `end`: calls `start_flash_sale` and `end_flash_sale` (P3-06) | App (seller) |
 | `messages` | `send` (idempotent on the client id) and `read`: calls `send_message` and `read_conversation` (P3-04) | App |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
 | `notify` | Sends the FCM push for each new `notifications` row and sets `pushed_at` (waits for the Firebase keys) | Database webhook |

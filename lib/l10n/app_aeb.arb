@@ -1348,5 +1348,56 @@
         "type": "String"
       }
     }
+  },
+  "ruleInvalidFlashSale": "El ta5fidh, el kammiya w el wa9t lazem ykounou s7a7",
+  "ruleFlashSaleRunning": "Famma flash sale dayra deja fel live hedha",
+  "flashSaleStart": "Ebda flash sale",
+  "flashKindPercent": "Pourcentage",
+  "flashKindAmount": "Montant (DT)",
+  "flashValuePercent": "9addech % tna9es",
+  "flashValueAmount": "9addech tna9es (DT)",
+  "flashQuantity": "9addech 9it3a bel soum hedha",
+  "flashDuration": "El wa9t",
+  "flashMinutes": "{count} d9",
+  "@flashMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flashPreview": "Soum jdid: {price}",
+  "@flashPreview": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "flashSaleGo": "Ebda",
+  "flashSaleEnd": "Wa9ef",
+  "flashSaleTitle": "Flash: {title}",
+  "@flashSaleTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "flashLeft": "{count} ba9in bel soum hedha",
+  "@flashLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "flashOff": "-{percent}%",
+  "@flashOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/features/messages/domain/direct_message.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
+import 'package:souk_live/features/flash_sales/domain/flash_sale.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/chat/domain/chat_message.dart';
 import 'package:souk_live/features/finance/domain/finance.dart';
@@ -47,6 +48,9 @@ class FakeBackend {
   final Map<String, String> pinned = {};
   final Map<String, Purchase> purchases = {};
   final Map<String, Auction> auctions = {};
+
+  /// Flash sales by id (P3-06).
+  final Map<String, FlashSale> flashSales = {};
   final Map<String, Bid> bids = {};
   final Map<String, DeliveryAddress> addresses = {};
 

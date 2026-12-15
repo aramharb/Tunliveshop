@@ -30,6 +30,8 @@ import 'package:souk_live/features/profile/data/profile_repository.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 import 'package:souk_live/features/purchases/data/purchase_repository.dart';
 import 'package:souk_live/features/seller_items/data/fake_item_repository.dart';
+import 'package:souk_live/features/flash_sales/data/fake_flash_sale_repository.dart';
+import 'package:souk_live/features/flash_sales/data/flash_sale_repository.dart';
 import 'package:souk_live/features/messages/data/fake_message_repository.dart';
 import 'package:souk_live/features/messages/data/message_repository.dart';
 import 'package:souk_live/features/shop/data/fake_shop_repository.dart';
@@ -113,6 +115,13 @@ ReviewRepository reviewRepository(Ref ref) =>
 MessageRepository messageRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData
     ? FakeMessageRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// Flash sales in a live (P3-06).
+@Riverpod(keepAlive: true)
+FlashSaleRepository flashSaleRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeFlashSaleRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// Follows, bookmarks and saved searches (P3-01).

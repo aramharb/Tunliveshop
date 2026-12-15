@@ -10,6 +10,7 @@ import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
+import 'package:souk_live/features/flash_sales/presentation/flash_sale_widgets.dart';
 import 'package:souk_live/features/live/domain/live_shop.dart';
 import 'package:souk_live/features/live/presentation/buy_now_action.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
@@ -284,6 +285,17 @@ class _SellerActions extends ConsumerWidget {
             icon: const Icon(Icons.gavel),
             onPressed: () => unawaited(
               startAuctionFlow(context, ref, liveId: liveId, item: item),
+            ),
+          ),
+        if (item.sellingMethod == SellingMethod.fixedPrice &&
+            item.stock > 0 &&
+            canPin(item))
+          IconButton(
+            key: Key('startFlash-${item.id}'),
+            tooltip: l10n.flashSaleStart,
+            icon: const Icon(Icons.bolt),
+            onPressed: () => unawaited(
+              startFlashSaleFlow(context, ref, liveId: liveId, item: item),
             ),
           ),
         IconButton(

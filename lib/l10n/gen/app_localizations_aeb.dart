@@ -2338,4 +2338,64 @@ class AppLocalizationsAeb extends AppLocalizations {
   String notifMessage(String name, String preview) {
     return '$name: $preview';
   }
+
+  @override
+  String get ruleInvalidFlashSale =>
+      'El ta5fidh, el kammiya w el wa9t lazem ykounou s7a7';
+
+  @override
+  String get ruleFlashSaleRunning =>
+      'Famma flash sale dayra deja fel live hedha';
+
+  @override
+  String get flashSaleStart => 'Ebda flash sale';
+
+  @override
+  String get flashKindPercent => 'Pourcentage';
+
+  @override
+  String get flashKindAmount => 'Montant (DT)';
+
+  @override
+  String get flashValuePercent => '9addech % tna9es';
+
+  @override
+  String get flashValueAmount => '9addech tna9es (DT)';
+
+  @override
+  String get flashQuantity => '9addech 9it3a bel soum hedha';
+
+  @override
+  String get flashDuration => 'El wa9t';
+
+  @override
+  String flashMinutes(int count) {
+    return '$count d9';
+  }
+
+  @override
+  String flashPreview(String price) {
+    return 'Soum jdid: $price';
+  }
+
+  @override
+  String get flashSaleGo => 'Ebda';
+
+  @override
+  String get flashSaleEnd => 'Wa9ef';
+
+  @override
+  String flashSaleTitle(String title) {
+    return 'Flash: $title';
+  }
+
+  @override
+  String flashLeft(int count) {
+    return '$count ba9in bel soum hedha';
+  }
+
+  @override
+  String flashOff(int percent) {
+    return '-$percent%';
+  }
 }

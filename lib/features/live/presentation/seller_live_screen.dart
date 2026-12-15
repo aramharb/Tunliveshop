@@ -11,6 +11,7 @@ import 'package:souk_live/core/app_logger.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
+import 'package:souk_live/features/flash_sales/presentation/flash_sale_widgets.dart';
 import 'package:souk_live/features/chat/presentation/live_chat_view.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -174,6 +175,7 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
           ),
           if (onAir && live != null) _ShowRow(live: live),
           if (onAir) AuctionPanel(liveId: widget.liveId, asSeller: true),
+          if (onAir) FlashSalePanel(liveId: widget.liveId, asSeller: true),
           Expanded(
             flex: 2,
             child: _BottomTabs(liveId: widget.liveId, onAir: onAir),
