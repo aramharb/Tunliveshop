@@ -101,32 +101,137 @@ class FakeAuctionRepository implements AuctionRepository {
       bidderId: bidderId,
       amountMillimes: amountMillimes,
       now: _db.clock(),
-      isNewBidder: !_db.bids.values.any(
-        (b) => b.auctionId == auctionId && b.bidderId == bidderId,
-      ),
+      isNewBidder: _isNew(auctionId, bidderId),
     );
-    if (decided case Ok(:final value)) {
-      _db.auctions[auctionId] = value;
-      final before = auction.highestBidderId;
-      if (before != null && before != value.highestBidderId) {
-        _db.notifyUser(before, NotificationKind.outbid, {
-          'live_id': value.liveId,
-          'auction_id': value.id,
-          'item_id': value.itemId,
-          'amount_millimes': value.highestBidMillimes,
-        });
-      }
-      _db.bids[bidId] = Bid(
-        id: bidId,
-        auctionId: auctionId,
-        bidderId: bidderId,
-        amountMillimes: amountMillimes,
-        createdAt: _db.clock(),
-      );
+    if (decided case Ok()) {
+      _apply(auction, bidId, bidderId, amountMillimes);
+      _resolve(auctionId);
       _db.notify();
+      return Ok(_db.auctions[auctionId]!);
     }
     return decided;
   }
+
+  bool _isNew(String auctionId, String bidderId) => !_db.bids.values.any(
+    (b) => b.auctionId == auctionId && b.bidderId == bidderId,
+  );
+
+  /// Stores a checked bid and moves the auction (the `apply_bid` step).
+  void _apply(
+    Auction auction,
+    String bidId,
+    String bidderId,
+    int amount, {
+    bool auto = false,
+  }) {
+    final value = applyBid(
+      auction,
+      bidderId: bidderId,
+      amountMillimes: amount,
+      now: _db.clock(),
+      isNewBidder: _isNew(auction.id, bidderId),
+    );
+    _db.auctions[auction.id] = value;
+    final before = auction.highestBidderId;
+    if (before != null && before != bidderId) {
+      _db.notifyUser(before, NotificationKind.outbid, {
+        'live_id': value.liveId,
+        'auction_id': value.id,
+        'item_id': value.itemId,
+        'amount_millimes': amount,
+      });
+    }
+    _db.bids[bidId] = Bid(
+      id: bidId,
+      auctionId: auction.id,
+      bidderId: bidderId,
+      amountMillimes: amount,
+      createdAt: _db.clock(),
+      auto: auto,
+    );
+  }
+
+  /// The automatic bids answer (`resolve_auto_bids`). An automatic bid
+  /// whose bidder may no longer bid is dropped first.
+  void _resolve(String auctionId) {
+    final auction = _db.auctions[auctionId]!;
+    final mine = _db.autoBids.entries.where((e) => e.key.$1 == auctionId);
+    for (final e in mine.toList()) {
+      final refused =
+          fakeBuyerRefusal(_db, auction.liveId, e.value.bidderId) ??
+          fakeReservationRefusal(_db, e.value.bidderId);
+      if (refused != null) _db.autoBids.remove(e.key);
+    }
+    final steps = autoBidSteps(
+      auction,
+      _db.autoBids.values.where((x) => x.auctionId == auctionId),
+    );
+    for (final step in steps) {
+      _apply(
+        _db.auctions[auctionId]!,
+        _uuid.v4(),
+        step.bidderId,
+        step.amountMillimes,
+        auto: true,
+      );
+    }
+  }
+
+  @override
+  Future<Result<AutoBid>> setAutoBid({
+    required String auctionId,
+    required String bidderId,
+    required int maxMillimes,
+  }) async {
+    await _db.delay();
+    final auction = _db.auctions[auctionId];
+    if (auction == null) return const Err(RuleFailure(RuleCode.notFound));
+    final key = (auctionId, bidderId);
+    final leading = auction.highestBidderId == bidderId;
+    // The leader only raises their ceiling above their own price.
+    final floor = leading
+        ? auction.highestBidMillimes! + 1
+        : minNextBid(auction);
+    final code =
+        checkAutoBid(
+          auction,
+          bidderId: bidderId,
+          maxMillimes: maxMillimes,
+          now: _db.clock(),
+        ) ??
+        (maxMillimes < floor ? RuleCode.bidTooLow : null) ??
+        fakeBuyerRefusal(_db, auction.liveId, bidderId) ??
+        fakeReservationRefusal(_db, bidderId);
+    if (code != null) return Err(RuleFailure(code));
+    final auto = AutoBid(
+      auctionId: auctionId,
+      bidderId: bidderId,
+      maxMillimes: maxMillimes,
+      // Raising a max counts as new for equal maxes.
+      seq: ++_db.autoBidSeq,
+    );
+    _db.autoBids[key] = auto;
+    _resolve(auctionId);
+    _db.notify();
+    return Ok(auto);
+  }
+
+  @override
+  Future<Result<void>> cancelAutoBid({
+    required String auctionId,
+    required String bidderId,
+  }) async {
+    await _db.delay();
+    _db.autoBids.remove((auctionId, bidderId));
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
+  Stream<AutoBid?> watchMyAutoBid({
+    required String auctionId,
+    required String userId,
+  }) => _db.watch(() => _db.autoBids[(auctionId, userId)]);
 
   @override
   Future<Result<Auction>> closeAuction(String auctionId) async {

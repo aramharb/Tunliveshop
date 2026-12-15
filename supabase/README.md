@@ -38,7 +38,8 @@ keys exist.
   `live_mutes`, verified-only lives, `live_polls`, P3-10), and live stats
   (`live_shares`, sellers reading their followers, P3-11), and trust and fraud
   (`trust_settings`, `account_restrictions`, reservation limits, `rate_hits`,
-  `fraud_flags`, `audit_log`, `restriction_appeals`, `my_trust`, P3-12).
+  `fraud_flags`, `audit_log`, `restriction_appeals`, `my_trust`, P3-12), and
+  automatic bids (`auto_bids`, `set_auto_bid`, `resolve_auto_bids`, P4-01).
 
   Trust work for the owner (SQL editor):
   `select * from fraud_flags where not reviewed order by created_at desc;`,

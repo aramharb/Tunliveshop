@@ -218,6 +218,10 @@ enum RuleCode {
 
   /// Trust (P3-12): an appeal is already waiting for an answer.
   appealOpen,
+
+  /// Auctions (P4-01): an automatic bid max must be above 0 and at most
+  /// 100 000 DT.
+  invalidAutoBid,
 }
 
 final class UnknownFailure extends AppFailure {

@@ -170,3 +170,82 @@ final class LiveAuctionsFamily extends $Family
   @override
   String toString() => r'liveAuctionsProvider';
 }
+
+/// The signed-in bidder's automatic bid on [auctionId] (P4-01).
+
+@ProviderFor(myAutoBid)
+final myAutoBidProvider = MyAutoBidFamily._();
+
+/// The signed-in bidder's automatic bid on [auctionId] (P4-01).
+
+final class MyAutoBidProvider
+    extends
+        $FunctionalProvider<AsyncValue<AutoBid?>, AutoBid?, Stream<AutoBid?>>
+    with $FutureModifier<AutoBid?>, $StreamProvider<AutoBid?> {
+  /// The signed-in bidder's automatic bid on [auctionId] (P4-01).
+  MyAutoBidProvider._({
+    required MyAutoBidFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'myAutoBidProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$myAutoBidHash();
+
+  @override
+  String toString() {
+    return r'myAutoBidProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<AutoBid?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<AutoBid?> create(Ref ref) {
+    final argument = this.argument as String;
+    return myAutoBid(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is MyAutoBidProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$myAutoBidHash() => r'689c185f96ba50180eaccb4911c96d9f037f3003';
+
+/// The signed-in bidder's automatic bid on [auctionId] (P4-01).
+
+final class MyAutoBidFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<AutoBid?>, String> {
+  MyAutoBidFamily._()
+    : super(
+        retry: null,
+        name: r'myAutoBidProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The signed-in bidder's automatic bid on [auctionId] (P4-01).
+
+  MyAutoBidProvider call(String auctionId) =>
+      MyAutoBidProvider._(argument: auctionId, from: this);
+
+  @override
+  String toString() => r'myAutoBidProvider';
+}

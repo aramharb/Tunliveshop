@@ -14,3 +14,13 @@ Stream<Auction?> latestAuction(Ref ref, String liveId) =>
 @riverpod
 Stream<List<Auction>> liveAuctions(Ref ref, String liveId) =>
     ref.watch(auctionRepositoryProvider).watchForLive(liveId);
+
+/// The signed-in bidder's automatic bid on [auctionId] (P4-01).
+@riverpod
+Stream<AutoBid?> myAutoBid(Ref ref, String auctionId) {
+  final user = ref.watch(currentUserProvider).value;
+  if (user == null) return Stream.value(null);
+  return ref
+      .watch(auctionRepositoryProvider)
+      .watchMyAutoBid(auctionId: auctionId, userId: user.id);
+}

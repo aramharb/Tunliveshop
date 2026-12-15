@@ -5274,6 +5274,66 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Jewbna 3la talabek'**
   String get trustAppealAnswered;
+
+  /// No description provided for @ruleInvalidAutoBid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El max lazem bin 0 w 100 000 DT'**
+  String get ruleInvalidAutoBid;
+
+  /// No description provided for @autoBidOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeyda auto'**
+  String get autoBidOpen;
+
+  /// No description provided for @autoBidTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeyda automatique'**
+  String get autoBidTitle;
+
+  /// No description provided for @autoBidHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'N7otlek mzeyda wa7da 3la wa7da, 7atta l max mte3ek. 7add ma ychouf el max mte3ek.'**
+  String get autoBidHelp;
+
+  /// No description provided for @autoBidMax.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Akther soum (DT)'**
+  String get autoBidMax;
+
+  /// No description provided for @autoBidSave.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel'**
+  String get autoBidSave;
+
+  /// No description provided for @autoBidMine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Auto 7atta {amount}'**
+  String autoBidMine(String amount);
+
+  /// No description provided for @autoBidCancel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i el auto'**
+  String get autoBidCancel;
+
+  /// No description provided for @autoBidSaved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeyda auto msajla'**
+  String get autoBidSaved;
+
+  /// No description provided for @autoBidTag.
+  ///
+  /// In aeb, this message translates to:
+  /// **'auto'**
+  String get autoBidTag;
 }
 
 class _AppLocalizationsDelegate

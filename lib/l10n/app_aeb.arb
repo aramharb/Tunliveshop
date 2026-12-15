@@ -1824,5 +1824,22 @@
   "trustAppealHint": "9olna 3lech t7eb nrajj3ou el 7add",
   "trustAppealSend": "Ab3ath",
   "trustAppealOpen": "Talabek wsel, nraj3ouh fi a9rab wa9t",
-  "trustAppealAnswered": "Jewbna 3la talabek"
+  "trustAppealAnswered": "Jewbna 3la talabek",
+  "ruleInvalidAutoBid": "El max lazem bin 0 w 100 000 DT",
+  "autoBidOpen": "Mzeyda auto",
+  "autoBidTitle": "Mzeyda automatique",
+  "autoBidHelp": "N7otlek mzeyda wa7da 3la wa7da, 7atta l max mte3ek. 7add ma ychouf el max mte3ek.",
+  "autoBidMax": "Akther soum (DT)",
+  "autoBidSave": "Sajjel",
+  "autoBidMine": "Auto 7atta {amount}",
+  "@autoBidMine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "autoBidCancel": "Na77i el auto",
+  "autoBidSaved": "Mzeyda auto msajla",
+  "autoBidTag": "auto"
 }

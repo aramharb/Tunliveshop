@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:souk_live/core/result.dart';
@@ -49,7 +51,117 @@ abstract class Bid with _$Bid {
     required String bidderId,
     required int amountMillimes,
     required DateTime createdAt,
+
+    /// Placed by the bidder's automatic bid (P4-01).
+    @Default(false) bool auto,
   }) = _Bid;
+}
+
+/// A bidder's automatic bid (scope 3.7, P4-01): the app bids for them, one
+/// increment at a time, up to [maxMillimes]. Only the bidder sees the max.
+/// [seq] orders equal maxes: the one set first wins (raising counts as new).
+@freezed
+abstract class AutoBid with _$AutoBid {
+  const factory AutoBid({
+    required String auctionId,
+    required String bidderId,
+    required int maxMillimes,
+    required int seq,
+  }) = _AutoBid;
+}
+
+/// The highest max accepted (100 000 DT), against typing slips.
+const int maxAutoBidMillimes = 100000000;
+
+/// One bid the automatic bids place, in order.
+typedef AutoBidStep = ({String bidderId, int amountMillimes});
+
+/// `resolve_auto_bids()` in SQL: after any bid, the automatic bids answer
+/// until no other bidder's max can beat the leader. The leader pays one
+/// increment over the best other max, never more than their own max.
+List<AutoBidStep> autoBidSteps(Auction a, Iterable<AutoBid> autos) {
+  final steps = <AutoBidStep>[];
+  var leader = a.highestBidderId;
+  var price = a.highestBidMillimes;
+  final inc = a.minIncrementMillimes;
+  for (var guard = 0; guard < 100; guard++) {
+    final next = price == null ? a.startPriceMillimes : price + inc;
+    final candidates =
+        autos
+            .where((x) => x.bidderId != leader && x.maxMillimes >= next)
+            .toList()
+          ..sort(
+            (x, y) => x.maxMillimes != y.maxMillimes
+                ? y.maxMillimes.compareTo(x.maxMillimes)
+                : x.seq.compareTo(y.seq),
+          );
+    if (candidates.isEmpty) break;
+    final c = candidates.first;
+    final held = autos.where((x) => x.bidderId == leader).firstOrNull;
+    final challengerWins =
+        held == null ||
+        c.maxMillimes > held.maxMillimes ||
+        (c.maxMillimes == held.maxMillimes && c.seq < held.seq);
+    if (challengerWins) {
+      final amount = held == null
+          ? next
+          : math.max(next, math.min(c.maxMillimes, held.maxMillimes + inc));
+      steps.add((bidderId: c.bidderId, amountMillimes: amount));
+      leader = c.bidderId;
+      price = amount;
+    } else if (c.maxMillimes < held.maxMillimes) {
+      // The challenger goes to their max; the leader answers just above.
+      final answer = math.min(held.maxMillimes, c.maxMillimes + inc);
+      steps
+        ..add((bidderId: c.bidderId, amountMillimes: c.maxMillimes))
+        ..add((bidderId: held.bidderId, amountMillimes: answer));
+      price = answer;
+    } else {
+      // Same max, the leader set it first: the price goes to that max.
+      steps.add((bidderId: held.bidderId, amountMillimes: held.maxMillimes));
+      price = held.maxMillimes;
+    }
+  }
+  return steps;
+}
+
+/// `set_auto_bid()` checks: a running auction, not the seller, a max in
+/// range and at least the next bid (or above the leader's own price).
+RuleCode? checkAutoBid(
+  Auction a, {
+  required String bidderId,
+  required int maxMillimes,
+  required DateTime now,
+}) {
+  if (a.status != AuctionStatus.running || !now.isBefore(a.endsAt)) {
+    return RuleCode.auctionOver;
+  }
+  if (bidderId == a.sellerId) return RuleCode.notForSale;
+  if (maxMillimes <= 0 || maxMillimes > maxAutoBidMillimes) {
+    return RuleCode.invalidAutoBid;
+  }
+  if (maxMillimes < minNextBid(a)) return RuleCode.bidTooLow;
+  return null;
+}
+
+/// The auction after a bid that passed the checks: new price and leader,
+/// one more bidder when new, and the 10 s extension in standard mode.
+Auction applyBid(
+  Auction a, {
+  required String bidderId,
+  required int amountMillimes,
+  required DateTime now,
+  required bool isNewBidder,
+}) {
+  final lastSeconds = a.endsAt.difference(now) < extensionWindow;
+  return a.copyWith(
+    highestBidMillimes: amountMillimes,
+    highestBidderId: bidderId,
+    bidderCount: a.bidderCount + (isNewBidder ? 1 : 0),
+    endsAt: a.mode == AuctionMode.standard && lastSeconds
+        ? now.add(extensionWindow)
+        : a.endsAt,
+  );
 }
 
 /// The lowest bid accepted now.
@@ -94,15 +206,13 @@ Result<Auction> decideBid(
   if (amountMillimes < minNextBid(a)) {
     return const Err(RuleFailure(RuleCode.bidTooLow));
   }
-  final lastSeconds = a.endsAt.difference(now) < extensionWindow;
   return Ok(
-    a.copyWith(
-      highestBidMillimes: amountMillimes,
-      highestBidderId: bidderId,
-      bidderCount: a.bidderCount + (isNewBidder ? 1 : 0),
-      endsAt: a.mode == AuctionMode.standard && lastSeconds
-          ? now.add(extensionWindow)
-          : a.endsAt,
+    applyBid(
+      a,
+      bidderId: bidderId,
+      amountMillimes: amountMillimes,
+      now: now,
+      isNewBidder: isNewBidder,
     ),
   );
 }

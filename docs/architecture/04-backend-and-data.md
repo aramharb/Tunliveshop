@@ -176,6 +176,19 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - `my_trust()`: the person's level, open reservations, limit, restriction end and
   latest appeal status.
 
+### Automatic bids (P4-01)
+
+- `auto_bids` (auction, bidder, max, `seq`): only the bidder reads their row; writes go
+  through `set_auto_bid` and `cancel_auto_bid` (Edge Function `auction`, actions
+  `autoBid` and `cancelAutoBid`).
+- `apply_bid` stores a checked bid and moves the auction (price, leader, bidder count,
+  10 s extension). `place_bid` and `set_auto_bid` call `resolve_auto_bids`, which lets
+  the automatic bids answer until no other max beats the leader: the leader pays one
+  increment over the best other max, never above their own max; equal maxes go to
+  the one set first (raising a max counts as new). Bids it places have `bids.auto`.
+- An automatic bid whose bidder is blocked or over the reservation limit is dropped
+  before it bids. Automatic bids are not counted by the bid rate limit.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
@@ -273,6 +286,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `coupon` | `create`, `setActive` (seller) and `preview` (buyer, at checkout): calls `create_coupon`, `set_coupon_active` and `preview_coupon` (P3-07) | App |
 | `offers` | `make` (buyer) and `answer` (accept, reject, counter, withdraw): calls `make_offer` and `answer_offer` (P3-07) | App |
 | `loyalty` | `setProgram` (seller): calls `set_loyalty_program` (P3-09) | App (seller) |
+| `auction` (P4-01 actions) | `autoBid` (`set_auto_bid`), `cancelAutoBid` | App |
 | `audience` | `hide`, `mute`, `addWord`, `removeWord`, `verifiedOnly`, `startPoll`, `closePoll` (seller) and `vote` (viewer) (P3-10) | App |
 | `messages` | `send` (idempotent on the client id) and `read`: calls `send_message` and `read_conversation` (P3-04) | App |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |

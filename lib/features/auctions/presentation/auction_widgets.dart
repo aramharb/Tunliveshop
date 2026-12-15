@@ -460,42 +460,167 @@ class _BidControlsState extends ConsumerState<_BidControls> {
     final l10n = AppLocalizations.of(context);
     final next = minNextBid(widget.auction);
     final leading = widget.auction.highestBidderId == widget.bidderId;
+    final auto = ref.watch(myAutoBidProvider(widget.auction.id)).value;
     return Padding(
       padding: const EdgeInsets.only(top: 8),
-      child: Row(
-        spacing: 8,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          FilledButton(
-            key: const Key('bidMin'),
-            onPressed: _sending || leading ? null : () => _bid(next),
-            child: Text(l10n.auctionBidButton(formatMillimes(next))),
-          ),
-          Expanded(
-            child: TextField(
-              key: const Key('bidCustom'),
-              controller: _custom,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
+          Row(
+            spacing: 8,
+            children: [
+              FilledButton(
+                key: const Key('bidMin'),
+                onPressed: _sending || leading ? null : () => _bid(next),
+                child: Text(l10n.auctionBidButton(formatMillimes(next))),
               ),
-              decoration: InputDecoration(
-                isDense: true,
-                labelText: l10n.auctionCustomBid,
+              Expanded(
+                child: TextField(
+                  key: const Key('bidCustom'),
+                  controller: _custom,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    isDense: true,
+                    labelText: l10n.auctionCustomBid,
+                  ),
+                ),
               ),
-            ),
+              IconButton.filledTonal(
+                key: const Key('bidSend'),
+                tooltip: l10n.auctionSend,
+                icon: const Icon(Icons.send),
+                onPressed: _sending || leading
+                    ? null
+                    : () {
+                        final amount = parseDinars(_custom.text);
+                        if (amount != null) unawaited(_bid(amount));
+                      },
+              ),
+            ],
           ),
-          IconButton.filledTonal(
-            key: const Key('bidSend'),
-            tooltip: l10n.auctionSend,
-            icon: const Icon(Icons.send),
-            onPressed: _sending || leading
-                ? null
-                : () {
-                    final amount = parseDinars(_custom.text);
-                    if (amount != null) unawaited(_bid(amount));
-                  },
+          Row(
+            children: [
+              if (auto != null) ...[
+                Expanded(
+                  child: Text(
+                    l10n.autoBidMine(formatMillimes(auto.maxMillimes)),
+                    key: const Key('autoBidMine'),
+                  ),
+                ),
+                IconButton(
+                  key: const Key('autoBidCancel'),
+                  tooltip: l10n.autoBidCancel,
+                  icon: const Icon(Icons.close),
+                  onPressed: () => unawaited(
+                    ref
+                        .read(auctionRepositoryProvider)
+                        .cancelAutoBid(
+                          auctionId: widget.auction.id,
+                          bidderId: widget.bidderId,
+                        ),
+                  ),
+                ),
+              ] else
+                const Spacer(),
+              TextButton.icon(
+                key: const Key('autoBidOpen'),
+                icon: const Icon(Icons.autorenew),
+                label: Text(l10n.autoBidOpen),
+                onPressed: _sending ? null : () => unawaited(_openAuto(auto)),
+              ),
+            ],
           ),
         ],
       ),
+    );
+  }
+
+  Future<void> _openAuto(AutoBid? current) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final max = await showDialog<int>(
+      context: context,
+      builder: (_) => _AutoBidDialog(
+        floor: minNextBid(widget.auction),
+        current: current?.maxMillimes,
+      ),
+    );
+    if (max == null || !mounted) return;
+    setState(() => _sending = true);
+    final result = await ref
+        .read(auctionRepositoryProvider)
+        .setAutoBid(
+          auctionId: widget.auction.id,
+          bidderId: widget.bidderId,
+          maxMillimes: max,
+        );
+    if (!mounted) return;
+    setState(() => _sending = false);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(switch (result) {
+          Ok() => l10n.autoBidSaved,
+          Err(:final failure) => failureText(l10n, failure),
+        }),
+      ),
+    );
+  }
+}
+
+/// Asks for the most the bidder will pay; returns it in millimes.
+class _AutoBidDialog extends StatefulWidget {
+  const _AutoBidDialog({required this.floor, this.current});
+
+  final int floor;
+  final int? current;
+
+  @override
+  State<_AutoBidDialog> createState() => _AutoBidDialogState();
+}
+
+class _AutoBidDialogState extends State<_AutoBidDialog> {
+  late final TextEditingController _max = TextEditingController(
+    text: millimesToInput(widget.current ?? widget.floor),
+  );
+
+  @override
+  void dispose() {
+    _max.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.autoBidTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.autoBidHelp),
+          TextField(
+            key: const Key('autoBidMax'),
+            controller: _max,
+            autofocus: true,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(labelText: l10n.autoBidMax),
+          ),
+        ],
+      ),
+      actions: [
+        FilledButton(
+          key: const Key('autoBidSave'),
+          onPressed: () {
+            final amount = parseDinars(_max.text);
+            if (amount != null) Navigator.of(context).pop(amount);
+          },
+          child: Text(l10n.autoBidSave),
+        ),
+      ],
     );
   }
 }

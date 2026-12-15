@@ -86,6 +86,10 @@ class FakeBackend {
   final Map<String, AccountRestriction> restrictions = {};
   final List<RestrictionAppeal> appeals = [];
   final Map<String, Bid> bids = {};
+
+  /// Automatic bids by (auction, bidder) (P4-01).
+  final Map<(String, String), AutoBid> autoBids = {};
+  int autoBidSeq = 0;
   final Map<String, DeliveryAddress> addresses = {};
 
   /// Orders by id, one per (live, buyer) with a reservation.

@@ -2942,4 +2942,37 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get trustAppealAnswered => 'Jewbna 3la talabek';
+
+  @override
+  String get ruleInvalidAutoBid => 'El max lazem bin 0 w 100 000 DT';
+
+  @override
+  String get autoBidOpen => 'Mzeyda auto';
+
+  @override
+  String get autoBidTitle => 'Mzeyda automatique';
+
+  @override
+  String get autoBidHelp =>
+      'N7otlek mzeyda wa7da 3la wa7da, 7atta l max mte3ek. 7add ma ychouf el max mte3ek.';
+
+  @override
+  String get autoBidMax => 'Akther soum (DT)';
+
+  @override
+  String get autoBidSave => 'Sajjel';
+
+  @override
+  String autoBidMine(String amount) {
+    return 'Auto 7atta $amount';
+  }
+
+  @override
+  String get autoBidCancel => 'Na77i el auto';
+
+  @override
+  String get autoBidSaved => 'Mzeyda auto msajla';
+
+  @override
+  String get autoBidTag => 'auto';
 }

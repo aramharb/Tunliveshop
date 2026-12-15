@@ -320,7 +320,8 @@ as String?,
 /// @nodoc
 mixin _$Bid {
 
- String get id; String get auctionId; String get bidderId; int get amountMillimes; DateTime get createdAt;
+ String get id; String get auctionId; String get bidderId; int get amountMillimes; DateTime get createdAt;/// Placed by the bidder's automatic bid (P4-01).
+ bool get auto;
 /// Create a copy of Bid
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -332,20 +333,20 @@ $BidCopyWith<Bid> get copyWith => _$BidCopyWithImpl<Bid>(this as Bid, _$identity
 @override
 bool operator ==(Object other) {
   final _this = this as Bid;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Bid&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.auctionId, _this.auctionId) || other.auctionId == _this.auctionId)&&(identical(other.bidderId, _this.bidderId) || other.bidderId == _this.bidderId)&&(identical(other.amountMillimes, _this.amountMillimes) || other.amountMillimes == _this.amountMillimes)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Bid&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.auctionId, _this.auctionId) || other.auctionId == _this.auctionId)&&(identical(other.bidderId, _this.bidderId) || other.bidderId == _this.bidderId)&&(identical(other.amountMillimes, _this.amountMillimes) || other.amountMillimes == _this.amountMillimes)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.auto, _this.auto) || other.auto == _this.auto));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Bid;
-  return Object.hash(runtimeType,_this.id,_this.auctionId,_this.bidderId,_this.amountMillimes,_this.createdAt);
+  return Object.hash(runtimeType,_this.id,_this.auctionId,_this.bidderId,_this.amountMillimes,_this.createdAt,_this.auto);
 }
 
 @override
 String toString() {
   final _this = this as Bid;
-  return 'Bid(id: ${_this.id}, auctionId: ${_this.auctionId}, bidderId: ${_this.bidderId}, amountMillimes: ${_this.amountMillimes}, createdAt: ${_this.createdAt})';
+  return 'Bid(id: ${_this.id}, auctionId: ${_this.auctionId}, bidderId: ${_this.bidderId}, amountMillimes: ${_this.amountMillimes}, createdAt: ${_this.createdAt}, auto: ${_this.auto})';
 }
 
 
@@ -356,7 +357,7 @@ abstract mixin class $BidCopyWith<$Res>  {
   factory $BidCopyWith(Bid value, $Res Function(Bid) _then) = _$BidCopyWithImpl;
 @useResult
 $Res call({
- String id, String auctionId, String bidderId, int amountMillimes, DateTime createdAt
+ String id, String auctionId, String bidderId, int amountMillimes, DateTime createdAt, bool auto
 });
 
 
@@ -373,14 +374,15 @@ class _$BidCopyWithImpl<$Res>
 
 /// Create a copy of Bid
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? auctionId = null,Object? bidderId = null,Object? amountMillimes = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? auctionId = null,Object? bidderId = null,Object? amountMillimes = null,Object? createdAt = null,Object? auto = null,}) {
   return _then(Bid(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,auctionId: null == auctionId ? _self.auctionId : auctionId // ignore: cast_nullable_to_non_nullable
 as String,bidderId: null == bidderId ? _self.bidderId : bidderId // ignore: cast_nullable_to_non_nullable
 as String,amountMillimes: null == amountMillimes ? _self.amountMillimes : amountMillimes // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,auto: null == auto ? _self.auto : auto // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -465,10 +467,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String auctionId,  String bidderId,  int amountMillimes,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String auctionId,  String bidderId,  int amountMillimes,  DateTime createdAt,  bool auto)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Bid() when $default != null:
-return $default(_that.id,_that.auctionId,_that.bidderId,_that.amountMillimes,_that.createdAt);case _:
+return $default(_that.id,_that.auctionId,_that.bidderId,_that.amountMillimes,_that.createdAt,_that.auto);case _:
   return orElse();
 
 }
@@ -486,10 +488,10 @@ return $default(_that.id,_that.auctionId,_that.bidderId,_that.amountMillimes,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String auctionId,  String bidderId,  int amountMillimes,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String auctionId,  String bidderId,  int amountMillimes,  DateTime createdAt,  bool auto)  $default,) {final _that = this;
 switch (_that) {
 case _Bid():
-return $default(_that.id,_that.auctionId,_that.bidderId,_that.amountMillimes,_that.createdAt);case _:
+return $default(_that.id,_that.auctionId,_that.bidderId,_that.amountMillimes,_that.createdAt,_that.auto);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -506,10 +508,10 @@ return $default(_that.id,_that.auctionId,_that.bidderId,_that.amountMillimes,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String auctionId,  String bidderId,  int amountMillimes,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String auctionId,  String bidderId,  int amountMillimes,  DateTime createdAt,  bool auto)?  $default,) {final _that = this;
 switch (_that) {
 case _Bid() when $default != null:
-return $default(_that.id,_that.auctionId,_that.bidderId,_that.amountMillimes,_that.createdAt);case _:
+return $default(_that.id,_that.auctionId,_that.bidderId,_that.amountMillimes,_that.createdAt,_that.auto);case _:
   return null;
 
 }
@@ -521,7 +523,7 @@ return $default(_that.id,_that.auctionId,_that.bidderId,_that.amountMillimes,_th
 
 
 class _Bid implements Bid {
-  const _Bid({required this.id, required this.auctionId, required this.bidderId, required this.amountMillimes, required this.createdAt});
+  const _Bid({required this.id, required this.auctionId, required this.bidderId, required this.amountMillimes, required this.createdAt, this.auto = false});
   
 
 @override final  String id;
@@ -529,6 +531,8 @@ class _Bid implements Bid {
 @override final  String bidderId;
 @override final  int amountMillimes;
 @override final  DateTime createdAt;
+/// Placed by the bidder's automatic bid (P4-01).
+@override@JsonKey() final  bool auto;
 
 /// Create a copy of Bid
 /// with the given fields replaced by the non-null parameter values.
@@ -540,18 +544,18 @@ _$BidCopyWith<_Bid> get copyWith => __$BidCopyWithImpl<_Bid>(this, _$identity);
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Bid&&(identical(other.id, id) || other.id == id)&&(identical(other.auctionId, auctionId) || other.auctionId == auctionId)&&(identical(other.bidderId, bidderId) || other.bidderId == bidderId)&&(identical(other.amountMillimes, amountMillimes) || other.amountMillimes == amountMillimes)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Bid&&(identical(other.id, id) || other.id == id)&&(identical(other.auctionId, auctionId) || other.auctionId == auctionId)&&(identical(other.bidderId, bidderId) || other.bidderId == bidderId)&&(identical(other.amountMillimes, amountMillimes) || other.amountMillimes == amountMillimes)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.auto, auto) || other.auto == auto));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,auctionId,bidderId,amountMillimes,createdAt);
+    return Object.hash(runtimeType,id,auctionId,bidderId,amountMillimes,createdAt,auto);
 }
 
 @override
 String toString() {
-    return 'Bid(id: $id, auctionId: $auctionId, bidderId: $bidderId, amountMillimes: $amountMillimes, createdAt: $createdAt)';
+    return 'Bid(id: $id, auctionId: $auctionId, bidderId: $bidderId, amountMillimes: $amountMillimes, createdAt: $createdAt, auto: $auto)';
 }
 
 
@@ -562,7 +566,7 @@ abstract mixin class _$BidCopyWith<$Res> implements $BidCopyWith<$Res> {
   factory _$BidCopyWith(_Bid value, $Res Function(_Bid) _then) = __$BidCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String auctionId, String bidderId, int amountMillimes, DateTime createdAt
+ String id, String auctionId, String bidderId, int amountMillimes, DateTime createdAt, bool auto
 });
 
 
@@ -579,14 +583,288 @@ class __$BidCopyWithImpl<$Res>
 
 /// Create a copy of Bid
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? auctionId = null,Object? bidderId = null,Object? amountMillimes = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? auctionId = null,Object? bidderId = null,Object? amountMillimes = null,Object? createdAt = null,Object? auto = null,}) {
   return _then(_Bid(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,auctionId: null == auctionId ? _self.auctionId : auctionId // ignore: cast_nullable_to_non_nullable
 as String,bidderId: null == bidderId ? _self.bidderId : bidderId // ignore: cast_nullable_to_non_nullable
 as String,amountMillimes: null == amountMillimes ? _self.amountMillimes : amountMillimes // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,auto: null == auto ? _self.auto : auto // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$AutoBid {
+
+ String get auctionId; String get bidderId; int get maxMillimes; int get seq;
+/// Create a copy of AutoBid
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AutoBidCopyWith<AutoBid> get copyWith => _$AutoBidCopyWithImpl<AutoBid>(this as AutoBid, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as AutoBid;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AutoBid&&(identical(other.auctionId, _this.auctionId) || other.auctionId == _this.auctionId)&&(identical(other.bidderId, _this.bidderId) || other.bidderId == _this.bidderId)&&(identical(other.maxMillimes, _this.maxMillimes) || other.maxMillimes == _this.maxMillimes)&&(identical(other.seq, _this.seq) || other.seq == _this.seq));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as AutoBid;
+  return Object.hash(runtimeType,_this.auctionId,_this.bidderId,_this.maxMillimes,_this.seq);
+}
+
+@override
+String toString() {
+  final _this = this as AutoBid;
+  return 'AutoBid(auctionId: ${_this.auctionId}, bidderId: ${_this.bidderId}, maxMillimes: ${_this.maxMillimes}, seq: ${_this.seq})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AutoBidCopyWith<$Res>  {
+  factory $AutoBidCopyWith(AutoBid value, $Res Function(AutoBid) _then) = _$AutoBidCopyWithImpl;
+@useResult
+$Res call({
+ String auctionId, String bidderId, int maxMillimes, int seq
+});
+
+
+
+
+}
+/// @nodoc
+class _$AutoBidCopyWithImpl<$Res>
+    implements $AutoBidCopyWith<$Res> {
+  _$AutoBidCopyWithImpl(this._self, this._then);
+
+  final AutoBid _self;
+  final $Res Function(AutoBid) _then;
+
+/// Create a copy of AutoBid
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? auctionId = null,Object? bidderId = null,Object? maxMillimes = null,Object? seq = null,}) {
+  return _then(AutoBid(
+auctionId: null == auctionId ? _self.auctionId : auctionId // ignore: cast_nullable_to_non_nullable
+as String,bidderId: null == bidderId ? _self.bidderId : bidderId // ignore: cast_nullable_to_non_nullable
+as String,maxMillimes: null == maxMillimes ? _self.maxMillimes : maxMillimes // ignore: cast_nullable_to_non_nullable
+as int,seq: null == seq ? _self.seq : seq // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [AutoBid].
+extension AutoBidPatterns on AutoBid {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AutoBid value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AutoBid() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AutoBid value)  $default,){
+final _that = this;
+switch (_that) {
+case _AutoBid():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AutoBid value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AutoBid() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String auctionId,  String bidderId,  int maxMillimes,  int seq)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AutoBid() when $default != null:
+return $default(_that.auctionId,_that.bidderId,_that.maxMillimes,_that.seq);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String auctionId,  String bidderId,  int maxMillimes,  int seq)  $default,) {final _that = this;
+switch (_that) {
+case _AutoBid():
+return $default(_that.auctionId,_that.bidderId,_that.maxMillimes,_that.seq);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String auctionId,  String bidderId,  int maxMillimes,  int seq)?  $default,) {final _that = this;
+switch (_that) {
+case _AutoBid() when $default != null:
+return $default(_that.auctionId,_that.bidderId,_that.maxMillimes,_that.seq);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AutoBid implements AutoBid {
+  const _AutoBid({required this.auctionId, required this.bidderId, required this.maxMillimes, required this.seq});
+  
+
+@override final  String auctionId;
+@override final  String bidderId;
+@override final  int maxMillimes;
+@override final  int seq;
+
+/// Create a copy of AutoBid
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AutoBidCopyWith<_AutoBid> get copyWith => __$AutoBidCopyWithImpl<_AutoBid>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AutoBid&&(identical(other.auctionId, auctionId) || other.auctionId == auctionId)&&(identical(other.bidderId, bidderId) || other.bidderId == bidderId)&&(identical(other.maxMillimes, maxMillimes) || other.maxMillimes == maxMillimes)&&(identical(other.seq, seq) || other.seq == seq));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,auctionId,bidderId,maxMillimes,seq);
+}
+
+@override
+String toString() {
+    return 'AutoBid(auctionId: $auctionId, bidderId: $bidderId, maxMillimes: $maxMillimes, seq: $seq)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AutoBidCopyWith<$Res> implements $AutoBidCopyWith<$Res> {
+  factory _$AutoBidCopyWith(_AutoBid value, $Res Function(_AutoBid) _then) = __$AutoBidCopyWithImpl;
+@override @useResult
+$Res call({
+ String auctionId, String bidderId, int maxMillimes, int seq
+});
+
+
+
+
+}
+/// @nodoc
+class __$AutoBidCopyWithImpl<$Res>
+    implements _$AutoBidCopyWith<$Res> {
+  __$AutoBidCopyWithImpl(this._self, this._then);
+
+  final _AutoBid _self;
+  final $Res Function(_AutoBid) _then;
+
+/// Create a copy of AutoBid
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? auctionId = null,Object? bidderId = null,Object? maxMillimes = null,Object? seq = null,}) {
+  return _then(_AutoBid(
+auctionId: null == auctionId ? _self.auctionId : auctionId // ignore: cast_nullable_to_non_nullable
+as String,bidderId: null == bidderId ? _self.bidderId : bidderId // ignore: cast_nullable_to_non_nullable
+as String,maxMillimes: null == maxMillimes ? _self.maxMillimes : maxMillimes // ignore: cast_nullable_to_non_nullable
+as int,seq: null == seq ? _self.seq : seq // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

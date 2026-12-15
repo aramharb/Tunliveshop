@@ -37,4 +37,25 @@ abstract interface class AuctionRepository {
 
   /// Bids of an auction, newest first.
   Stream<List<Bid>> watchBids(String auctionId);
+
+  /// Sets or raises the bidder's automatic bid (P4-01) and lets it bid at
+  /// once. Refused with `bidTooLow` under the next bid, `invalidAutoBid`
+  /// out of range, and the usual bid refusals.
+  Future<Result<AutoBid>> setAutoBid({
+    required String auctionId,
+    required String bidderId,
+    required int maxMillimes,
+  });
+
+  /// Stops the automatic bid; bids already placed stay.
+  Future<Result<void>> cancelAutoBid({
+    required String auctionId,
+    required String bidderId,
+  });
+
+  /// The bidder's own automatic bid, or null.
+  Stream<AutoBid?> watchMyAutoBid({
+    required String auctionId,
+    required String userId,
+  });
 }
