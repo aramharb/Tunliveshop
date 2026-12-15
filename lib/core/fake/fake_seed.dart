@@ -1,5 +1,7 @@
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/profile/domain/delivery_address.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 /// Ids the dev login signs in as.
@@ -51,11 +53,32 @@ class FakeSeed {
       city: 'Nabeul',
     ),
     AppUser(id: 's5', displayName: 'Dar Zina', isSeller: true, city: 'Bizerte'),
-    AppUser(id: 'b1', displayName: 'Yassine', city: 'Ariana'),
+    AppUser(
+      id: 'b1',
+      displayName: 'Yassine',
+      city: 'Ariana',
+      username: 'yassine',
+      phone: '+21622123456',
+    ),
     AppUser(id: 'b2', displayName: 'Mariem', city: 'Monastir'),
     AppUser(id: 'b3', displayName: 'Oussema', city: 'Gabes'),
     AppUser(id: 'b4', displayName: 'Ines', city: 'Kairouan'),
     AppUser(id: 'b5', displayName: 'Hedi', city: 'Ben Arous'),
+  ];
+
+  /// The dev buyer starts with one default address.
+  List<DeliveryAddress> get addresses => const [
+    DeliveryAddress(
+      id: 'a-b1-1',
+      userId: 'b1',
+      label: 'Dar',
+      recipientName: 'Yassine',
+      phone: '+21622123456',
+      governorate: Governorate.ariana,
+      delegation: 'Ariana Ville',
+      street: 'Nahj el Yasmine 12',
+      isDefault: true,
+    ),
   ];
 
   List<SellerItem> get items => const [

@@ -18,9 +18,11 @@ erDiagram
 
 | Table | Key columns |
 |---|---|
-| `profiles` | `id` (= auth user), `display_name`, `avatar_path`, `city`, `is_seller`, `bio`, `created_at` |
+| `profiles` | `id` (= auth user), `display_name`, `username` (unique), `avatar_path`, `city`, `is_seller` (not user-editable), `bio`, `created_at` |
 | `items` | `id`, `seller_id`, `code` (auto, unique per seller), `selling_method` (`fixed_price`/`auction`), `title`, `description`, `category`, `price_millimes` (int), `stock`, `size`, `color`, `condition`, `photo_paths[]`, `search` (tsvector), `created_at` |
 | `lives` | `id`, `seller_id`, `title`, `category`, `status` (`scheduled`/`live`/`ended`), `pinned_item_id`, `scheduled_at`, `started_at`, `ended_at`, `viewer_count` |
+| `profile_contacts` | `user_id`, `phone` (`+216…`, owner only) |
+| `addresses` | `id`, `user_id`, `label`, `recipient_name`, `phone`, `second_phone`, `governorate` (24), `delegation`, `street`, `instructions`, `is_default` (one per user, kept by trigger) |
 | `live_items` | `live_id`, `item_id`, `pinned_at` |
 | `purchases` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `seller_id`, `price_millimes` (at the time of pressing), `position`, `status` (`reserved`/`backup`/`released`), `created_at`, `released_at` |
 | `orders` | Dropped in F-00; comes back with bundling and COD checkout (P1-10, P1-11) |

@@ -12,6 +12,8 @@ _AppUser _$AppUserFromJson(Map<String, dynamic> json) => _AppUser(
   isSeller: json['isSeller'] as bool? ?? false,
   city: json['city'] as String?,
   avatarUrl: json['avatarUrl'] as String?,
+  username: json['username'] as String?,
+  phone: json['phone'] as String?,
 );
 
 Map<String, dynamic> _$AppUserToJson(_AppUser instance) => <String, dynamic>{
@@ -20,4 +22,6 @@ Map<String, dynamic> _$AppUserToJson(_AppUser instance) => <String, dynamic>{
   'isSeller': instance.isSeller,
   'city': instance.city,
   'avatarUrl': instance.avatarUrl,
+  'username': instance.username,
+  'phone': instance.phone,
 };

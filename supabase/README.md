@@ -11,7 +11,7 @@ keys exist.
   `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.
 - `tests/`: SQL checks for a local Postgres 16: run `00_local_auth_stub.sql`, the
-  migrations in order, then `buy_now_test.sql` with `psql -v ON_ERROR_STOP=1`.
+  migrations in order, then each `*_test.sql` with `psql -v ON_ERROR_STOP=1`.
 
 Apply later with the Supabase CLI: `supabase link`, `supabase db push`,
 `supabase functions deploy <name>`. Secrets go in `supabase secrets set`, never

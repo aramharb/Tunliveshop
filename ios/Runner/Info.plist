@@ -68,6 +68,8 @@
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>El camera lazma bech tebda live w tbi3 7wayjek.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Les photos lazmin bech t7ot taswira l profil wala lel produits.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>El micro lazem bech tahki m3a el clients fel live.</string>
 </dict>

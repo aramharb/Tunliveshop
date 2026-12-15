@@ -12,6 +12,9 @@ import 'package:souk_live/features/auth/presentation/login_screen.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_screen.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
 import 'package:souk_live/features/live/presentation/seller_live_screen.dart';
+import 'package:souk_live/features/profile/presentation/address_form_screen.dart';
+import 'package:souk_live/features/profile/presentation/addresses_screen.dart';
+import 'package:souk_live/features/profile/presentation/edit_profile_screen.dart';
 import 'package:souk_live/features/profile/presentation/profile_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
 import 'package:souk_live/features/studio/presentation/studio_screen.dart';
@@ -24,6 +27,10 @@ abstract final class AppRoutes {
   static const String discovery = '/';
   static const String studio = '/studio';
   static const String profile = '/profile';
+  static const String editProfile = '/profile/edit';
+  static const String addresses = '/profile/addresses';
+  static const String newAddress = '/profile/addresses/new';
+  static const String editAddress = '/profile/addresses/:addressId';
   static const String liveRoom = '/live/:liveId';
   static const String prepareLive = '/seller/prepare/:liveId';
   static const String sellerLive = '/seller/live/:liveId';
@@ -31,6 +38,8 @@ abstract final class AppRoutes {
   static String liveRoomFor(String liveId) => '/live/$liveId';
   static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
   static String sellerLiveFor(String liveId) => '/seller/live/$liveId';
+  static String editAddressFor(String addressId) =>
+      '/profile/addresses/$addressId';
 
   /// Paths only sellers may open.
   static bool isSellerOnly(String location) =>
@@ -106,6 +115,28 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: AppRoutes.profile,
                 builder: (context, state) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'edit',
+                    builder: (context, state) => const EditProfileScreen(),
+                  ),
+                  GoRoute(
+                    path: 'addresses',
+                    builder: (context, state) => const AddressesScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        builder: (context, state) => const AddressFormScreen(),
+                      ),
+                      GoRoute(
+                        path: ':addressId',
+                        builder: (context, state) => AddressFormScreen(
+                          addressId: state.pathParameters['addressId'],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),

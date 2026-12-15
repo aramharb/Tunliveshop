@@ -19,6 +19,11 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.notOwner => l10n.ruleNotOwner,
         RuleCode.notFound => l10n.ruleNotFound,
         RuleCode.liveNotOn => l10n.ruleLiveNotOn,
+        RuleCode.invalidUsername => l10n.ruleInvalidUsername,
+        RuleCode.usernameTaken => l10n.ruleUsernameTaken,
+        RuleCode.invalidPhone => l10n.ruleInvalidPhone,
+        RuleCode.invalidName => l10n.ruleInvalidName,
+        RuleCode.missingAddressField => l10n.ruleMissingAddressField,
       },
     };
 

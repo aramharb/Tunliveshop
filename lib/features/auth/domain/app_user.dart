@@ -12,6 +12,12 @@ abstract class AppUser with _$AppUser {
     @Default(false) bool isSeller,
     String? city,
     String? avatarUrl,
+
+    /// Unique handle, see `isValidUsername`.
+    String? username,
+
+    /// `+216XXXXXXXX`, see `normalizeTunisianPhone`.
+    String? phone,
   }) = _AppUser;
 
   factory AppUser.fromJson(Map<String, dynamic> json) =>

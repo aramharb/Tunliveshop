@@ -94,7 +94,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Souk Live'**
+  /// **'FripiLive'**
   String get appTitle;
 
   /// No description provided for @discoveryTitle.
@@ -178,7 +178,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Marhbe bik fi Souk Live'**
+  /// **'Marhbe bik fi FripiLive'**
   String get loginTitle;
 
   /// No description provided for @loginSubtitle.
@@ -576,6 +576,198 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Enchère'**
   String get sellingMethodAuction;
+
+  /// No description provided for @save.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsajjel'**
+  String get saved;
+
+  /// No description provided for @delete.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fasakh'**
+  String get delete;
+
+  /// No description provided for @deleted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tfasakh'**
+  String get deleted;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lazem t3abbi hedhi'**
+  String get fieldRequired;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Badel el profil'**
+  String get profileEdit;
+
+  /// No description provided for @profileName.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esmek'**
+  String get profileName;
+
+  /// No description provided for @profileUsername.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Username'**
+  String get profileUsername;
+
+  /// No description provided for @profileUsernameHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Men 3 l 20 7arf: a-z, 0-9, _ w .'**
+  String get profileUsernameHelp;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Noumrou el telifoun'**
+  String get profilePhone;
+
+  /// No description provided for @profilePhoneHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'22 123 456'**
+  String get profilePhoneHint;
+
+  /// No description provided for @profilePhotoGallery.
+  ///
+  /// In aeb, this message translates to:
+  /// **'5ou taswira mel galerie'**
+  String get profilePhotoGallery;
+
+  /// No description provided for @profilePhotoCamera.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sawwer b el camera'**
+  String get profilePhotoCamera;
+
+  /// No description provided for @addressesTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Adresset el livraison'**
+  String get addressesTitle;
+
+  /// No description provided for @addressesEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma zedt 7atta adresse'**
+  String get addressesEmpty;
+
+  /// No description provided for @addressAdd.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid adresse'**
+  String get addressAdd;
+
+  /// No description provided for @addressEdit.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Badel el adresse'**
+  String get addressEdit;
+
+  /// No description provided for @addressLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esm el adresse (dar, khedma...)'**
+  String get addressLabel;
+
+  /// No description provided for @addressRecipient.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chkoun bech yestlem'**
+  String get addressRecipient;
+
+  /// No description provided for @addressPhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Noumrou el telifoun'**
+  String get addressPhone;
+
+  /// No description provided for @addressSecondPhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Noumrou e5er (ki t7eb)'**
+  String get addressSecondPhone;
+
+  /// No description provided for @addressGovernorate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El wilaya'**
+  String get addressGovernorate;
+
+  /// No description provided for @addressDelegation.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El mo3tamdiya'**
+  String get addressDelegation;
+
+  /// No description provided for @addressStreet.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El adresse (nahj, noumrou, 3imara...)'**
+  String get addressStreet;
+
+  /// No description provided for @addressInstructions.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kelma lel livreur (ki t7eb)'**
+  String get addressInstructions;
+
+  /// No description provided for @addressDefault.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El adresse el asesiya'**
+  String get addressDefault;
+
+  /// No description provided for @addressMakeDefault.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ja3elha el asesiya'**
+  String get addressMakeDefault;
+
+  /// No description provided for @ruleInvalidPhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Noumrou tounsi ghalet: lazem 8 ar9am'**
+  String get ruleInvalidPhone;
+
+  /// No description provided for @ruleInvalidUsername.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Username ghalet: men 3 l 20 7arf, a-z 0-9 _ .'**
+  String get ruleInvalidUsername;
+
+  /// No description provided for @ruleUsernameTaken.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El username hedha 5dhih 7ad e5er'**
+  String get ruleUsernameTaken;
+
+  /// No description provided for @ruleInvalidName.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekteb esm s7i7'**
+  String get ruleInvalidName;
+
+  /// No description provided for @ruleMissingAddressField.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kammel el adresse: chkoun yestlem, el mo3tamdiya w el adresse'**
+  String get ruleMissingAddressField;
 }
 
 class _AppLocalizationsDelegate

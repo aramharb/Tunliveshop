@@ -7,6 +7,8 @@ import 'package:souk_live/features/auth/data/fake_auth_repository.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
+import 'package:souk_live/features/profile/data/fake_profile_repository.dart';
+import 'package:souk_live/features/profile/data/profile_repository.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 import 'package:souk_live/features/purchases/data/purchase_repository.dart';
 import 'package:souk_live/features/seller_items/data/fake_item_repository.dart';
@@ -47,6 +49,12 @@ LiveRepository liveRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
 PurchaseRepository purchaseRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData
     ? FakePurchaseRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+@Riverpod(keepAlive: true)
+ProfileRepository profileRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeProfileRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// The signed-in user, or null.

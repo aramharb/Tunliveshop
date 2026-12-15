@@ -51,6 +51,13 @@ enum RuleCode {
   notOwner,
   notFound,
   liveNotOn,
+
+  /// Profile and address input (P1-01).
+  invalidUsername,
+  usernameTaken,
+  invalidPhone,
+  invalidName,
+  missingAddressField,
 }
 
 final class UnknownFailure extends AppFailure {

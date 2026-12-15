@@ -1,13 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/env/env_providers.dart';
+import 'package:souk_live/core/media/photo_image.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// The signed-in account, its role and sign out.
+/// The signed-in account: picture, name, username, phone, role, links to
+/// editing the profile and the delivery addresses, and sign out.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -22,20 +27,38 @@ class ProfileScreen extends ConsumerWidget {
         children: [
           if (user != null)
             ListTile(
+              key: const Key('profileHeader'),
               leading: CircleAvatar(
-                child: Text(user.displayName.characters.first),
+                backgroundImage: photoImage(user.avatarUrl),
+                child: user.avatarUrl == null
+                    ? Text(user.displayName.characters.first)
+                    : null,
               ),
               title: Text(user.displayName),
               subtitle: Text(
                 [
+                  if (user.username != null) '@${user.username}',
                   if (user.isSeller)
                     l10n.profileRoleSeller
                   else
                     l10n.profileRoleBuyer,
+                  if (user.phone != null) formatTunisianPhone(user.phone!),
                   ?user.city,
                 ].join(' · '),
               ),
             ),
+          ListTile(
+            key: const Key('editProfile'),
+            leading: const Icon(Icons.edit_outlined),
+            title: Text(l10n.profileEdit),
+            onTap: () => unawaited(context.push(AppRoutes.editProfile)),
+          ),
+          ListTile(
+            key: const Key('addresses'),
+            leading: const Icon(Icons.home_outlined),
+            title: Text(l10n.addressesTitle),
+            onTap: () => unawaited(context.push(AppRoutes.addresses)),
+          ),
           if (env.usesFakeData)
             ListTile(
               leading: const Icon(Icons.science_outlined),

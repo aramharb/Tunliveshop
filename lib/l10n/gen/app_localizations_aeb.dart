@@ -10,7 +10,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   AppLocalizationsAeb([String locale = 'aeb']) : super(locale);
 
   @override
-  String get appTitle => 'Souk Live';
+  String get appTitle => 'FripiLive';
 
   @override
   String get discoveryTitle => 'El lives';
@@ -54,7 +54,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get loginTitle => 'Marhbe bik fi Souk Live';
+  String get loginTitle => 'Marhbe bik fi FripiLive';
 
   @override
   String get loginSubtitle => 'Chri w bi3 fel live, b soum mezyen';
@@ -268,4 +268,102 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get sellingMethodAuction => 'Enchère';
+
+  @override
+  String get save => 'Sajjel';
+
+  @override
+  String get saved => 'Tsajjel';
+
+  @override
+  String get delete => 'Fasakh';
+
+  @override
+  String get deleted => 'Tfasakh';
+
+  @override
+  String get fieldRequired => 'Lazem t3abbi hedhi';
+
+  @override
+  String get profileEdit => 'Badel el profil';
+
+  @override
+  String get profileName => 'Esmek';
+
+  @override
+  String get profileUsername => 'Username';
+
+  @override
+  String get profileUsernameHelp => 'Men 3 l 20 7arf: a-z, 0-9, _ w .';
+
+  @override
+  String get profilePhone => 'Noumrou el telifoun';
+
+  @override
+  String get profilePhoneHint => '22 123 456';
+
+  @override
+  String get profilePhotoGallery => '5ou taswira mel galerie';
+
+  @override
+  String get profilePhotoCamera => 'Sawwer b el camera';
+
+  @override
+  String get addressesTitle => 'Adresset el livraison';
+
+  @override
+  String get addressesEmpty => 'Mazelt ma zedt 7atta adresse';
+
+  @override
+  String get addressAdd => 'Zid adresse';
+
+  @override
+  String get addressEdit => 'Badel el adresse';
+
+  @override
+  String get addressLabel => 'Esm el adresse (dar, khedma...)';
+
+  @override
+  String get addressRecipient => 'Chkoun bech yestlem';
+
+  @override
+  String get addressPhone => 'Noumrou el telifoun';
+
+  @override
+  String get addressSecondPhone => 'Noumrou e5er (ki t7eb)';
+
+  @override
+  String get addressGovernorate => 'El wilaya';
+
+  @override
+  String get addressDelegation => 'El mo3tamdiya';
+
+  @override
+  String get addressStreet => 'El adresse (nahj, noumrou, 3imara...)';
+
+  @override
+  String get addressInstructions => 'Kelma lel livreur (ki t7eb)';
+
+  @override
+  String get addressDefault => 'El adresse el asesiya';
+
+  @override
+  String get addressMakeDefault => 'Ja3elha el asesiya';
+
+  @override
+  String get ruleInvalidPhone => 'Noumrou tounsi ghalet: lazem 8 ar9am';
+
+  @override
+  String get ruleInvalidUsername =>
+      'Username ghalet: men 3 l 20 7arf, a-z 0-9 _ .';
+
+  @override
+  String get ruleUsernameTaken => 'El username hedha 5dhih 7ad e5er';
+
+  @override
+  String get ruleInvalidName => 'Ekteb esm s7i7';
+
+  @override
+  String get ruleMissingAddressField =>
+      'Kammel el adresse: chkoun yestlem, el mo3tamdiya w el adresse';
 }
