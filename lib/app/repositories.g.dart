@@ -397,6 +397,48 @@ final class ChatRepositoryProvider
 
 String _$chatRepositoryHash() => r'd91f04d40427d1c70ff5278352b0c58f7e33f654';
 
+@ProviderFor(orderRepository)
+final orderRepositoryProvider = OrderRepositoryProvider._();
+
+final class OrderRepositoryProvider
+    extends
+        $FunctionalProvider<OrderRepository, OrderRepository, OrderRepository>
+    with $Provider<OrderRepository> {
+  OrderRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'orderRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$orderRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<OrderRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  OrderRepository create(Ref ref) {
+    return orderRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(OrderRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<OrderRepository>(value),
+    );
+  }
+}
+
+String _$orderRepositoryHash() => r'e6eb254f5a80636e49d3080717e976908947422b';
+
 /// Live snapshots for the resync after a dropped connection (P1-09).
 
 @ProviderFor(liveSnapshotSource)

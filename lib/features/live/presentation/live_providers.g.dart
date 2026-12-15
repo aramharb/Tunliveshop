@@ -346,7 +346,7 @@ final class LiveSyncProvider
   }
 }
 
-String _$liveSyncHash() => r'd51c784af6fabf0223143ffe15e7124b40e87bfa';
+String _$liveSyncHash() => r'dc4db4871703d0b55c6070ad18df382bf4a2b81c';
 
 /// The live as this phone sees it over the data channel, resynced after
 /// every dropped connection (scope 4.2). In mock mode the fake backend plays

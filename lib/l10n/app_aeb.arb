@@ -468,5 +468,44 @@
         "type": "int"
       }
     }
-  }
+  },
+  "orderRunning": "{count, plural, =1{1 produit} other{{count} produits}} · {total}",
+  "@orderRunning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "orderTitle": "Commande {number}",
+  "@orderTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderOneParcel": "Kol chay fi colis wa7ed",
+  "orderLineBuyNow": "Echri taw",
+  "orderLineAuction": "Rba7tou fel enchère",
+  "orderSubtotal": "Sous-total",
+  "ordersTitle": "El commandes",
+  "ordersByLive": "7asb el live",
+  "ordersByBuyer": "7asb el client",
+  "ordersEmpty": "Mazelt ma famma 7atta commande",
+  "ordersGroupTotal": "{count, plural, =1{1 commande} other{{count} commandes}} · {total}",
+  "@ordersGroupTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "studioOrders": "El commandes"
 }

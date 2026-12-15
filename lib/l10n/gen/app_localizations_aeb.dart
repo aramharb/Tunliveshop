@@ -863,4 +863,58 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get tabChat => 'Chat';
+
+  @override
+  String orderRunning(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count produits',
+      one: '1 produit',
+    );
+    return '$_temp0 · $total';
+  }
+
+  @override
+  String orderTitle(String number) {
+    return 'Commande $number';
+  }
+
+  @override
+  String get orderOneParcel => 'Kol chay fi colis wa7ed';
+
+  @override
+  String get orderLineBuyNow => 'Echri taw';
+
+  @override
+  String get orderLineAuction => 'Rba7tou fel enchère';
+
+  @override
+  String get orderSubtotal => 'Sous-total';
+
+  @override
+  String get ordersTitle => 'El commandes';
+
+  @override
+  String get ordersByLive => '7asb el live';
+
+  @override
+  String get ordersByBuyer => '7asb el client';
+
+  @override
+  String get ordersEmpty => 'Mazelt ma famma 7atta commande';
+
+  @override
+  String ordersGroupTotal(int count, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes',
+      one: '1 commande',
+    );
+    return '$_temp0 · $total';
+  }
+
+  @override
+  String get studioOrders => 'El commandes';
 }

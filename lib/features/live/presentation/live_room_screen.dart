@@ -16,6 +16,7 @@ import 'package:souk_live/features/live/presentation/buy_now_action.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/live/presentation/live_shop_sheet.dart';
 import 'package:souk_live/features/live/presentation/live_video_view.dart';
+import 'package:souk_live/features/orders/presentation/order_widgets.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -60,22 +61,25 @@ class LiveRoomScreen extends ConsumerWidget {
                         ),
                 ),
                 if (!ended)
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: FilledButton.tonalIcon(
-                        key: const Key('openLiveShop'),
-                        icon: const Icon(Icons.storefront),
-                        label: Text(AppLocalizations.of(context).liveShop),
-                        onPressed: () => unawaited(
-                          showLiveShop(
-                            context,
-                            liveId: liveId,
-                            asSeller: false,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Row(
+                      children: [
+                        Flexible(child: CurrentOrderChip(liveId: liveId)),
+                        const Spacer(),
+                        FilledButton.tonalIcon(
+                          key: const Key('openLiveShop'),
+                          icon: const Icon(Icons.storefront),
+                          label: Text(AppLocalizations.of(context).liveShop),
+                          onPressed: () => unawaited(
+                            showLiveShop(
+                              context,
+                              liveId: liveId,
+                              asSeller: false,
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ),
                   ),
                 if (!ended) AuctionPanel(liveId: liveId, asSeller: false),

@@ -5,6 +5,7 @@ import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/chat/domain/chat_message.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
@@ -41,6 +42,9 @@ class FakeBackend {
   final Map<String, Auction> auctions = {};
   final Map<String, Bid> bids = {};
   final Map<String, DeliveryAddress> addresses = {};
+
+  /// Orders by id, one per (live, buyer) with a reservation.
+  final Map<String, Order> orders = {};
 
   /// Comments and seller messages by id (sale events are derived).
   final Map<String, ChatMessage> chat = {};

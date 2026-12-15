@@ -1,0 +1,139 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'order_providers.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// The signed-in buyer's order in one live, with its running total.
+
+@ProviderFor(myOrderInLive)
+final myOrderInLiveProvider = MyOrderInLiveFamily._();
+
+/// The signed-in buyer's order in one live, with its running total.
+
+final class MyOrderInLiveProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<OrderSummary?>,
+          OrderSummary?,
+          Stream<OrderSummary?>
+        >
+    with $FutureModifier<OrderSummary?>, $StreamProvider<OrderSummary?> {
+  /// The signed-in buyer's order in one live, with its running total.
+  MyOrderInLiveProvider._({
+    required MyOrderInLiveFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'myOrderInLiveProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$myOrderInLiveHash();
+
+  @override
+  String toString() {
+    return r'myOrderInLiveProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<OrderSummary?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<OrderSummary?> create(Ref ref) {
+    final argument = this.argument as String;
+    return myOrderInLive(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is MyOrderInLiveProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$myOrderInLiveHash() => r'8c404490ff455a2945de9e6f93067b50a448754a';
+
+/// The signed-in buyer's order in one live, with its running total.
+
+final class MyOrderInLiveFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<OrderSummary?>, String> {
+  MyOrderInLiveFamily._()
+    : super(
+        retry: null,
+        name: r'myOrderInLiveProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The signed-in buyer's order in one live, with its running total.
+
+  MyOrderInLiveProvider call(String liveId) =>
+      MyOrderInLiveProvider._(argument: liveId, from: this);
+
+  @override
+  String toString() => r'myOrderInLiveProvider';
+}
+
+/// The signed-in seller's orders, newest first.
+
+@ProviderFor(sellerOrders)
+final sellerOrdersProvider = SellerOrdersProvider._();
+
+/// The signed-in seller's orders, newest first.
+
+final class SellerOrdersProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<OrderSummary>>,
+          List<OrderSummary>,
+          Stream<List<OrderSummary>>
+        >
+    with
+        $FutureModifier<List<OrderSummary>>,
+        $StreamProvider<List<OrderSummary>> {
+  /// The signed-in seller's orders, newest first.
+  SellerOrdersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sellerOrdersProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sellerOrdersHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<OrderSummary>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<OrderSummary>> create(Ref ref) {
+    return sellerOrders(ref);
+  }
+}
+
+String _$sellerOrdersHash() => r'22e2755f6f5cbd8bfe9f3fb438310479354c6cc8';

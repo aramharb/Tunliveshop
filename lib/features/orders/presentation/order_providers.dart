@@ -1,0 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/features/orders/domain/order.dart';
+
+part 'order_providers.g.dart';
+
+/// The signed-in buyer's order in one live, with its running total.
+@riverpod
+Stream<OrderSummary?> myOrderInLive(Ref ref, String liveId) {
+  final buyerId = ref.watch(currentUserProvider.select((u) => u.value?.id));
+  if (buyerId == null) return Stream.value(null);
+  return ref
+      .watch(orderRepositoryProvider)
+      .watchMyOrderInLive(buyerId: buyerId, liveId: liveId);
+}
+
+/// The signed-in seller's orders, newest first.
+@riverpod
+Stream<List<OrderSummary>> sellerOrders(Ref ref) {
+  final sellerId = ref.watch(currentUserProvider.select((u) => u.value?.id));
+  if (sellerId == null) return Stream.value(const []);
+  return ref.watch(orderRepositoryProvider).watchSellerOrders(sellerId);
+}

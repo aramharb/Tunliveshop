@@ -1668,6 +1668,78 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Chat'**
   String get tabChat;
+
+  /// No description provided for @orderRunning.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count, plural, =1{1 produit} other{{count} produits}} · {total}'**
+  String orderRunning(int count, String total);
+
+  /// No description provided for @orderTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commande {number}'**
+  String orderTitle(String number);
+
+  /// No description provided for @orderOneParcel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kol chay fi colis wa7ed'**
+  String get orderOneParcel;
+
+  /// No description provided for @orderLineBuyNow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Echri taw'**
+  String get orderLineBuyNow;
+
+  /// No description provided for @orderLineAuction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Rba7tou fel enchère'**
+  String get orderLineAuction;
+
+  /// No description provided for @orderSubtotal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sous-total'**
+  String get orderSubtotal;
+
+  /// No description provided for @ordersTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commandes'**
+  String get ordersTitle;
+
+  /// No description provided for @ordersByLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7asb el live'**
+  String get ordersByLive;
+
+  /// No description provided for @ordersByBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7asb el client'**
+  String get ordersByBuyer;
+
+  /// No description provided for @ordersEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma famma 7atta commande'**
+  String get ordersEmpty;
+
+  /// No description provided for @ordersGroupTotal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count, plural, =1{1 commande} other{{count} commandes}} · {total}'**
+  String ordersGroupTotal(int count, String total);
+
+  /// No description provided for @studioOrders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commandes'**
+  String get studioOrders;
 }
 
 class _AppLocalizationsDelegate

@@ -14,6 +14,8 @@ erDiagram
   lives ||--o{ auctions : runs
   auctions ||--o{ bids : receives
   lives ||--o{ live_messages : "chat of"
+  lives ||--o{ orders : "one per buyer"
+  orders ||--o{ purchases : bundles
   profiles ||--o{ follows : follows
   profiles ||--o{ reports : files
   profiles ||--o{ device_tokens : owns
@@ -29,12 +31,12 @@ erDiagram
 | `shops` | `seller_id` (PK), `name`, `description`, `logo_path`, `cover_path`, `categories`, `contact_phone`, `governorate`, `city`, `default_delivery_fee_millimes`, policies |
 | `shop_delivery_fees` | `seller_id`, `governorate`, `fee_millimes` (`delivery_fee_for()` falls back to the default) |
 | `live_items` | `live_id`, `item_id`, `position` (presentation order), `pinned_at` |
-| `purchases` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `seller_id`, `price_millimes` (at the time of pressing), `position`, `status` (`reserved`/`backup`/`released`), `auction_id` (set for an auction win; the one-per-buyer rule covers Buy Now only), `created_at`, `released_at` |
+| `purchases` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `seller_id`, `price_millimes` (at the time of pressing), `position`, `status` (`reserved`/`backup`/`released`), `auction_id` (set for an auction win; the one-per-buyer rule covers Buy Now only), `order_id` (set while reserved), `created_at`, `released_at` |
 | `auctions` | `id`, `live_id`, `item_id`, `seller_id`, `start_price_millimes`, `min_increment_millimes`, `mode` (`standard`/`sudden_death`), `started_at`, `ends_at`, `status` (`running`/`sold`/`unsold`), `highest_bid_millimes`, `highest_bidder_id`, `bidder_count`, `winner_purchase_id`; one running auction per live (partial unique index) |
 | `live_messages` | `id` (client UUID for comments, PK), `live_id`, `author_id`, `kind` (`comment`/`seller`/`purchase`/`bid`/`auction_won`), `body` (1 to 200 characters for typed lines), `item_id`, `amount_millimes`, `created_at`; read through the view `live_chat_lines` (adds the author's name and the product code) |
 | `live_reaction_totals` | `live_id` (PK), `total`; kept apart from `lives` so a burst of hearts does not lock the live's row |
 | `bids` | `id` (client UUID, PK, so a retry is stored once), `auction_id`, `bidder_id`, `amount_millimes`, `created_at` |
-| `orders` | Dropped in F-00; comes back with bundling and COD checkout (P1-10, P1-11) |
+| `orders` | `id`, `number` (sequence from 10001, shown as FRP-10001), `live_id`, `seller_id`, `buyer_id`, `status` (`open`/`awaiting_seller`/`confirmed`/`expired`/`cancelled`), `created_at`, `updated_at`; one per buyer and live. Its lines are the reserved `purchases` with that `order_id`; the view `order_summaries` adds `subtotal_millimes` and `item_count`. Checkout fields come with P1-11 |
 | `follows` | `follower_id`, `seller_id` |
 | `reports` / `blocks` | reporter, target (user/live/item), reason |
 | `device_tokens` | `user_id`, `fcm_token`, `updated_at` |
@@ -59,6 +61,10 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   `purchases` and `bids`, so nobody can fake one. `pin_message()` (the seller, typed
   lines only) and `add_reactions()` (1 to 20 per call, returns the total) are the only
   other writes.
+- `orders`: buyer and seller read their own. Nobody writes them directly: a trigger on
+  `purchases` puts every reserved purchase (Buy Now, auction win, or a backup promoted
+  by `pass_to_next`) in its buyer's order for that live, creating it on the first one,
+  and takes the line out when the purchase leaves `reserved` (P1-10).
 - `live_snapshot(live_id)`: one read of a live's whole state for joining and for the
   resync after a dropped connection (P1-09); runs with the caller's rights.
 - While an auction runs, its product's price, quantity, method and status can't change

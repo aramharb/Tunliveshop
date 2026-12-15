@@ -22,6 +22,7 @@ import 'package:souk_live/features/seller_items/presentation/item_form_screen.da
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
+import 'package:souk_live/features/orders/presentation/seller_orders_screen.dart';
 import 'package:souk_live/features/studio/presentation/studio_screen.dart';
 
 part 'router.g.dart';
@@ -33,6 +34,7 @@ abstract final class AppRoutes {
   static const String studio = '/studio';
   static const String studioShop = '/studio/shop';
   static const String inventory = '/studio/stock';
+  static const String sellerOrders = '/studio/orders';
   static const String newItem = '/studio/stock/new';
   static const String newLive = '/studio/live/new';
   static const String shop = '/shop/:sellerId';
@@ -137,6 +139,10 @@ GoRouter appRouter(Ref ref) {
                     path: 'live/:liveId',
                     builder: (context, state) =>
                         LiveFormScreen(liveId: state.pathParameters['liveId']),
+                  ),
+                  GoRoute(
+                    path: 'orders',
+                    builder: (context, state) => const SellerOrdersScreen(),
                   ),
                   GoRoute(
                     path: 'stock',
