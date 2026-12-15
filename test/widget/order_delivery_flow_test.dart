@@ -65,6 +65,7 @@ void main() {
     expect(delivered.status, OrderStatus.delivered);
     expect(delivered.cashCollectedMillimes, total);
     expect(delivered.cashCollectedBy, CashCollector.courier);
+    await scrollTo(tester, find.byKey(const Key('orderCash')), step: -300);
     expect(find.textContaining('Testanna el flous'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('settleOrder')));

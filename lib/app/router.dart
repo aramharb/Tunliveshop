@@ -22,6 +22,7 @@ import 'package:souk_live/features/seller_items/presentation/item_form_screen.da
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
+import 'package:souk_live/features/orders/presentation/cash_screen.dart';
 import 'package:souk_live/features/orders/presentation/checkout_screen.dart';
 import 'package:souk_live/features/studio/presentation/go_live_screen.dart';
 import 'package:souk_live/features/following/presentation/following_screen.dart';
@@ -47,6 +48,7 @@ abstract final class AppRoutes {
   static const String inventory = '/stock';
   static const String goLive = '/golive';
   static const String sellerOrders = '/sales';
+  static const String cash = '/sales/cash';
   static const String newItem = '/stock/new';
   static const String newLive = '/golive/new';
   static const String shop = '/shop/:sellerId';
@@ -224,7 +226,21 @@ GoRouter appRouter(Ref ref) {
               ),
             ],
           ),
-          _branch(AppRoutes.sellerOrders, (_) => const SellerOrdersScreen()),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.sellerOrders,
+                builder: (context, state) => const SellerOrdersScreen(),
+                routes: [
+                  // Cash check (scope 2.16).
+                  GoRoute(
+                    path: 'cash',
+                    builder: (context, state) => const CashScreen(),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
       GoRoute(

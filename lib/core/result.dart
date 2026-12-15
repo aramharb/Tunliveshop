@@ -104,6 +104,9 @@ enum RuleCode {
 
   /// Orders (P2-02): the last product cannot be taken out; cancel the order.
   lastLine,
+
+  /// Delivery (P2-03): carrier or tracking too long, or 1 to 10 packages.
+  invalidShipment,
 }
 
 final class UnknownFailure extends AppFailure {

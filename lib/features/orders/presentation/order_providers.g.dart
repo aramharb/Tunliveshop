@@ -267,3 +267,47 @@ final class BuyerOrdersProvider
 }
 
 String _$buyerOrdersHash() => r'0991731ab4dc16d8582c7c63d457b4a440733f45';
+
+/// The signed-in seller's settlements, newest first (P2-03).
+
+@ProviderFor(sellerSettlements)
+final sellerSettlementsProvider = SellerSettlementsProvider._();
+
+/// The signed-in seller's settlements, newest first (P2-03).
+
+final class SellerSettlementsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Settlement>>,
+          List<Settlement>,
+          Stream<List<Settlement>>
+        >
+    with $FutureModifier<List<Settlement>>, $StreamProvider<List<Settlement>> {
+  /// The signed-in seller's settlements, newest first (P2-03).
+  SellerSettlementsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sellerSettlementsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sellerSettlementsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<Settlement>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<Settlement>> create(Ref ref) {
+    return sellerSettlements(ref);
+  }
+}
+
+String _$sellerSettlementsHash() => r'd9bb3dd20caecbd61733e1ff69e4490def8a5410';

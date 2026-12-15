@@ -81,6 +81,10 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - `order_notes`: the seller's private preparation note per order; only the seller
   reads or writes it (P2-02). `cancel_order_line` takes one product out of an order
   before preparing, with a reason kept in `purchases.cancel_reason`.
+- `settlements`: cash a delivery company handed over for some orders, with a
+  reference; `record_settlement` writes it and marks those orders settled. Orders also
+  keep their carrier, tracking number and package count (`set_shipment`), and
+  `checkout_fee` applies the shop's free-delivery amount (P2-03).
 - `order_events`: every status change with its note and who made it, written by a
   trigger on `orders`; buyer and seller read their order's history, nobody writes it.
 - `live_snapshot(live_id)`: one read of a live's whole state for joining and for the
@@ -101,6 +105,8 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `order-cancel` | Calls `cancel_order`: the seller cancels with a reason; each product goes to the next buyer in line or back to stock (P1-12) | App (seller) |
 | `order-advance` | Calls `advance_order`: the seller moves an order one step on; a delivery records the cash and who collected it, a failed or refused one needs a reason, a return can restock (P2-01) | App (seller) |
 | `order-line-cancel` | Calls `cancel_order_line`: the seller takes one product out of an order before preparing it; it goes to the next buyer in line or back to stock (P2-02) | App (seller) |
+| `order-shipment` | Calls `set_shipment`: carrier, tracking number and package count of an order (P2-03) | App (seller) |
+| `settlement-record` | Calls `record_settlement`: the cash of the ticked orders came in, as one settlement (P2-03) | App (seller) |
 | `order-receipt` | Calls `confirm_receipt`: the buyer confirms the package arrived (P2-01) | App (buyer) |
 | `order-settle` | Calls `settle_order`: the seller received the cash the delivery company held (P2-01) | App (seller) |
 | `order-checkout` | Calls `checkout_order`: copies the buyer's saved address into the order, sets the shop's fee for its governorate, sends it to the seller (P1-11) | App (buyer) |

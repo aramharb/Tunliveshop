@@ -51,6 +51,12 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen> {
         title: Text(l10n.ordersTitle),
         actions: [
           IconButton(
+            key: const Key('cashReconcile'),
+            tooltip: l10n.cashTitle,
+            icon: const Icon(Icons.account_balance_wallet_outlined),
+            onPressed: () => unawaited(context.push(AppRoutes.cash)),
+          ),
+          IconButton(
             key: const Key('packingList'),
             tooltip: l10n.packingList,
             icon: const Icon(Icons.inventory_2_outlined),

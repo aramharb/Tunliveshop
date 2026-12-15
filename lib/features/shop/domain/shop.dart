@@ -28,6 +28,10 @@ abstract class Shop with _$Shop {
     String? deliveryPolicy,
     String? returnPolicy,
     String? exchangePolicy,
+
+    /// Delivery is free when the order's products reach this amount
+    /// (scope 2.16); null means never free.
+    int? freeDeliveryFromMillimes,
   }) = _Shop;
 
   factory Shop.fromJson(Map<String, dynamic> json) => _$ShopFromJson(json);
@@ -36,6 +40,19 @@ abstract class Shop with _$Shop {
 /// Delivery fee the shop charges for [to] (scope 2.2, 3.9).
 int deliveryFeeFor(Shop shop, Governorate to) =>
     shop.deliveryFees[to] ?? shop.defaultDeliveryFeeMillimes;
+
+/// The delivery fee at checkout: free from the shop's threshold
+/// ([Shop.freeDeliveryFromMillimes]), otherwise [deliveryFeeFor]. Same rule
+/// as the server's `checkout_fee`.
+int checkoutFee(Shop shop, Governorate to, int subtotalMillimes) {
+  final free = shop.freeDeliveryFromMillimes;
+  return free != null && subtotalMillimes >= free
+      ? 0
+      : deliveryFeeFor(shop, to);
+}
+
+/// Highest free-delivery threshold (10 000 DT).
+const int maxFreeDeliveryFromMillimes = 10000000;
 
 /// Highest fee a delivery may cost (a sanity limit, 100 DT).
 const int maxDeliveryFeeMillimes = 100000;

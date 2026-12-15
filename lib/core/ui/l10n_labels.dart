@@ -46,6 +46,7 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidReason => l10n.ruleInvalidReason,
         RuleCode.invalidCash => l10n.ruleInvalidCash,
         RuleCode.lastLine => l10n.ruleLastLine,
+        RuleCode.invalidShipment => l10n.ruleInvalidShipment,
       },
     };
 

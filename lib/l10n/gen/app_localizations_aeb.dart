@@ -1306,4 +1306,125 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get ruleLastLine => 'Hedha e5er produit: annuler el commande kamla';
+
+  @override
+  String get shopFreeDeliveryFrom => 'Livraison bilech men';
+
+  @override
+  String get shopFreeDeliveryFromHelp =>
+      'Ken el commande wosslet l hal soum, el livraison bilech. Fadhi = jamais.';
+
+  @override
+  String get shopFreeDeliveryInvalid => 'Soum mech s7i7 (men 0.001 l 10000 DT)';
+
+  @override
+  String get ruleInvalidShipment =>
+      'Esm el société wela numéro el suivi twil, wela 3adad el colis mech men 1 l 10';
+
+  @override
+  String get shipmentTitle => 'El expédition';
+
+  @override
+  String get shipmentNone => 'Zid el société w numéro el suivi';
+
+  @override
+  String get shipmentCarrier => 'Société mta3 el livraison';
+
+  @override
+  String get shipmentTracking => 'Numéro el suivi';
+
+  @override
+  String get shipmentPackages => '9addeh men colis';
+
+  @override
+  String get shipmentSave => 'Sajjel';
+
+  @override
+  String get shipmentSaved => 'El expédition tsajlet';
+
+  @override
+  String shipmentLine(String carrier, String tracking, int packages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      packages,
+      locale: localeName,
+      other: '$packages colis',
+      one: '1 colis',
+    );
+    return '$carrier · $tracking · $_temp0';
+  }
+
+  @override
+  String get printLabel => 'Étiquette PDF';
+
+  @override
+  String labelFrom(String shop) {
+    return 'Men: $shop';
+  }
+
+  @override
+  String get labelTo => 'Lel:';
+
+  @override
+  String labelCod(String amount) {
+    return 'Cash ki tousel: $amount';
+  }
+
+  @override
+  String labelPackage(int index, int count) {
+    return 'Colis $index/$count';
+  }
+
+  @override
+  String get cashTitle => 'El flous';
+
+  @override
+  String get cashExpectedTotal => 'Mazel yetkhallas';
+
+  @override
+  String get cashAwaitingTotal => '3and el livreur';
+
+  @override
+  String get cashSettledTotal => 'Wosloulek';
+
+  @override
+  String get cashAwaitingList => 'Commandes testanna el flous mel livreur';
+
+  @override
+  String get cashAwaitingEmpty => 'Ma famma 7atta flous 3and el livreur';
+
+  @override
+  String get recordSettlement => 'Sajjel el flous elli woslou';
+
+  @override
+  String recordSettlementCount(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes',
+      one: '1 commande',
+    );
+    return 'Sajjel $_temp0 · $amount';
+  }
+
+  @override
+  String get settlementReference => 'Référence (virement, bon…)';
+
+  @override
+  String settlementRecorded(String amount) {
+    return 'Tsajjel: $amount woslouk';
+  }
+
+  @override
+  String get settlementsPast => 'El flous elli woslet';
+
+  @override
+  String settlementLine(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes',
+      one: '1 commande',
+    );
+    return '$_temp0 · $date';
+  }
 }

@@ -108,6 +108,15 @@ abstract class Order with _$Order {
     String? statusNote,
     DateTime? deliveredAt,
     DateTime? completedAt,
+
+    /// How it travels (P2-03): the delivery company, its tracking number and
+    /// how many packages it is split into.
+    String? carrier,
+    String? trackingNumber,
+    @Default(1) int packageCount,
+
+    /// The settlement that paid its cash to the seller (P2-03).
+    String? settlementId,
   }) = _Order;
 
   const Order._();
@@ -189,6 +198,76 @@ Order withCashRules(Order order) => switch (order.status) {
     order.copyWith(cashStatus: CashStatus.notCollected),
   _ => order,
 };
+
+/// The shipment details can be set from confirmation until delivery.
+bool canSetShipment(OrderStatus status) => switch (status) {
+  OrderStatus.confirmed ||
+  OrderStatus.preparing ||
+  OrderStatus.ready ||
+  OrderStatus.shipped ||
+  OrderStatus.outForDelivery ||
+  OrderStatus.deliveryFailed => true,
+  _ => false,
+};
+
+/// Packages per order, at most.
+const int maxPackages = 10;
+
+/// The reference written on package [index] (from 1) of [order], unique for
+/// every package: `FRP-10001-1`.
+String shipmentRef(Order order, int index) =>
+    '${formatOrderNumber(order.number)}-$index';
+
+/// Cash the delivery company handed over for some orders (scope 2.16).
+@freezed
+abstract class Settlement with _$Settlement {
+  const factory Settlement({
+    required String id,
+    required String sellerId,
+    required int amountMillimes,
+    required int orderCount,
+    required DateTime createdAt,
+    String? reference,
+  }) = _Settlement;
+}
+
+/// The seller's cash at a glance (scope 2.16 reconciliation).
+@freezed
+abstract class CashSummary with _$CashSummary {
+  const factory CashSummary({
+    /// Still to collect on confirmed orders not delivered yet.
+    required int expectedMillimes,
+
+    /// Collected by the delivery company, not handed over yet.
+    required int awaitingMillimes,
+    required int awaitingCount,
+
+    /// In the seller's hands.
+    required int settledMillimes,
+  }) = _CashSummary;
+}
+
+/// Adds up the cash of [orders].
+CashSummary cashSummary(Iterable<OrderSummary> orders) {
+  var expected = 0, awaiting = 0, awaitingCount = 0, settled = 0;
+  for (final o in orders) {
+    final order = o.order;
+    if (order.cashStatus == CashStatus.expected) expected += o.totalMillimes;
+    if (order.settlementStatus == SettlementStatus.awaiting) {
+      awaiting += order.cashCollectedMillimes ?? 0;
+      awaitingCount++;
+    }
+    if (order.settlementStatus == SettlementStatus.settled) {
+      settled += order.cashCollectedMillimes ?? 0;
+    }
+  }
+  return CashSummary(
+    expectedMillimes: expected,
+    awaitingMillimes: awaiting,
+    awaitingCount: awaitingCount,
+    settledMillimes: settled,
+  );
+}
 
 /// A delivered order the buyer did not confirm completes after this.
 const Duration receiptWindow = Duration(days: 7);

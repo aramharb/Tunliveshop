@@ -9,11 +9,13 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/core/share/share_service.dart';
 import 'package:souk_live/features/orders/data/order_repository.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/features/orders/presentation/order_widgets.dart';
+import 'package:souk_live/features/orders/presentation/shipping_label.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// One order, for its buyer (scope 3.10) or its seller (scope 2.15): status,
@@ -127,6 +129,34 @@ class OrderDetailsScreen extends ConsumerWidget {
               ),
             ),
           ],
+          if ((asSeller && canSetShipment(order.status)) ||
+              order.carrier != null ||
+              order.trackingNumber != null)
+            ListTile(
+              key: const Key('orderShipment'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.local_shipping_outlined),
+              title: Text(l10n.shipmentTitle),
+              subtitle: Text(
+                order.carrier == null && order.trackingNumber == null
+                    ? l10n.shipmentNone
+                    : l10n.shipmentLine(
+                        order.carrier ?? '-',
+                        order.trackingNumber ?? '-',
+                        order.packageCount,
+                      ),
+              ),
+              onTap: asSeller && canSetShipment(order.status)
+                  ? () => unawaited(_editShipment(context, me!, order))
+                  : null,
+            ),
+          if (asSeller && delivery != null && canSetShipment(order.status))
+            OutlinedButton.icon(
+              key: const Key('printLabel'),
+              icon: const Icon(Icons.print_outlined),
+              label: Text(l10n.printLabel),
+              onPressed: () => unawaited(_shareLabels(ref, l10n, summary)),
+            ),
           const SizedBox(height: 16),
           if (!asSeller && order.status == OrderStatus.open)
             FilledButton(
@@ -252,6 +282,48 @@ class OrderDetailsScreen extends ConsumerWidget {
         reason: reason,
       ),
     );
+  }
+
+  Future<void> _editShipment(
+    BuildContext context,
+    String sellerId,
+    Order order,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final got = await showDialog<(String, String, int)>(
+      context: context,
+      builder: (_) => _ShipmentDialog(order: order),
+    );
+    if (got == null || !context.mounted) return;
+    final (carrier, tracking, packages) = got;
+    await _run(
+      context,
+      l10n.shipmentSaved,
+      (repo) => repo.setShipment(
+        orderId: orderId,
+        sellerId: sellerId,
+        carrier: carrier,
+        trackingNumber: tracking,
+        packages: packages,
+      ),
+    );
+  }
+
+  Future<void> _shareLabels(
+    WidgetRef ref,
+    AppLocalizations l10n,
+    OrderSummary summary,
+  ) async {
+    final bytes = await shippingLabelsPdf(l10n, summary);
+    await ref
+        .read(shareServiceProvider)
+        .shareBytes(
+          fileName:
+              'fripilive-etiquette-${formatOrderNumber(summary.order.number)}'
+              '.pdf',
+          mimeType: 'application/pdf',
+          bytes: bytes,
+        );
   }
 
   Future<void> _editNote(
@@ -563,6 +635,79 @@ class _NoteDialogState extends State<_NoteDialog> {
           key: const Key('sellerNoteSave'),
           onPressed: () => Navigator.of(context).pop(_note.text),
           child: Text(l10n.sellerNoteSave),
+        ),
+      ],
+    );
+  }
+}
+
+/// The delivery company, the tracking number and the package count.
+class _ShipmentDialog extends StatefulWidget {
+  const _ShipmentDialog({required this.order});
+
+  final Order order;
+
+  @override
+  State<_ShipmentDialog> createState() => _ShipmentDialogState();
+}
+
+class _ShipmentDialogState extends State<_ShipmentDialog> {
+  late final _carrier = TextEditingController(text: widget.order.carrier);
+  late final _tracking = TextEditingController(
+    text: widget.order.trackingNumber,
+  );
+  late int _packages = widget.order.packageCount;
+
+  @override
+  void dispose() {
+    _carrier.dispose();
+    _tracking.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.shipmentTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            key: const Key('shipmentCarrier'),
+            controller: _carrier,
+            maxLength: 60,
+            decoration: InputDecoration(labelText: l10n.shipmentCarrier),
+          ),
+          TextField(
+            key: const Key('shipmentTracking'),
+            controller: _tracking,
+            maxLength: 60,
+            decoration: InputDecoration(labelText: l10n.shipmentTracking),
+          ),
+          DropdownButtonFormField<int>(
+            key: const Key('shipmentPackages'),
+            initialValue: _packages,
+            decoration: InputDecoration(labelText: l10n.shipmentPackages),
+            items: [
+              for (var n = 1; n <= maxPackages; n++)
+                DropdownMenuItem(value: n, child: Text('$n')),
+            ],
+            onChanged: (v) => setState(() => _packages = v ?? 1),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        FilledButton(
+          key: const Key('shipmentSave'),
+          onPressed: () =>
+              Navigator.of(context)
+                  .pop((_carrier.text, _tracking.text, _packages)),
+          child: Text(l10n.shipmentSave),
         ),
       ],
     );

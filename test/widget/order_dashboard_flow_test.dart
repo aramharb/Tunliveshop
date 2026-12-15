@@ -8,22 +8,7 @@ import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 
 import '../support/pump_app.dart';
-
-class _RecordingShare implements ShareService {
-  final files = <String, String>{};
-  final texts = <String>[];
-
-  @override
-  Future<void> shareFile({
-    required String fileName,
-    required String mimeType,
-    required String text,
-  }) async => files[fileName] = text;
-
-  @override
-  Future<void> shareText(String text, {String? subject}) async =>
-      texts.add(text);
-}
+import '../support/recording_share.dart';
 
 /// P2-02: the seller finds an order, exports what the filter shows, makes a
 /// packing list, notes the order and takes one product out.
@@ -57,7 +42,7 @@ void main() {
       addressId: 'a-b1-1',
     );
 
-    final share = _RecordingShare();
+    final share = RecordingShare();
     await pumpApp(
       tester,
       db,

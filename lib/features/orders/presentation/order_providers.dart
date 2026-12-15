@@ -41,3 +41,11 @@ Stream<List<OrderSummary>> buyerOrders(Ref ref) {
   if (buyerId == null) return Stream.value(const []);
   return ref.watch(orderRepositoryProvider).watchBuyerOrders(buyerId);
 }
+
+/// The signed-in seller's settlements, newest first (P2-03).
+@riverpod
+Stream<List<Settlement>> sellerSettlements(Ref ref) {
+  final sellerId = ref.watch(currentUserProvider.select((u) => u.value?.id));
+  if (sellerId == null) return Stream.value(const []);
+  return ref.watch(orderRepositoryProvider).watchSettlements(sellerId);
+}

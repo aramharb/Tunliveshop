@@ -52,6 +52,9 @@ class FakeBackend {
   /// orderId -> the seller's private note.
   final Map<String, String> orderNotes = {};
 
+  /// Cash handed over by delivery companies, by id.
+  final Map<String, Settlement> settlements = {};
+
   /// Comments and seller messages by id (sale events are derived).
   final Map<String, ChatMessage> chat = {};
 

@@ -718,5 +718,98 @@
   "cancelLineTitle": "Na77i el produit mel commande?",
   "cancelLineNote": "El produit yemchi lel client elli ba3dou fel saf, wela yarja3 lel stock.",
   "cancelLineDone": "El produit tna77a",
-  "ruleLastLine": "Hedha e5er produit: annuler el commande kamla"
+  "ruleLastLine": "Hedha e5er produit: annuler el commande kamla",
+  "shopFreeDeliveryFrom": "Livraison bilech men",
+  "shopFreeDeliveryFromHelp": "Ken el commande wosslet l hal soum, el livraison bilech. Fadhi = jamais.",
+  "shopFreeDeliveryInvalid": "Soum mech s7i7 (men 0.001 l 10000 DT)",
+  "ruleInvalidShipment": "Esm el société wela numéro el suivi twil, wela 3adad el colis mech men 1 l 10",
+  "shipmentTitle": "El expédition",
+  "shipmentNone": "Zid el société w numéro el suivi",
+  "shipmentCarrier": "Société mta3 el livraison",
+  "shipmentTracking": "Numéro el suivi",
+  "shipmentPackages": "9addeh men colis",
+  "shipmentSave": "Sajjel",
+  "shipmentSaved": "El expédition tsajlet",
+  "shipmentLine": "{carrier} · {tracking} · {packages, plural, =1{1 colis} other{{packages} colis}}",
+  "@shipmentLine": {
+    "placeholders": {
+      "carrier": {
+        "type": "String"
+      },
+      "tracking": {
+        "type": "String"
+      },
+      "packages": {
+        "type": "int"
+      }
+    }
+  },
+  "printLabel": "Étiquette PDF",
+  "labelFrom": "Men: {shop}",
+  "@labelFrom": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "labelTo": "Lel:",
+  "labelCod": "Cash ki tousel: {amount}",
+  "@labelCod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "labelPackage": "Colis {index}/{count}",
+  "@labelPackage": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cashTitle": "El flous",
+  "cashExpectedTotal": "Mazel yetkhallas",
+  "cashAwaitingTotal": "3and el livreur",
+  "cashSettledTotal": "Wosloulek",
+  "cashAwaitingList": "Commandes testanna el flous mel livreur",
+  "cashAwaitingEmpty": "Ma famma 7atta flous 3and el livreur",
+  "recordSettlement": "Sajjel el flous elli woslou",
+  "recordSettlementCount": "Sajjel {count, plural, =1{1 commande} other{{count} commandes}} · {amount}",
+  "@recordSettlementCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementReference": "Référence (virement, bon…)",
+  "settlementRecorded": "Tsajjel: {amount} woslouk",
+  "@settlementRecorded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementsPast": "El flous elli woslet",
+  "settlementLine": "{count, plural, =1{1 commande} other{{count} commandes}} · {date}",
+  "@settlementLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -44,9 +44,10 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         : ref.watch(shopProvider(order.order.sellerId)).value;
     final fee = chosen == null || order == null
         ? null
-        : deliveryFeeFor(
+        : checkoutFee(
             shop ?? Shop(sellerId: order.order.sellerId, name: ''),
             chosen.governorate,
+            order.subtotalMillimes,
           );
     return Scaffold(
       appBar: AppBar(title: Text(l10n.checkoutTitle)),

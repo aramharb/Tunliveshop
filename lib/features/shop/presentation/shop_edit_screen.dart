@@ -31,6 +31,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
   final _phone = TextEditingController();
   final _city = TextEditingController();
   final _defaultFee = TextEditingController();
+  final _freeFrom = TextEditingController();
   final _deliveryPolicy = TextEditingController();
   final _returnPolicy = TextEditingController();
   final _exchangePolicy = TextEditingController();
@@ -65,6 +66,9 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       _phone.text = shop.contactPhone?.replaceFirst('+216', '') ?? '';
       _city.text = shop.city ?? '';
       _defaultFee.text = millimesToInput(shop.defaultDeliveryFeeMillimes);
+      _freeFrom.text = shop.freeDeliveryFromMillimes == null
+          ? ''
+          : millimesToInput(shop.freeDeliveryFromMillimes!);
       _deliveryPolicy.text = shop.deliveryPolicy ?? '';
       _returnPolicy.text = shop.returnPolicy ?? '';
       _exchangePolicy.text = shop.exchangePolicy ?? '';
@@ -88,6 +92,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       _phone,
       _city,
       _defaultFee,
+      _freeFrom,
       _deliveryPolicy,
       _returnPolicy,
       _exchangePolicy,
@@ -122,6 +127,9 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       governorate: _governorate,
       city: _city.text,
       defaultDeliveryFeeMillimes: parseDinars(_defaultFee.text)!,
+      freeDeliveryFromMillimes: _freeFrom.text.trim().isEmpty
+          ? null
+          : parseDinars(_freeFrom.text),
       deliveryFees: {
         for (final MapEntry(:key, :value) in _fees.entries)
           if (value.text.trim().isNotEmpty) key: parseDinars(value.text)!,
@@ -261,6 +269,25 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                 suffixText: 'DT',
               ),
               validator: (v) => fee(v, optional: false),
+            ),
+            TextFormField(
+              key: const Key('shopFreeDeliveryFrom'),
+              controller: _freeFrom,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: InputDecoration(
+                labelText: l10n.shopFreeDeliveryFrom,
+                helperText: l10n.shopFreeDeliveryFromHelp,
+                suffixText: 'DT',
+              ),
+              validator: (v) {
+                if (v == null || v.trim().isEmpty) return null;
+                final m = parseDinars(v);
+                return m == null || m < 1 || m > maxFreeDeliveryFromMillimes
+                    ? l10n.shopFreeDeliveryInvalid
+                    : null;
+              },
             ),
             ExpansionTile(
               key: const Key('shopFeesPerGovernorate'),

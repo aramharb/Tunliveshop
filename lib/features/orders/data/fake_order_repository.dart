@@ -76,7 +76,11 @@ class FakeOrderRepository implements OrderRepository {
       order.copyWith(
         status: OrderStatus.awaitingSeller,
         delivery: OrderDelivery.fromAddress(address),
-        deliveryFeeMillimes: deliveryFeeFor(shop, address.governorate),
+        deliveryFeeMillimes: checkoutFee(
+          shop,
+          address.governorate,
+          summary.single.subtotalMillimes,
+        ),
         checkedOutAt: _db.clock(),
         confirmedSubtotalMillimes: summary.single.subtotalMillimes,
       ),
@@ -292,6 +296,94 @@ class FakeOrderRepository implements OrderRepository {
     _db.notify();
     return const Ok(null);
   }
+
+  @override
+  Future<Result<void>> setShipment({
+    required String orderId,
+    required String sellerId,
+    required String carrier,
+    required String trackingNumber,
+    required int packages,
+  }) async {
+    await _db.delay();
+    final order = _db.orders[orderId];
+    if (order == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (order.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (!canSetShipment(order.status)) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+    }
+    final c = carrier.trim(), t = trackingNumber.trim();
+    if (packages < 1 ||
+        packages > maxPackages ||
+        c.runes.length > 60 ||
+        t.runes.length > 60) {
+      return const Err(RuleFailure(RuleCode.invalidShipment));
+    }
+    _db.orders[orderId] = order.copyWith(
+      carrier: c.isEmpty ? null : c,
+      trackingNumber: t.isEmpty ? null : t,
+      packageCount: packages,
+    );
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<Settlement>> recordSettlement({
+    required String sellerId,
+    required List<String> orderIds,
+    String? reference,
+  }) async {
+    await _db.delay();
+    final ids = orderIds.toSet();
+    final ref = reference?.trim() ?? '';
+    if (ids.isEmpty) return const Err(RuleFailure(RuleCode.notFound));
+    if (ref.runes.length > 80) {
+      return const Err(RuleFailure(RuleCode.invalidReason));
+    }
+    final picked = [for (final id in ids) _db.orders[id]];
+    if (picked.any((o) => o == null)) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    final orders = picked.cast<Order>();
+    if (orders.any((o) => o.sellerId != sellerId)) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (orders.any((o) => o.settlementStatus != SettlementStatus.awaiting)) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+    }
+    final now = _db.clock();
+    final settlement = Settlement(
+      id: 'st-${_db.settlements.length + 1}',
+      sellerId: sellerId,
+      amountMillimes: orders.fold(
+        0,
+        (s, o) => s + (o.cashCollectedMillimes ?? 0),
+      ),
+      orderCount: orders.length,
+      createdAt: now,
+      reference: ref.isEmpty ? null : ref,
+    );
+    _db.settlements[settlement.id] = settlement;
+    for (final o in orders) {
+      _db.orders[o.id] = o.copyWith(
+        settlementStatus: SettlementStatus.settled,
+        settledAt: now,
+        settlementId: settlement.id,
+      );
+    }
+    _db.notify();
+    return Ok(settlement);
+  }
+
+  @override
+  Stream<List<Settlement>> watchSettlements(String sellerId) => _db.watch(
+    () =>
+        _db.settlements.values.where((s) => s.sellerId == sellerId).toList()
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+  );
 
   @override
   Future<Result<void>> settleOrder({

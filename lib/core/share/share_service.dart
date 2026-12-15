@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:share_plus/share_plus.dart';
@@ -15,6 +16,13 @@ abstract interface class ShareService {
     required String text,
   });
 
+  /// Shares [bytes] as a file named [fileName] (a PDF label…).
+  Future<void> shareBytes({
+    required String fileName,
+    required String mimeType,
+    required List<int> bytes,
+  });
+
   /// Shares plain [text].
   Future<void> shareText(String text, {String? subject});
 }
@@ -27,10 +35,28 @@ class DeviceShareService implements ShareService {
     required String text,
   }) async {
     // A byte-order mark lets Excel read accents and Arabic in a CSV.
-    final bytes = utf8.encode('﻿$text');
+    await shareBytes(
+      fileName: fileName,
+      mimeType: mimeType,
+      bytes: utf8.encode('﻿$text'),
+    );
+  }
+
+  @override
+  Future<void> shareBytes({
+    required String fileName,
+    required String mimeType,
+    required List<int> bytes,
+  }) async {
     await SharePlus.instance.share(
       ShareParams(
-        files: [XFile.fromData(bytes, mimeType: mimeType, name: fileName)],
+        files: [
+          XFile.fromData(
+            Uint8List.fromList(bytes),
+            mimeType: mimeType,
+            name: fileName,
+          ),
+        ],
         fileNameOverrides: [fileName],
       ),
     );

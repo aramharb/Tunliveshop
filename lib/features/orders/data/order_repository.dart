@@ -94,4 +94,26 @@ abstract interface class OrderRepository {
     required String sellerId,
     required String note,
   });
+
+  /// How the order travels (P2-03): carrier and tracking number (each up to
+  /// 60 characters, empty clears) and 1 to [maxPackages] packages
+  /// ([RuleCode.invalidShipment]). From confirmation until delivery.
+  Future<Result<void>> setShipment({
+    required String orderId,
+    required String sellerId,
+    required String carrier,
+    required String trackingNumber,
+    required int packages,
+  });
+
+  /// The delivery company handed over the cash of [orderIds] (P2-03); each
+  /// must await settlement. Returns the settlement with the total.
+  Future<Result<Settlement>> recordSettlement({
+    required String sellerId,
+    required List<String> orderIds,
+    String? reference,
+  });
+
+  /// The seller's settlements, newest first.
+  Stream<List<Settlement>> watchSettlements(String sellerId);
 }

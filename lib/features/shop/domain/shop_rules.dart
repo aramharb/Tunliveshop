@@ -20,6 +20,10 @@ Result<Shop> validateShop(Shop shop) {
       shop.deliveryFees.values.any(badFee)) {
     return const Err(RuleFailure(RuleCode.invalidFee));
   }
+  if (shop.freeDeliveryFromMillimes case final free?
+      when free < 1 || free > maxFreeDeliveryFromMillimes) {
+    return const Err(RuleFailure(RuleCode.invalidFee));
+  }
   String? clean(String? v) => (v == null || v.trim().isEmpty) ? null : v.trim();
   return Ok(
     shop.copyWith(

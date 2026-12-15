@@ -2442,6 +2442,180 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Hedha e5er produit: annuler el commande kamla'**
   String get ruleLastLine;
+
+  /// No description provided for @shopFreeDeliveryFrom.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Livraison bilech men'**
+  String get shopFreeDeliveryFrom;
+
+  /// No description provided for @shopFreeDeliveryFromHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ken el commande wosslet l hal soum, el livraison bilech. Fadhi = jamais.'**
+  String get shopFreeDeliveryFromHelp;
+
+  /// No description provided for @shopFreeDeliveryInvalid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum mech s7i7 (men 0.001 l 10000 DT)'**
+  String get shopFreeDeliveryInvalid;
+
+  /// No description provided for @ruleInvalidShipment.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esm el société wela numéro el suivi twil, wela 3adad el colis mech men 1 l 10'**
+  String get ruleInvalidShipment;
+
+  /// No description provided for @shipmentTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El expédition'**
+  String get shipmentTitle;
+
+  /// No description provided for @shipmentNone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid el société w numéro el suivi'**
+  String get shipmentNone;
+
+  /// No description provided for @shipmentCarrier.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Société mta3 el livraison'**
+  String get shipmentCarrier;
+
+  /// No description provided for @shipmentTracking.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Numéro el suivi'**
+  String get shipmentTracking;
+
+  /// No description provided for @shipmentPackages.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addeh men colis'**
+  String get shipmentPackages;
+
+  /// No description provided for @shipmentSave.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel'**
+  String get shipmentSave;
+
+  /// No description provided for @shipmentSaved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El expédition tsajlet'**
+  String get shipmentSaved;
+
+  /// No description provided for @shipmentLine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{carrier} · {tracking} · {packages, plural, =1{1 colis} other{{packages} colis}}'**
+  String shipmentLine(String carrier, String tracking, int packages);
+
+  /// No description provided for @printLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Étiquette PDF'**
+  String get printLabel;
+
+  /// No description provided for @labelFrom.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Men: {shop}'**
+  String labelFrom(String shop);
+
+  /// No description provided for @labelTo.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lel:'**
+  String get labelTo;
+
+  /// No description provided for @labelCod.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Cash ki tousel: {amount}'**
+  String labelCod(String amount);
+
+  /// No description provided for @labelPackage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Colis {index}/{count}'**
+  String labelPackage(int index, int count);
+
+  /// No description provided for @cashTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El flous'**
+  String get cashTitle;
+
+  /// No description provided for @cashExpectedTotal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazel yetkhallas'**
+  String get cashExpectedTotal;
+
+  /// No description provided for @cashAwaitingTotal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3and el livreur'**
+  String get cashAwaitingTotal;
+
+  /// No description provided for @cashSettledTotal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wosloulek'**
+  String get cashSettledTotal;
+
+  /// No description provided for @cashAwaitingList.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandes testanna el flous mel livreur'**
+  String get cashAwaitingList;
+
+  /// No description provided for @cashAwaitingEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma famma 7atta flous 3and el livreur'**
+  String get cashAwaitingEmpty;
+
+  /// No description provided for @recordSettlement.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel el flous elli woslou'**
+  String get recordSettlement;
+
+  /// No description provided for @recordSettlementCount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel {count, plural, =1{1 commande} other{{count} commandes}} · {amount}'**
+  String recordSettlementCount(int count, String amount);
+
+  /// No description provided for @settlementReference.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Référence (virement, bon…)'**
+  String get settlementReference;
+
+  /// No description provided for @settlementRecorded.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsajjel: {amount} woslouk'**
+  String settlementRecorded(String amount);
+
+  /// No description provided for @settlementsPast.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El flous elli woslet'**
+  String get settlementsPast;
+
+  /// No description provided for @settlementLine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count, plural, =1{1 commande} other{{count} commandes}} · {date}'**
+  String settlementLine(int count, String date);
 }
 
 class _AppLocalizationsDelegate
