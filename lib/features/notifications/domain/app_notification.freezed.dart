@@ -306,7 +306,7 @@ as DateTime?,
 /// @nodoc
 mixin _$NotificationPrefs {
 
- bool get lives; bool get auctions; bool get orders; bool get selling;
+ bool get lives; bool get auctions; bool get orders; bool get selling; bool get messages;
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -318,20 +318,20 @@ $NotificationPrefsCopyWith<NotificationPrefs> get copyWith => _$NotificationPref
 @override
 bool operator ==(Object other) {
   final _this = this as NotificationPrefs;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationPrefs&&(identical(other.lives, _this.lives) || other.lives == _this.lives)&&(identical(other.auctions, _this.auctions) || other.auctions == _this.auctions)&&(identical(other.orders, _this.orders) || other.orders == _this.orders)&&(identical(other.selling, _this.selling) || other.selling == _this.selling));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationPrefs&&(identical(other.lives, _this.lives) || other.lives == _this.lives)&&(identical(other.auctions, _this.auctions) || other.auctions == _this.auctions)&&(identical(other.orders, _this.orders) || other.orders == _this.orders)&&(identical(other.selling, _this.selling) || other.selling == _this.selling)&&(identical(other.messages, _this.messages) || other.messages == _this.messages));
 }
 
 
 @override
 int get hashCode {
   final _this = this as NotificationPrefs;
-  return Object.hash(runtimeType,_this.lives,_this.auctions,_this.orders,_this.selling);
+  return Object.hash(runtimeType,_this.lives,_this.auctions,_this.orders,_this.selling,_this.messages);
 }
 
 @override
 String toString() {
   final _this = this as NotificationPrefs;
-  return 'NotificationPrefs(lives: ${_this.lives}, auctions: ${_this.auctions}, orders: ${_this.orders}, selling: ${_this.selling})';
+  return 'NotificationPrefs(lives: ${_this.lives}, auctions: ${_this.auctions}, orders: ${_this.orders}, selling: ${_this.selling}, messages: ${_this.messages})';
 }
 
 
@@ -342,7 +342,7 @@ abstract mixin class $NotificationPrefsCopyWith<$Res>  {
   factory $NotificationPrefsCopyWith(NotificationPrefs value, $Res Function(NotificationPrefs) _then) = _$NotificationPrefsCopyWithImpl;
 @useResult
 $Res call({
- bool lives, bool auctions, bool orders, bool selling
+ bool lives, bool auctions, bool orders, bool selling, bool messages
 });
 
 
@@ -359,12 +359,13 @@ class _$NotificationPrefsCopyWithImpl<$Res>
 
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? lives = null,Object? auctions = null,Object? orders = null,Object? selling = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? lives = null,Object? auctions = null,Object? orders = null,Object? selling = null,Object? messages = null,}) {
   return _then(NotificationPrefs(
 lives: null == lives ? _self.lives : lives // ignore: cast_nullable_to_non_nullable
 as bool,auctions: null == auctions ? _self.auctions : auctions // ignore: cast_nullable_to_non_nullable
 as bool,orders: null == orders ? _self.orders : orders // ignore: cast_nullable_to_non_nullable
 as bool,selling: null == selling ? _self.selling : selling // ignore: cast_nullable_to_non_nullable
+as bool,messages: null == messages ? _self.messages : messages // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -450,10 +451,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool lives,  bool auctions,  bool orders,  bool selling)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool lives,  bool auctions,  bool orders,  bool selling,  bool messages)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NotificationPrefs() when $default != null:
-return $default(_that.lives,_that.auctions,_that.orders,_that.selling);case _:
+return $default(_that.lives,_that.auctions,_that.orders,_that.selling,_that.messages);case _:
   return orElse();
 
 }
@@ -471,10 +472,10 @@ return $default(_that.lives,_that.auctions,_that.orders,_that.selling);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool lives,  bool auctions,  bool orders,  bool selling)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool lives,  bool auctions,  bool orders,  bool selling,  bool messages)  $default,) {final _that = this;
 switch (_that) {
 case _NotificationPrefs():
-return $default(_that.lives,_that.auctions,_that.orders,_that.selling);case _:
+return $default(_that.lives,_that.auctions,_that.orders,_that.selling,_that.messages);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -491,10 +492,10 @@ return $default(_that.lives,_that.auctions,_that.orders,_that.selling);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool lives,  bool auctions,  bool orders,  bool selling)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool lives,  bool auctions,  bool orders,  bool selling,  bool messages)?  $default,) {final _that = this;
 switch (_that) {
 case _NotificationPrefs() when $default != null:
-return $default(_that.lives,_that.auctions,_that.orders,_that.selling);case _:
+return $default(_that.lives,_that.auctions,_that.orders,_that.selling,_that.messages);case _:
   return null;
 
 }
@@ -506,13 +507,14 @@ return $default(_that.lives,_that.auctions,_that.orders,_that.selling);case _:
 
 
 class _NotificationPrefs extends NotificationPrefs {
-  const _NotificationPrefs({this.lives = true, this.auctions = true, this.orders = true, this.selling = true}): super._();
+  const _NotificationPrefs({this.lives = true, this.auctions = true, this.orders = true, this.selling = true, this.messages = true}): super._();
   
 
 @override@JsonKey() final  bool lives;
 @override@JsonKey() final  bool auctions;
 @override@JsonKey() final  bool orders;
 @override@JsonKey() final  bool selling;
+@override@JsonKey() final  bool messages;
 
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
@@ -524,18 +526,18 @@ _$NotificationPrefsCopyWith<_NotificationPrefs> get copyWith => __$NotificationP
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationPrefs&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.auctions, auctions) || other.auctions == auctions)&&(identical(other.orders, orders) || other.orders == orders)&&(identical(other.selling, selling) || other.selling == selling));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationPrefs&&(identical(other.lives, lives) || other.lives == lives)&&(identical(other.auctions, auctions) || other.auctions == auctions)&&(identical(other.orders, orders) || other.orders == orders)&&(identical(other.selling, selling) || other.selling == selling)&&(identical(other.messages, messages) || other.messages == messages));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,lives,auctions,orders,selling);
+    return Object.hash(runtimeType,lives,auctions,orders,selling,messages);
 }
 
 @override
 String toString() {
-    return 'NotificationPrefs(lives: $lives, auctions: $auctions, orders: $orders, selling: $selling)';
+    return 'NotificationPrefs(lives: $lives, auctions: $auctions, orders: $orders, selling: $selling, messages: $messages)';
 }
 
 
@@ -546,7 +548,7 @@ abstract mixin class _$NotificationPrefsCopyWith<$Res> implements $NotificationP
   factory _$NotificationPrefsCopyWith(_NotificationPrefs value, $Res Function(_NotificationPrefs) _then) = __$NotificationPrefsCopyWithImpl;
 @override @useResult
 $Res call({
- bool lives, bool auctions, bool orders, bool selling
+ bool lives, bool auctions, bool orders, bool selling, bool messages
 });
 
 
@@ -563,12 +565,13 @@ class __$NotificationPrefsCopyWithImpl<$Res>
 
 /// Create a copy of NotificationPrefs
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? lives = null,Object? auctions = null,Object? orders = null,Object? selling = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? lives = null,Object? auctions = null,Object? orders = null,Object? selling = null,Object? messages = null,}) {
   return _then(_NotificationPrefs(
 lives: null == lives ? _self.lives : lives // ignore: cast_nullable_to_non_nullable
 as bool,auctions: null == auctions ? _self.auctions : auctions // ignore: cast_nullable_to_non_nullable
 as bool,orders: null == orders ? _self.orders : orders // ignore: cast_nullable_to_non_nullable
 as bool,selling: null == selling ? _self.selling : selling // ignore: cast_nullable_to_non_nullable
+as bool,messages: null == messages ? _self.messages : messages // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

@@ -54,12 +54,14 @@ final class HomeLivesProvider
 
 String _$homeLivesHash() => r'd8349be820855d6ff59d40fd133a3afa98f3d7cb';
 
-/// Lives picked for the signed-in buyer (P3-03); empty when signed out.
+/// Lives picked for the signed-in buyer, best first (P3-03); empty when
+/// signed out. The home lists follow this order.
 
 @ProviderFor(forYou)
 final forYouProvider = ForYouProvider._();
 
-/// Lives picked for the signed-in buyer (P3-03); empty when signed out.
+/// Lives picked for the signed-in buyer, best first (P3-03); empty when
+/// signed out. The home lists follow this order.
 
 final class ForYouProvider
     extends
@@ -71,7 +73,8 @@ final class ForYouProvider
     with
         $FutureModifier<List<Recommendation>>,
         $FutureProvider<List<Recommendation>> {
-  /// Lives picked for the signed-in buyer (P3-03); empty when signed out.
+  /// Lives picked for the signed-in buyer, best first (P3-03); empty when
+  /// signed out. The home lists follow this order.
   ForYouProvider._()
     : super(
         from: null,
@@ -98,7 +101,7 @@ final class ForYouProvider
   }
 }
 
-String _$forYouHash() => r'a98fd97473fbf74260ab7877712dd598bf672c6c';
+String _$forYouHash() => r'bb5a430a57b3b74d7c052ab5de7e5302df530a1b';
 
 /// Seller ids for one home list (P3-02); empty when the server is away.
 

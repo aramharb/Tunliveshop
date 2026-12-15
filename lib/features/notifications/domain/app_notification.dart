@@ -14,13 +14,15 @@ enum NotificationKind {
   lowStock,
   applicationReviewed,
   reviewReceived,
+  messageReceived,
 }
 
 /// The switches on the preferences screen.
-enum NotificationGroup { lives, auctions, orders, selling }
+enum NotificationGroup { lives, auctions, orders, selling, messages }
 
 NotificationGroup groupOf(NotificationKind kind) => switch (kind) {
   NotificationKind.followedLive => NotificationGroup.lives,
+  NotificationKind.messageReceived => NotificationGroup.messages,
   NotificationKind.outbid ||
   NotificationKind.auctionWon => NotificationGroup.auctions,
   NotificationKind.lowStock ||
@@ -58,6 +60,7 @@ abstract class NotificationPrefs with _$NotificationPrefs {
     @Default(true) bool auctions,
     @Default(true) bool orders,
     @Default(true) bool selling,
+    @Default(true) bool messages,
   }) = _NotificationPrefs;
 
   const NotificationPrefs._();
@@ -69,6 +72,7 @@ abstract class NotificationPrefs with _$NotificationPrefs {
     NotificationGroup.auctions => auctions,
     NotificationGroup.orders => orders,
     NotificationGroup.selling => selling,
+    NotificationGroup.messages => messages,
   };
 
   NotificationPrefs set(NotificationGroup group, {required bool on}) =>
@@ -77,5 +81,6 @@ abstract class NotificationPrefs with _$NotificationPrefs {
         NotificationGroup.auctions => copyWith(auctions: on),
         NotificationGroup.orders => copyWith(orders: on),
         NotificationGroup.selling => copyWith(selling: on),
+        NotificationGroup.messages => copyWith(messages: on),
       };
 }

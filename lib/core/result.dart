@@ -132,6 +132,12 @@ enum RuleCode {
   /// Reviews (P3-05): stars outside 1 to 5, a text over 1000 characters,
   /// more than 3 photos, or an empty answer.
   invalidReview,
+
+  /// Messages (P3-04): one of the two blocked the other.
+  blocked,
+
+  /// Messages (P3-04): empty or over 1000 characters.
+  invalidMessage,
 }
 
 final class UnknownFailure extends AppFailure {

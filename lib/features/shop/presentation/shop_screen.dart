@@ -67,6 +67,16 @@ class ShopScreen extends ConsumerWidget {
                   children: [
                     ShopRatingLine(sellerId: sellerId),
                     FollowButton(sellerId: sellerId),
+                    if (ref.watch(currentUserProvider).value?.id case final me?
+                        when me != sellerId)
+                      OutlinedButton.icon(
+                        key: const Key('messageSeller'),
+                        icon: const Icon(Icons.chat_bubble_outline),
+                        label: Text(l10n.messageSeller),
+                        onPressed: () => unawaited(
+                          context.push(AppRoutes.threadWith(sellerId)),
+                        ),
+                      ),
                   ],
                 ),
               ),

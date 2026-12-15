@@ -13,6 +13,8 @@ import 'package:souk_live/features/discovery/presentation/discovery_screen.dart'
 import 'package:souk_live/features/live/presentation/live_form_screen.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
 import 'package:souk_live/features/live/presentation/seller_live_screen.dart';
+import 'package:souk_live/features/messages/presentation/inbox_screen.dart';
+import 'package:souk_live/features/messages/presentation/thread_screen.dart';
 import 'package:souk_live/features/notifications/presentation/notifications_screen.dart';
 import 'package:souk_live/features/reviews/presentation/review_screen.dart';
 import 'package:souk_live/features/profile/presentation/address_form_screen.dart';
@@ -66,6 +68,8 @@ abstract final class AppRoutes {
   static const String addresses = '/profile/addresses';
   static const String sellerApplication = '/profile/seller';
   static const String notifications = '/profile/notifications';
+  static const String messages = '/messages';
+  static const String thread = '/messages/:otherId';
   static const String newAddress = '/profile/addresses/new';
   static const String editAddress = '/profile/addresses/:addressId';
   static const String liveRoom = '/live/:liveId';
@@ -94,6 +98,12 @@ abstract final class AppRoutes {
   static String liveEditItemFor(String liveId, String itemId) =>
       '/seller/live/$liveId/item/$itemId';
   static String shopFor(String sellerId) => '/shop/$sellerId';
+
+  /// The conversation with [otherId]; [orderId] starts the next message about
+  /// that order (P3-04).
+  static String threadWith(String otherId, {String? orderId}) => orderId == null
+      ? '/messages/$otherId'
+      : '/messages/$otherId?order=$orderId';
   static String editItemFor(String itemId) => '/stock/$itemId';
   static String editLiveFor(String liveId) => '/golive/$liveId';
   static String editAddressFor(String addressId) =>
@@ -281,6 +291,18 @@ GoRouter appRouter(Ref ref) {
             ],
           ),
         ],
+      ),
+      // Private messages (P3-04).
+      GoRoute(
+        path: AppRoutes.messages,
+        builder: (context, state) => const InboxScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.thread,
+        builder: (context, state) => ThreadScreen(
+          otherId: state.pathParameters['otherId']!,
+          orderId: state.uri.queryParameters['order'],
+        ),
       ),
       GoRoute(
         path: AppRoutes.shop,

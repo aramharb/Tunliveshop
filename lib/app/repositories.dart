@@ -30,6 +30,8 @@ import 'package:souk_live/features/profile/data/profile_repository.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 import 'package:souk_live/features/purchases/data/purchase_repository.dart';
 import 'package:souk_live/features/seller_items/data/fake_item_repository.dart';
+import 'package:souk_live/features/messages/data/fake_message_repository.dart';
+import 'package:souk_live/features/messages/data/message_repository.dart';
 import 'package:souk_live/features/shop/data/fake_shop_repository.dart';
 import 'package:souk_live/features/shop/data/shop_repository.dart';
 import 'package:souk_live/features/seller_items/data/item_repository.dart';
@@ -104,6 +106,13 @@ OrderRepository orderRepository(Ref ref) =>
 ReviewRepository reviewRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData
     ? FakeReviewRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// Private messages, blocks and reports (P3-04).
+@Riverpod(keepAlive: true)
+MessageRepository messageRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeMessageRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// Follows, bookmarks and saved searches (P3-01).

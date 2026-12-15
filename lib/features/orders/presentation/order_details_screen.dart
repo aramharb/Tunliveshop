@@ -96,6 +96,23 @@ class OrderDetailsScreen extends ConsumerWidget {
                 : l10n.orderSeller(summary.sellerName),
           ),
           Text(l10n.orderFromLive(summary.liveTitle)),
+          // Write to the other side about this order (P3-04).
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const Key('messageAboutOrder'),
+              icon: const Icon(Icons.chat_bubble_outline),
+              label: Text(asSeller ? l10n.messageBuyer : l10n.messageSeller),
+              onPressed: () => unawaited(
+                context.push(
+                  AppRoutes.threadWith(
+                    asSeller ? order.buyerId : order.sellerId,
+                    orderId: orderId,
+                  ),
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 8),
           OrderLines(
             order: summary,

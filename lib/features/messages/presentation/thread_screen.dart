@@ -1,0 +1,415 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
+
+import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/core/money.dart';
+import 'package:souk_live/core/result.dart';
+import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/messages/domain/direct_message.dart';
+import 'package:souk_live/features/messages/presentation/message_providers.dart';
+import 'package:souk_live/features/orders/domain/order.dart';
+import 'package:souk_live/features/orders/presentation/order_providers.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/shop/presentation/shop_providers.dart';
+import 'package:souk_live/l10n/gen/app_localizations.dart';
+
+/// The conversation with [otherId] (P3-04): messages, a product or order
+/// reference, block and report. [orderId] starts the next message about
+/// that order.
+class ThreadScreen extends ConsumerStatefulWidget {
+  const ThreadScreen({required this.otherId, this.orderId, super.key});
+
+  final String otherId;
+  final String? orderId;
+
+  @override
+  ConsumerState<ThreadScreen> createState() => _ThreadScreenState();
+}
+
+class _ThreadScreenState extends ConsumerState<ThreadScreen> {
+  final _text = TextEditingController();
+  late String? _orderId = widget.orderId;
+  String? _itemId;
+  bool _sending = false;
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  String? get _me => ref.read(currentUserProvider).value?.id;
+
+  void _markRead() {
+    final me = _me;
+    if (me == null) return;
+    unawaited(
+      ref
+          .read(messageRepositoryProvider)
+          .markRead(userId: me, otherId: widget.otherId),
+    );
+  }
+
+  /// The seller of this conversation: the other person when they have a
+  /// shop, else me.
+  String? _sellerId(String? me) {
+    final otherShop = ref.watch(shopProvider(widget.otherId)).value;
+    return otherShop != null ? widget.otherId : me;
+  }
+
+  Future<void> _send() async {
+    final me = _me;
+    if (me == null || _sending) return;
+    final l10n = AppLocalizations.of(context);
+    setState(() => _sending = true);
+    final r = await ref
+        .read(messageRepositoryProvider)
+        .send(
+          id: const Uuid().v4(),
+          senderId: me,
+          to: widget.otherId,
+          body: _text.text,
+          itemId: _itemId,
+          orderId: _orderId,
+        );
+    if (!mounted) return;
+    setState(() => _sending = false);
+    switch (r) {
+      case Ok():
+        _text.clear();
+        setState(() {
+          _itemId = null;
+          _orderId = null;
+        });
+      case Err(:final failure):
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(failureText(l10n, failure))));
+    }
+  }
+
+  Future<void> _pickItem(String sellerId) async {
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => _ItemPicker(sellerId: sellerId),
+    );
+    if (picked != null && mounted) setState(() => _itemId = picked);
+  }
+
+  Future<void> _report(String me) async {
+    final l10n = AppLocalizations.of(context);
+    final reason = await showDialog<String>(
+      context: context,
+      builder: (context) => const _ReportDialog(),
+    );
+    if (reason == null || reason.trim().isEmpty || !mounted) return;
+    final r = await ref
+        .read(messageRepositoryProvider)
+        .report(reporterId: me, userId: widget.otherId, reason: reason);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(switch (r) {
+          Ok() => l10n.messageReportDone,
+          Err(:final failure) => failureText(l10n, failure),
+        }),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final me = ref.watch(currentUserProvider).value?.id;
+    final name = ref.watch(personNameProvider(widget.otherId)).value ?? '';
+    final messages =
+        ref.watch(threadProvider(widget.otherId)).value ?? const [];
+    final blocked = ref.watch(iBlockedProvider(widget.otherId)).value ?? false;
+    final sellerId = _sellerId(me);
+    // Opening the thread, and each new message while it is open, reads it.
+    ref.listen(threadProvider(widget.otherId), (_, _) => _markRead());
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(name),
+        actions: [
+          if (me != null)
+            PopupMenuButton<String>(
+              key: const Key('threadMenu'),
+              onSelected: (choice) async {
+                if (choice == 'report') return _report(me);
+                await ref
+                    .read(messageRepositoryProvider)
+                    .setBlocked(
+                      userId: me,
+                      otherId: widget.otherId,
+                      blocked: !blocked,
+                    );
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  key: const Key('messageBlock'),
+                  value: 'block',
+                  child: Text(
+                    blocked ? l10n.messageUnblock : l10n.messageBlock,
+                  ),
+                ),
+                PopupMenuItem(
+                  key: const Key('messageReport'),
+                  value: 'report',
+                  child: Text(l10n.messageReport),
+                ),
+              ],
+            ),
+        ],
+      ),
+      body: Column(
+        children: [
+          if (blocked)
+            MaterialBanner(
+              key: const Key('blockedBanner'),
+              content: Text(l10n.messageBlockedBanner),
+              actions: const [SizedBox.shrink()],
+            ),
+          Expanded(
+            child: ListView(
+              key: const Key('threadList'),
+              reverse: true,
+              padding: const EdgeInsets.all(12),
+              children: [
+                for (final m in messages.reversed)
+                  _Bubble(
+                    message: m,
+                    mine: m.senderId == me,
+                    sellerId: sellerId,
+                  ),
+              ],
+            ),
+          ),
+          if (_orderId case final orderId?)
+            _PendingChip(
+              key: const Key('pendingOrder'),
+              child: _OrderLabel(orderId: orderId),
+              onRemove: () => setState(() => _orderId = null),
+            ),
+          if (_itemId case final itemId? when sellerId != null)
+            _PendingChip(
+              key: const Key('pendingItem'),
+              child: _ItemLabel(sellerId: sellerId, itemId: itemId),
+              onRemove: () => setState(() => _itemId = null),
+            ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(4, 4, 8, 8),
+              child: Row(
+                children: [
+                  if (sellerId != null)
+                    IconButton(
+                      key: const Key('messageAttachItem'),
+                      tooltip: l10n.messageAttachItem,
+                      icon: const Icon(Icons.sell_outlined),
+                      onPressed: () => unawaited(_pickItem(sellerId)),
+                    ),
+                  Expanded(
+                    child: TextField(
+                      key: const Key('messageInput'),
+                      controller: _text,
+                      minLines: 1,
+                      maxLines: 4,
+                      maxLength: maxMessageLength,
+                      decoration: InputDecoration(
+                        hintText: l10n.messageHint,
+                        counterText: '',
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    key: const Key('messageSend'),
+                    tooltip: l10n.messageSend,
+                    icon: const Icon(Icons.send),
+                    onPressed: _sending ? null : () => unawaited(_send()),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Bubble extends StatelessWidget {
+  const _Bubble({
+    required this.message,
+    required this.mine,
+    required this.sellerId,
+  });
+
+  final DirectMessage message;
+  final bool mine;
+  final String? sellerId;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final itemId = message.itemId;
+    final orderId = message.orderId;
+    return Align(
+      key: Key('message-${message.id}'),
+      alignment: mine
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        constraints: const BoxConstraints(maxWidth: 300),
+        decoration: BoxDecoration(
+          color: mine
+              ? scheme.primaryContainer
+              : scheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (orderId != null) _OrderLabel(orderId: orderId),
+            if (itemId != null && sellerId != null)
+              _ItemLabel(sellerId: sellerId!, itemId: itemId),
+            Text(message.body),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "#012 Robe a7mar · 25.000 DT" for a product reference.
+class _ItemLabel extends ConsumerWidget {
+  const _ItemLabel({required this.sellerId, required this.itemId});
+
+  final String sellerId;
+  final String itemId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final items = ref.watch(sellerItemsProvider(sellerId)).value ?? const [];
+    final item = items.where((i) => i.id == itemId).firstOrNull;
+    if (item == null) return const SizedBox.shrink();
+    return Text(
+      '${formatProductCode(item.code)} ${item.title} · '
+      '${formatMillimes(item.priceMillimes)}',
+      style: Theme.of(context).textTheme.labelLarge,
+    );
+  }
+}
+
+class _OrderLabel extends ConsumerWidget {
+  const _OrderLabel({required this.orderId});
+
+  final String orderId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final number = ref.watch(orderProvider(orderId)).value?.order.number;
+    if (number == null) return const SizedBox.shrink();
+    return Text(
+      l10n.messageAboutOrder(formatOrderNumber(number)),
+      style: Theme.of(context).textTheme.labelLarge,
+    );
+  }
+}
+
+class _PendingChip extends StatelessWidget {
+  const _PendingChip({required this.child, required this.onRemove, super.key});
+
+  final Widget child;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    child: Row(
+      children: [
+        Expanded(child: child),
+        IconButton(icon: const Icon(Icons.close), onPressed: onRemove),
+      ],
+    ),
+  );
+}
+
+class _ItemPicker extends ConsumerWidget {
+  const _ItemPicker({required this.sellerId});
+
+  final String sellerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final items = [
+      for (final i
+          in ref.watch(sellerItemsProvider(sellerId)).value ?? const [])
+        if (i.status == ItemStatus.active) i,
+    ];
+    return ListView(
+      shrinkWrap: true,
+      children: [
+        ListTile(title: Text(l10n.messagePickItem)),
+        for (final i in items)
+          ListTile(
+            key: Key('pickItem-${i.id}'),
+            title: Text('${formatProductCode(i.code)} ${i.title}'),
+            trailing: Text(formatMillimes(i.priceMillimes)),
+            onTap: () => Navigator.of(context).pop(i.id),
+          ),
+      ],
+    );
+  }
+}
+
+class _ReportDialog extends StatefulWidget {
+  const _ReportDialog();
+
+  @override
+  State<_ReportDialog> createState() => _ReportDialogState();
+}
+
+class _ReportDialogState extends State<_ReportDialog> {
+  final _reason = TextEditingController();
+
+  @override
+  void dispose() {
+    _reason.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.messageReport),
+      content: TextField(
+        key: const Key('reportReason'),
+        controller: _reason,
+        maxLength: 500,
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          key: const Key('reportSend'),
+          onPressed: () => Navigator.of(context).pop(_reason.text),
+          child: Text(l10n.messageReport),
+        ),
+      ],
+    );
+  }
+}

@@ -69,6 +69,19 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - `shops.rating_avg` and `rating_count`: the average of shown reviews, kept by triggers;
   a seller's own edit of the shop leaves them alone.
 
+### Private messages (P3-04)
+
+- `conversations(buyer_id, seller_id)`: one per buyer and shop, with each side's read
+  time and the last message time. `messages`: the client's id, text of 1 to 1000
+  characters, and an optional product of that shop or order between the two.
+- Written only by `send_message` and `read_conversation` (Edge Function `messages`).
+  A shop writes first only to a buyer it has an order with; 20 messages a minute per
+  sender (`limitReached`); nothing goes through while either side blocked the other
+  (`blocked`, `is_blocked_between`). The recipient gets a `message_received`
+  notification unless they turned the `messages` group off.
+- Reports can point at a message (`reports.target_type = 'message'`); the owner reads
+  them in the SQL editor.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
@@ -162,6 +175,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `live-pin` | Calls `pin_item` (refuses a product without a code, a price and a quantity), or `unpin_item` when `itemId` is null | App (seller) |
 | `auction` | `start` (seller: start price, increment, duration, mode; pins the product), `bid` (buyer, idempotent on the bid id), `close` (anyone; refused before the deadline; the highest bidder gets a reservation at the bid price) | App |
 | (all of the above) | After the rule passes, tell the live's room what changed over the data channel (`_shared/live_events.ts`, P1-09) | — |
+| `messages` | `send` (idempotent on the client id) and `read`: calls `send_message` and `read_conversation` (P3-04) | App |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
 | `notify` | Sends the FCM push for each new `notifications` row and sets `pushed_at` (waits for the Firebase keys) | Database webhook |
 

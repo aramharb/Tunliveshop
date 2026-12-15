@@ -490,6 +490,58 @@ final class ReviewRepositoryProvider
 
 String _$reviewRepositoryHash() => r'960799e2244ffec1385e8f48fb5a5657bae511f2';
 
+/// Private messages, blocks and reports (P3-04).
+
+@ProviderFor(messageRepository)
+final messageRepositoryProvider = MessageRepositoryProvider._();
+
+/// Private messages, blocks and reports (P3-04).
+
+final class MessageRepositoryProvider
+    extends
+        $FunctionalProvider<
+          MessageRepository,
+          MessageRepository,
+          MessageRepository
+        >
+    with $Provider<MessageRepository> {
+  /// Private messages, blocks and reports (P3-04).
+  MessageRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'messageRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$messageRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<MessageRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  MessageRepository create(Ref ref) {
+    return messageRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(MessageRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<MessageRepository>(value),
+    );
+  }
+}
+
+String _$messageRepositoryHash() => r'33cc321676e0f5bb84e1a89d40c084d34f1ab272';
+
 /// Follows, bookmarks and saved searches (P3-01).
 
 @ProviderFor(socialRepository)

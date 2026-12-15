@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/features/messages/domain/direct_message.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/chat/domain/chat_message.dart';
@@ -71,6 +72,12 @@ class FakeBackend {
     ({String reporterId, String targetType, String targetId, String reason})
   >
   reports = [];
+
+  /// Private messages (P3-04): conversations by id, messages oldest first,
+  /// and blocks as (blocker, blocked).
+  final Map<String, Conversation> conversations = {};
+  final List<DirectMessage> directMessages = [];
+  final Set<(String, String)> blocks = {};
 
   /// Follows (follower -> sellers), bookmarks and saved searches (P3-01).
   final Map<String, Set<String>> follows = {};

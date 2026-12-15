@@ -56,6 +56,8 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.limitReached => l10n.ruleLimitReached,
         RuleCode.alreadyReviewed => l10n.ruleAlreadyReviewed,
         RuleCode.invalidReview => l10n.ruleInvalidReview,
+        RuleCode.blocked => l10n.ruleBlocked,
+        RuleCode.invalidMessage => l10n.ruleInvalidMessage,
       },
     };
 

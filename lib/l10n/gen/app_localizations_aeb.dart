@@ -2270,4 +2270,72 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get performanceFollowers => 'Followers';
+
+  @override
+  String get ruleBlocked => 'Ma tnajjemch tab3ath: famma blocage bin kom';
+
+  @override
+  String get ruleInvalidMessage => 'El message lazem bin 1 w 1000 7arf';
+
+  @override
+  String get messagesTitle => 'Messages';
+
+  @override
+  String get messagesEmpty => 'Mafamma 7atta conversation';
+
+  @override
+  String messagesUnread(String count) {
+    return '$count jdod';
+  }
+
+  @override
+  String get messageHint => 'Ekteb message...';
+
+  @override
+  String get messageSend => 'Ab3ath';
+
+  @override
+  String get messageSeller => 'Ab3ath message';
+
+  @override
+  String get messageBuyer => 'Ab3ath lel client';
+
+  @override
+  String get messageAttachItem => 'Zid produit';
+
+  @override
+  String get messagePickItem => 'A5tar produit';
+
+  @override
+  String messageAboutOrder(String number) {
+    return '3la el commande #$number';
+  }
+
+  @override
+  String get messageBlock => 'Bloqui';
+
+  @override
+  String get messageUnblock => 'Na77i el blocage';
+
+  @override
+  String get messageBlockedBanner =>
+      'Bloquit el 3abd hedha. Ma ynajjemch yab3athlek.';
+
+  @override
+  String get messageReport => 'Signali';
+
+  @override
+  String get messageReportDone => 'Wsel el signalement, merci';
+
+  @override
+  String get messageNoReply =>
+      'El bayya3 ynajjem yjewbek ken bdit inti wela 3andkom commande';
+
+  @override
+  String get notificationGroupMessages => 'Messages';
+
+  @override
+  String notifMessage(String name, String preview) {
+    return '$name: $preview';
+  }
 }

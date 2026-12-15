@@ -27,11 +27,14 @@ keys exist.
   P3-05), and discovery filters by governorate, rating and format with the home
   seller lists (`search_lives`, `home_sellers`, `shops.created_at`, P3-02), and the
   seller score and live picks (`seller_stats`, `seller_performance`,
-  `recommended_lives`, P3-03).
+  `recommended_lives`, P3-03), and private messages (`conversations`, `messages`,
+  `send_message`, `read_conversation`, P3-04).
 
   To hide a reported review (owner, SQL editor):
   `select * from reports where target_type = 'review';` then
   `update reviews set hidden = true where id = '<review id>';`.
+  Reported messages and people: `select * from reports where target_type in
+  ('message', 'user');`.
 
   To review an application (owner, SQL editor):
   `select * from seller_applications where status = 'pending';` then

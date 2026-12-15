@@ -9,6 +9,7 @@ import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/media/photo_image.dart';
+import 'package:souk_live/features/messages/presentation/message_providers.dart';
 import 'package:souk_live/features/notifications/presentation/notification_providers.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_application/domain/seller_application.dart';
@@ -28,6 +29,7 @@ class ProfileScreen extends ConsumerWidget {
     final shopping = ref.watch(shoppingModeProvider);
     final application = ref.watch(mySellerApplicationProvider).value;
     final unread = ref.watch(unreadNotificationCountProvider);
+    final unreadMessages = ref.watch(unreadConversationCountProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navProfile)),
       body: ListView(
@@ -72,6 +74,19 @@ class ProfileScreen extends ConsumerWidget {
                 ? Text(l10n.notificationsUnread('$unread'))
                 : null,
             onTap: () => unawaited(context.push(AppRoutes.notifications)),
+          ),
+          ListTile(
+            key: const Key('messages'),
+            leading: Badge(
+              isLabelVisible: unreadMessages > 0,
+              label: Text('$unreadMessages'),
+              child: const Icon(Icons.chat_bubble_outline),
+            ),
+            title: Text(l10n.messagesTitle),
+            subtitle: unreadMessages > 0
+                ? Text(l10n.messagesUnread('$unreadMessages'))
+                : null,
+            onTap: () => unawaited(context.push(AppRoutes.messages)),
           ),
           if (user?.isSeller ?? false)
             ListTile(

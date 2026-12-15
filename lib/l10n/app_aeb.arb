@@ -1304,5 +1304,49 @@
         "type": "String"
       }
     }
+  },
+  "ruleBlocked": "Ma tnajjemch tab3ath: famma blocage bin kom",
+  "ruleInvalidMessage": "El message lazem bin 1 w 1000 7arf",
+  "messagesTitle": "Messages",
+  "messagesEmpty": "Mafamma 7atta conversation",
+  "messagesUnread": "{count} jdod",
+  "messageHint": "Ekteb message...",
+  "messageSend": "Ab3ath",
+  "messageSeller": "Ab3ath message",
+  "messageBuyer": "Ab3ath lel client",
+  "messageAttachItem": "Zid produit",
+  "messagePickItem": "A5tar produit",
+  "messageAboutOrder": "3la el commande #{number}",
+  "messageBlock": "Bloqui",
+  "messageUnblock": "Na77i el blocage",
+  "messageBlockedBanner": "Bloquit el 3abd hedha. Ma ynajjemch yab3athlek.",
+  "messageReport": "Signali",
+  "messageReportDone": "Wsel el signalement, merci",
+  "messageNoReply": "El bayya3 ynajjem yjewbek ken bdit inti wela 3andkom commande",
+  "notificationGroupMessages": "Messages",
+  "notifMessage": "{name}: {preview}",
+  "@messagesUnread": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "@messageAboutOrder": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "@notifMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "preview": {
+        "type": "String"
+      }
+    }
   }
 }

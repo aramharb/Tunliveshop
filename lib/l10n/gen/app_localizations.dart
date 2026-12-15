@@ -4128,6 +4128,126 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Followers'**
   String get performanceFollowers;
+
+  /// No description provided for @ruleBlocked.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma tnajjemch tab3ath: famma blocage bin kom'**
+  String get ruleBlocked;
+
+  /// No description provided for @ruleInvalidMessage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El message lazem bin 1 w 1000 7arf'**
+  String get ruleInvalidMessage;
+
+  /// No description provided for @messagesTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Messages'**
+  String get messagesTitle;
+
+  /// No description provided for @messagesEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mafamma 7atta conversation'**
+  String get messagesEmpty;
+
+  /// No description provided for @messagesUnread.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} jdod'**
+  String messagesUnread(String count);
+
+  /// No description provided for @messageHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekteb message...'**
+  String get messageHint;
+
+  /// No description provided for @messageSend.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath'**
+  String get messageSend;
+
+  /// No description provided for @messageSeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath message'**
+  String get messageSeller;
+
+  /// No description provided for @messageBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath lel client'**
+  String get messageBuyer;
+
+  /// No description provided for @messageAttachItem.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid produit'**
+  String get messageAttachItem;
+
+  /// No description provided for @messagePickItem.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A5tar produit'**
+  String get messagePickItem;
+
+  /// No description provided for @messageAboutOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3la el commande #{number}'**
+  String messageAboutOrder(String number);
+
+  /// No description provided for @messageBlock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bloqui'**
+  String get messageBlock;
+
+  /// No description provided for @messageUnblock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i el blocage'**
+  String get messageUnblock;
+
+  /// No description provided for @messageBlockedBanner.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bloquit el 3abd hedha. Ma ynajjemch yab3athlek.'**
+  String get messageBlockedBanner;
+
+  /// No description provided for @messageReport.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Signali'**
+  String get messageReport;
+
+  /// No description provided for @messageReportDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wsel el signalement, merci'**
+  String get messageReportDone;
+
+  /// No description provided for @messageNoReply.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El bayya3 ynajjem yjewbek ken bdit inti wela 3andkom commande'**
+  String get messageNoReply;
+
+  /// No description provided for @notificationGroupMessages.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Messages'**
+  String get notificationGroupMessages;
+
+  /// No description provided for @notifMessage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{name}: {preview}'**
+  String notifMessage(String name, String preview);
 }
 
 class _AppLocalizationsDelegate

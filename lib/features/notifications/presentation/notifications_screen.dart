@@ -90,6 +90,7 @@ String _groupLabel(AppLocalizations l10n, NotificationGroup g) => switch (g) {
   NotificationGroup.auctions => l10n.notificationGroupAuctions,
   NotificationGroup.orders => l10n.notificationGroupOrders,
   NotificationGroup.selling => l10n.notificationGroupSelling,
+  NotificationGroup.messages => l10n.notificationGroupMessages,
 };
 
 class _NotificationTile extends StatelessWidget {
@@ -121,6 +122,7 @@ IconData _icon(NotificationKind kind) => switch (kind) {
   NotificationKind.lowStock => Icons.inventory_2_outlined,
   NotificationKind.applicationReviewed => Icons.verified_outlined,
   NotificationKind.reviewReceived => Icons.star_outline,
+  NotificationKind.messageReceived => Icons.chat_bubble_outline,
 };
 
 String _str(AppNotification n, String key) => '${n.data[key] ?? ''}';
@@ -144,6 +146,10 @@ String notificationText(AppLocalizations l10n, AppNotification n) =>
       NotificationKind.lowStock => l10n.notifLowStock(
         _str(n, 'title'),
         _str(n, 'stock'),
+      ),
+      NotificationKind.messageReceived => l10n.notifMessage(
+        _str(n, 'from_name'),
+        _str(n, 'preview'),
       ),
       NotificationKind.reviewReceived => l10n.notifReviewReceived(
         _str(n, 'stars'),
@@ -174,6 +180,8 @@ String? notificationTarget(AppNotification n) {
       AppRoutes.orderFor(order),
     NotificationKind.lowStock => AppRoutes.inventory,
     NotificationKind.applicationReviewed => AppRoutes.sellerApplication,
+    NotificationKind.messageReceived when n.data['from_id'] is String =>
+      AppRoutes.threadWith(n.data['from_id']! as String),
     NotificationKind.reviewReceived when n.data['seller_id'] is String =>
       AppRoutes.shopFor(n.data['seller_id']! as String),
     _ => null,
