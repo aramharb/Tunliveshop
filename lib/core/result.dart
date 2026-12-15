@@ -144,6 +144,24 @@ enum RuleCode {
 
   /// Another flash sale is running in the live (P3-06).
   flashSaleRunning,
+
+  /// Coupons (P3-07): code, discount or validity out of range.
+  invalidCoupon,
+
+  /// Coupons (P3-07): the seller already has that code.
+  couponCodeTaken,
+
+  /// Coupons (P3-07): unknown, switched off or expired code.
+  couponNotValid,
+
+  /// Coupons (P3-07): the order is below the code minimum.
+  couponMinimum,
+
+  /// Coupons (P3-07): no uses left, or this buyer used it.
+  couponUsedUp,
+
+  /// Coupons (P3-07): only for the shop followers.
+  couponFollowersOnly,
 }
 
 final class UnknownFailure extends AppFailure {

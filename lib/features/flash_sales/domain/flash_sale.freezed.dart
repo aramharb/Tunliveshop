@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FlashSale {
 
- String get id; String get liveId; String get itemId; String get sellerId; FlashDiscountKind get kind; int get value; int get regularPriceMillimes; int get salePriceMillimes; int get quantity; DateTime get startedAt; DateTime get endsAt; int get claimed;/// Set when the last sale piece went or the seller stopped the sale.
+ String get id; String get liveId; String get itemId; String get sellerId; DiscountKind get kind; int get value; int get regularPriceMillimes; int get salePriceMillimes; int get quantity; DateTime get startedAt; DateTime get endsAt; int get claimed;/// Set when the last sale piece went or the seller stopped the sale.
  DateTime? get endedAt;
 /// Create a copy of FlashSale
 /// with the given fields replaced by the non-null parameter values.
@@ -52,7 +52,7 @@ abstract mixin class $FlashSaleCopyWith<$Res>  {
   factory $FlashSaleCopyWith(FlashSale value, $Res Function(FlashSale) _then) = _$FlashSaleCopyWithImpl;
 @useResult
 $Res call({
- String id, String liveId, String itemId, String sellerId, FlashDiscountKind kind, int value, int regularPriceMillimes, int salePriceMillimes, int quantity, DateTime startedAt, DateTime endsAt, int claimed, DateTime? endedAt
+ String id, String liveId, String itemId, String sellerId, DiscountKind kind, int value, int regularPriceMillimes, int salePriceMillimes, int quantity, DateTime startedAt, DateTime endsAt, int claimed, DateTime? endedAt
 });
 
 
@@ -76,7 +76,7 @@ as String,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullabl
 as String,itemId: null == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
-as FlashDiscountKind,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as DiscountKind,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as int,regularPriceMillimes: null == regularPriceMillimes ? _self.regularPriceMillimes : regularPriceMillimes // ignore: cast_nullable_to_non_nullable
 as int,salePriceMillimes: null == salePriceMillimes ? _self.salePriceMillimes : salePriceMillimes // ignore: cast_nullable_to_non_nullable
 as int,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
@@ -169,7 +169,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String sellerId,  FlashDiscountKind kind,  int value,  int regularPriceMillimes,  int salePriceMillimes,  int quantity,  DateTime startedAt,  DateTime endsAt,  int claimed,  DateTime? endedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String sellerId,  DiscountKind kind,  int value,  int regularPriceMillimes,  int salePriceMillimes,  int quantity,  DateTime startedAt,  DateTime endsAt,  int claimed,  DateTime? endedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FlashSale() when $default != null:
 return $default(_that.id,_that.liveId,_that.itemId,_that.sellerId,_that.kind,_that.value,_that.regularPriceMillimes,_that.salePriceMillimes,_that.quantity,_that.startedAt,_that.endsAt,_that.claimed,_that.endedAt);case _:
@@ -190,7 +190,7 @@ return $default(_that.id,_that.liveId,_that.itemId,_that.sellerId,_that.kind,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String sellerId,  FlashDiscountKind kind,  int value,  int regularPriceMillimes,  int salePriceMillimes,  int quantity,  DateTime startedAt,  DateTime endsAt,  int claimed,  DateTime? endedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String sellerId,  DiscountKind kind,  int value,  int regularPriceMillimes,  int salePriceMillimes,  int quantity,  DateTime startedAt,  DateTime endsAt,  int claimed,  DateTime? endedAt)  $default,) {final _that = this;
 switch (_that) {
 case _FlashSale():
 return $default(_that.id,_that.liveId,_that.itemId,_that.sellerId,_that.kind,_that.value,_that.regularPriceMillimes,_that.salePriceMillimes,_that.quantity,_that.startedAt,_that.endsAt,_that.claimed,_that.endedAt);case _:
@@ -210,7 +210,7 @@ return $default(_that.id,_that.liveId,_that.itemId,_that.sellerId,_that.kind,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String liveId,  String itemId,  String sellerId,  FlashDiscountKind kind,  int value,  int regularPriceMillimes,  int salePriceMillimes,  int quantity,  DateTime startedAt,  DateTime endsAt,  int claimed,  DateTime? endedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String liveId,  String itemId,  String sellerId,  DiscountKind kind,  int value,  int regularPriceMillimes,  int salePriceMillimes,  int quantity,  DateTime startedAt,  DateTime endsAt,  int claimed,  DateTime? endedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _FlashSale() when $default != null:
 return $default(_that.id,_that.liveId,_that.itemId,_that.sellerId,_that.kind,_that.value,_that.regularPriceMillimes,_that.salePriceMillimes,_that.quantity,_that.startedAt,_that.endsAt,_that.claimed,_that.endedAt);case _:
@@ -232,7 +232,7 @@ class _FlashSale extends FlashSale {
 @override final  String liveId;
 @override final  String itemId;
 @override final  String sellerId;
-@override final  FlashDiscountKind kind;
+@override final  DiscountKind kind;
 @override final  int value;
 @override final  int regularPriceMillimes;
 @override final  int salePriceMillimes;
@@ -275,7 +275,7 @@ abstract mixin class _$FlashSaleCopyWith<$Res> implements $FlashSaleCopyWith<$Re
   factory _$FlashSaleCopyWith(_FlashSale value, $Res Function(_FlashSale) _then) = __$FlashSaleCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String liveId, String itemId, String sellerId, FlashDiscountKind kind, int value, int regularPriceMillimes, int salePriceMillimes, int quantity, DateTime startedAt, DateTime endsAt, int claimed, DateTime? endedAt
+ String id, String liveId, String itemId, String sellerId, DiscountKind kind, int value, int regularPriceMillimes, int salePriceMillimes, int quantity, DateTime startedAt, DateTime endsAt, int claimed, DateTime? endedAt
 });
 
 
@@ -299,7 +299,7 @@ as String,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullabl
 as String,itemId: null == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
-as FlashDiscountKind,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as DiscountKind,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as int,regularPriceMillimes: null == regularPriceMillimes ? _self.regularPriceMillimes : regularPriceMillimes // ignore: cast_nullable_to_non_nullable
 as int,salePriceMillimes: null == salePriceMillimes ? _self.salePriceMillimes : salePriceMillimes // ignore: cast_nullable_to_non_nullable
 as int,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable

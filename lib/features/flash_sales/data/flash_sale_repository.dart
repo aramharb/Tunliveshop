@@ -13,7 +13,7 @@ abstract interface class FlashSaleRepository {
     required String callerId,
     required String liveId,
     required String itemId,
-    required FlashDiscountKind kind,
+    required DiscountKind kind,
     required int value,
     required int quantity,
     required Duration duration,

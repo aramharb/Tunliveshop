@@ -1,20 +1,17 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'package:souk_live/core/discount.dart';
 import 'package:souk_live/core/result.dart';
 
-part 'flash_sale.freezed.dart';
+export 'package:souk_live/core/discount.dart';
 
-/// How the seller sets the sale price: a percentage off, or an amount off.
-enum FlashDiscountKind { percent, amount }
+part 'flash_sale.freezed.dart';
 
 /// Percentages offered as quick picks.
 const List<int> flashPercentPicks = [10, 20, 30, 50];
 
 /// Durations the seller picks from, in minutes.
 const List<int> flashSaleMinutes = [1, 2, 5, 10, 15];
-
-/// The most a percentage discount can take off.
-const int maxFlashPercent = 90;
 
 /// A temporary price on one fixed-price product during a live (scope 2.10).
 ///
@@ -28,7 +25,7 @@ abstract class FlashSale with _$FlashSale {
     required String liveId,
     required String itemId,
     required String sellerId,
-    required FlashDiscountKind kind,
+    required DiscountKind kind,
     required int value,
     required int regularPriceMillimes,
     required int salePriceMillimes,
@@ -57,17 +54,16 @@ abstract class FlashSale with _$FlashSale {
 }
 
 /// The sale price, or null when the discount is out of range: a percentage
-/// from 1 to [maxFlashPercent], or an amount below the price. Same rule as
+/// from 1 to [maxDiscountPercent], or an amount below the price. Same rule as
 /// `flash_sale_price` in SQL (rounded to the millime, half up).
-int? flashSalePrice(int priceMillimes, FlashDiscountKind kind, int value) {
+int? flashSalePrice(int priceMillimes, DiscountKind kind, int value) {
   if (priceMillimes <= 0 || value <= 0) return null;
   return switch (kind) {
-    FlashDiscountKind.percent =>
-      value <= maxFlashPercent
+    DiscountKind.percent =>
+      value <= maxDiscountPercent
           ? (priceMillimes * (100 - value) / 100).round()
           : null,
-    FlashDiscountKind.amount =>
-      value < priceMillimes ? priceMillimes - value : null,
+    DiscountKind.amount => value < priceMillimes ? priceMillimes - value : null,
   };
 }
 
@@ -75,7 +71,7 @@ int? flashSalePrice(int priceMillimes, FlashDiscountKind kind, int value) {
 Result<int> checkFlashSale({
   required int priceMillimes,
   required int stock,
-  required FlashDiscountKind kind,
+  required DiscountKind kind,
   required int value,
   required int quantity,
   required int minutes,

@@ -30,10 +30,13 @@ abstract interface class OrderRepository {
   /// for its governorate and sends the order to the seller
   /// ([OrderStatus.awaitingSeller]). Refused with [RuleCode.orderNotOpen]
   /// unless the order is open, and [RuleCode.emptyOrder] without lines.
+  /// A [couponCode] is checked and applied (P3-07); without one, any code
+  /// from an earlier checkout of the order is taken off.
   Future<Result<OrderSummary>> checkout({
     required String orderId,
     required String buyerId,
     required String addressId,
+    String? couponCode,
   });
 
   /// The seller confirms an order the buyer sent (scope 11, step 3).

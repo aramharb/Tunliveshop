@@ -60,6 +60,12 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidMessage => l10n.ruleInvalidMessage,
         RuleCode.invalidFlashSale => l10n.ruleInvalidFlashSale,
         RuleCode.flashSaleRunning => l10n.ruleFlashSaleRunning,
+        RuleCode.invalidCoupon => l10n.ruleInvalidCoupon,
+        RuleCode.couponCodeTaken => l10n.ruleCouponCodeTaken,
+        RuleCode.couponNotValid => l10n.ruleCouponNotValid,
+        RuleCode.couponMinimum => l10n.ruleCouponMinimum,
+        RuleCode.couponUsedUp => l10n.ruleCouponUsedUp,
+        RuleCode.couponFollowersOnly => l10n.ruleCouponFollowersOnly,
       },
     };
 

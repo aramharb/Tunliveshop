@@ -29,6 +29,7 @@ import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
 import 'package:souk_live/features/analytics/presentation/analytics_screen.dart';
 import 'package:souk_live/features/analytics/presentation/live_summary_screen.dart';
+import 'package:souk_live/features/coupons/presentation/coupons_screen.dart';
 import 'package:souk_live/features/finance/presentation/finance_screen.dart';
 import 'package:souk_live/features/orders/presentation/cash_screen.dart';
 import 'package:souk_live/features/orders/presentation/order_request_screens.dart';
@@ -56,6 +57,7 @@ abstract final class AppRoutes {
   static const String studioShop = '/studio/shop';
   static const String finance = '/studio/finance';
   static const String analytics = '/studio/analytics';
+  static const String coupons = '/studio/coupons';
   static const String inventory = '/stock';
   static const String goLive = '/golive';
   static const String sellerOrders = '/sales';
@@ -232,6 +234,11 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'analytics',
                     builder: (context, state) => const AnalyticsScreen(),
+                  ),
+                  // Discount codes (P3-07).
+                  GoRoute(
+                    path: 'coupons',
+                    builder: (context, state) => const CouponsScreen(),
                   ),
                 ],
               ),

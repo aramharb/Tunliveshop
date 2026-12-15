@@ -16,7 +16,7 @@ import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Seller settings for one flash sale.
 typedef FlashSaleSetup = ({
-  FlashDiscountKind kind,
+  DiscountKind kind,
   int value,
   int quantity,
   int minutes,
@@ -67,7 +67,7 @@ class FlashSaleSetupDialog extends StatefulWidget {
 class _FlashSaleSetupDialogState extends State<FlashSaleSetupDialog> {
   final TextEditingController _value = TextEditingController(text: '20');
   final TextEditingController _quantity = TextEditingController(text: '1');
-  FlashDiscountKind _kind = FlashDiscountKind.percent;
+  DiscountKind _kind = DiscountKind.percent;
   int _minutes = 5;
   bool _invalid = false;
 
@@ -80,8 +80,8 @@ class _FlashSaleSetupDialogState extends State<FlashSaleSetupDialog> {
 
   /// The discount as the rules take it: a whole percentage, or millimes.
   int _discount() => switch (_kind) {
-    FlashDiscountKind.percent => int.tryParse(_value.text.trim()) ?? 0,
-    FlashDiscountKind.amount => parseDinars(_value.text) ?? 0,
+    DiscountKind.percent => int.tryParse(_value.text.trim()) ?? 0,
+    DiscountKind.amount => parseDinars(_value.text) ?? 0,
   };
 
   Result<int> _check() => checkFlashSale(
@@ -127,24 +127,22 @@ class _FlashSaleSetupDialogState extends State<FlashSaleSetupDialog> {
             Wrap(
               spacing: 6,
               children: [
-                for (final kind in FlashDiscountKind.values)
+                for (final kind in DiscountKind.values)
                   ChoiceChip(
                     key: Key('flashKind-${kind.name}'),
                     label: Text(switch (kind) {
-                      FlashDiscountKind.percent => l10n.flashKindPercent,
-                      FlashDiscountKind.amount => l10n.flashKindAmount,
+                      DiscountKind.percent => l10n.flashKindPercent,
+                      DiscountKind.amount => l10n.flashKindAmount,
                     }),
                     selected: _kind == kind,
                     onSelected: (_) => setState(() {
                       _kind = kind;
-                      _value.text = kind == FlashDiscountKind.percent
-                          ? '20'
-                          : '';
+                      _value.text = kind == DiscountKind.percent ? '20' : '';
                     }),
                   ),
               ],
             ),
-            if (_kind == FlashDiscountKind.percent)
+            if (_kind == DiscountKind.percent)
               Wrap(
                 spacing: 6,
                 children: [
@@ -164,7 +162,7 @@ class _FlashSaleSetupDialogState extends State<FlashSaleSetupDialog> {
                 decimal: true,
               ),
               decoration: InputDecoration(
-                labelText: _kind == FlashDiscountKind.percent
+                labelText: _kind == DiscountKind.percent
                     ? l10n.flashValuePercent
                     : l10n.flashValueAmount,
               ),

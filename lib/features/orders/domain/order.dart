@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'package:souk_live/features/coupons/domain/coupon.dart';
+
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
@@ -119,6 +121,13 @@ abstract class Order with _$Order {
 
     /// The settlement that paid its cash to the seller (P2-03).
     String? settlementId,
+
+    /// The discount code used at checkout and its settings at that time
+    /// (P3-07), so the discount follows the subtotal.
+    String? couponId,
+    String? couponCode,
+    DiscountKind? couponKind,
+    int? couponValue,
   }) = _Order;
 
   const Order._();
@@ -446,14 +455,24 @@ abstract class OrderSummary with _$OrderSummary {
   OrderRequest? get openRequest => requests.where((r) => r.isOpen).firstOrNull;
   int get itemCount => lines.length;
 
-  /// Cash to pay the courier: subtotal plus delivery (section 10). Before
-  /// checkout the delivery fee is not known yet and counts as 0.
-  int get totalMillimes => subtotalMillimes + (order.deliveryFeeMillimes ?? 0);
+  /// What the discount code takes off the products (P3-07).
+  int get discountMillimes =>
+      couponDiscount(order.couponKind, order.couponValue, subtotalMillimes);
+
+  /// Cash to pay the courier: subtotal less the discount, plus delivery
+  /// (section 10). Before checkout the delivery fee is not known yet and
+  /// counts as 0.
+  int get totalMillimes =>
+      subtotalMillimes - discountMillimes + (order.deliveryFeeMillimes ?? 0);
 }
 
-/// Cash total for a checkout preview: [subtotalMillimes] plus [feeMillimes].
-int codTotal(int subtotalMillimes, int feeMillimes) =>
-    subtotalMillimes + feeMillimes;
+/// Cash total for a checkout preview: [subtotalMillimes] less
+/// [discountMillimes], plus [feeMillimes].
+int codTotal(
+  int subtotalMillimes,
+  int feeMillimes, {
+  int discountMillimes = 0,
+}) => subtotalMillimes - discountMillimes + feeMillimes;
 
 /// An order sent at checkout whose products changed since goes back to
 /// [OrderStatus.open], so the buyer confirms the new amount (P1-11).

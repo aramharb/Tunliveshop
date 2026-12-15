@@ -2398,4 +2398,99 @@ class AppLocalizationsAeb extends AppLocalizations {
   String flashOff(int percent) {
     return '-$percent%';
   }
+
+  @override
+  String get ruleInvalidCoupon => 'El code, el ta5fidh wala el modda moch s7a7';
+
+  @override
+  String get ruleCouponCodeTaken => 'El code hedha 3andek deja';
+
+  @override
+  String get ruleCouponNotValid => 'El code hedha moch s7i7 wala wfé';
+
+  @override
+  String get ruleCouponMinimum => 'El commande ta7t el minimum mta3 el code';
+
+  @override
+  String get ruleCouponUsedUp => 'El code hedha ma3adch yesta3mel';
+
+  @override
+  String get ruleCouponFollowersOnly =>
+      'El code hedha ken lel nes elli tetba3 el boutique';
+
+  @override
+  String get couponsTitle => 'Codes promo';
+
+  @override
+  String get couponsEmpty =>
+      'Ma3andekch codes promo. A3mel wa7ed lel clients mte3ek.';
+
+  @override
+  String get couponNew => 'Code jdid';
+
+  @override
+  String get couponCodeLabel => 'El code (3 l 20 7arf wala ra9m)';
+
+  @override
+  String get couponMinLabel => 'Minimum mta3 el commande (DT, ikhtiyari)';
+
+  @override
+  String get couponMaxUsesLabel => '9addech men marra fel kol (ikhtiyari)';
+
+  @override
+  String get couponDaysLabel => 'Sa7i7 9addech';
+
+  @override
+  String couponDays(int count) {
+    return '$count youm';
+  }
+
+  @override
+  String get couponOnce => 'Marra wa7da l kol client';
+
+  @override
+  String get couponFollowers => 'Ken lel nes elli tetba3ni';
+
+  @override
+  String get couponCreate => 'A3mel el code';
+
+  @override
+  String couponUses(int count) {
+    return 'Testa3mel $count marrat';
+  }
+
+  @override
+  String couponUsesOf(int count, int max) {
+    return 'Testa3mel $count/$max marrat';
+  }
+
+  @override
+  String couponExpires(String date) {
+    return 'Youfa $date';
+  }
+
+  @override
+  String get couponOff => 'Wfé wala msakker';
+
+  @override
+  String couponMinShort(String amount) {
+    return 'Min $amount';
+  }
+
+  @override
+  String get couponFollowersShort => 'Followers ken';
+
+  @override
+  String get checkoutCouponLabel => 'Code promo';
+
+  @override
+  String get checkoutCouponApply => 'Tabba9';
+
+  @override
+  String get checkoutCouponRemove => 'Na7i el code';
+
+  @override
+  String orderDiscount(String code) {
+    return 'Ta5fidh ($code)';
+  }
 }

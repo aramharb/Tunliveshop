@@ -58,7 +58,13 @@ export type RuleCode =
   | "blocked"
   | "invalidMessage"
   | "invalidFlashSale"
-  | "flashSaleRunning";
+  | "flashSaleRunning"
+  | "invalidCoupon"
+  | "couponCodeTaken"
+  | "couponNotValid"
+  | "couponMinimum"
+  | "couponUsedUp"
+  | "couponFollowersOnly";
 
 /** Every code, kept in step with `RuleCode` in lib/core/result.dart. */
 export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
@@ -106,6 +112,12 @@ export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
   "invalidMessage",
   "invalidFlashSale",
   "flashSaleRunning",
+  "invalidCoupon",
+  "couponCodeTaken",
+  "couponNotValid",
+  "couponMinimum",
+  "couponUsedUp",
+  "couponFollowersOnly",
 ]);
 
 export function rule(code: RuleCode, status = 409): Response {

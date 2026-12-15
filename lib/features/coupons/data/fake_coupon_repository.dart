@@ -1,0 +1,190 @@
+import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/coupons/data/coupon_repository.dart';
+import 'package:souk_live/features/coupons/domain/coupon.dart';
+import 'package:souk_live/features/orders/domain/order.dart';
+
+/// Mock-mode discount codes with the rules of `create_coupon` and
+/// `check_coupon`.
+class FakeCouponRepository implements CouponRepository {
+  FakeCouponRepository(this._db);
+
+  final FakeBackend _db;
+
+  @override
+  Stream<List<Coupon>> watchMine(String sellerId) => _db.watch(
+    () =>
+        [
+          for (final c in _db.coupons.values)
+            if (c.sellerId == sellerId)
+              c.copyWith(uses: fakeCouponUses(_db, c.id)),
+        ]..sort((a, b) {
+          final byDate = b.createdAt.compareTo(a.createdAt);
+          return byDate != 0 ? byDate : a.code.compareTo(b.code);
+        }),
+  );
+
+  @override
+  Future<Result<Coupon>> create({
+    required String id,
+    required String sellerId,
+    required String code,
+    required DiscountKind kind,
+    required int value,
+    required int minSubtotalMillimes,
+    required int? maxUses,
+    required bool oncePerBuyer,
+    required bool followersOnly,
+    required int days,
+  }) async {
+    await _db.delay();
+    final existing = _db.coupons[id];
+    if (existing != null) {
+      return existing.sellerId == sellerId
+          ? Ok(existing)
+          : const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (!_db.shops.containsKey(sellerId)) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (checkCouponSetup(
+          code: code,
+          kind: kind,
+          value: value,
+          minSubtotalMillimes: minSubtotalMillimes,
+          maxUses: maxUses,
+          days: days,
+        )
+        case Err(:final failure)) {
+      return Err(failure);
+    }
+    final normalized = normalizeCouponCode(code);
+    final mine = _db.coupons.values.where((c) => c.sellerId == sellerId);
+    if (mine.any((c) => c.code == normalized)) {
+      return const Err(RuleFailure(RuleCode.couponCodeTaken));
+    }
+    final now = _db.clock();
+    if (mine.where((c) => c.isValidAt(now)).length >= 50) {
+      return const Err(RuleFailure(RuleCode.limitReached));
+    }
+    final coupon = Coupon(
+      id: id,
+      sellerId: sellerId,
+      code: normalized,
+      kind: kind,
+      value: value,
+      minSubtotalMillimes: minSubtotalMillimes,
+      maxUses: maxUses,
+      oncePerBuyer: oncePerBuyer,
+      followersOnly: followersOnly,
+      createdAt: now,
+      expiresAt: now.add(Duration(days: days)),
+    );
+    _db
+      ..coupons[id] = coupon
+      ..notify();
+    return Ok(coupon);
+  }
+
+  @override
+  Future<Result<void>> setActive({
+    required String id,
+    required String sellerId,
+    required bool active,
+  }) async {
+    await _db.delay();
+    final coupon = _db.coupons[id];
+    if (coupon == null || coupon.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    _db
+      ..coupons[id] = coupon.copyWith(active: active)
+      ..notify();
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<int>> preview({
+    required String buyerId,
+    required String orderId,
+    required String code,
+  }) async {
+    await _db.delay();
+    return switch (checkFakeCoupon(
+      _db,
+      buyerId: buyerId,
+      orderId: orderId,
+      code: code,
+    )) {
+      Ok(value: final c) => Ok(
+        couponDiscount(c.kind, c.value, fakeOrderSubtotal(_db, orderId)),
+      ),
+      Err(:final failure) => Err(failure),
+    };
+  }
+}
+
+/// The order's products, as `order_subtotal` in SQL.
+int fakeOrderSubtotal(FakeBackend db, String orderId) => db.purchases.values
+    .where((p) => p.orderId == orderId)
+    .fold(0, (s, p) => s + p.priceMillimes);
+
+/// Orders sent with the coupon and not cancelled or expired, as
+/// `coupon_uses` in SQL.
+int fakeCouponUses(
+  FakeBackend db,
+  String couponId, {
+  String? buyerId,
+  String? exceptOrderId,
+}) => db.orders.values
+    .where(
+      (o) =>
+          o.couponId == couponId &&
+          (buyerId == null || o.buyerId == buyerId) &&
+          o.id != exceptOrderId &&
+          o.status != OrderStatus.open &&
+          o.status != OrderStatus.expired &&
+          o.status != OrderStatus.cancelled,
+    )
+    .length;
+
+/// Whether [code] applies to the buyer's order now, as `check_coupon`.
+Result<Coupon> checkFakeCoupon(
+  FakeBackend db, {
+  required String buyerId,
+  required String orderId,
+  required String code,
+}) {
+  final order = db.orders[orderId];
+  if (order == null || order.buyerId != buyerId) {
+    return const Err(RuleFailure(RuleCode.notFound));
+  }
+  final normalized = normalizeCouponCode(code);
+  final coupon = db.coupons.values
+      .where((c) => c.sellerId == order.sellerId && c.code == normalized)
+      .firstOrNull;
+  if (coupon == null || !coupon.isValidAt(db.clock())) {
+    return const Err(RuleFailure(RuleCode.couponNotValid));
+  }
+  if (fakeOrderSubtotal(db, orderId) < coupon.minSubtotalMillimes) {
+    return const Err(RuleFailure(RuleCode.couponMinimum));
+  }
+  if (coupon.followersOnly &&
+      !(db.follows[buyerId]?.contains(order.sellerId) ?? false)) {
+    return const Err(RuleFailure(RuleCode.couponFollowersOnly));
+  }
+  final usedUp =
+      (coupon.maxUses != null &&
+          fakeCouponUses(db, coupon.id, exceptOrderId: orderId) >=
+              coupon.maxUses!) ||
+      (coupon.oncePerBuyer &&
+          fakeCouponUses(
+                db,
+                coupon.id,
+                buyerId: buyerId,
+                exceptOrderId: orderId,
+              ) >
+              0);
+  if (usedUp) return const Err(RuleFailure(RuleCode.couponUsedUp));
+  return Ok(coupon);
+}

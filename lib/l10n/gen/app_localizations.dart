@@ -4344,6 +4344,168 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'-{percent}%'**
   String flashOff(int percent);
+
+  /// No description provided for @ruleInvalidCoupon.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El code, el ta5fidh wala el modda moch s7a7'**
+  String get ruleInvalidCoupon;
+
+  /// No description provided for @ruleCouponCodeTaken.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El code hedha 3andek deja'**
+  String get ruleCouponCodeTaken;
+
+  /// No description provided for @ruleCouponNotValid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El code hedha moch s7i7 wala wfé'**
+  String get ruleCouponNotValid;
+
+  /// No description provided for @ruleCouponMinimum.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commande ta7t el minimum mta3 el code'**
+  String get ruleCouponMinimum;
+
+  /// No description provided for @ruleCouponUsedUp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El code hedha ma3adch yesta3mel'**
+  String get ruleCouponUsedUp;
+
+  /// No description provided for @ruleCouponFollowersOnly.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El code hedha ken lel nes elli tetba3 el boutique'**
+  String get ruleCouponFollowersOnly;
+
+  /// No description provided for @couponsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Codes promo'**
+  String get couponsTitle;
+
+  /// No description provided for @couponsEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma3andekch codes promo. A3mel wa7ed lel clients mte3ek.'**
+  String get couponsEmpty;
+
+  /// No description provided for @couponNew.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Code jdid'**
+  String get couponNew;
+
+  /// No description provided for @couponCodeLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El code (3 l 20 7arf wala ra9m)'**
+  String get couponCodeLabel;
+
+  /// No description provided for @couponMinLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Minimum mta3 el commande (DT, ikhtiyari)'**
+  String get couponMinLabel;
+
+  /// No description provided for @couponMaxUsesLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addech men marra fel kol (ikhtiyari)'**
+  String get couponMaxUsesLabel;
+
+  /// No description provided for @couponDaysLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sa7i7 9addech'**
+  String get couponDaysLabel;
+
+  /// No description provided for @couponDays.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} youm'**
+  String couponDays(int count);
+
+  /// No description provided for @couponOnce.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Marra wa7da l kol client'**
+  String get couponOnce;
+
+  /// No description provided for @couponFollowers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ken lel nes elli tetba3ni'**
+  String get couponFollowers;
+
+  /// No description provided for @couponCreate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A3mel el code'**
+  String get couponCreate;
+
+  /// No description provided for @couponUses.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Testa3mel {count} marrat'**
+  String couponUses(int count);
+
+  /// No description provided for @couponUsesOf.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Testa3mel {count}/{max} marrat'**
+  String couponUsesOf(int count, int max);
+
+  /// No description provided for @couponExpires.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Youfa {date}'**
+  String couponExpires(String date);
+
+  /// No description provided for @couponOff.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wfé wala msakker'**
+  String get couponOff;
+
+  /// No description provided for @couponMinShort.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Min {amount}'**
+  String couponMinShort(String amount);
+
+  /// No description provided for @couponFollowersShort.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Followers ken'**
+  String get couponFollowersShort;
+
+  /// No description provided for @checkoutCouponLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Code promo'**
+  String get checkoutCouponLabel;
+
+  /// No description provided for @checkoutCouponApply.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tabba9'**
+  String get checkoutCouponApply;
+
+  /// No description provided for @checkoutCouponRemove.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na7i el code'**
+  String get checkoutCouponRemove;
+
+  /// No description provided for @orderDiscount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ta5fidh ({code})'**
+  String orderDiscount(String code);
 }
 
 class _AppLocalizationsDelegate

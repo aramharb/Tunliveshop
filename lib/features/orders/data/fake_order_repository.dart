@@ -1,6 +1,8 @@
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/coupons/data/fake_coupon_repository.dart';
+import 'package:souk_live/features/coupons/domain/coupon.dart';
 import 'package:souk_live/features/orders/data/order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/domain/order_request.dart';
@@ -58,6 +60,7 @@ class FakeOrderRepository implements OrderRepository {
     required String orderId,
     required String buyerId,
     required String addressId,
+    String? couponCode,
   }) async {
     await _db.delay();
     final summary = _summaries().where((o) => o.order.id == orderId);
@@ -72,6 +75,20 @@ class FakeOrderRepository implements OrderRepository {
     final address = _db.addresses[addressId];
     if (address == null || address.userId != buyerId) {
       return const Err(RuleFailure(RuleCode.notFound));
+    }
+    Coupon? coupon;
+    if (couponCode != null && couponCode.trim().isNotEmpty) {
+      switch (checkFakeCoupon(
+        _db,
+        buyerId: buyerId,
+        orderId: orderId,
+        code: couponCode,
+      )) {
+        case Ok(:final value):
+          coupon = value;
+        case Err(:final failure):
+          return Err(failure);
+      }
     }
     final shop =
         _db.shops[order.sellerId] ?? Shop(sellerId: order.sellerId, name: '');
@@ -88,6 +105,10 @@ class FakeOrderRepository implements OrderRepository {
         ),
         checkedOutAt: _db.clock(),
         confirmedSubtotalMillimes: summary.single.subtotalMillimes,
+        couponId: coupon?.id,
+        couponCode: coupon?.code,
+        couponKind: coupon?.kind,
+        couponValue: coupon?.value,
       ),
     );
     _db.notify();

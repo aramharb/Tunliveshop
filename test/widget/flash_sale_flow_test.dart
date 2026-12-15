@@ -47,7 +47,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final sale = db.flashSales.values.single;
-    expect(sale.kind, FlashDiscountKind.percent);
+    expect(sale.kind, DiscountKind.percent);
     expect(sale.value, 30);
     expect(sale.quantity, 2);
     expect(sale.endsAt.difference(sale.startedAt), const Duration(minutes: 2));
@@ -78,7 +78,7 @@ void main() {
       liveId: 'l1',
       itemId: 's2-2',
       sellerId: 's2',
-      kind: FlashDiscountKind.percent,
+      kind: DiscountKind.percent,
       value: 20,
       regularPriceMillimes: 55000,
       salePriceMillimes: 44000,

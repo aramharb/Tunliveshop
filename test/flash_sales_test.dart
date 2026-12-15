@@ -30,7 +30,7 @@ void main() {
     String id, {
     String caller = 's2',
     String item = 's2-2',
-    FlashDiscountKind kind = FlashDiscountKind.percent,
+    DiscountKind kind = DiscountKind.percent,
     int value = 20,
     int quantity = 2,
     int minutes = 5,
@@ -56,12 +56,12 @@ void main() {
   }
 
   test('sale price, same rule as SQL', () {
-    expect(flashSalePrice(40000, FlashDiscountKind.percent, 25), 30000);
-    expect(flashSalePrice(33333, FlashDiscountKind.percent, 10), 30000);
-    expect(flashSalePrice(40000, FlashDiscountKind.amount, 5000), 35000);
-    expect(flashSalePrice(40000, FlashDiscountKind.amount, 40000), isNull);
-    expect(flashSalePrice(40000, FlashDiscountKind.percent, 95), isNull);
-    expect(flashSalePrice(40000, FlashDiscountKind.percent, 0), isNull);
+    expect(flashSalePrice(40000, DiscountKind.percent, 25), 30000);
+    expect(flashSalePrice(33333, DiscountKind.percent, 10), 30000);
+    expect(flashSalePrice(40000, DiscountKind.amount, 5000), 35000);
+    expect(flashSalePrice(40000, DiscountKind.amount, 40000), isNull);
+    expect(flashSalePrice(40000, DiscountKind.percent, 95), isNull);
+    expect(flashSalePrice(40000, DiscountKind.percent, 0), isNull);
   });
 
   test('who and what may go on sale', () async {
@@ -69,7 +69,7 @@ void main() {
     expect(await start('x', quantity: 5), failsWith(RuleCode.invalidFlashSale));
     expect(await start('x', minutes: 61), failsWith(RuleCode.invalidFlashSale));
     expect(
-      await start('x', kind: FlashDiscountKind.amount, value: 60000),
+      await start('x', kind: DiscountKind.amount, value: 60000),
       failsWith(RuleCode.invalidFlashSale),
     );
     expect(db.flashSales, isEmpty);

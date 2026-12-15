@@ -93,6 +93,18 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   one sale piece. So the regular price is back by itself at the deadline: no scheduled
   job needed.
 
+### Discount codes (P3-07)
+
+- `coupons`: a seller's code (3 to 20 letters or digits, unique per seller), percent
+  (1 to 90) or amount off, a minimum order, an optional limit of uses in all, once per
+  buyer or not, followers only or not, a deadline (1 to 90 days) and `active`. Only the
+  seller reads their own codes; written only by `create_coupon` and `set_coupon_active`.
+- `checkout_order` takes an optional code. `check_coupon` refuses it (`couponNotValid`,
+  `couponMinimum`, `couponFollowersOnly`, `couponUsedUp`) or the order keeps a copy of
+  the code and its discount (`orders.coupon_*`). Uses count sent orders only, so a
+  cancelled or expired order gives its use back. `order_summaries` has
+  `discount_millimes`; the free-delivery threshold looks at the subtotal before it.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
@@ -187,6 +199,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `auction` | `start` (seller: start price, increment, duration, mode; pins the product), `bid` (buyer, idempotent on the bid id), `close` (anyone; refused before the deadline; the highest bidder gets a reservation at the bid price) | App |
 | (all of the above) | After the rule passes, tell the live's room what changed over the data channel (`_shared/live_events.ts`, P1-09) | — |
 | `flash-sale` | `start` (seller: discount, sale pieces, minutes; pins the product) and `end`: calls `start_flash_sale` and `end_flash_sale` (P3-06) | App (seller) |
+| `coupon` | `create`, `setActive` (seller) and `preview` (buyer, at checkout): calls `create_coupon`, `set_coupon_active` and `preview_coupon` (P3-07) | App |
 | `messages` | `send` (idempotent on the client id) and `read`: calls `send_message` and `read_conversation` (P3-04) | App |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
 | `notify` | Sends the FCM push for each new `notifications` row and sets `pushed_at` (waits for the Firebase keys) | Database webhook |

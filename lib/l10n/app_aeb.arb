@@ -1399,5 +1399,77 @@
         "type": "int"
       }
     }
+  },
+  "ruleInvalidCoupon": "El code, el ta5fidh wala el modda moch s7a7",
+  "ruleCouponCodeTaken": "El code hedha 3andek deja",
+  "ruleCouponNotValid": "El code hedha moch s7i7 wala wfé",
+  "ruleCouponMinimum": "El commande ta7t el minimum mta3 el code",
+  "ruleCouponUsedUp": "El code hedha ma3adch yesta3mel",
+  "ruleCouponFollowersOnly": "El code hedha ken lel nes elli tetba3 el boutique",
+  "couponsTitle": "Codes promo",
+  "couponsEmpty": "Ma3andekch codes promo. A3mel wa7ed lel clients mte3ek.",
+  "couponNew": "Code jdid",
+  "couponCodeLabel": "El code (3 l 20 7arf wala ra9m)",
+  "couponMinLabel": "Minimum mta3 el commande (DT, ikhtiyari)",
+  "couponMaxUsesLabel": "9addech men marra fel kol (ikhtiyari)",
+  "couponDaysLabel": "Sa7i7 9addech",
+  "couponDays": "{count} youm",
+  "@couponDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "couponOnce": "Marra wa7da l kol client",
+  "couponFollowers": "Ken lel nes elli tetba3ni",
+  "couponCreate": "A3mel el code",
+  "couponUses": "Testa3mel {count} marrat",
+  "@couponUses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "couponUsesOf": "Testa3mel {count}/{max} marrat",
+  "@couponUsesOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "couponExpires": "Youfa {date}",
+  "@couponExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "couponOff": "Wfé wala msakker",
+  "couponMinShort": "Min {amount}",
+  "@couponMinShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "couponFollowersShort": "Followers ken",
+  "checkoutCouponLabel": "Code promo",
+  "checkoutCouponApply": "Tabba9",
+  "checkoutCouponRemove": "Na7i el code",
+  "orderDiscount": "Ta5fidh ({code})",
+  "@orderDiscount": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -33,6 +33,50 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   String? _addressId;
   bool _sending = false;
 
+  /// The discount code typed by the buyer (P3-07), the one that applies and
+  /// what it takes off, or why it does not apply.
+  final _couponText = TextEditingController();
+  bool _couponPrefilled = false;
+  String? _coupon;
+  int _discount = 0;
+  String? _couponError;
+
+  @override
+  void dispose() {
+    _couponText.dispose();
+    super.dispose();
+  }
+
+  Future<void> _applyCoupon() async {
+    final buyerId = ref.read(currentUserProvider).value?.id;
+    final code = _couponText.text.trim();
+    if (buyerId == null || code.isEmpty) return;
+    final l10n = AppLocalizations.of(context);
+    final result = await ref
+        .read(couponRepositoryProvider)
+        .preview(buyerId: buyerId, orderId: widget.orderId, code: code);
+    if (!mounted) return;
+    setState(() {
+      switch (result) {
+        case Ok(:final value):
+          _coupon = code.toUpperCase();
+          _discount = value;
+          _couponError = null;
+        case Err(:final failure):
+          _coupon = null;
+          _discount = 0;
+          _couponError = failureText(l10n, failure);
+      }
+    });
+  }
+
+  void _removeCoupon() => setState(() {
+    _coupon = null;
+    _discount = 0;
+    _couponError = null;
+    _couponText.clear();
+  });
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -42,6 +86,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     final shop = order == null
         ? null
         : ref.watch(shopProvider(order.order.sellerId)).value;
+    // A code from an earlier checkout of this order is offered again.
+    if (!_couponPrefilled && order != null) {
+      _couponPrefilled = true;
+      if (order.order.couponCode case final code?) {
+        _couponText.text = code;
+        unawaited(Future.microtask(_applyCoupon));
+      }
+    }
     final fee = chosen == null || order == null
         ? null
         : checkoutFee(
@@ -94,6 +146,47 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                   ),
                 ),
                 const Divider(),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        key: const Key('checkoutCoupon'),
+                        controller: _couponText,
+                        enabled: _coupon == null,
+                        textCapitalization: TextCapitalization.characters,
+                        decoration: InputDecoration(
+                          labelText: l10n.checkoutCouponLabel,
+                          prefixIcon: const Icon(Icons.local_offer_outlined),
+                          errorText: _couponError,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    if (_coupon == null)
+                      TextButton(
+                        key: const Key('checkoutCouponApply'),
+                        onPressed: () => unawaited(_applyCoupon()),
+                        child: Text(l10n.checkoutCouponApply),
+                      )
+                    else
+                      IconButton(
+                        key: const Key('checkoutCouponRemove'),
+                        tooltip: l10n.checkoutCouponRemove,
+                        icon: const Icon(Icons.close),
+                        onPressed: _removeCoupon,
+                      ),
+                  ],
+                ),
+                if (_coupon case final code?)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.discount_outlined),
+                    title: Text(l10n.orderDiscount(code)),
+                    trailing: Text(
+                      formatMillimes(-_discount),
+                      key: const Key('checkoutDiscount'),
+                    ),
+                  ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.local_shipping_outlined),
@@ -113,7 +206,11 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     ),
                     Text(
                       formatMillimes(
-                        codTotal(order.subtotalMillimes, fee ?? 0),
+                        codTotal(
+                          order.subtotalMillimes,
+                          fee ?? 0,
+                          discountMillimes: _discount,
+                        ),
                       ),
                       key: const Key('checkoutTotal'),
                       style: const TextStyle(fontWeight: FontWeight.bold),
@@ -155,6 +252,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
           orderId: widget.orderId,
           buyerId: buyerId,
           addressId: address.id,
+          couponCode: _coupon,
         );
     if (!mounted) return;
     setState(() => _sending = false);
