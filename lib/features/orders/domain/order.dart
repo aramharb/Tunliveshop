@@ -222,6 +222,10 @@ DateTime? orderConfirmBy(Order order, DateTime? liveEndedAt) {
   return from.add(orderConfirmWindow);
 }
 
+/// The seller's preparation note: up to 500 characters once trimmed; empty
+/// removes it.
+const int sellerNoteMaxLength = 500;
+
 /// Seller's cancel reason or step note: 3 to 300 characters once trimmed.
 String? validCancelReason(String reason) {
   final r = reason.trim();
@@ -280,6 +284,10 @@ abstract class OrderSummary with _$OrderSummary {
 
     /// Every status it went through, oldest first.
     @Default(<OrderEvent>[]) List<OrderEvent> events,
+
+    /// The seller's private preparation note; only ever filled for the
+    /// seller (P2-02).
+    String? sellerNote,
   }) = _OrderSummary;
 
   const OrderSummary._();

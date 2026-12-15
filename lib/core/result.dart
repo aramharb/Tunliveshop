@@ -101,6 +101,9 @@ enum RuleCode {
 
   /// Delivery (P2-01): the cash collected or who collected it is missing.
   invalidCash,
+
+  /// Orders (P2-02): the last product cannot be taken out; cancel the order.
+  lastLine,
 }
 
 final class UnknownFailure extends AppFailure {

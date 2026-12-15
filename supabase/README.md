@@ -13,8 +13,9 @@ keys exist.
   `order_summaries`, filled by a trigger on `purchases`, P1-10), and the
   cash-on-delivery checkout (`checkout_order`, P1-11), and the order lifecycle
   (`confirm_order`, `cancel_order`, `expire_orders`, P1-12), and its second part
-  (`advance_order`, `confirm_receipt`, `settle_order`, `order_events`, P2-01).
-- `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `order-confirm`, `order-cancel`, `order-advance`, `order-receipt`, `order-settle`, `live-pin`,
+  (`advance_order`, `confirm_receipt`, `settle_order`, `order_events`, P2-01), and the
+  seller dashboard (`order_notes`, `cancel_order_line`, P2-02).
+- `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `order-confirm`, `order-cancel`, `order-advance`, `order-receipt`, `order-settle`, `order-line-cancel`, `live-pin`,
   `auction`, `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.
 - `tests/`: SQL checks for a local Postgres 16. `tests/run.sh` creates a fresh

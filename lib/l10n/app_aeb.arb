@@ -668,5 +668,55 @@
       }
     }
   },
-  "ruleInvalidCash": "Ekteb 9addeh tkhallas w chkoun 9bedh el flous"
+  "ruleInvalidCash": "Ekteb 9addeh tkhallas w chkoun 9bedh el flous",
+  "ordersSearchHint": "Lawwej: esm, telifoun, FRP-…, #code",
+  "stageAll": "Lkol",
+  "stageToConfirm": "Lel ta2kid",
+  "stageToPrepare": "Lel t7adhir",
+  "stageOnTheWay": "Fi thnia",
+  "stageDelivered": "Woslet",
+  "stageClosed": "Msakra",
+  "periodAll": "Ay wa9t",
+  "periodToday": "Lyoum",
+  "periodWeek": "7 ayyem",
+  "periodMonth": "30 yom",
+  "exportCsv": "Export CSV",
+  "packingList": "Liste mta3 el t7adhir",
+  "packingListTitle": "Liste t7adhir · {date} · {count, plural, =1{1 commande} other{{count} commandes}}",
+  "@packingListTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "packingCash": "Cash: {amount}",
+  "@packingCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "packingNote": "Note: {note}",
+  "@packingNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersNoMatch": "Ma famma 7atta commande b hal filtre",
+  "sellerNote": "Note interne (ma yraha kan enti)",
+  "sellerNoteAdd": "Zid note interne",
+  "sellerNoteSave": "Sajjel",
+  "sellerNoteSaved": "El note tsajlet",
+  "cancelLine": "Na77i el produit",
+  "cancelLineTitle": "Na77i el produit mel commande?",
+  "cancelLineNote": "El produit yemchi lel client elli ba3dou fel saf, wela yarja3 lel stock.",
+  "cancelLineDone": "El produit tna77a",
+  "ruleLastLine": "Hedha e5er produit: annuler el commande kamla"
 }

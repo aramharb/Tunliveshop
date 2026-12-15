@@ -26,7 +26,10 @@ class FakeOrderRepository implements OrderRepository {
 
   @override
   Stream<List<OrderSummary>> watchSellerOrders(String sellerId) => _db.watch(
-    () => _summaries().where((o) => o.order.sellerId == sellerId).toList(),
+    () =>
+        _summaries(forUser: sellerId)
+            .where((o) => o.order.sellerId == sellerId)
+            .toList(),
   );
 
   @override
@@ -39,7 +42,7 @@ class FakeOrderRepository implements OrderRepository {
     required String orderId,
     required String userId,
   }) => _db.watch(
-    () => _summaries().where((o) {
+    () => _summaries(forUser: userId).where((o) {
       return o.order.id == orderId &&
           (o.order.buyerId == userId || o.order.sellerId == userId);
     }).firstOrNull,
@@ -222,6 +225,75 @@ class FakeOrderRepository implements OrderRepository {
   }
 
   @override
+  Future<Result<void>> cancelOrderLine({
+    required String orderId,
+    required String purchaseId,
+    required String sellerId,
+    required String reason,
+  }) async {
+    await _db.delay();
+    syncFakeOrders(_db);
+    final order = _db.orders[orderId];
+    if (order == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (order.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (!order.acceptsLines) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+    }
+    final lines = orderPurchases(
+      _db.purchases.values,
+      orderId,
+    ).where((p) => p.status == PurchaseStatus.reserved).toList();
+    final purchase = lines.where((p) => p.id == purchaseId).firstOrNull;
+    final item = _db.items[purchase?.itemId];
+    if (purchase == null || item == null) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    final why = validCancelReason(reason);
+    if (why == null) return const Err(RuleFailure(RuleCode.invalidReason));
+    if (lines.length < 2) return const Err(RuleFailure(RuleCode.lastLine));
+    releaseFakePurchase(_db, purchaseId);
+    syncFakeOrders(_db);
+    _db.orderEvents.add(
+      OrderEvent(
+        orderId: orderId,
+        status: _db.orders[orderId]!.status,
+        at: _db.clock(),
+        note: '#${item.code}: $why',
+        actorId: sellerId,
+      ),
+    );
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> saveSellerNote({
+    required String orderId,
+    required String sellerId,
+    required String note,
+  }) async {
+    await _db.delay();
+    final order = _db.orders[orderId];
+    if (order == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (order.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    final text = note.trim();
+    if (text.runes.length > sellerNoteMaxLength) {
+      return const Err(RuleFailure(RuleCode.invalidReason));
+    }
+    if (text.isEmpty) {
+      _db.orderNotes.remove(orderId);
+    } else {
+      _db.orderNotes[orderId] = text;
+    }
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
   Future<Result<void>> settleOrder({
     required String orderId,
     required String sellerId,
@@ -244,8 +316,9 @@ class FakeOrderRepository implements OrderRepository {
   }
 
   /// Orders with at least one line, newest first. Mock mode runs here, on
-  /// read, what the server's triggers and expiry job do.
-  List<OrderSummary> _summaries() {
+  /// read, what the server's triggers and expiry job do. The seller's note
+  /// is filled only when [forUser] is the order's seller.
+  List<OrderSummary> _summaries({String? forUser}) {
     syncFakeOrders(_db);
     final list = <OrderSummary>[];
     for (final order in _db.orders.values) {
@@ -267,6 +340,9 @@ class FakeOrderRepository implements OrderRepository {
             for (final e in _db.orderEvents)
               if (e.orderId == order.id) e,
           ],
+          sellerNote: forUser == order.sellerId
+              ? _db.orderNotes[order.id]
+              : null,
         ),
       );
     }

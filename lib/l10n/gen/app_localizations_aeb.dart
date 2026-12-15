@@ -1215,4 +1215,95 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get ruleInvalidCash => 'Ekteb 9addeh tkhallas w chkoun 9bedh el flous';
+
+  @override
+  String get ordersSearchHint => 'Lawwej: esm, telifoun, FRP-…, #code';
+
+  @override
+  String get stageAll => 'Lkol';
+
+  @override
+  String get stageToConfirm => 'Lel ta2kid';
+
+  @override
+  String get stageToPrepare => 'Lel t7adhir';
+
+  @override
+  String get stageOnTheWay => 'Fi thnia';
+
+  @override
+  String get stageDelivered => 'Woslet';
+
+  @override
+  String get stageClosed => 'Msakra';
+
+  @override
+  String get periodAll => 'Ay wa9t';
+
+  @override
+  String get periodToday => 'Lyoum';
+
+  @override
+  String get periodWeek => '7 ayyem';
+
+  @override
+  String get periodMonth => '30 yom';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get packingList => 'Liste mta3 el t7adhir';
+
+  @override
+  String packingListTitle(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes',
+      one: '1 commande',
+    );
+    return 'Liste t7adhir · $date · $_temp0';
+  }
+
+  @override
+  String packingCash(String amount) {
+    return 'Cash: $amount';
+  }
+
+  @override
+  String packingNote(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get ordersNoMatch => 'Ma famma 7atta commande b hal filtre';
+
+  @override
+  String get sellerNote => 'Note interne (ma yraha kan enti)';
+
+  @override
+  String get sellerNoteAdd => 'Zid note interne';
+
+  @override
+  String get sellerNoteSave => 'Sajjel';
+
+  @override
+  String get sellerNoteSaved => 'El note tsajlet';
+
+  @override
+  String get cancelLine => 'Na77i el produit';
+
+  @override
+  String get cancelLineTitle => 'Na77i el produit mel commande?';
+
+  @override
+  String get cancelLineNote =>
+      'El produit yemchi lel client elli ba3dou fel saf, wela yarja3 lel stock.';
+
+  @override
+  String get cancelLineDone => 'El produit tna77a';
+
+  @override
+  String get ruleLastLine => 'Hedha e5er produit: annuler el commande kamla';
 }

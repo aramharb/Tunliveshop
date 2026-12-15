@@ -2286,6 +2286,162 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Ekteb 9addeh tkhallas w chkoun 9bedh el flous'**
   String get ruleInvalidCash;
+
+  /// No description provided for @ordersSearchHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lawwej: esm, telifoun, FRP-…, #code'**
+  String get ordersSearchHint;
+
+  /// No description provided for @stageAll.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lkol'**
+  String get stageAll;
+
+  /// No description provided for @stageToConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lel ta2kid'**
+  String get stageToConfirm;
+
+  /// No description provided for @stageToPrepare.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lel t7adhir'**
+  String get stageToPrepare;
+
+  /// No description provided for @stageOnTheWay.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fi thnia'**
+  String get stageOnTheWay;
+
+  /// No description provided for @stageDelivered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Woslet'**
+  String get stageDelivered;
+
+  /// No description provided for @stageClosed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Msakra'**
+  String get stageClosed;
+
+  /// No description provided for @periodAll.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ay wa9t'**
+  String get periodAll;
+
+  /// No description provided for @periodToday.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lyoum'**
+  String get periodToday;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7 ayyem'**
+  String get periodWeek;
+
+  /// No description provided for @periodMonth.
+  ///
+  /// In aeb, this message translates to:
+  /// **'30 yom'**
+  String get periodMonth;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Export CSV'**
+  String get exportCsv;
+
+  /// No description provided for @packingList.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Liste mta3 el t7adhir'**
+  String get packingList;
+
+  /// No description provided for @packingListTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Liste t7adhir · {date} · {count, plural, =1{1 commande} other{{count} commandes}}'**
+  String packingListTitle(String date, int count);
+
+  /// No description provided for @packingCash.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Cash: {amount}'**
+  String packingCash(String amount);
+
+  /// No description provided for @packingNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Note: {note}'**
+  String packingNote(String note);
+
+  /// No description provided for @ordersNoMatch.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma famma 7atta commande b hal filtre'**
+  String get ordersNoMatch;
+
+  /// No description provided for @sellerNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Note interne (ma yraha kan enti)'**
+  String get sellerNote;
+
+  /// No description provided for @sellerNoteAdd.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid note interne'**
+  String get sellerNoteAdd;
+
+  /// No description provided for @sellerNoteSave.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel'**
+  String get sellerNoteSave;
+
+  /// No description provided for @sellerNoteSaved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El note tsajlet'**
+  String get sellerNoteSaved;
+
+  /// No description provided for @cancelLine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i el produit'**
+  String get cancelLine;
+
+  /// No description provided for @cancelLineTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i el produit mel commande?'**
+  String get cancelLineTitle;
+
+  /// No description provided for @cancelLineNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produit yemchi lel client elli ba3dou fel saf, wela yarja3 lel stock.'**
+  String get cancelLineNote;
+
+  /// No description provided for @cancelLineDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produit tna77a'**
+  String get cancelLineDone;
+
+  /// No description provided for @ruleLastLine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hedha e5er produit: annuler el commande kamla'**
+  String get ruleLastLine;
 }
 
 class _AppLocalizationsDelegate

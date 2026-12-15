@@ -78,6 +78,9 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   (`cash_status`: none, expected, collected, not collected) and the seller's
   settlement (`settlement_status`: none, awaiting, settled) are columns of their own,
   so a delivered package whose cash the courier still holds is visible.
+- `order_notes`: the seller's private preparation note per order; only the seller
+  reads or writes it (P2-02). `cancel_order_line` takes one product out of an order
+  before preparing, with a reason kept in `purchases.cancel_reason`.
 - `order_events`: every status change with its note and who made it, written by a
   trigger on `orders`; buyer and seller read their order's history, nobody writes it.
 - `live_snapshot(live_id)`: one read of a live's whole state for joining and for the
@@ -97,6 +100,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `order-confirm` | Calls `confirm_order`: the seller confirms a sent order (P1-12) | App (seller) |
 | `order-cancel` | Calls `cancel_order`: the seller cancels with a reason; each product goes to the next buyer in line or back to stock (P1-12) | App (seller) |
 | `order-advance` | Calls `advance_order`: the seller moves an order one step on; a delivery records the cash and who collected it, a failed or refused one needs a reason, a return can restock (P2-01) | App (seller) |
+| `order-line-cancel` | Calls `cancel_order_line`: the seller takes one product out of an order before preparing it; it goes to the next buyer in line or back to stock (P2-02) | App (seller) |
 | `order-receipt` | Calls `confirm_receipt`: the buyer confirms the package arrived (P2-01) | App (buyer) |
 | `order-settle` | Calls `settle_order`: the seller received the cash the delivery company held (P2-01) | App (seller) |
 | `order-checkout` | Calls `checkout_order`: copies the buyer's saved address into the order, sets the shop's fee for its governorate, sends it to the seller (P1-11) | App (buyer) |

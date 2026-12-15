@@ -37,7 +37,7 @@ until the owner gives real keys (P1-15).
 | ID | Feature | Scope refs | Depends on | Done when | Status |
 |---|---|---|---|---|---|
 | P2-01 | Order lifecycle (part 2): preparing, ready, shipped, out for delivery, delivered, completed; failed, refused, returning, returned; cash collection and settlement status kept separate | 11, 2.16 | P1-12 | Each transition allowed only from the right status (tests) | done (16 Dec) |
-| P2-02 | Seller order dashboard: search by buyer, phone, order number, code; filters; notes; packing list; partial cancellation; CSV export | 2.15 | P2-01 | CSV export matches the filtered list | todo |
+| P2-02 | Seller order dashboard: search by buyer, phone, order number, code; filters; notes; packing list; partial cancellation; CSV export | 2.15 | P2-01 | CSV export matches the filtered list | done (16 Dec) |
 | P2-03 | Delivery management (manual): delivery fees per zone, free-delivery rule, split or group packages, shipment reference, tracking number, label as PDF, refused and failed deliveries, cash expected vs collected, record external settlements | 2.16 | P2-01 | Reconciliation shows cash awaiting settlement | todo |
 | P2-04 | Delivery company integrations | 2.16 | P2-03 | Needs the owner to pick partners and contracts (section 17) | blocked: owner decision |
 | P2-05 | Shipment tracking for buyers and order receipt confirmation | 3.10 | P2-03 | Buyer sees each status change | todo |

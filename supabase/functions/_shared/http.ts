@@ -44,7 +44,8 @@ export type RuleCode =
   | "emptyOrder"
   | "wrongOrderStatus"
   | "invalidReason"
-  | "invalidCash";
+  | "invalidCash"
+  | "lastLine";
 
 /** Every code, kept in step with `RuleCode` in lib/core/result.dart. */
 export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
@@ -78,6 +79,7 @@ export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
   "wrongOrderStatus",
   "invalidReason",
   "invalidCash",
+  "lastLine",
 ]);
 
 export function rule(code: RuleCode, status = 409): Response {

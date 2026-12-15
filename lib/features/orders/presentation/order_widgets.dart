@@ -96,9 +96,12 @@ class _OrderSheet extends ConsumerWidget {
 
 /// The lines of an order and its subtotal.
 class OrderLines extends StatelessWidget {
-  const OrderLines({required this.order, super.key});
+  const OrderLines({required this.order, this.onCancelLine, super.key});
 
   final OrderSummary order;
+
+  /// When set, each line gets a button to take it out (seller, P2-02).
+  final void Function(OrderLine line)? onCancelLine;
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +122,19 @@ class OrderLines extends StatelessWidget {
                   ? l10n.orderLineAuction
                   : l10n.orderLineBuyNow,
             ),
-            trailing: Text(formatMillimes(line.priceMillimes)),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(formatMillimes(line.priceMillimes)),
+                if (onCancelLine case final cancel?)
+                  IconButton(
+                    key: Key('cancelLine-${line.purchaseId}'),
+                    tooltip: l10n.cancelLine,
+                    icon: const Icon(Icons.remove_circle_outline),
+                    onPressed: () => cancel(line),
+                  ),
+              ],
+            ),
           ),
         const Divider(),
         _AmountRow(

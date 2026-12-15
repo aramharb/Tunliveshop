@@ -91,7 +91,25 @@ class OrderDetailsScreen extends ConsumerWidget {
           ),
           Text(l10n.orderFromLive(summary.liveTitle)),
           const SizedBox(height: 8),
-          OrderLines(order: summary),
+          OrderLines(
+            order: summary,
+            onCancelLine:
+                asSeller && order.acceptsLines && summary.lines.length > 1
+                ? (line) => unawaited(_cancelLine(context, me!, line))
+                : null,
+          ),
+          if (asSeller)
+            ListTile(
+              key: const Key('sellerNote'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.sticky_note_2_outlined),
+              title: Text(summary.sellerNote ?? l10n.sellerNoteAdd),
+              subtitle: summary.sellerNote == null
+                  ? null
+                  : Text(l10n.sellerNote),
+              onTap: () =>
+                  unawaited(_editNote(context, me!, summary.sellerNote ?? '')),
+            ),
           if (delivery != null) ...[
             const Divider(),
             ListTile(
@@ -203,6 +221,55 @@ class OrderDetailsScreen extends ConsumerWidget {
           Err(:final failure) => failureText(l10n, failure),
         }),
       ),
+    );
+  }
+
+  Future<void> _cancelLine(
+    BuildContext context,
+    String sellerId,
+    OrderLine line,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final reason = await showDialog<String>(
+      context: context,
+      builder: (_) => _ReasonDialog(
+        title: l10n.cancelLineTitle,
+        note: '#${line.code} ${line.title}\n${l10n.cancelLineNote}',
+        hint: l10n.sellerCancelHint,
+        submit: l10n.cancelLine,
+        fieldKey: const Key('cancelLineReason'),
+        submitKey: const Key('cancelLineSubmit'),
+      ),
+    );
+    if (reason == null || !context.mounted) return;
+    await _run(
+      context,
+      l10n.cancelLineDone,
+      (repo) => repo.cancelOrderLine(
+        orderId: orderId,
+        purchaseId: line.purchaseId,
+        sellerId: sellerId,
+        reason: reason,
+      ),
+    );
+  }
+
+  Future<void> _editNote(
+    BuildContext context,
+    String sellerId,
+    String current,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final note = await showDialog<String>(
+      context: context,
+      builder: (_) => _NoteDialog(initial: current),
+    );
+    if (note == null || !context.mounted) return;
+    await _run(
+      context,
+      l10n.sellerNoteSaved,
+      (repo) =>
+          repo.saveSellerNote(orderId: orderId, sellerId: sellerId, note: note),
     );
   }
 
@@ -450,6 +517,52 @@ class _DeliverDialogState extends State<_DeliverDialog> {
               ? null
               : () => Navigator.of(context).pop((cash, _by)),
           child: Text(l10n.stepSubmit),
+        ),
+      ],
+    );
+  }
+}
+
+/// The seller's private note; empty removes it.
+class _NoteDialog extends StatefulWidget {
+  const _NoteDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_NoteDialog> createState() => _NoteDialogState();
+}
+
+class _NoteDialogState extends State<_NoteDialog> {
+  late final _note = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.sellerNote),
+      content: TextField(
+        key: const Key('sellerNoteField'),
+        controller: _note,
+        maxLength: sellerNoteMaxLength,
+        maxLines: 4,
+        minLines: 2,
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        FilledButton(
+          key: const Key('sellerNoteSave'),
+          onPressed: () => Navigator.of(context).pop(_note.text),
+          child: Text(l10n.sellerNoteSave),
         ),
       ],
     );

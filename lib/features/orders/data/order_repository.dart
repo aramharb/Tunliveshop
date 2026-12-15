@@ -76,4 +76,22 @@ abstract interface class OrderRepository {
     required String orderId,
     required String sellerId,
   });
+
+  /// The seller takes one product out of an order that is not being
+  /// prepared yet, with a reason (P2-02). It goes to the next buyer in line
+  /// or back to stock. The last product cannot be taken out
+  /// ([RuleCode.lastLine]): cancel the order instead.
+  Future<Result<void>> cancelOrderLine({
+    required String orderId,
+    required String purchaseId,
+    required String sellerId,
+    required String reason,
+  });
+
+  /// The seller's private note on an order (P2-02); empty removes it.
+  Future<Result<void>> saveSellerNote({
+    required String orderId,
+    required String sellerId,
+    required String note,
+  });
 }
