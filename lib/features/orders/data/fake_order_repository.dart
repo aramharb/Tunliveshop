@@ -2,6 +2,7 @@ import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/orders/data/order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
+import 'package:souk_live/features/orders/domain/order_request.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
@@ -424,6 +425,326 @@ class FakeOrderRepository implements OrderRepository {
     return const Ok(null);
   }
 
+  /// A request or message on [orderId] from the other side since [userId]
+  /// last opened the order.
+  bool _requestNews(String orderId, String userId) {
+    final seen = _db.orderReads[(orderId, userId)];
+    bool fresh(DateTime at) => seen == null || at.isAfter(seen);
+    final requests = _db.orderRequests.values.where(
+      (r) => r.orderId == orderId,
+    );
+    return requests.any((r) => r.updatedBy != userId && fresh(r.updatedAt)) ||
+        _db.requestMessages.any(
+          (m) =>
+              m.authorId != userId &&
+              fresh(m.createdAt) &&
+              requests.any((r) => r.id == m.requestId),
+        );
+  }
+
+  @override
+  Future<Result<OrderRequest>> openRequest({
+    required String requestId,
+    required String orderId,
+    required String buyerId,
+    required RequestKind kind,
+    required RequestReason reason,
+    required String details,
+    String? purchaseId,
+    List<String> photoUrls = const [],
+    bool wantsReturn = false,
+  }) async {
+    await _db.delay();
+    syncFakeOrders(_db);
+    if (_db.orderRequests[requestId] case final existing?) {
+      return existing.buyerId == buyerId
+          ? Ok(existing)
+          : const Err(RuleFailure(RuleCode.notFound));
+    }
+    final order = _db.orders[orderId];
+    if (order == null || order.buyerId != buyerId) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    final text = details.trim();
+    if (text.runes.length < 3 ||
+        text.runes.length > 500 ||
+        !reasonsFor(kind).contains(reason)) {
+      return const Err(RuleFailure(RuleCode.invalidReason));
+    }
+    if (photoUrls.length > maxRequestPhotos) {
+      return const Err(RuleFailure(RuleCode.invalidRequest));
+    }
+    if (_db.orderRequests.values.any((r) => r.orderId == orderId && r.isOpen)) {
+      return const Err(RuleFailure(RuleCode.requestOpen));
+    }
+    final reserved = orderPurchases(
+      _db.purchases.values,
+      orderId,
+    ).where((p) => p.status == PurchaseStatus.reserved).toList();
+    switch (kind) {
+      case RequestKind.cancelOrder:
+        if (!canRequestCancel(order.status)) {
+          return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+        }
+      case RequestKind.cancelLine:
+        if (!order.acceptsLines) {
+          return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+        }
+        if (!reserved.any((p) => p.id == purchaseId)) {
+          return const Err(RuleFailure(RuleCode.notFound));
+        }
+        if (reserved.length < 2) {
+          return const Err(RuleFailure(RuleCode.lastLine));
+        }
+      case RequestKind.report:
+        if (order.status != OrderStatus.delivered &&
+            order.status != OrderStatus.completed) {
+          return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+        }
+        final until = reportDeadline(
+          order,
+          _db.shops[order.sellerId]?.returnWindowDays ??
+              defaultReturnWindowDays,
+        );
+        if (until == null || _db.clock().isAfter(until)) {
+          return const Err(RuleFailure(RuleCode.returnWindowClosed));
+        }
+        if (purchaseId != null &&
+            _db.purchases[purchaseId]?.orderId != orderId) {
+          return const Err(RuleFailure(RuleCode.notFound));
+        }
+    }
+    final now = _db.clock();
+    final request = OrderRequest(
+      id: requestId,
+      orderId: orderId,
+      buyerId: buyerId,
+      sellerId: order.sellerId,
+      kind: kind,
+      reason: reason,
+      details: text,
+      createdAt: now,
+      updatedAt: now,
+      purchaseId: kind == RequestKind.cancelOrder ? null : purchaseId,
+      photoUrls: photoUrls,
+      wantsReturn: kind == RequestKind.report && wantsReturn,
+      updatedBy: buyerId,
+    );
+    _db.orderRequests[requestId] = request;
+    _db.notify();
+    return Ok(request);
+  }
+
+  /// [requestId] for its buyer, or a failure.
+  Result<OrderRequest> _buyerRequest(String requestId, String buyerId) {
+    final r = _db.orderRequests[requestId];
+    return r == null || r.buyerId != buyerId
+        ? const Err(RuleFailure(RuleCode.notFound))
+        : Ok(r);
+  }
+
+  void _putRequest(OrderRequest r, String by) {
+    _db.orderRequests[r.id] = r.copyWith(updatedAt: _db.clock(), updatedBy: by);
+    _db.notify();
+  }
+
+  @override
+  Future<Result<void>> withdrawRequest({
+    required String requestId,
+    required String buyerId,
+  }) async {
+    await _db.delay();
+    switch (_buyerRequest(requestId, buyerId)) {
+      case Err(:final failure):
+        return Err(failure);
+      case Ok(value: final r):
+        if (r.status != RequestStatus.pending) {
+          return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+        }
+        _putRequest(r.copyWith(status: RequestStatus.withdrawn), buyerId);
+        return const Ok(null);
+    }
+  }
+
+  @override
+  Future<Result<void>> escalateRequest({
+    required String requestId,
+    required String buyerId,
+  }) async {
+    await _db.delay();
+    switch (_buyerRequest(requestId, buyerId)) {
+      case Err(:final failure):
+        return Err(failure);
+      case Ok(value: final r):
+        if (r.status != RequestStatus.refused) {
+          return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+        }
+        if (_db.orderRequests.values.any(
+          (o) => o.orderId == r.orderId && o.id != r.id && o.isOpen,
+        )) {
+          return const Err(RuleFailure(RuleCode.requestOpen));
+        }
+        _putRequest(r.copyWith(status: RequestStatus.disputed), buyerId);
+        return const Ok(null);
+    }
+  }
+
+  @override
+  Future<Result<void>> answerRequest({
+    required String requestId,
+    required String sellerId,
+    required bool accept,
+    String? note,
+  }) async {
+    await _db.delay();
+    final r = _db.orderRequests[requestId];
+    if (r == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (r.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (r.status != RequestStatus.pending) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+    }
+    final text = note?.trim() ?? '';
+    if (text.runes.length > 300 || (!accept && text.runes.length < 3)) {
+      return const Err(RuleFailure(RuleCode.invalidReason));
+    }
+    final sellerNote = text.isEmpty ? null : text;
+    if (!accept) {
+      _putRequest(
+        r.copyWith(status: RequestStatus.refused, sellerNote: sellerNote),
+        sellerId,
+      );
+      return const Ok(null);
+    }
+    final why = _clip('Talab el client: ${r.details}', 300);
+    final done = switch (r.kind) {
+      RequestKind.cancelOrder => await cancelOrder(
+        orderId: r.orderId,
+        sellerId: sellerId,
+        reason: why,
+      ),
+      RequestKind.cancelLine => await cancelOrderLine(
+        orderId: r.orderId,
+        purchaseId: r.purchaseId!,
+        sellerId: sellerId,
+        reason: why,
+      ),
+      RequestKind.report => const Ok<void>(null),
+    };
+    if (done is Err) return done;
+    if (r.kind == RequestKind.report && r.wantsReturn) {
+      final order = _db.orders[r.orderId]!;
+      if (order.status == OrderStatus.delivered ||
+          order.status == OrderStatus.completed) {
+        putFakeOrder(
+          _db,
+          order.copyWith(
+            status: OrderStatus.returning,
+            statusNote: _clip(r.details, 300),
+          ),
+          actorId: sellerId,
+        );
+      }
+    }
+    _putRequest(
+      r.copyWith(
+        status: r.kind == RequestKind.report
+            ? RequestStatus.accepted
+            : RequestStatus.resolved,
+        sellerNote: sellerNote,
+      ),
+      sellerId,
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> resolveRequest({
+    required String requestId,
+    required String sellerId,
+    required int refundMillimes,
+    String? note,
+  }) async {
+    await _db.delay();
+    final r = _db.orderRequests[requestId];
+    if (r == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (r.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (r.status != RequestStatus.accepted) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+    }
+    final total =
+        _summaries()
+            .where((o) => o.order.id == r.orderId)
+            .firstOrNull
+            ?.totalMillimes ??
+        0;
+    if (refundMillimes < 0 || refundMillimes > total) {
+      return const Err(RuleFailure(RuleCode.invalidRequest));
+    }
+    final text = note?.trim() ?? '';
+    if (text.runes.length > 300) {
+      return const Err(RuleFailure(RuleCode.invalidReason));
+    }
+    _putRequest(
+      r.copyWith(
+        status: RequestStatus.resolved,
+        refundMillimes: refundMillimes,
+        sellerNote: text.isEmpty ? r.sellerNote : text,
+      ),
+      sellerId,
+    );
+    return const Ok(null);
+  }
+
+  @override
+  Stream<List<RequestMessage>> watchRequestMessages({
+    required String requestId,
+    required String userId,
+  }) => _db.watch(() {
+    final r = _db.orderRequests[requestId];
+    if (r == null || (r.buyerId != userId && r.sellerId != userId)) {
+      return const <RequestMessage>[];
+    }
+    return [
+      for (final m in _db.requestMessages)
+        if (m.requestId == requestId) m,
+    ];
+  });
+
+  @override
+  Future<Result<void>> sendRequestMessage({
+    required String requestId,
+    required String userId,
+    required String body,
+  }) async {
+    await _db.delay();
+    final r = _db.orderRequests[requestId];
+    if (r == null || (r.buyerId != userId && r.sellerId != userId)) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    if (r.status == RequestStatus.withdrawn) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+    }
+    final text = body.trim();
+    if (text.isEmpty || text.runes.length > 500) {
+      return const Err(RuleFailure(RuleCode.invalidComment));
+    }
+    _db.requestMessages.add(
+      RequestMessage(
+        id: 'rm-${_db.requestMessages.length + 1}',
+        requestId: requestId,
+        authorId: userId,
+        body: text,
+        createdAt: _db.clock(),
+      ),
+    );
+    _db.notify();
+    return const Ok(null);
+  }
+
   /// Orders with at least one line, newest first. Mock mode runs here, on
   /// read, what the server's triggers and expiry job do. The seller's note
   /// is filled only when [forUser] is the order's seller.
@@ -437,6 +758,9 @@ class FakeOrderRepository implements OrderRepository {
       );
       if (lines.isEmpty) continue;
       final live = _db.lives[order.liveId];
+      final requests =
+          _db.orderRequests.values.where((r) => r.orderId == order.id).toList()
+            ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
       list.add(
         OrderSummary(
           order: order,
@@ -454,11 +778,18 @@ class FakeOrderRepository implements OrderRepository {
               : null,
           hasUpdate:
               forUser != null &&
-              hasUnseenUpdate(
-                _db.orderEvents.where((e) => e.orderId == order.id),
-                forUser,
-                _db.orderReads[(order.id, forUser)],
-              ),
+              (hasUnseenUpdate(
+                    _db.orderEvents.where((e) => e.orderId == order.id),
+                    forUser,
+                    _db.orderReads[(order.id, forUser)],
+                  ) ||
+                  _requestNews(order.id, forUser)),
+          requests: requests,
+          reportUntil: reportDeadline(
+            order,
+            _db.shops[order.sellerId]?.returnWindowDays ??
+                defaultReturnWindowDays,
+          ),
         ),
       );
     }
@@ -568,3 +899,7 @@ void closeFakeOrder(FakeBackend db, Order closed, {String? actorId}) {
     releaseFakePurchase(db, p.id);
   }
 }
+
+String _clip(String text, int max) => text.runes.length <= max
+    ? text
+    : String.fromCharCodes(text.runes.take(max));

@@ -5,6 +5,8 @@ import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
+import 'package:souk_live/features/orders/domain/order_request.dart';
+
 part 'order.freezed.dart';
 
 /// Where an order stands (scope section 11). The seller moves it on with
@@ -428,11 +430,20 @@ abstract class OrderSummary with _$OrderSummary {
 
     /// The order changed since the person reading it last opened it (P2-05).
     @Default(false) bool hasUpdate,
+
+    /// The buyer's requests on the order, newest first (P2-06).
+    @Default(<OrderRequest>[]) List<OrderRequest> requests,
+
+    /// Until when the buyer can report a problem after delivery (P2-06).
+    DateTime? reportUntil,
   }) = _OrderSummary;
 
   const OrderSummary._();
 
   int get subtotalMillimes => lines.fold(0, (sum, l) => sum + l.priceMillimes);
+
+  /// The request being handled, if any.
+  OrderRequest? get openRequest => requests.where((r) => r.isOpen).firstOrNull;
   int get itemCount => lines.length;
 
   /// Cash to pay the courier: subtotal plus delivery (section 10). Before

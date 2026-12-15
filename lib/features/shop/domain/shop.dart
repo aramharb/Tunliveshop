@@ -32,6 +32,10 @@ abstract class Shop with _$Shop {
     /// Delivery is free when the order's products reach this amount
     /// (scope 2.16); null means never free.
     int? freeDeliveryFromMillimes,
+
+    /// Days after delivery a buyer can report a problem or ask for a return
+    /// (P2-06); 0 = no returns.
+    @Default(7) int returnWindowDays,
   }) = _Shop;
 
   factory Shop.fromJson(Map<String, dynamic> json) => _$ShopFromJson(json);

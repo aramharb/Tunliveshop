@@ -406,3 +406,89 @@ final class UnseenSellerOrdersProvider
 
 String _$unseenSellerOrdersHash() =>
     r'0318491e995dffcfe1fc03bdaa3796fdfacaec38';
+
+/// Messages about one request, for the signed-in buyer or seller (P2-06).
+
+@ProviderFor(requestMessages)
+final requestMessagesProvider = RequestMessagesFamily._();
+
+/// Messages about one request, for the signed-in buyer or seller (P2-06).
+
+final class RequestMessagesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<RequestMessage>>,
+          List<RequestMessage>,
+          Stream<List<RequestMessage>>
+        >
+    with
+        $FutureModifier<List<RequestMessage>>,
+        $StreamProvider<List<RequestMessage>> {
+  /// Messages about one request, for the signed-in buyer or seller (P2-06).
+  RequestMessagesProvider._({
+    required RequestMessagesFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'requestMessagesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$requestMessagesHash();
+
+  @override
+  String toString() {
+    return r'requestMessagesProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<RequestMessage>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<RequestMessage>> create(Ref ref) {
+    final argument = this.argument as String;
+    return requestMessages(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is RequestMessagesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$requestMessagesHash() => r'11521dc98a90539ce050e5aa2bfc0a2f8f59d562';
+
+/// Messages about one request, for the signed-in buyer or seller (P2-06).
+
+final class RequestMessagesFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<RequestMessage>>, String> {
+  RequestMessagesFamily._()
+    : super(
+        retry: null,
+        name: r'requestMessagesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Messages about one request, for the signed-in buyer or seller (P2-06).
+
+  RequestMessagesProvider call(String requestId) =>
+      RequestMessagesProvider._(argument: requestId, from: this);
+
+  @override
+  String toString() => r'requestMessagesProvider';
+}

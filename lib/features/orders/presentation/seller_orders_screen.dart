@@ -203,6 +203,7 @@ String _stageLabel(AppLocalizations l10n, OrderStage stage) => switch (stage) {
   OrderStage.onTheWay => l10n.stageOnTheWay,
   OrderStage.delivered => l10n.stageDelivered,
   OrderStage.closed => l10n.stageClosed,
+  OrderStage.requests => l10n.stageRequests,
 };
 
 String _periodLabel(AppLocalizations l10n, OrderPeriod period) =>
@@ -291,6 +292,14 @@ class _GroupedOrders extends StatelessWidget {
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    if (o.openRequest != null)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 4),
+                        child: Badge(
+                          key: Key('orderRequest-${o.order.id}'),
+                          label: Text(l10n.requestBadge),
+                        ),
+                      ),
                     if (o.hasUpdate) OrderUpdateDot(orderId: o.order.id),
                     const Icon(Icons.chevron_right),
                   ],

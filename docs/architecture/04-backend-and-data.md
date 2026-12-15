@@ -85,6 +85,10 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   reference; `record_settlement` writes it and marks those orders settled. Orders also
   keep their carrier, tracking number and package count (`set_shipment`), and
   `checkout_fee` applies the shop's free-delivery amount (P2-03).
+- `order_requests`: the buyer's cancellation requests and problem reports, with photos,
+  the seller's answer, a recorded offline refund and the dispute flag the owner
+  handles by hand; `order_request_messages` holds what buyer and seller say about one
+  (P2-06). Requests change only through their functions.
 - `order_reads`: when each buyer or seller last opened an order; the app marks
   changes made since by someone else (P2-05). Each person writes only their own row.
 - `order_events`: every status change with its note and who made it, written by a
@@ -109,6 +113,8 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `order-line-cancel` | Calls `cancel_order_line`: the seller takes one product out of an order before preparing it; it goes to the next buyer in line or back to stock (P2-02) | App (seller) |
 | `order-shipment` | Calls `set_shipment`: carrier, tracking number and package count of an order (P2-03) | App (seller) |
 | `settlement-record` | Calls `record_settlement`: the cash of the ticked orders came in, as one settlement (P2-03) | App (seller) |
+| `order-request` | Buyer opens, withdraws or escalates a request on an order (P2-06) | App (buyer) |
+| `order-request-answer` | Seller accepts or refuses a request, then records the refund (P2-06) | App (seller) |
 | `order-receipt` | Calls `confirm_receipt`: the buyer confirms the package arrived (P2-01) | App (buyer) |
 | `order-settle` | Calls `settle_order`: the seller received the cash the delivery company held (P2-01) | App (seller) |
 | `order-checkout` | Calls `checkout_order`: copies the buyer's saved address into the order, sets the shop's fee for its governorate, sends it to the seller (P1-11) | App (buyer) |

@@ -14,6 +14,7 @@ import 'package:souk_live/features/orders/data/order_repository.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
+import 'package:souk_live/features/orders/presentation/order_request_screens.dart';
 import 'package:souk_live/features/orders/presentation/order_widgets.dart';
 import 'package:souk_live/features/orders/presentation/shipping_label.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -212,6 +213,9 @@ class OrderDetailsScreen extends ConsumerWidget {
               onPressed: () => unawaited(_cancel(context, ref, me!)),
               child: Text(l10n.sellerCancelOrder),
             ),
+          if (me != null &&
+              (summary.requests.isNotEmpty || order.buyerId == me))
+            OrderRequestsSection(summary: summary, userId: me),
           if (summary.events.isNotEmpty) ...[
             const Divider(),
             Text(

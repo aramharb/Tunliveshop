@@ -16,6 +16,9 @@ enum OrderStage {
 
   /// Expired, cancelled, refused or returned.
   closed,
+
+  /// With a buyer request being handled (P2-06), whatever the status.
+  requests,
 }
 
 /// The stage an order in [status] is at.
@@ -85,7 +88,10 @@ List<OrderSummary> filterOrders(
   final from = periodStart(period, now);
   return [
     for (final o in orders)
-      if ((stage == OrderStage.all || stageOf(o.order.status) == stage) &&
+      if ((stage == OrderStage.all ||
+              (stage == OrderStage.requests
+                  ? o.openRequest != null
+                  : stageOf(o.order.status) == stage)) &&
           (from == null || !o.order.createdAt.isBefore(from)) &&
           matchesOrderSearch(o, search))
         o,

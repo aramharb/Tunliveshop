@@ -107,6 +107,15 @@ enum RuleCode {
 
   /// Delivery (P2-03): carrier or tracking too long, or 1 to 10 packages.
   invalidShipment,
+
+  /// Requests (P2-06): the order already has a request being handled.
+  requestOpen,
+
+  /// Requests (P2-06): the shop's return window after delivery is over.
+  returnWindowClosed,
+
+  /// Requests (P2-06): more than 5 photos, or a refund above the order total.
+  invalidRequest,
 }
 
 final class UnknownFailure extends AppFailure {

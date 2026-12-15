@@ -6,6 +6,7 @@ import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/chat/domain/chat_message.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
+import 'package:souk_live/features/orders/domain/order_request.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
@@ -54,6 +55,10 @@ class FakeBackend {
 
   /// (orderId, userId) -> when that person last opened the order.
   final Map<(String, String), DateTime> orderReads = {};
+
+  /// Buyer requests on orders, by id (P2-06).
+  final Map<String, OrderRequest> orderRequests = {};
+  final List<RequestMessage> requestMessages = [];
 
   /// Cash handed over by delivery companies, by id.
   final Map<String, Settlement> settlements = {};

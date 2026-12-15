@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
+import 'package:souk_live/features/orders/domain/order_request.dart';
 
 part 'order_providers.g.dart';
 
@@ -64,3 +65,13 @@ int unseenSellerOrders(Ref ref) =>
     (ref.watch(sellerOrdersProvider).value ?? const [])
         .where((o) => o.hasUpdate)
         .length;
+
+/// Messages about one request, for the signed-in buyer or seller (P2-06).
+@riverpod
+Stream<List<RequestMessage>> requestMessages(Ref ref, String requestId) {
+  final userId = ref.watch(currentUserProvider.select((u) => u.value?.id));
+  if (userId == null) return Stream.value(const []);
+  return ref
+      .watch(orderRepositoryProvider)
+      .watchRequestMessages(requestId: requestId, userId: userId);
+}

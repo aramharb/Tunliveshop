@@ -1,5 +1,6 @@
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
+import 'package:souk_live/features/orders/domain/order_request.dart';
 
 /// Orders (scope 3.8, 2.15). An order is created by the server the first
 /// time a buyer gets a reserved product in a live; every later reservation
@@ -120,4 +121,60 @@ abstract interface class OrderRepository {
   /// [userId] (buyer or seller) opened the order: status changes up to now
   /// are no longer new (P2-05). Best effort; never fails.
   Future<void> markOrderSeen({required String orderId, required String userId});
+
+  /// The buyer asks to cancel the order or one product, or reports a problem
+  /// after delivery (P2-06). [requestId] comes from the app, so a retry
+  /// returns the same request. Photos are local paths until storage exists.
+  Future<Result<OrderRequest>> openRequest({
+    required String requestId,
+    required String orderId,
+    required String buyerId,
+    required RequestKind kind,
+    required RequestReason reason,
+    required String details,
+    String? purchaseId,
+    List<String> photoUrls = const [],
+    bool wantsReturn = false,
+  });
+
+  /// The buyer takes back a request the seller has not answered.
+  Future<Result<void>> withdrawRequest({
+    required String requestId,
+    required String buyerId,
+  });
+
+  /// The buyer escalates a refused request to the owner.
+  Future<Result<void>> escalateRequest({
+    required String requestId,
+    required String buyerId,
+  });
+
+  /// The seller accepts or refuses (a refusal needs a reason). An accepted
+  /// cancellation is carried out at once.
+  Future<Result<void>> answerRequest({
+    required String requestId,
+    required String sellerId,
+    required bool accept,
+    String? note,
+  });
+
+  /// The seller records the refund agreed and paid outside the app.
+  Future<Result<void>> resolveRequest({
+    required String requestId,
+    required String sellerId,
+    required int refundMillimes,
+    String? note,
+  });
+
+  /// Messages between buyer and seller about a request, oldest first.
+  Stream<List<RequestMessage>> watchRequestMessages({
+    required String requestId,
+    required String userId,
+  });
+
+  Future<Result<void>> sendRequestMessage({
+    required String requestId,
+    required String userId,
+    required String body,
+  });
 }

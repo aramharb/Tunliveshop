@@ -821,5 +821,87 @@
       }
     }
   },
-  "orderTracking": "Win wosslet"
+  "orderTracking": "Win wosslet",
+  "ruleRequestOpen": "Famma talab fi west el khedma 3al commande hedhi",
+  "ruleReturnWindowClosed": "Wfet el w9t bech tbalegh 3la mochkla",
+  "ruleInvalidRequest": "Barcha tsawer (5 akther 7aja) wela soum ghalet",
+  "requestCancelOrder": "Nheb nalghi el commande",
+  "requestCancelLine": "Nheb nna77i produit",
+  "requestReport": "Famma mochkla",
+  "requestTitle": "Talab",
+  "requestKindCancelOrder": "Ilgha el commande",
+  "requestKindCancelLine": "Ilgha produit",
+  "requestKindReport": "Mochkla fel commande",
+  "reasonChangedMind": "Baddalt ra2yi",
+  "reasonMistake": "Ghlett fel chri",
+  "reasonTooSlow": "Twallet barcha",
+  "reasonDamaged": "Mkasser wela mfassed",
+  "reasonMissing": "Na9es produit",
+  "reasonIncorrect": "Mouch el produit elli chrit",
+  "reasonNotAsDescribed": "Mouch kima fel live",
+  "reasonOther": "7aja okhra",
+  "requestReason": "3lech?",
+  "requestDetails": "Fasser chnowa sar",
+  "requestWhichProduct": "Ama produit?",
+  "requestAllProducts": "El commande lkol",
+  "requestWantsReturn": "Nheb nraja3 el colis",
+  "requestAddPhoto": "Zid taswira",
+  "requestPhotos": "{count, plural, =0{Ma famma 7atta taswira} =1{1 taswira} other{{count} tsawer}}",
+  "@requestPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "requestSend": "Ab3ath",
+  "requestSent": "El talab wsel lel boutique",
+  "requestStatusPending": "Testanna jweb el boutique",
+  "requestStatusAccepted": "El boutique 9blet",
+  "requestStatusRefused": "El boutique rafdhet",
+  "requestStatusDisputed": "3and FripiLive bech ychouf",
+  "requestStatusResolved": "Tsakker",
+  "requestStatusWithdrawn": "Tna77a",
+  "requestSellerNote": "Jweb el boutique: {note}",
+  "@requestSellerNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "requestRefund": "Flous rajja3hom: {amount}",
+  "@requestRefund": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "requestReportUntil": "Tnajem tbalegh 3la mochkla 7atta {date}",
+  "@requestReportUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestWithdraw": "Na77i el talab",
+  "requestEscalate": "Nheb FripiLive ychouf",
+  "requestEscalated": "El talab b3ath lel FripiLive",
+  "requestAccept": "9bal",
+  "requestRefuse": "Orfodh",
+  "requestRefuseHint": "3lech rafadht? (3 7rouf 3al a9al)",
+  "requestAcceptNote": "Kelma lel client (ikhtiyari)",
+  "requestAnswered": "El jweb tb3ath",
+  "requestResolve": "Sajjel el flous elli rajja3thom",
+  "requestRefundAmount": "9addeh rajja3t (DT, 0 ken ma famma)",
+  "requestResolved": "Tsajjel",
+  "requestMessages": "Messages",
+  "requestMessageHint": "Ekteb message…",
+  "requestNoMessages": "Ma famma 7atta message",
+  "requestBadge": "Talab",
+  "stageRequests": "Talabat",
+  "shopReturnWindow": "Ayyem bech yrajja3 el client",
+  "shopReturnWindowHelp": "9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3."
 }

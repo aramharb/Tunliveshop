@@ -24,6 +24,9 @@ Result<Shop> validateShop(Shop shop) {
       when free < 1 || free > maxFreeDeliveryFromMillimes) {
     return const Err(RuleFailure(RuleCode.invalidFee));
   }
+  if (shop.returnWindowDays < 0 || shop.returnWindowDays > 30) {
+    return const Err(RuleFailure(RuleCode.invalidRequest));
+  }
   String? clean(String? v) => (v == null || v.trim().isEmpty) ? null : v.trim();
   return Ok(
     shop.copyWith(

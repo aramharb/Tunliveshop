@@ -2634,6 +2634,330 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Win wosslet'**
   String get orderTracking;
+
+  /// No description provided for @ruleRequestOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Famma talab fi west el khedma 3al commande hedhi'**
+  String get ruleRequestOpen;
+
+  /// No description provided for @ruleReturnWindowClosed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wfet el w9t bech tbalegh 3la mochkla'**
+  String get ruleReturnWindowClosed;
+
+  /// No description provided for @ruleInvalidRequest.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Barcha tsawer (5 akther 7aja) wela soum ghalet'**
+  String get ruleInvalidRequest;
+
+  /// No description provided for @requestCancelOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nheb nalghi el commande'**
+  String get requestCancelOrder;
+
+  /// No description provided for @requestCancelLine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nheb nna77i produit'**
+  String get requestCancelLine;
+
+  /// No description provided for @requestReport.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Famma mochkla'**
+  String get requestReport;
+
+  /// No description provided for @requestTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talab'**
+  String get requestTitle;
+
+  /// No description provided for @requestKindCancelOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ilgha el commande'**
+  String get requestKindCancelOrder;
+
+  /// No description provided for @requestKindCancelLine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ilgha produit'**
+  String get requestKindCancelLine;
+
+  /// No description provided for @requestKindReport.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mochkla fel commande'**
+  String get requestKindReport;
+
+  /// No description provided for @reasonChangedMind.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Baddalt ra2yi'**
+  String get reasonChangedMind;
+
+  /// No description provided for @reasonMistake.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ghlett fel chri'**
+  String get reasonMistake;
+
+  /// No description provided for @reasonTooSlow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Twallet barcha'**
+  String get reasonTooSlow;
+
+  /// No description provided for @reasonDamaged.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mkasser wela mfassed'**
+  String get reasonDamaged;
+
+  /// No description provided for @reasonMissing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na9es produit'**
+  String get reasonMissing;
+
+  /// No description provided for @reasonIncorrect.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mouch el produit elli chrit'**
+  String get reasonIncorrect;
+
+  /// No description provided for @reasonNotAsDescribed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mouch kima fel live'**
+  String get reasonNotAsDescribed;
+
+  /// No description provided for @reasonOther.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7aja okhra'**
+  String get reasonOther;
+
+  /// No description provided for @requestReason.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3lech?'**
+  String get requestReason;
+
+  /// No description provided for @requestDetails.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fasser chnowa sar'**
+  String get requestDetails;
+
+  /// No description provided for @requestWhichProduct.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ama produit?'**
+  String get requestWhichProduct;
+
+  /// No description provided for @requestAllProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commande lkol'**
+  String get requestAllProducts;
+
+  /// No description provided for @requestWantsReturn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nheb nraja3 el colis'**
+  String get requestWantsReturn;
+
+  /// No description provided for @requestAddPhoto.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid taswira'**
+  String get requestAddPhoto;
+
+  /// No description provided for @requestPhotos.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count, plural, =0{Ma famma 7atta taswira} =1{1 taswira} other{{count} tsawer}}'**
+  String requestPhotos(int count);
+
+  /// No description provided for @requestSend.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath'**
+  String get requestSend;
+
+  /// No description provided for @requestSent.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El talab wsel lel boutique'**
+  String get requestSent;
+
+  /// No description provided for @requestStatusPending.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Testanna jweb el boutique'**
+  String get requestStatusPending;
+
+  /// No description provided for @requestStatusAccepted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El boutique 9blet'**
+  String get requestStatusAccepted;
+
+  /// No description provided for @requestStatusRefused.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El boutique rafdhet'**
+  String get requestStatusRefused;
+
+  /// No description provided for @requestStatusDisputed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3and FripiLive bech ychouf'**
+  String get requestStatusDisputed;
+
+  /// No description provided for @requestStatusResolved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsakker'**
+  String get requestStatusResolved;
+
+  /// No description provided for @requestStatusWithdrawn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tna77a'**
+  String get requestStatusWithdrawn;
+
+  /// No description provided for @requestSellerNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jweb el boutique: {note}'**
+  String requestSellerNote(String note);
+
+  /// No description provided for @requestRefund.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Flous rajja3hom: {amount}'**
+  String requestRefund(String amount);
+
+  /// No description provided for @requestReportUntil.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tnajem tbalegh 3la mochkla 7atta {date}'**
+  String requestReportUntil(String date);
+
+  /// No description provided for @requestWithdraw.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i el talab'**
+  String get requestWithdraw;
+
+  /// No description provided for @requestEscalate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nheb FripiLive ychouf'**
+  String get requestEscalate;
+
+  /// No description provided for @requestEscalated.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El talab b3ath lel FripiLive'**
+  String get requestEscalated;
+
+  /// No description provided for @requestAccept.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9bal'**
+  String get requestAccept;
+
+  /// No description provided for @requestRefuse.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Orfodh'**
+  String get requestRefuse;
+
+  /// No description provided for @requestRefuseHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3lech rafadht? (3 7rouf 3al a9al)'**
+  String get requestRefuseHint;
+
+  /// No description provided for @requestAcceptNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kelma lel client (ikhtiyari)'**
+  String get requestAcceptNote;
+
+  /// No description provided for @requestAnswered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El jweb tb3ath'**
+  String get requestAnswered;
+
+  /// No description provided for @requestResolve.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel el flous elli rajja3thom'**
+  String get requestResolve;
+
+  /// No description provided for @requestRefundAmount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addeh rajja3t (DT, 0 ken ma famma)'**
+  String get requestRefundAmount;
+
+  /// No description provided for @requestResolved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsajjel'**
+  String get requestResolved;
+
+  /// No description provided for @requestMessages.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Messages'**
+  String get requestMessages;
+
+  /// No description provided for @requestMessageHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekteb message…'**
+  String get requestMessageHint;
+
+  /// No description provided for @requestNoMessages.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma famma 7atta message'**
+  String get requestNoMessages;
+
+  /// No description provided for @requestBadge.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talab'**
+  String get requestBadge;
+
+  /// No description provided for @stageRequests.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talabat'**
+  String get stageRequests;
+
+  /// No description provided for @shopReturnWindow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ayyem bech yrajja3 el client'**
+  String get shopReturnWindow;
+
+  /// No description provided for @shopReturnWindowHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3.'**
+  String get shopReturnWindowHelp;
 }
 
 class _AppLocalizationsDelegate

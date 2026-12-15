@@ -12,6 +12,7 @@ import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
+import 'package:souk_live/features/orders/domain/order_request.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -32,6 +33,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
   final _city = TextEditingController();
   final _defaultFee = TextEditingController();
   final _freeFrom = TextEditingController();
+  int _returnDays = defaultReturnWindowDays;
   final _deliveryPolicy = TextEditingController();
   final _returnPolicy = TextEditingController();
   final _exchangePolicy = TextEditingController();
@@ -71,6 +73,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
           : millimesToInput(shop.freeDeliveryFromMillimes!);
       _deliveryPolicy.text = shop.deliveryPolicy ?? '';
       _returnPolicy.text = shop.returnPolicy ?? '';
+      _returnDays = shop.returnWindowDays;
       _exchangePolicy.text = shop.exchangePolicy ?? '';
       for (final MapEntry(:key, :value) in shop.deliveryFees.entries) {
         _fees[key]!.text = millimesToInput(value);
@@ -136,6 +139,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       },
       deliveryPolicy: _deliveryPolicy.text,
       returnPolicy: _returnPolicy.text,
+      returnWindowDays: _returnDays,
       exchangePolicy: _exchangePolicy.text,
     );
     final result = await ref
@@ -288,6 +292,20 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                     ? l10n.shopFreeDeliveryInvalid
                     : null;
               },
+            ),
+            DropdownButtonFormField<int>(
+              key: const Key('shopReturnWindow'),
+              initialValue: _returnDays,
+              decoration: InputDecoration(
+                labelText: l10n.shopReturnWindow,
+                helperText: l10n.shopReturnWindowHelp,
+                helperMaxLines: 3,
+              ),
+              items: [
+                for (final d in {0, 3, 7, 10, 14, 30, _returnDays}.toList()..sort())
+                  DropdownMenuItem(value: d, child: Text('$d')),
+              ],
+              onChanged: (v) => setState(() => _returnDays = v ?? _returnDays),
             ),
             ExpansionTile(
               key: const Key('shopFeesPerGovernorate'),

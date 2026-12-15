@@ -23,6 +23,7 @@ import 'package:souk_live/features/seller_items/presentation/prepare_live_screen
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
 import 'package:souk_live/features/orders/presentation/cash_screen.dart';
+import 'package:souk_live/features/orders/presentation/order_request_screens.dart';
 import 'package:souk_live/features/orders/presentation/checkout_screen.dart';
 import 'package:souk_live/features/studio/presentation/go_live_screen.dart';
 import 'package:souk_live/features/following/presentation/following_screen.dart';
@@ -67,6 +68,10 @@ abstract final class AppRoutes {
   static String liveRoomFor(String liveId) => '/live/$liveId';
   static String checkoutFor(String orderId) => '/checkout/$orderId';
   static String orderFor(String orderId) => '/orders/$orderId';
+  static String newRequestFor(String orderId, {required bool report}) =>
+      '/orders/$orderId/request?kind=${report ? 'report' : 'cancel'}';
+  static String requestMessagesFor(String orderId, String requestId) =>
+      '/orders/$orderId/request/$requestId';
   static String checkoutAddressFor(String orderId) =>
       '/checkout/$orderId/address';
   static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
@@ -252,6 +257,23 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.order,
         builder: (context, state) =>
             OrderDetailsScreen(orderId: state.pathParameters['orderId']!),
+        routes: [
+          // Buyer requests (P2-06).
+          GoRoute(
+            path: 'request',
+            builder: (context, state) => RequestFormScreen(
+              orderId: state.pathParameters['orderId']!,
+              report: state.uri.queryParameters['kind'] == 'report',
+            ),
+          ),
+          GoRoute(
+            path: 'request/:requestId',
+            builder: (context, state) => RequestMessagesScreen(
+              orderId: state.pathParameters['orderId']!,
+              requestId: state.pathParameters['requestId']!,
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.checkout,

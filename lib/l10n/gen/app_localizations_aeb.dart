@@ -1444,4 +1444,184 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get orderTracking => 'Win wosslet';
+
+  @override
+  String get ruleRequestOpen =>
+      'Famma talab fi west el khedma 3al commande hedhi';
+
+  @override
+  String get ruleReturnWindowClosed => 'Wfet el w9t bech tbalegh 3la mochkla';
+
+  @override
+  String get ruleInvalidRequest =>
+      'Barcha tsawer (5 akther 7aja) wela soum ghalet';
+
+  @override
+  String get requestCancelOrder => 'Nheb nalghi el commande';
+
+  @override
+  String get requestCancelLine => 'Nheb nna77i produit';
+
+  @override
+  String get requestReport => 'Famma mochkla';
+
+  @override
+  String get requestTitle => 'Talab';
+
+  @override
+  String get requestKindCancelOrder => 'Ilgha el commande';
+
+  @override
+  String get requestKindCancelLine => 'Ilgha produit';
+
+  @override
+  String get requestKindReport => 'Mochkla fel commande';
+
+  @override
+  String get reasonChangedMind => 'Baddalt ra2yi';
+
+  @override
+  String get reasonMistake => 'Ghlett fel chri';
+
+  @override
+  String get reasonTooSlow => 'Twallet barcha';
+
+  @override
+  String get reasonDamaged => 'Mkasser wela mfassed';
+
+  @override
+  String get reasonMissing => 'Na9es produit';
+
+  @override
+  String get reasonIncorrect => 'Mouch el produit elli chrit';
+
+  @override
+  String get reasonNotAsDescribed => 'Mouch kima fel live';
+
+  @override
+  String get reasonOther => '7aja okhra';
+
+  @override
+  String get requestReason => '3lech?';
+
+  @override
+  String get requestDetails => 'Fasser chnowa sar';
+
+  @override
+  String get requestWhichProduct => 'Ama produit?';
+
+  @override
+  String get requestAllProducts => 'El commande lkol';
+
+  @override
+  String get requestWantsReturn => 'Nheb nraja3 el colis';
+
+  @override
+  String get requestAddPhoto => 'Zid taswira';
+
+  @override
+  String requestPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tsawer',
+      one: '1 taswira',
+      zero: 'Ma famma 7atta taswira',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get requestSend => 'Ab3ath';
+
+  @override
+  String get requestSent => 'El talab wsel lel boutique';
+
+  @override
+  String get requestStatusPending => 'Testanna jweb el boutique';
+
+  @override
+  String get requestStatusAccepted => 'El boutique 9blet';
+
+  @override
+  String get requestStatusRefused => 'El boutique rafdhet';
+
+  @override
+  String get requestStatusDisputed => '3and FripiLive bech ychouf';
+
+  @override
+  String get requestStatusResolved => 'Tsakker';
+
+  @override
+  String get requestStatusWithdrawn => 'Tna77a';
+
+  @override
+  String requestSellerNote(String note) {
+    return 'Jweb el boutique: $note';
+  }
+
+  @override
+  String requestRefund(String amount) {
+    return 'Flous rajja3hom: $amount';
+  }
+
+  @override
+  String requestReportUntil(String date) {
+    return 'Tnajem tbalegh 3la mochkla 7atta $date';
+  }
+
+  @override
+  String get requestWithdraw => 'Na77i el talab';
+
+  @override
+  String get requestEscalate => 'Nheb FripiLive ychouf';
+
+  @override
+  String get requestEscalated => 'El talab b3ath lel FripiLive';
+
+  @override
+  String get requestAccept => '9bal';
+
+  @override
+  String get requestRefuse => 'Orfodh';
+
+  @override
+  String get requestRefuseHint => '3lech rafadht? (3 7rouf 3al a9al)';
+
+  @override
+  String get requestAcceptNote => 'Kelma lel client (ikhtiyari)';
+
+  @override
+  String get requestAnswered => 'El jweb tb3ath';
+
+  @override
+  String get requestResolve => 'Sajjel el flous elli rajja3thom';
+
+  @override
+  String get requestRefundAmount => '9addeh rajja3t (DT, 0 ken ma famma)';
+
+  @override
+  String get requestResolved => 'Tsajjel';
+
+  @override
+  String get requestMessages => 'Messages';
+
+  @override
+  String get requestMessageHint => 'Ekteb message…';
+
+  @override
+  String get requestNoMessages => 'Ma famma 7atta message';
+
+  @override
+  String get requestBadge => 'Talab';
+
+  @override
+  String get stageRequests => 'Talabat';
+
+  @override
+  String get shopReturnWindow => 'Ayyem bech yrajja3 el client';
+
+  @override
+  String get shopReturnWindowHelp =>
+      '9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3.';
 }
