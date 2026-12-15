@@ -545,4 +545,68 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get studioInventory => 'El stock mte3i';
+
+  @override
+  String get liveEdit => 'Badel el live';
+
+  @override
+  String get liveDescription => '3la el live';
+
+  @override
+  String get liveTags => 'Tags';
+
+  @override
+  String get liveCover => 'Taswira wala video lel live';
+
+  @override
+  String get liveNow => 'Taw';
+
+  @override
+  String get liveLater => 'Ba3d (7added wa9t)';
+
+  @override
+  String get liveReschedule => 'Badel el wa9t';
+
+  @override
+  String get liveSchedule => 'Na7ji el live';
+
+  @override
+  String liveProducts(int count) {
+    return 'El produits ($count)';
+  }
+
+  @override
+  String get liveChooseProducts => 'A5tar';
+
+  @override
+  String get liveMoveUp => 'Tla3 l fou9';
+
+  @override
+  String liveProductsDone(int count) {
+    return 'Sajjel ($count)';
+  }
+
+  @override
+  String get liveCancel => 'Batel el live';
+
+  @override
+  String get liveCancelled => 'Live mbattel';
+
+  @override
+  String get liveCancelConfirm => 'Tbatel el live hedha?';
+
+  @override
+  String get prepareNoProducts =>
+      'Ma 5tartech produits lel live. Tnajjem tpinni ay produit ma7loul.';
+
+  @override
+  String get ruleInvalidLive =>
+      'Kammel el live: 3onwen w categorie, w ma t5tarech brouillon';
+
+  @override
+  String get ruleScheduleInPast => 'El wa9t fet, a5tar wa9t jey';
+
+  @override
+  String get ruleLiveNotEditable =>
+      'El live bda wala wfa, ma tnajjemch tbadlou';
 }

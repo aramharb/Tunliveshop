@@ -15,9 +15,9 @@ import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// Seller reviews their products before going live: each one shows whether
-/// it can be pinned (code, price and quantity, scope 18.2) or what it still
-/// needs. The full product editor comes with P1-03.
+/// Last check before going live: the live's products in presentation order
+/// (scope 2.4), each showing whether it can be pinned (scope 18.2) or what it
+/// still needs. With no products chosen, all active products are listed.
 class PrepareLiveScreen extends ConsumerStatefulWidget {
   const PrepareLiveScreen({required this.liveId, super.key});
 
@@ -53,19 +53,42 @@ class _PrepareLiveScreenState extends ConsumerState<PrepareLiveScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final live = ref.watch(liveProvider(widget.liveId)).value;
-    final items = [
+    final all = [
       ...?(live == null
           ? null
           : ref.watch(sellerItemsProvider(live.sellerId)).value),
-    ]..sort((a, b) => a.code.compareTo(b.code));
+    ];
+    final byId = {for (final i in all) i.id: i};
+    final planned = live?.productIds ?? const <String>[];
+    final items = planned.isEmpty
+        ? (all.where((i) => i.status == ItemStatus.active).toList()
+            ..sort((a, b) => a.code.compareTo(b.code)))
+        : [for (final id in planned) ?byId[id]];
     final onAir = live?.status == LiveStatus.live;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.prepareLiveTitle)),
+      appBar: AppBar(
+        title: Text(l10n.prepareLiveTitle),
+        actions: [
+          if (live?.status == LiveStatus.scheduled)
+            IconButton(
+              key: const Key('editLive'),
+              tooltip: l10n.liveEdit,
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () =>
+                  unawaited(context.push(AppRoutes.editLiveFor(widget.liveId))),
+            ),
+        ],
+      ),
       body: items.isEmpty
           ? Center(child: Text(l10n.noItems))
           : ListView(
               children: [
+                if (planned.isEmpty)
+                  ListTile(
+                    leading: const Icon(Icons.info_outline),
+                    title: Text(l10n.prepareNoProducts),
+                  ),
                 for (final item in items) _ProductTile(item: item),
                 const SizedBox(height: 80),
               ],

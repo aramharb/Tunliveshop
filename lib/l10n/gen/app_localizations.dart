@@ -1110,6 +1110,120 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'El stock mte3i'**
   String get studioInventory;
+
+  /// No description provided for @liveEdit.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Badel el live'**
+  String get liveEdit;
+
+  /// No description provided for @liveDescription.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3la el live'**
+  String get liveDescription;
+
+  /// No description provided for @liveTags.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tags'**
+  String get liveTags;
+
+  /// No description provided for @liveCover.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Taswira wala video lel live'**
+  String get liveCover;
+
+  /// No description provided for @liveNow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Taw'**
+  String get liveNow;
+
+  /// No description provided for @liveLater.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ba3d (7added wa9t)'**
+  String get liveLater;
+
+  /// No description provided for @liveReschedule.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Badel el wa9t'**
+  String get liveReschedule;
+
+  /// No description provided for @liveSchedule.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na7ji el live'**
+  String get liveSchedule;
+
+  /// No description provided for @liveProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produits ({count})'**
+  String liveProducts(int count);
+
+  /// No description provided for @liveChooseProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A5tar'**
+  String get liveChooseProducts;
+
+  /// No description provided for @liveMoveUp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tla3 l fou9'**
+  String get liveMoveUp;
+
+  /// No description provided for @liveProductsDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel ({count})'**
+  String liveProductsDone(int count);
+
+  /// No description provided for @liveCancel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Batel el live'**
+  String get liveCancel;
+
+  /// No description provided for @liveCancelled.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live mbattel'**
+  String get liveCancelled;
+
+  /// No description provided for @liveCancelConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tbatel el live hedha?'**
+  String get liveCancelConfirm;
+
+  /// No description provided for @prepareNoProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma 5tartech produits lel live. Tnajjem tpinni ay produit ma7loul.'**
+  String get prepareNoProducts;
+
+  /// No description provided for @ruleInvalidLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kammel el live: 3onwen w categorie, w ma t5tarech brouillon'**
+  String get ruleInvalidLive;
+
+  /// No description provided for @ruleScheduleInPast.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El wa9t fet, a5tar wa9t jey'**
+  String get ruleScheduleInPast;
+
+  /// No description provided for @ruleLiveNotEditable.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El live bda wala wfa, ma tnajjemch tbadlou'**
+  String get ruleLiveNotEditable;
 }
 
 class _AppLocalizationsDelegate

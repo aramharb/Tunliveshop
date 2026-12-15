@@ -34,6 +34,7 @@ const _$LiveStatusEnumMap = {
   LiveStatus.scheduled: 'scheduled',
   LiveStatus.live: 'live',
   LiveStatus.ended: 'ended',
+  LiveStatus.cancelled: 'cancelled',
 };
 
 const _$LiveSortEnumMap = {

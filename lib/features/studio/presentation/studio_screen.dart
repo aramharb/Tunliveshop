@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -18,30 +18,6 @@ import 'package:souk_live/l10n/gen/app_localizations.dart';
 /// seller after a live (scope 18.1).
 class StudioScreen extends ConsumerWidget {
   const StudioScreen({super.key});
-
-  Future<void> _newLive(BuildContext context, WidgetRef ref) async {
-    final seller = ref.read(currentUserProvider).value;
-    if (seller == null) return;
-    final draft = await showDialog<(String, String)>(
-      context: context,
-      builder: (_) => const _NewLiveDialog(),
-    );
-    if (draft == null || !context.mounted) return;
-    final result = await ref
-        .read(liveRepositoryProvider)
-        .createLive(sellerId: seller.id, title: draft.$1, category: draft.$2);
-    if (!context.mounted) return;
-    switch (result) {
-      case Ok(:final value):
-        unawaited(context.push(AppRoutes.prepareLiveFor(value.id)));
-      case Err(:final failure):
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(failureText(AppLocalizations.of(context), failure)),
-          ),
-        );
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -58,7 +34,7 @@ class StudioScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.sellerStudioTitle)),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('newLive'),
-        onPressed: () => unawaited(_newLive(context, ref)),
+        onPressed: () => unawaited(context.push(AppRoutes.newLive)),
         icon: const Icon(Icons.add),
         label: Text(l10n.studioNewLive),
       ),
@@ -108,6 +84,7 @@ class StudioScreen extends ConsumerWidget {
                     LiveStatus.live => Icons.videocam,
                     LiveStatus.scheduled => Icons.schedule,
                     LiveStatus.ended => Icons.check,
+                    LiveStatus.cancelled => Icons.block,
                   },
                   color: live.status == LiveStatus.live
                       ? theme.colorScheme.primary
@@ -121,7 +98,13 @@ class StudioScreen extends ConsumerWidget {
                       LiveStatus.live => l10n.liveNowBadge,
                       LiveStatus.scheduled => l10n.upcomingBadge,
                       LiveStatus.ended => l10n.liveEnded,
+                      LiveStatus.cancelled => l10n.liveCancelled,
                     },
+                    if (live.status == LiveStatus.scheduled &&
+                        live.scheduledAt != null)
+                      DateFormat('dd/MM HH:mm').format(live.scheduledAt!),
+                    if (live.productIds.isNotEmpty)
+                      l10n.liveProducts(live.productIds.length),
                   ].join(' · '),
                 ),
                 onTap: switch (live.status) {
@@ -131,8 +114,11 @@ class StudioScreen extends ConsumerWidget {
                   LiveStatus.live => () => unawaited(
                     context.push(AppRoutes.sellerLiveFor(live.id)),
                   ),
-                  LiveStatus.ended => null,
+                  LiveStatus.ended || LiveStatus.cancelled => null,
                 },
+                trailing: live.status == LiveStatus.scheduled
+                    ? _ScheduledLiveMenu(live: live)
+                    : null,
               ),
         ],
       ),
@@ -152,68 +138,60 @@ class _SectionTitle extends StatelessWidget {
   );
 }
 
-/// Asks for the live's title and category.
-class _NewLiveDialog extends StatefulWidget {
-  const _NewLiveDialog();
+/// Edit, reschedule or cancel a live that has not started (scope 2.4).
+class _ScheduledLiveMenu extends ConsumerWidget {
+  const _ScheduledLiveMenu({required this.live});
 
-  @override
-  State<_NewLiveDialog> createState() => _NewLiveDialogState();
-}
+  final LiveSession live;
 
-class _NewLiveDialogState extends State<_NewLiveDialog> {
-  final TextEditingController _title = TextEditingController();
-  String _category = Categories.clothes;
-
-  @override
-  void dispose() {
-    _title.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Future<void> _cancel(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.studioNewLive),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TextField(
-            key: const Key('newLiveTitle'),
-            controller: _title,
-            autofocus: true,
-            decoration: InputDecoration(labelText: l10n.newLiveTitleLabel),
-            onChanged: (_) => setState(() {}),
+    final messenger = ScaffoldMessenger.of(context);
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.liveCancelConfirm),
+        content: Text(live.title),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
           ),
-          const SizedBox(height: 16),
-          Text(l10n.newLiveCategoryLabel),
-          Wrap(
-            spacing: 6,
-            children: [
-              for (final c in Categories.all)
-                ChoiceChip(
-                  label: Text(categoryLabel(l10n, c)),
-                  selected: _category == c,
-                  onSelected: (_) => setState(() => _category = c),
-                ),
-            ],
+          FilledButton(
+            key: const Key('confirmCancelLive'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.liveCancel),
           ),
         ],
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.cancel),
-        ),
-        FilledButton(
-          key: const Key('newLiveCreate'),
-          onPressed: _title.text.trim().isEmpty
-              ? null
-              : () =>
-                    Navigator.of(context).pop((_title.text.trim(), _category)),
-          child: Text(l10n.newLiveCreate),
-        ),
+    );
+    if (sure != true) return;
+    final result = await ref
+        .read(liveRepositoryProvider)
+        .cancelLive(callerId: live.sellerId, liveId: live.id);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(switch (result) {
+          Ok() => l10n.liveCancelled,
+          Err(:final failure) => failureText(l10n, failure),
+        }),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return PopupMenuButton<String>(
+      key: Key('liveMenu-${live.id}'),
+      onSelected: (choice) => unawaited(
+        choice == 'edit'
+            ? context.push(AppRoutes.editLiveFor(live.id))
+            : _cancel(context, ref),
+      ),
+      itemBuilder: (context) => [
+        PopupMenuItem(value: 'edit', child: Text(l10n.liveEdit)),
+        PopupMenuItem(value: 'cancel', child: Text(l10n.liveCancel)),
       ],
     );
   }

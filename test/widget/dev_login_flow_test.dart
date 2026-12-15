@@ -40,6 +40,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('newLiveTitle')), 'Live test');
     await tester.pump();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('newLiveCreate')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.byKey(const Key('newLiveCreate')));
     await tester.pumpAndSettle();
 

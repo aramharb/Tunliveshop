@@ -6,6 +6,7 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/text/arabizi.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
+import 'package:souk_live/features/live/domain/live_plan.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 
@@ -23,7 +24,10 @@ class FakeLiveRepository implements LiveRepository {
     await _db.delay();
     final query = normalizeArabizi(filter.query);
     final matches = _db.lives.values.where((live) {
-      if (live.status == LiveStatus.ended) return false;
+      if (live.status == LiveStatus.ended ||
+          live.status == LiveStatus.cancelled) {
+        return false;
+      }
       if (filter.status != null && live.status != filter.status) return false;
       if (filter.category != null && live.category != filter.category) {
         return false;
@@ -88,22 +92,80 @@ class FakeLiveRepository implements LiveRepository {
     required String sellerId,
     required String title,
     required String category,
+    String? description,
+    List<String> tags = const [],
+    String? coverUrl,
+    DateTime? scheduledAt,
+    List<String> productIds = const [],
   }) async {
     await _db.delay();
     final seller = _db.users[sellerId];
     if (seller == null || !seller.isSeller) {
       return const Err(RuleFailure(RuleCode.notOwner));
     }
-    final live = LiveSession(
-      id: _uuid.v4(),
-      sellerId: sellerId,
-      title: title,
-      category: category,
-      status: LiveStatus.scheduled,
-      scheduledAt: _db.clock(),
+    final checked = validateLivePlan(
+      LiveSession(
+        id: _uuid.v4(),
+        sellerId: sellerId,
+        title: title,
+        category: category,
+        status: LiveStatus.scheduled,
+        scheduledAt: scheduledAt ?? _db.clock(),
+        description: description,
+        tags: tags,
+        thumbnailUrl: coverUrl,
+        productIds: productIds,
+      ),
+      now: _db.clock(),
+      items: _db.items,
     );
-    _db.addLive(live);
-    return Ok(live);
+    if (checked is Ok<LiveSession>) _db.addLive(checked.value);
+    return checked;
+  }
+
+  @override
+  Future<Result<LiveSession>> updateLive({
+    required String callerId,
+    required LiveSession live,
+  }) async {
+    await _db.delay();
+    final existing = _db.lives[live.id];
+    if (existing == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (existing.sellerId != callerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (existing.status != LiveStatus.scheduled) {
+      return const Err(RuleFailure(RuleCode.liveNotEditable));
+    }
+    final checked = validateLivePlan(
+      live.copyWith(
+        sellerId: existing.sellerId,
+        status: existing.status,
+        viewerCount: existing.viewerCount,
+      ),
+      now: _db.clock(),
+      items: _db.items,
+    );
+    if (checked is Ok<LiveSession>) _db.addLive(checked.value);
+    return checked;
+  }
+
+  @override
+  Future<Result<void>> cancelLive({
+    required String callerId,
+    required String liveId,
+  }) async {
+    await _db.delay();
+    final live = _db.lives[liveId];
+    if (live == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (live.sellerId != callerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (live.status != LiveStatus.scheduled) {
+      return const Err(RuleFailure(RuleCode.liveNotEditable));
+    }
+    _db.addLive(live.copyWith(status: LiveStatus.cancelled));
+    return const Ok(null);
   }
 
   @override
@@ -111,6 +173,9 @@ class FakeLiveRepository implements LiveRepository {
     await _db.delay();
     final live = _db.lives[liveId];
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (live.status != LiveStatus.scheduled) {
+      return const Err(RuleFailure(RuleCode.liveNotEditable));
+    }
     _db.addLive(live.copyWith(status: LiveStatus.live));
     return const Ok(null);
   }

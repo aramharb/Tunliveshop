@@ -20,12 +20,12 @@ erDiagram
 |---|---|
 | `profiles` | `id` (= auth user), `display_name`, `username` (unique), `avatar_path`, `city`, `is_seller` (not user-editable), `bio`, `created_at` |
 | `items` | `id`, `seller_id`, `code` (auto, unique per seller), `selling_method` (`fixed_price`/`auction`), `title`, `description`, `category`, `price_millimes` (int), `stock`, `size`, `color`, `condition` (new or second-hand), `photo_paths[]`, `search` (tsvector), `created_at`, `status` (draft/active/inactive), `live_only`, `sold_count` |
-| `lives` | `id`, `seller_id`, `title`, `category`, `status` (`scheduled`/`live`/`ended`), `pinned_item_id`, `scheduled_at`, `started_at`, `ended_at`, `viewer_count` |
+| `lives` | `id`, `seller_id`, `title`, `description`, `category`, `tags[]` (max 10, lower case), `cover_path`, `status` (`scheduled`/`live`/`ended`/`cancelled`), `pinned_item_id`, `scheduled_at` (not in the past), `started_at`, `ended_at`, `viewer_count` |
 | `profile_contacts` | `user_id`, `phone` (`+216…`, owner only) |
 | `addresses` | `id`, `user_id`, `label`, `recipient_name`, `phone`, `second_phone`, `governorate` (24), `delegation`, `street`, `instructions`, `is_default` (one per user, kept by trigger) |
 | `shops` | `seller_id` (PK), `name`, `description`, `logo_path`, `cover_path`, `categories`, `contact_phone`, `governorate`, `city`, `default_delivery_fee_millimes`, policies |
 | `shop_delivery_fees` | `seller_id`, `governorate`, `fee_millimes` (`delivery_fee_for()` falls back to the default) |
-| `live_items` | `live_id`, `item_id`, `pinned_at` |
+| `live_items` | `live_id`, `item_id`, `position` (presentation order), `pinned_at` |
 | `purchases` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `seller_id`, `price_millimes` (at the time of pressing), `position`, `status` (`reserved`/`backup`/`released`), `created_at`, `released_at` |
 | `orders` | Dropped in F-00; comes back with bundling and COD checkout (P1-10, P1-11) |
 | `follows` | `follower_id`, `seller_id` |
@@ -38,7 +38,8 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
 - Only the owner writes their `profiles` row, `items` and `lives`.
-- `live_items`: only the live's seller writes.
+- `live_items`: only the live's seller writes, with their own non-draft products, and only while the live is scheduled.
+- `lives`: edited by the seller only while scheduled; `cancel_live()` cancels a scheduled live.
 - `purchases`: buyer and seller read their own. **Writes go only through the database
   functions `buy_now` and `pass_to_next`, called by Edge Functions** (FE-32).
 - The service-role key lives only in Edge Function secrets, never in the app.

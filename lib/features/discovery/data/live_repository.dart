@@ -13,10 +13,30 @@ abstract interface class LiveRepository {
 
   Stream<List<LiveSession>> watchSellerLives(String sellerId);
 
+  /// Creates a live. A null [scheduledAt] means "now" (immediate live); a
+  /// date schedules it. Checked with `validateLivePlan`.
   Future<Result<LiveSession>> createLive({
     required String sellerId,
     required String title,
     required String category,
+    String? description,
+    List<String> tags = const [],
+    String? coverUrl,
+    DateTime? scheduledAt,
+    List<String> productIds = const [],
+  });
+
+  /// Edits, reorders the products of, or reschedules a live that has not
+  /// started. Refused with [RuleCode.liveNotEditable] once it started.
+  Future<Result<LiveSession>> updateLive({
+    required String callerId,
+    required LiveSession live,
+  });
+
+  /// Cancels a live that has not started.
+  Future<Result<void>> cancelLive({
+    required String callerId,
+    required String liveId,
   });
 
   Future<Result<void>> startLive(String liveId);

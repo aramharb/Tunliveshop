@@ -248,5 +248,38 @@
   "pinMissingActive": "produit mouch ma7loul",
   "ruleItemHasSales": "Ma tnajjemch tfasakh produit chrah 7ad, sakkru 5ir",
   "ruleInvalidItem": "Kammel el produit: esm, categorie, soum akther men 0 w 9addech mawjoud",
-  "studioInventory": "El stock mte3i"
+  "studioInventory": "El stock mte3i",
+  "liveEdit": "Badel el live",
+  "liveDescription": "3la el live",
+  "liveTags": "Tags",
+  "liveCover": "Taswira wala video lel live",
+  "liveNow": "Taw",
+  "liveLater": "Ba3d (7added wa9t)",
+  "liveReschedule": "Badel el wa9t",
+  "liveSchedule": "Na7ji el live",
+  "liveProducts": "El produits ({count})",
+  "@liveProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveChooseProducts": "A5tar",
+  "liveMoveUp": "Tla3 l fou9",
+  "liveProductsDone": "Sajjel ({count})",
+  "@liveProductsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveCancel": "Batel el live",
+  "liveCancelled": "Live mbattel",
+  "liveCancelConfirm": "Tbatel el live hedha?",
+  "prepareNoProducts": "Ma 5tartech produits lel live. Tnajjem tpinni ay produit ma7loul.",
+  "ruleInvalidLive": "Kammel el live: 3onwen w categorie, w ma t5tarech brouillon",
+  "ruleScheduleInPast": "El wa9t fet, a5tar wa9t jey",
+  "ruleLiveNotEditable": "El live bda wala wfa, ma tnajjemch tbadlou"
 }

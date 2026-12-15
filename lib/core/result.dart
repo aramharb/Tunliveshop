@@ -67,6 +67,11 @@ enum RuleCode {
 
   /// Inventory (P1-03): missing title, category, price or a bad quantity.
   invalidItem,
+
+  /// Live preparation (P1-04).
+  invalidLive,
+  scheduleInPast,
+  liveNotEditable,
 }
 
 final class UnknownFailure extends AppFailure {

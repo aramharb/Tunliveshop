@@ -10,6 +10,7 @@ import 'package:souk_live/features/auth/data/auth_repository.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/auth/presentation/login_screen.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_screen.dart';
+import 'package:souk_live/features/live/presentation/live_form_screen.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
 import 'package:souk_live/features/live/presentation/seller_live_screen.dart';
 import 'package:souk_live/features/profile/presentation/address_form_screen.dart';
@@ -33,6 +34,7 @@ abstract final class AppRoutes {
   static const String studioShop = '/studio/shop';
   static const String inventory = '/studio/stock';
   static const String newItem = '/studio/stock/new';
+  static const String newLive = '/studio/live/new';
   static const String shop = '/shop/:sellerId';
   static const String profile = '/profile';
   static const String editProfile = '/profile/edit';
@@ -48,6 +50,7 @@ abstract final class AppRoutes {
   static String sellerLiveFor(String liveId) => '/seller/live/$liveId';
   static String shopFor(String sellerId) => '/shop/$sellerId';
   static String editItemFor(String itemId) => '/studio/stock/$itemId';
+  static String editLiveFor(String liveId) => '/studio/live/$liveId';
   static String editAddressFor(String addressId) =>
       '/profile/addresses/$addressId';
 
@@ -121,6 +124,15 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'shop',
                     builder: (context, state) => const ShopEditScreen(),
+                  ),
+                  GoRoute(
+                    path: 'live/new',
+                    builder: (context, state) => const LiveFormScreen(),
+                  ),
+                  GoRoute(
+                    path: 'live/:liveId',
+                    builder: (context, state) =>
+                        LiveFormScreen(liveId: state.pathParameters['liveId']),
                   ),
                   GoRoute(
                     path: 'stock',

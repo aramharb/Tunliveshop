@@ -3,7 +3,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'live_session.freezed.dart';
 part 'live_session.g.dart';
 
-enum LiveStatus { scheduled, live, ended }
+/// Cancelled lives are kept for the seller's history and hidden elsewhere.
+enum LiveStatus { scheduled, live, ended, cancelled }
 
 /// A seller's live stream as listed in discovery.
 @freezed
@@ -17,6 +18,11 @@ abstract class LiveSession with _$LiveSession {
     @Default(0) int viewerCount,
     String? thumbnailUrl,
     DateTime? scheduledAt,
+    String? description,
+    @Default(<String>[]) List<String> tags,
+
+    /// Products to present, in presentation order (scope 2.4).
+    @Default(<String>[]) List<String> productIds,
   }) = _LiveSession;
 
   factory LiveSession.fromJson(Map<String, dynamic> json) =>

@@ -6,4 +6,7 @@ do $$ begin
 end $$;
 create schema auth;
 create table auth.users (id uuid primary key);
-create function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
+-- Like Supabase: the signed-in user comes from the JWT claim (null when unset).
+create function auth.uid() returns uuid language sql stable as $$
+  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+$$;

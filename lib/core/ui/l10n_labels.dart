@@ -28,6 +28,9 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidFee => l10n.ruleInvalidFee,
         RuleCode.itemHasSales => l10n.ruleItemHasSales,
         RuleCode.invalidItem => l10n.ruleInvalidItem,
+        RuleCode.invalidLive => l10n.ruleInvalidLive,
+        RuleCode.scheduleInPast => l10n.ruleScheduleInPast,
+        RuleCode.liveNotEditable => l10n.ruleLiveNotEditable,
       },
     };
 

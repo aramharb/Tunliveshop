@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LiveSession {
 
- String get id; String get sellerId; String get title; String get category; LiveStatus get status; int get viewerCount; String? get thumbnailUrl; DateTime? get scheduledAt;
+ String get id; String get sellerId; String get title; String get category; LiveStatus get status; int get viewerCount; String? get thumbnailUrl; DateTime? get scheduledAt; String? get description; List<String> get tags;/// Products to present, in presentation order (scope 2.4).
+ List<String> get productIds;
 /// Create a copy of LiveSession
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +31,20 @@ $LiveSessionCopyWith<LiveSession> get copyWith => _$LiveSessionCopyWithImpl<Live
 @override
 bool operator ==(Object other) {
   final _this = this as LiveSession;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LiveSession&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.viewerCount, _this.viewerCount) || other.viewerCount == _this.viewerCount)&&(identical(other.thumbnailUrl, _this.thumbnailUrl) || other.thumbnailUrl == _this.thumbnailUrl)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LiveSession&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.viewerCount, _this.viewerCount) || other.viewerCount == _this.viewerCount)&&(identical(other.thumbnailUrl, _this.thumbnailUrl) || other.thumbnailUrl == _this.thumbnailUrl)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&const DeepCollectionEquality().equals(other.productIds, _this.productIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LiveSession;
-  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.category,_this.status,_this.viewerCount,_this.thumbnailUrl,_this.scheduledAt);
+  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.category,_this.status,_this.viewerCount,_this.thumbnailUrl,_this.scheduledAt,_this.description,const DeepCollectionEquality().hash(_this.tags),const DeepCollectionEquality().hash(_this.productIds));
 }
 
 @override
 String toString() {
   final _this = this as LiveSession;
-  return 'LiveSession(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, category: ${_this.category}, status: ${_this.status}, viewerCount: ${_this.viewerCount}, thumbnailUrl: ${_this.thumbnailUrl}, scheduledAt: ${_this.scheduledAt})';
+  return 'LiveSession(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, category: ${_this.category}, status: ${_this.status}, viewerCount: ${_this.viewerCount}, thumbnailUrl: ${_this.thumbnailUrl}, scheduledAt: ${_this.scheduledAt}, description: ${_this.description}, tags: ${_this.tags}, productIds: ${_this.productIds})';
 }
 
 
@@ -54,7 +55,7 @@ abstract mixin class $LiveSessionCopyWith<$Res>  {
   factory $LiveSessionCopyWith(LiveSession value, $Res Function(LiveSession) _then) = _$LiveSessionCopyWithImpl;
 @useResult
 $Res call({
- String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, String? thumbnailUrl, DateTime? scheduledAt
+ String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, String? thumbnailUrl, DateTime? scheduledAt, String? description, List<String> tags, List<String> productIds
 });
 
 
@@ -71,7 +72,7 @@ class _$LiveSessionCopyWithImpl<$Res>
 
 /// Create a copy of LiveSession
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,Object? description = freezed,Object? tags = null,Object? productIds = null,}) {
   return _then(LiveSession(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
@@ -81,7 +82,10 @@ as String,status: null == status ? _self.status : status // ignore: cast_nullabl
 as LiveStatus,viewerCount: null == viewerCount ? _self.viewerCount : viewerCount // ignore: cast_nullable_to_non_nullable
 as int,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnailUrl // ignore: cast_nullable_to_non_nullable
 as String?,scheduledAt: freezed == scheduledAt ? _self.scheduledAt : scheduledAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>,productIds: null == productIds ? _self.productIds : productIds // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -166,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  String? thumbnailUrl,  DateTime? scheduledAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  String? thumbnailUrl,  DateTime? scheduledAt,  String? description,  List<String> tags,  List<String> productIds)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LiveSession() when $default != null:
-return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.thumbnailUrl,_that.scheduledAt);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.thumbnailUrl,_that.scheduledAt,_that.description,_that.tags,_that.productIds);case _:
   return orElse();
 
 }
@@ -187,10 +191,10 @@ return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  String? thumbnailUrl,  DateTime? scheduledAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  String? thumbnailUrl,  DateTime? scheduledAt,  String? description,  List<String> tags,  List<String> productIds)  $default,) {final _that = this;
 switch (_that) {
 case _LiveSession():
-return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.thumbnailUrl,_that.scheduledAt);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.thumbnailUrl,_that.scheduledAt,_that.description,_that.tags,_that.productIds);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +211,10 @@ return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  String? thumbnailUrl,  DateTime? scheduledAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  String? thumbnailUrl,  DateTime? scheduledAt,  String? description,  List<String> tags,  List<String> productIds)?  $default,) {final _that = this;
 switch (_that) {
 case _LiveSession() when $default != null:
-return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.thumbnailUrl,_that.scheduledAt);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.thumbnailUrl,_that.scheduledAt,_that.description,_that.tags,_that.productIds);case _:
   return null;
 
 }
@@ -222,7 +226,7 @@ return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,
 @JsonSerializable()
 
 class _LiveSession implements LiveSession {
-  const _LiveSession({required this.id, required this.sellerId, required this.title, required this.category, required this.status, this.viewerCount = 0, this.thumbnailUrl, this.scheduledAt});
+  const _LiveSession({required this.id, required this.sellerId, required this.title, required this.category, required this.status, this.viewerCount = 0, this.thumbnailUrl, this.scheduledAt, this.description,  List<String> tags = const <String>[],  List<String> productIds = const <String>[]}): _tags = tags,_productIds = productIds;
   factory _LiveSession.fromJson(Map<String, dynamic> json) => _$LiveSessionFromJson(json);
 
 @override final  String id;
@@ -233,6 +237,23 @@ class _LiveSession implements LiveSession {
 @override@JsonKey() final  int viewerCount;
 @override final  String? thumbnailUrl;
 @override final  DateTime? scheduledAt;
+@override final  String? description;
+ final  List<String> _tags;
+@override@JsonKey() List<String> get tags {
+  if (_tags is EqualUnmodifiableListView) return _tags;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_tags);
+}
+
+/// Products to present, in presentation order (scope 2.4).
+ final  List<String> _productIds;
+/// Products to present, in presentation order (scope 2.4).
+@override@JsonKey() List<String> get productIds {
+  if (_productIds is EqualUnmodifiableListView) return _productIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_productIds);
+}
+
 
 /// Create a copy of LiveSession
 /// with the given fields replaced by the non-null parameter values.
@@ -247,18 +268,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LiveSession&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.category, category) || other.category == category)&&(identical(other.status, status) || other.status == status)&&(identical(other.viewerCount, viewerCount) || other.viewerCount == viewerCount)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LiveSession&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.category, category) || other.category == category)&&(identical(other.status, status) || other.status == status)&&(identical(other.viewerCount, viewerCount) || other.viewerCount == viewerCount)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tags, _tags)&&const DeepCollectionEquality().equals(other.productIds, _productIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,sellerId,title,category,status,viewerCount,thumbnailUrl,scheduledAt);
+    return Object.hash(runtimeType,id,sellerId,title,category,status,viewerCount,thumbnailUrl,scheduledAt,description,const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_productIds));
 }
 
 @override
 String toString() {
-    return 'LiveSession(id: $id, sellerId: $sellerId, title: $title, category: $category, status: $status, viewerCount: $viewerCount, thumbnailUrl: $thumbnailUrl, scheduledAt: $scheduledAt)';
+    return 'LiveSession(id: $id, sellerId: $sellerId, title: $title, category: $category, status: $status, viewerCount: $viewerCount, thumbnailUrl: $thumbnailUrl, scheduledAt: $scheduledAt, description: $description, tags: $tags, productIds: $productIds)';
 }
 
 
@@ -269,7 +290,7 @@ abstract mixin class _$LiveSessionCopyWith<$Res> implements $LiveSessionCopyWith
   factory _$LiveSessionCopyWith(_LiveSession value, $Res Function(_LiveSession) _then) = __$LiveSessionCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, String? thumbnailUrl, DateTime? scheduledAt
+ String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, String? thumbnailUrl, DateTime? scheduledAt, String? description, List<String> tags, List<String> productIds
 });
 
 
@@ -286,7 +307,7 @@ class __$LiveSessionCopyWithImpl<$Res>
 
 /// Create a copy of LiveSession
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,Object? description = freezed,Object? tags = null,Object? productIds = null,}) {
   return _then(_LiveSession(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
@@ -296,7 +317,10 @@ as String,status: null == status ? _self.status : status // ignore: cast_nullabl
 as LiveStatus,viewerCount: null == viewerCount ? _self.viewerCount : viewerCount // ignore: cast_nullable_to_non_nullable
 as int,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnailUrl // ignore: cast_nullable_to_non_nullable
 as String?,scheduledAt: freezed == scheduledAt ? _self.scheduledAt : scheduledAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
+as List<String>,productIds: null == productIds ? _self._productIds : productIds // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
