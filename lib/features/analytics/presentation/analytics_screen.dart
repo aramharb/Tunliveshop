@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/analytics/domain/seller_analytics.dart';
+import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/finance/domain/finance.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
@@ -142,6 +144,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 formatMillimes(r.valueMillimes),
               ),
           ],
+          const _PerformanceCard(),
         ],
       ),
     );
@@ -163,4 +166,81 @@ class _Stat extends StatelessWidget {
     title: Text(label),
     trailing: Text(value, style: Theme.of(context).textTheme.titleSmall),
   );
+}
+
+/// The seller's ranking score and the indicators behind it (P3-03).
+final _myStatsProvider = FutureProvider.autoDispose<SellerStats?>((ref) async {
+  final me = ref.watch(currentUserProvider).value?.id;
+  if (me == null) return null;
+  final r = await ref.watch(shopRepositoryProvider).myStats(callerId: me);
+  return switch (r) {
+    Ok(:final value) => value,
+    Err() => null,
+  };
+});
+
+class _PerformanceCard extends ConsumerWidget {
+  const _PerformanceCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final stats = ref.watch(_myStatsProvider).value;
+    if (stats == null) return const SizedBox.shrink();
+    final percent = NumberFormat.percentPattern();
+    String rate(double? r) => r == null ? '–' : percent.format(r);
+    final average = stats.ratingAverage;
+    return Card(
+      key: const Key('performanceCard'),
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.performanceTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Text(
+              l10n.performanceScore(stats.score.toStringAsFixed(1)),
+              key: const Key('performanceScore'),
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            Text(
+              l10n.performanceHint,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            _Stat(
+              'perfRating',
+              l10n.performanceRating,
+              stats.ratingCount < minReviewsForRating || average == null
+                  ? l10n.performanceRatingFew
+                  : '${average.toStringAsFixed(1)} ★ (${stats.ratingCount})',
+            ),
+            _Stat(
+              'perfDelivery',
+              l10n.performanceDelivery,
+              rate(stats.deliveryRate),
+            ),
+            _Stat(
+              'perfCancels',
+              l10n.performanceCancels,
+              rate(stats.cancelRate),
+            ),
+            _Stat(
+              'perfComplaints',
+              l10n.performanceComplaints,
+              '${stats.complaints}',
+            ),
+            _Stat(
+              'perfFollowers',
+              l10n.performanceFollowers,
+              '${stats.followers}',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

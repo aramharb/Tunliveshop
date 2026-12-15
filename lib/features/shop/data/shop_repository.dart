@@ -1,4 +1,5 @@
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 
 /// The seller lists on the home page (P3-02).
@@ -24,6 +25,10 @@ abstract interface class ShopRepository {
 
   /// Seller ids for one home list, best first, at most [limit]. Server:
   /// `home_sellers`.
+  /// The caller's own indicators and ranking score (P3-03); notOwner for a
+  /// buyer. Server: `seller_performance`.
+  Future<Result<SellerStats>> myStats({required String callerId});
+
   Future<Result<List<String>>> homeSellers(
     HomeSellerKind kind, {
     int limit = 10,

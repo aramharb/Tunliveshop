@@ -1,6 +1,7 @@
 import 'package:souk_live/core/page.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
+import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 
 /// Lives and pinning.
@@ -62,4 +63,11 @@ abstract interface class LiveRepository {
   });
 
   Stream<String?> watchPinnedItem(String liveId);
+
+  /// Lives picked for [userId], best first (P3-03). Server:
+  /// `recommended_lives`.
+  Future<Result<List<Recommendation>>> recommended({
+    required String userId,
+    int limit = 20,
+  });
 }

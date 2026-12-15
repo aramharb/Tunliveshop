@@ -4050,6 +4050,84 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Warri el lives'**
   String get filterApply;
+
+  /// No description provided for @reasonFollowed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bayya3 tetba3ou'**
+  String get reasonFollowed;
+
+  /// No description provided for @reasonInterest.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kif el 7wayej elli t7ebhom'**
+  String get reasonInterest;
+
+  /// No description provided for @reasonSimilar.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kif el bayya3a elli tetba3hom'**
+  String get reasonSimilar;
+
+  /// No description provided for @reasonNewSeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bayya3 jdid'**
+  String get reasonNewSeller;
+
+  /// No description provided for @performanceTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tartibek fel app'**
+  String get performanceTitle;
+
+  /// No description provided for @performanceScore.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{score} / 100'**
+  String performanceScore(String score);
+
+  /// No description provided for @performanceHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mabni 3al taqyim, el livraison, el annulations, el chikayet w el followers fi 90 youm lekhrin.'**
+  String get performanceHint;
+
+  /// No description provided for @performanceRating.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Taqyim'**
+  String get performanceRating;
+
+  /// No description provided for @performanceRatingFew.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazel (lazem 3 avis)'**
+  String get performanceRatingFew;
+
+  /// No description provided for @performanceDelivery.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Livraison nej7a'**
+  String get performanceDelivery;
+
+  /// No description provided for @performanceCancels.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Annulations mta3ek'**
+  String get performanceCancels;
+
+  /// No description provided for @performanceComplaints.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chikayet m9boula'**
+  String get performanceComplaints;
+
+  /// No description provided for @performanceFollowers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Followers'**
+  String get performanceFollowers;
 }
 
 class _AppLocalizationsDelegate

@@ -2228,4 +2228,46 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get filterApply => 'Warri el lives';
+
+  @override
+  String get reasonFollowed => 'Bayya3 tetba3ou';
+
+  @override
+  String get reasonInterest => 'Kif el 7wayej elli t7ebhom';
+
+  @override
+  String get reasonSimilar => 'Kif el bayya3a elli tetba3hom';
+
+  @override
+  String get reasonNewSeller => 'Bayya3 jdid';
+
+  @override
+  String get performanceTitle => 'Tartibek fel app';
+
+  @override
+  String performanceScore(String score) {
+    return '$score / 100';
+  }
+
+  @override
+  String get performanceHint =>
+      'Mabni 3al taqyim, el livraison, el annulations, el chikayet w el followers fi 90 youm lekhrin.';
+
+  @override
+  String get performanceRating => 'Taqyim';
+
+  @override
+  String get performanceRatingFew => 'Mazel (lazem 3 avis)';
+
+  @override
+  String get performanceDelivery => 'Livraison nej7a';
+
+  @override
+  String get performanceCancels => 'Annulations mta3ek';
+
+  @override
+  String get performanceComplaints => 'Chikayet m9boula';
+
+  @override
+  String get performanceFollowers => 'Followers';
 }

@@ -12,6 +12,7 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_screen.dart';
+import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/shop/data/shop_repository.dart';
@@ -28,6 +29,21 @@ Future<List<LiveSession>> homeLives(Ref ref) async {
       .search(const LiveFilter());
   return switch (result) {
     Ok(:final value) => value.items,
+    Err() => const [],
+  };
+}
+
+/// Lives picked for the signed-in buyer, best first (P3-03); empty when
+/// signed out. The home lists follow this order.
+@riverpod
+Future<List<Recommendation>> forYou(Ref ref) async {
+  final me = ref.watch(currentUserProvider).value?.id;
+  if (me == null) return const [];
+  final result = await ref
+      .watch(liveRepositoryProvider)
+      .recommended(userId: me, limit: 50);
+  return switch (result) {
+    Ok(:final value) => value,
     Err() => const [],
   };
 }
@@ -51,8 +67,21 @@ class HomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final lives = ref.watch(homeLivesProvider);
     final all = lives.value ?? const <LiveSession>[];
-    final now = all.where((l) => l.status == LiveStatus.live).toList();
-    final soon = all.where((l) => l.status == LiveStatus.scheduled).toList();
+    // Picked lives first, in the buyer's order (P3-03); the rest keep the
+    // server's order (most viewers, then soonest).
+    final picks = ref.watch(forYouProvider).value ?? const <Recommendation>[];
+    final rank = {for (final (i, r) in picks.indexed) r.liveId: i};
+    final reasons = {for (final r in picks) r.liveId: r.reason};
+    int byPick(LiveSession a, LiveSession b) =>
+        (rank[a.id] ?? picks.length).compareTo(rank[b.id] ?? picks.length);
+    final now = mergeSort(
+      all.where((l) => l.status == LiveStatus.live).toList(),
+      byPick,
+    );
+    final soon = mergeSort(
+      all.where((l) => l.status == LiveStatus.scheduled).toList(),
+      byPick,
+    );
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.appTitle),
@@ -71,6 +100,7 @@ class HomeScreen extends ConsumerWidget {
                 for (final kind in HomeSellerKind.values) {
                   ref.invalidate(homeSellersProvider(kind));
                 }
+                ref.invalidate(forYouProvider);
                 return ref.refresh(homeLivesProvider.future);
               },
               child: ListView(
@@ -85,13 +115,15 @@ class HomeScreen extends ConsumerWidget {
                       key: const Key('homeLiveNow'),
                       text: l10n.homeLiveNow,
                     ),
-                  for (final live in now) LiveTile(live: live),
+                  for (final live in now)
+                    _PickedTile(live: live, reason: reasons[live.id]),
                   if (soon.isNotEmpty)
                     _Title(
                       key: const Key('homeUpcoming'),
                       text: l10n.homeUpcoming,
                     ),
-                  for (final live in soon) LiveTile(live: live),
+                  for (final live in soon)
+                    _PickedTile(live: live, reason: reasons[live.id]),
                   _Title(
                     key: const Key('homeCategories'),
                     text: l10n.homeCategories,
@@ -228,6 +260,51 @@ class _SellerCard extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Stable sort (keeps the server's order among equals).
+List<T> mergeSort<T>(List<T> list, int Function(T, T) compare) {
+  final indexed = list.indexed.toList()
+    ..sort((a, b) {
+      final c = compare(a.$2, b.$2);
+      return c != 0 ? c : a.$1.compareTo(b.$1);
+    });
+  return [for (final (_, v) in indexed) v];
+}
+
+/// A live tile with why it was picked, when there is a reason worth showing.
+class _PickedTile extends StatelessWidget {
+  const _PickedTile({required this.live, required this.reason});
+
+  final LiveSession live;
+  final RecommendReason? reason;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final label = switch (reason) {
+      RecommendReason.followed => l10n.reasonFollowed,
+      RecommendReason.interest => l10n.reasonInterest,
+      RecommendReason.similar => l10n.reasonSimilar,
+      RecommendReason.newSeller => l10n.reasonNewSeller,
+      RecommendReason.popular || null => null,
+    };
+    if (label == null) return LiveTile(live: live);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LiveTile(live: live),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: Text(
+            label,
+            key: Key('forYouReason-${live.id}'),
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
+        ),
+      ],
     );
   }
 }

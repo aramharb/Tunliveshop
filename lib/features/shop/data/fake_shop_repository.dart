@@ -1,5 +1,7 @@
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/discovery/data/fake_ranking.dart';
+import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/shop/data/shop_repository.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
@@ -33,6 +35,15 @@ class FakeShopRepository implements ShopRepository {
         ..notify();
     }
     return checked;
+  }
+
+  @override
+  Future<Result<SellerStats>> myStats({required String callerId}) async {
+    await _db.delay();
+    if (_db.users[callerId]?.isSeller != true) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    return Ok(fakeSellerStats(_db, callerId));
   }
 
   @override

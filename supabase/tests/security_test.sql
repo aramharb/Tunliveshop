@@ -14,7 +14,9 @@ begin
     and p.proname not in ('add_reactions', 'cancel_live', 'close_auction',
                           'pin_message', 'is_seller',
                           -- P3-02: returns seller ids and public counts only.
-                          'home_sellers');
+                          'home_sellers',
+                          -- P3-03: work on auth.uid() only.
+                          'seller_performance', 'recommended_lives');
   if bad is not null then raise exception 'callable by authenticated: %', bad; end if;
 
   select string_agg(p.proname, ', ' order by p.proname) into bad

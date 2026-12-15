@@ -54,6 +54,52 @@ final class HomeLivesProvider
 
 String _$homeLivesHash() => r'd8349be820855d6ff59d40fd133a3afa98f3d7cb';
 
+/// Lives picked for the signed-in buyer (P3-03); empty when signed out.
+
+@ProviderFor(forYou)
+final forYouProvider = ForYouProvider._();
+
+/// Lives picked for the signed-in buyer (P3-03); empty when signed out.
+
+final class ForYouProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Recommendation>>,
+          List<Recommendation>,
+          FutureOr<List<Recommendation>>
+        >
+    with
+        $FutureModifier<List<Recommendation>>,
+        $FutureProvider<List<Recommendation>> {
+  /// Lives picked for the signed-in buyer (P3-03); empty when signed out.
+  ForYouProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'forYouProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$forYouHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<Recommendation>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<Recommendation>> create(Ref ref) {
+    return forYou(ref);
+  }
+}
+
+String _$forYouHash() => r'a98fd97473fbf74260ab7877712dd598bf672c6c';
+
 /// Seller ids for one home list (P3-02); empty when the server is away.
 
 @ProviderFor(homeSellers)

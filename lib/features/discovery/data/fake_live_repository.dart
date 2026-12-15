@@ -6,7 +6,9 @@ import 'package:souk_live/core/page.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/text/arabizi.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
+import 'package:souk_live/features/discovery/data/fake_ranking.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
+import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/live/domain/live_plan.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
@@ -322,4 +324,13 @@ class FakeLiveRepository implements LiveRepository {
   @override
   Stream<String?> watchPinnedItem(String liveId) =>
       _db.watch(() => _db.pinned[liveId]);
+
+  @override
+  Future<Result<List<Recommendation>>> recommended({
+    required String userId,
+    int limit = 20,
+  }) async {
+    await _db.delay();
+    return Ok(fakeRecommendations(_db, userId, limit: limit));
+  }
 }

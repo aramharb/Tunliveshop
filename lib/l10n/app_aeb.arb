@@ -1284,5 +1284,25 @@
         "type": "String"
       }
     }
+  },
+  "reasonFollowed": "Bayya3 tetba3ou",
+  "reasonInterest": "Kif el 7wayej elli t7ebhom",
+  "reasonSimilar": "Kif el bayya3a elli tetba3hom",
+  "reasonNewSeller": "Bayya3 jdid",
+  "performanceTitle": "Tartibek fel app",
+  "performanceScore": "{score} / 100",
+  "performanceHint": "Mabni 3al taqyim, el livraison, el annulations, el chikayet w el followers fi 90 youm lekhrin.",
+  "performanceRating": "Taqyim",
+  "performanceRatingFew": "Mazel (lazem 3 avis)",
+  "performanceDelivery": "Livraison nej7a",
+  "performanceCancels": "Annulations mta3ek",
+  "performanceComplaints": "Chikayet m9boula",
+  "performanceFollowers": "Followers",
+  "@performanceScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
   }
 }
