@@ -121,6 +121,128 @@ final class FollowerCountFamily extends $Family
   String toString() => r'followerCountProvider';
 }
 
+/// When each of the signed-in seller's followers followed (P3-11).
+
+@ProviderFor(myFollowTimes)
+final myFollowTimesProvider = MyFollowTimesProvider._();
+
+/// When each of the signed-in seller's followers followed (P3-11).
+
+final class MyFollowTimesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<DateTime>>,
+          List<DateTime>,
+          Stream<List<DateTime>>
+        >
+    with $FutureModifier<List<DateTime>>, $StreamProvider<List<DateTime>> {
+  /// When each of the signed-in seller's followers followed (P3-11).
+  MyFollowTimesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'myFollowTimesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$myFollowTimesHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<DateTime>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<DateTime>> create(Ref ref) {
+    return myFollowTimes(ref);
+  }
+}
+
+String _$myFollowTimesHash() => r'5e4843f248112cabc068c47337a168be36f4e411';
+
+/// How many people shared the live (P3-11).
+
+@ProviderFor(liveShareCount)
+final liveShareCountProvider = LiveShareCountFamily._();
+
+/// How many people shared the live (P3-11).
+
+final class LiveShareCountProvider
+    extends $FunctionalProvider<AsyncValue<int>, int, Stream<int>>
+    with $FutureModifier<int>, $StreamProvider<int> {
+  /// How many people shared the live (P3-11).
+  LiveShareCountProvider._({
+    required LiveShareCountFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'liveShareCountProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$liveShareCountHash();
+
+  @override
+  String toString() {
+    return r'liveShareCountProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<int> create(Ref ref) {
+    final argument = this.argument as String;
+    return liveShareCount(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is LiveShareCountProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$liveShareCountHash() => r'995e35ecff658496118677d35c25d34abb179122';
+
+/// How many people shared the live (P3-11).
+
+final class LiveShareCountFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<int>, String> {
+  LiveShareCountFamily._()
+    : super(
+        retry: null,
+        name: r'liveShareCountProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// How many people shared the live (P3-11).
+
+  LiveShareCountProvider call(String liveId) =>
+      LiveShareCountProvider._(argument: liveId, from: this);
+
+  @override
+  String toString() => r'liveShareCountProvider';
+}
+
 /// Followed sellers' lives on air and coming up.
 
 @ProviderFor(followedLives)

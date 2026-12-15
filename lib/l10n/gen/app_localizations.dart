@@ -5064,6 +5064,114 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'El chra lel clients elli wosletlhom commande 9bal'**
   String get verifiedOnlyNotice;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Arqam el live'**
+  String get statsTitle;
+
+  /// No description provided for @openLiveStats.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Arqam'**
+  String get openLiveStats;
+
+  /// No description provided for @statsViewers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ytfarrjou tawa'**
+  String get statsViewers;
+
+  /// No description provided for @statsDuration.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9adech 3add'**
+  String get statsDuration;
+
+  /// No description provided for @statsProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Produits mabi3a'**
+  String get statsProducts;
+
+  /// No description provided for @statsActiveOrders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandes mazelou mechyin'**
+  String get statsActiveOrders;
+
+  /// No description provided for @statsGross.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9imet el commandes (ta9diri)'**
+  String get statsGross;
+
+  /// No description provided for @statsAuction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Men el enchères (ta9diri)'**
+  String get statsAuction;
+
+  /// No description provided for @statsFixed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Men Buy now (ta9diri)'**
+  String get statsFixed;
+
+  /// No description provided for @statsNewFollowers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Followers jdod'**
+  String get statsNewFollowers;
+
+  /// No description provided for @statsShares.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Partages'**
+  String get statsShares;
+
+  /// No description provided for @statsTopBuyers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A7sen clients'**
+  String get statsTopBuyers;
+
+  /// No description provided for @statsBidders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Yzaydou tawa'**
+  String get statsBidders;
+
+  /// No description provided for @statsStock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Stock ba9i'**
+  String get statsStock;
+
+  /// No description provided for @analyticsTopProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A7sen produits'**
+  String get analyticsTopProducts;
+
+  /// No description provided for @analyticsConversion.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Men elli tfarrjou l elli chraw'**
+  String get analyticsConversion;
+
+  /// No description provided for @analyticsNewFollowers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Followers jdod'**
+  String get analyticsNewFollowers;
+
+  /// No description provided for @liveConversionShort.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{percent} chraw'**
+  String liveConversionShort(String percent);
 }
 
 class _AppLocalizationsDelegate

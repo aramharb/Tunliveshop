@@ -17,6 +17,17 @@ abstract interface class SocialRepository {
 
   Stream<int> watchFollowerCount(String sellerId);
 
+  /// When each of the seller's current followers followed (P3-11); the
+  /// seller only. Real implementation: `follows` (seller read policy).
+  Stream<List<DateTime>> watchFollowTimes(String sellerId);
+
+  /// Counts one share of a live per person (P3-11). Real implementation:
+  /// an insert into `live_shares` that ignores a second one.
+  Future<void> countLiveShare({required String liveId, required String userId});
+
+  /// How many people shared the live; read by its seller.
+  Stream<int> watchLiveShareCount(String liveId);
+
   /// Followed sellers' lives that are on air or scheduled.
   Stream<List<LiveSession>> watchFollowedLives(String userId);
 

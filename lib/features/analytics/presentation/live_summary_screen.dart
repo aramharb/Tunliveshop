@@ -9,6 +9,7 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/share/share_service.dart';
+import 'package:souk_live/features/analytics/domain/live_stats.dart';
 import 'package:souk_live/features/analytics/domain/live_summary.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/auctions/presentation/auction_providers.dart';
@@ -16,6 +17,7 @@ import 'package:souk_live/features/chat/presentation/chat_providers.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/social/presentation/social_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// What a finished live brought (scope 2.14): sales, unsold products,
@@ -49,6 +51,15 @@ class LiveSummaryScreen extends ConsumerWidget {
       orders: ref.watch(sellerOrdersProvider).value ?? const [],
       commentCount: chat?.messages.length ?? 0,
       reactionCount: chat?.reactionCount ?? 0,
+    );
+    // New followers and shares come with the on-air numbers (P3-11).
+    final stats = liveStats(
+      live: live,
+      purchases: const [],
+      items: const {},
+      now: ref.watch(appClockProvider)(),
+      followTimes: ref.watch(myFollowTimesProvider).value ?? const [],
+      shareCount: ref.watch(liveShareCountProvider(liveId)).value ?? 0,
     );
     String name(String userId) => ref.watch(userNameProvider(userId));
     final conversion = summary.conversion;
@@ -119,6 +130,16 @@ class LiveSummaryScreen extends ConsumerWidget {
             name: 'reactions',
             label: l10n.summaryReactions,
             value: '${summary.reactionCount}',
+          ),
+          _Fact(
+            name: 'followers',
+            label: l10n.statsNewFollowers,
+            value: '${stats.newFollowers}',
+          ),
+          _Fact(
+            name: 'shares',
+            label: l10n.statsShares,
+            value: '${stats.shares}',
           ),
           const SizedBox(height: 8),
           FilledButton.tonalIcon(

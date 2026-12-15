@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:souk_live/features/finance/domain/finance.dart';
+import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
@@ -14,6 +15,9 @@ abstract class Ranked with _$Ranked {
     required String label,
     required int valueMillimes,
     required int count,
+
+    /// For a live: its buyers per peak viewer, 0 to 1 (P3-11).
+    double? conversion,
   }) = _Ranked;
 }
 
@@ -40,6 +44,15 @@ abstract class SellerAnalytics with _$SellerAnalytics {
     /// Best first, at most 5.
     required List<Ranked> topLives,
     required List<Ranked> topCategories,
+
+    /// Products by pieces sold, best first, at most 5 (P3-11).
+    @Default(<Ranked>[]) List<Ranked> topProducts,
+
+    /// Buyers per peak viewer over the lives with orders in the range.
+    double? conversionRate,
+
+    /// People who started following in the range.
+    @Default(0) int newFollowers,
   }) = _SellerAnalytics;
 }
 
@@ -63,9 +76,13 @@ double? _rate(int part, int whole) => whole == 0 ? null : part / whole;
 SellerAnalytics sellerAnalytics({
   required Iterable<OrderSummary> orders,
   Map<String, SellerItem> items = const {},
+  Map<String, LiveSession> lives = const {},
+  Iterable<DateTime> followTimes = const [],
   DateTime? from,
   DateTime? to,
 }) {
+  bool inside(DateTime t) =>
+      (from == null || !t.isBefore(from)) && (to == null || t.isBefore(to));
   final inRange = [
     for (final o in orders)
       if ((from == null || !o.order.createdAt.isBefore(from)) &&
@@ -101,11 +118,14 @@ SellerAnalytics sellerAnalytics({
   for (final o in ahead) {
     buyerOrders.update(o.order.buyerId, (n) => n + 1, ifAbsent: () => 1);
   }
-  final lives = <String, Ranked>{};
+  final byLive = <String, Ranked>{};
   final categories = <String, Ranked>{};
+  final products = <String, Ranked>{};
+  final liveBuyers = <String, Set<String>>{};
   for (final o in ahead) {
-    final l = lives[o.order.liveId];
-    lives[o.order.liveId] = Ranked(
+    liveBuyers.putIfAbsent(o.order.liveId, () => {}).add(o.order.buyerId);
+    final l = byLive[o.order.liveId];
+    byLive[o.order.liveId] = Ranked(
       key: o.order.liveId,
       label: o.liveTitle,
       valueMillimes: (l?.valueMillimes ?? 0) + o.subtotalMillimes,
@@ -120,8 +140,27 @@ SellerAnalytics sellerAnalytics({
         valueMillimes: (c?.valueMillimes ?? 0) + line.priceMillimes,
         count: (c?.count ?? 0) + 1,
       );
+      final p = products[line.itemId];
+      products[line.itemId] = Ranked(
+        key: line.itemId,
+        label: items[line.itemId]?.title ?? '',
+        valueMillimes: (p?.valueMillimes ?? 0) + line.priceMillimes,
+        count: (p?.count ?? 0) + 1,
+      );
     }
   }
+  double? liveConversion(String liveId) {
+    final peak = lives[liveId]?.peakViewerCount ?? 0;
+    if (peak == 0) return null;
+    return ((liveBuyers[liveId]?.length ?? 0) / peak).clamp(0, 1).toDouble();
+  }
+
+  final peaks = [
+    for (final id in liveBuyers.keys)
+      if ((lives[id]?.peakViewerCount ?? 0) > 0) id,
+  ];
+  final peakTotal = peaks.fold(0, (n, id) => n + lives[id]!.peakViewerCount);
+  final buyerTotal = peaks.fold(0, (n, id) => n + liveBuyers[id]!.length);
   List<Ranked> top(Map<String, Ranked> m) =>
       (m.values.toList()
             ..sort((a, b) => b.valueMillimes.compareTo(a.valueMillimes)))
@@ -146,7 +185,23 @@ SellerAnalytics sellerAnalytics({
       buyerOrders.values.where((n) => n > 1).length,
       buyerOrders.length,
     ),
-    topLives: top(lives),
+    topLives: [
+      for (final r in top(byLive))
+        r.copyWith(conversion: liveConversion(r.key)),
+    ],
+    topProducts:
+        (products.values.toList()..sort((a, b) {
+              final byCount = b.count.compareTo(a.count);
+              return byCount != 0
+                  ? byCount
+                  : b.valueMillimes.compareTo(a.valueMillimes);
+            }))
+            .take(5)
+            .toList(),
+    conversionRate: peakTotal == 0
+        ? null
+        : (buyerTotal / peakTotal).clamp(0, 1).toDouble(),
+    newFollowers: followTimes.where(inside).length,
     topCategories: top({
       for (final e in categories.entries)
         if (e.key.isNotEmpty) e.key: e.value,
@@ -171,4 +226,54 @@ SellerAnalytics sellerAnalytics({
     FinanceRange.all => start,
   };
   return (from: from, to: start);
+}
+
+/// The analytics as CSV (RFC 4180, CRLF) for a spreadsheet (scope 2.18
+/// "export analytical reports"). Amounts in dinars with 3 decimals, rates
+/// from 0 to 1 with 4 decimals.
+String sellerAnalyticsCsv(SellerAnalytics a, {SellerAnalytics? previous}) {
+  String cell(Object? v) {
+    final s = '${v ?? ''}';
+    return RegExp(r'[",\r\n]').hasMatch(s) ? '"${s.replaceAll('"', '""')}"' : s;
+  }
+
+  String dt(int? millimes) {
+    if (millimes == null) return '';
+    final sign = millimes < 0 ? '-' : '';
+    final m = millimes.abs();
+    return '$sign${m ~/ 1000}.${(m % 1000).toString().padLeft(3, '0')}';
+  }
+
+  String rate(double? r) => r == null ? '' : r.toStringAsFixed(4);
+  List<(String, String)> rows(SellerAnalytics x) => [
+    ('sales_dt', dt(x.salesMillimes)),
+    ('orders', '${x.orderCount}'),
+    ('completed_orders', '${x.completedOrders}'),
+    ('products_sold', '${x.productsSold}'),
+    ('average_order_dt', dt(x.averageOrderMillimes)),
+    ('average_auction_dt', dt(x.averageAuctionMillimes)),
+    ('confirmation_rate', rate(x.confirmationRate)),
+    ('delivery_success_rate', rate(x.deliverySuccessRate)),
+    ('cancellation_rate', rate(x.cancellationRate)),
+    ('refusal_rate', rate(x.refusalRate)),
+    ('return_rate', rate(x.returnRate)),
+    ('repeat_buyer_rate', rate(x.repeatBuyerRate)),
+    ('conversion_rate', rate(x.conversionRate)),
+    ('new_followers', '${x.newFollowers}'),
+  ];
+  final before = previous == null ? null : rows(previous);
+  final now = rows(a);
+  return [
+    'metric,value,previous_period',
+    for (var i = 0; i < now.length; i++)
+      '${now[i].$1},${now[i].$2},${before?[i].$2 ?? ''}',
+    '',
+    'kind,name,value_dt,count,conversion_rate',
+    for (final r in a.topLives)
+      'live,${cell(r.label)},${dt(r.valueMillimes)},${r.count},${rate(r.conversion)}',
+    for (final r in a.topCategories)
+      'category,${cell(r.label)},${dt(r.valueMillimes)},${r.count},',
+    for (final r in a.topProducts)
+      'product,${cell(r.label)},${dt(r.valueMillimes)},${r.count},',
+  ].join('\r\n');
 }

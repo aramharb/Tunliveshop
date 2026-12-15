@@ -22,6 +22,19 @@ Stream<Set<String>> followedSellers(Ref ref) {
 Stream<int> followerCount(Ref ref, String sellerId) =>
     ref.watch(socialRepositoryProvider).watchFollowerCount(sellerId);
 
+/// When each of the signed-in seller's followers followed (P3-11).
+@riverpod
+Stream<List<DateTime>> myFollowTimes(Ref ref) {
+  final me = _me(ref);
+  if (me == null) return Stream.value(const []);
+  return ref.watch(socialRepositoryProvider).watchFollowTimes(me);
+}
+
+/// How many people shared the live (P3-11).
+@riverpod
+Stream<int> liveShareCount(Ref ref, String liveId) =>
+    ref.watch(socialRepositoryProvider).watchLiveShareCount(liveId);
+
 /// Followed sellers' lives on air and coming up.
 @riverpod
 Stream<List<LiveSession>> followedLives(Ref ref) {

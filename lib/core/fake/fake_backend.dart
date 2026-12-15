@@ -74,6 +74,11 @@ class FakeBackend {
   final Map<String, Set<String>> blockedWords = {};
   final Map<String, LivePoll> polls = {};
   final Map<(String, String), int> pollVotes = {};
+
+  /// Live statistics (P3-11): when (follower, seller) followed, and who
+  /// shared each live.
+  final Map<(String, String), DateTime> followedAt = {};
+  final Map<String, Set<String>> liveShares = {};
   final Map<String, Bid> bids = {};
   final Map<String, DeliveryAddress> addresses = {};
 

@@ -25,7 +25,12 @@ class FakeSocialRepository implements SocialRepository {
       return const Err(RuleFailure(RuleCode.notFound));
     }
     final mine = _db.follows.putIfAbsent(userId, () => {});
-    follow ? mine.add(sellerId) : mine.remove(sellerId);
+    if (follow) {
+      if (mine.add(sellerId)) _db.followedAt[(userId, sellerId)] = _db.clock();
+    } else {
+      mine.remove(sellerId);
+      _db.followedAt.remove((userId, sellerId));
+    }
     _db.notify();
     return const Ok(null);
   }
@@ -34,6 +39,28 @@ class FakeSocialRepository implements SocialRepository {
   Stream<int> watchFollowerCount(String sellerId) => _db.watch(
     () => _db.follows.values.where((s) => s.contains(sellerId)).length,
   );
+
+  @override
+  Stream<List<DateTime>> watchFollowTimes(String sellerId) => _db.watch(
+    () => [
+      for (final e in _db.follows.entries)
+        if (e.value.contains(sellerId))
+          // Seeded follows have no date: they count as old.
+          _db.followedAt[(e.key, sellerId)] ?? DateTime(2000),
+    ],
+  );
+
+  @override
+  Future<void> countLiveShare({
+    required String liveId,
+    required String userId,
+  }) async {
+    if (_db.liveShares.putIfAbsent(liveId, () => {}).add(userId)) _db.notify();
+  }
+
+  @override
+  Stream<int> watchLiveShareCount(String liveId) =>
+      _db.watch(() => _db.liveShares[liveId]?.length ?? 0);
 
   @override
   Stream<List<LiveSession>> watchFollowedLives(String userId) => _db.watch(() {

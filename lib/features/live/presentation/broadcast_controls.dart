@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/features/analytics/presentation/live_stats_sheet.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -30,6 +31,12 @@ class OnAirStats extends ConsumerWidget {
         ),
         if (live.startedAt case final startedAt?)
           ElapsedChip(key: const Key('elapsed'), since: startedAt),
+        ActionChip(
+          key: const Key('openLiveStats'),
+          avatar: const Icon(Icons.insights, size: 18),
+          label: Text(l10n.openLiveStats),
+          onPressed: () => unawaited(showLiveStats(context, live.id)),
+        ),
         ValueListenableBuilder<LinkQuality>(
           valueListenable: quality,
           builder: (context, value, _) => Tooltip(

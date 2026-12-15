@@ -2828,4 +2828,60 @@ class AppLocalizationsAeb extends AppLocalizations {
   @override
   String get verifiedOnlyNotice =>
       'El chra lel clients elli wosletlhom commande 9bal';
+
+  @override
+  String get statsTitle => 'Arqam el live';
+
+  @override
+  String get openLiveStats => 'Arqam';
+
+  @override
+  String get statsViewers => 'Ytfarrjou tawa';
+
+  @override
+  String get statsDuration => '9adech 3add';
+
+  @override
+  String get statsProducts => 'Produits mabi3a';
+
+  @override
+  String get statsActiveOrders => 'Commandes mazelou mechyin';
+
+  @override
+  String get statsGross => '9imet el commandes (ta9diri)';
+
+  @override
+  String get statsAuction => 'Men el enchères (ta9diri)';
+
+  @override
+  String get statsFixed => 'Men Buy now (ta9diri)';
+
+  @override
+  String get statsNewFollowers => 'Followers jdod';
+
+  @override
+  String get statsShares => 'Partages';
+
+  @override
+  String get statsTopBuyers => 'A7sen clients';
+
+  @override
+  String get statsBidders => 'Yzaydou tawa';
+
+  @override
+  String get statsStock => 'Stock ba9i';
+
+  @override
+  String get analyticsTopProducts => 'A7sen produits';
+
+  @override
+  String get analyticsConversion => 'Men elli tfarrjou l elli chraw';
+
+  @override
+  String get analyticsNewFollowers => 'Followers jdod';
+
+  @override
+  String liveConversionShort(String percent) {
+    return '$percent chraw';
+  }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,12 +8,15 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/core/share/share_service.dart';
 import 'package:souk_live/features/analytics/domain/seller_analytics.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/finance/domain/finance.dart';
+import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/social/presentation/social_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// The seller's basic performance (scope 2.18, basic): sales against the
@@ -38,9 +43,18 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
           i.id: i,
     };
     final now = ref.watch(appClockProvider)();
+    final lives = <String, LiveSession>{
+      if (sellerId != null)
+        for (final l
+            in ref.watch(sellerLivesProvider(sellerId)).value ?? const [])
+          l.id: l,
+    };
+    final followTimes = ref.watch(myFollowTimesProvider).value ?? const [];
     final a = sellerAnalytics(
       orders: orders,
       items: items,
+      lives: lives,
+      followTimes: followTimes,
       from: financeRangeStart(_range, now),
     );
     final previous = previousPeriod(_range, now);
@@ -49,6 +63,8 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         : sellerAnalytics(
             orders: orders,
             items: items,
+            lives: lives,
+            followTimes: followTimes,
             from: previous.from,
             to: previous.to,
           );
@@ -57,7 +73,25 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
     String money(int? m) => m == null ? '–' : formatMillimes(m);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.analyticsTitle)),
+      appBar: AppBar(
+        title: Text(l10n.analyticsTitle),
+        actions: [
+          IconButton(
+            key: const Key('analyticsExport'),
+            tooltip: l10n.exportCsv,
+            icon: const Icon(Icons.download_outlined),
+            onPressed: () => unawaited(
+              ref
+                  .read(shareServiceProvider)
+                  .shareFile(
+                    fileName: 'fripilive-analytics-${_range.name}.csv',
+                    mimeType: 'text/csv',
+                    text: sellerAnalyticsCsv(a, previous: before),
+                  ),
+            ),
+          ),
+        ],
+      ),
       body: ListView(
         key: const Key('analyticsList'),
         padding: const EdgeInsets.all(16),
@@ -122,6 +156,14 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
           _Stat('refusal', l10n.analyticsRefusal, rate(a.refusalRate)),
           _Stat('return', l10n.analyticsReturn, rate(a.returnRate)),
           _Stat('repeat', l10n.analyticsRepeat, rate(a.repeatBuyerRate)),
+          _Stat('conversion', l10n.analyticsConversion, rate(a.conversionRate)),
+          _Stat(
+            'followers',
+            l10n.analyticsNewFollowers,
+            before == null
+                ? '${a.newFollowers}'
+                : '${a.newFollowers} (${before.newFollowers})',
+          ),
           if (a.topLives.isNotEmpty) ...[
             const Divider(),
             Text(
@@ -129,7 +171,14 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
               style: Theme.of(context).textTheme.titleSmall,
             ),
             for (final r in a.topLives)
-              _Stat('live-${r.key}', r.label, formatMillimes(r.valueMillimes)),
+              _Stat(
+                'live-${r.key}',
+                r.conversion == null
+                    ? r.label
+                    : '${r.label} · '
+                          '${l10n.liveConversionShort(percent.format(r.conversion))}',
+                formatMillimes(r.valueMillimes),
+              ),
           ],
           if (a.topCategories.isNotEmpty) ...[
             const Divider(),
@@ -142,6 +191,19 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 'category-${r.key}',
                 categoryLabel(l10n, r.key),
                 formatMillimes(r.valueMillimes),
+              ),
+          ],
+          if (a.topProducts.isNotEmpty) ...[
+            const Divider(),
+            Text(
+              l10n.analyticsTopProducts,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            for (final r in a.topProducts)
+              _Stat(
+                'product-${r.key}',
+                r.label,
+                '${r.count} · ${formatMillimes(r.valueMillimes)}',
               ),
           ],
           const _PerformanceCard(),

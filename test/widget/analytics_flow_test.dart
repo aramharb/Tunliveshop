@@ -1,12 +1,20 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/core/env/app_env.dart';
+import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/share/share_service.dart';
+import 'package:souk_live/features/analytics/presentation/live_stats_sheet.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/orders/data/fake_order_repository.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
+import 'package:souk_live/features/social/data/fake_social_repository.dart';
+import 'package:souk_live/l10n/aeb_fallback_localizations.dart';
+import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 import '../support/pump_app.dart';
 import '../support/recording_share.dart';
@@ -96,5 +104,84 @@ void main() {
     expect(stat('products'), '1');
     expect(stat('confirmation'), '100%');
     expect(find.byKey(const Key('stat-previous')), findsOneWidget);
+    // P3-11: conversion, top products and the CSV export.
+    await scrollTo(tester, find.byKey(const Key('stat-conversion')));
+    expect(stat('conversion'), endsWith('%'));
+    await scrollTo(tester, find.byKey(const Key('stat-product-s1-1')));
+    expect(find.byKey(const Key('stat-product-s1-1')), findsOneWidget);
+    share.files.clear();
+    await tester.tap(find.byKey(const Key('analyticsExport')));
+    await tester.pumpAndSettle();
+    final csv = share.files.entries.single;
+    expect(csv.key, startsWith('fripilive-analytics-'));
+    expect(csv.value, startsWith('metric,value,previous_period'));
+    expect(csv.value, contains('conversion_rate'));
+  });
+
+  testWidgets('on-air numbers count a share and a new follower', (
+    tester,
+  ) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    final share = RecordingShare();
+    await pumpApp(
+      tester,
+      db,
+      signInAsSeller: false,
+      overrides: [shareServiceProvider.overrideWithValue(share)],
+    );
+    await tester.tap(find.byKey(const Key('live-l1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('shareLive')).first);
+    await tester.pumpAndSettle();
+    expect(share.texts, isNotEmpty);
+    expect(db.liveShares['l1'], isNotEmpty);
+
+    // The seller of l1 reads the on-air numbers.
+    db.addLive(
+      db.lives['l1']!.copyWith(
+        startedAt: db.clock().subtract(const Duration(minutes: 5)),
+      ),
+    );
+    await FakeSocialRepository(
+      db,
+    ).setFollow(userId: 'b3', sellerId: db.lives['l1']!.sellerId, follow: true);
+    db.currentUserId = db.lives['l1']!.sellerId;
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appEnvProvider.overrideWithValue(const AppEnv(mode: AppMode.mock)),
+          fakeBackendProvider.overrideWithValue(db),
+        ],
+        child: const MaterialApp(
+          locale: Locale('aeb'),
+          localizationsDelegates: aebLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: LiveStatsView(liveId: 'l1')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    String stat(String name) => tester
+        .widget<Text>(
+          find
+              .descendant(
+                of: find.byKey(Key('liveStat-$name')),
+                matching: find.byType(Text),
+              )
+              .last,
+        )
+        .data!;
+    expect(find.byKey(const Key('liveStat-viewers')), findsOneWidget);
+    expect(find.byKey(const Key('liveStat-duration')), findsOneWidget);
+    for (final name in ['followers', 'shares']) {
+      await tester.scrollUntilVisible(
+        find.byKey(Key('liveStat-$name')),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(stat(name), '1');
+    }
   });
 }

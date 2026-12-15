@@ -144,8 +144,18 @@ class ShareLinkButton extends ConsumerWidget {
       color: color,
       tooltip: sellerId != null ? l10n.shareShop : l10n.shareLive,
       icon: const Icon(Icons.share_outlined),
-      onPressed: () =>
-          unawaited(ref.read(shareServiceProvider).shareText(text)),
+      onPressed: () {
+        unawaited(ref.read(shareServiceProvider).shareText(text));
+        // A live's seller sees how many people shared it (P3-11).
+        final user = ref.read(currentUserProvider).value;
+        if (liveId case final id? when user != null) {
+          unawaited(
+            ref
+                .read(socialRepositoryProvider)
+                .countLiveShare(liveId: id, userId: user.id),
+          );
+        }
+      },
     );
   }
 }

@@ -1765,5 +1765,30 @@
       }
     }
   },
-  "verifiedOnlyNotice": "El chra lel clients elli wosletlhom commande 9bal"
+  "verifiedOnlyNotice": "El chra lel clients elli wosletlhom commande 9bal",
+  "statsTitle": "Arqam el live",
+  "openLiveStats": "Arqam",
+  "statsViewers": "Ytfarrjou tawa",
+  "statsDuration": "9adech 3add",
+  "statsProducts": "Produits mabi3a",
+  "statsActiveOrders": "Commandes mazelou mechyin",
+  "statsGross": "9imet el commandes (ta9diri)",
+  "statsAuction": "Men el enchères (ta9diri)",
+  "statsFixed": "Men Buy now (ta9diri)",
+  "statsNewFollowers": "Followers jdod",
+  "statsShares": "Partages",
+  "statsTopBuyers": "A7sen clients",
+  "statsBidders": "Yzaydou tawa",
+  "statsStock": "Stock ba9i",
+  "analyticsTopProducts": "A7sen produits",
+  "analyticsConversion": "Men elli tfarrjou l elli chraw",
+  "analyticsNewFollowers": "Followers jdod",
+  "liveConversionShort": "{percent} chraw",
+  "@liveConversionShort": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  }
 }

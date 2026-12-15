@@ -35,7 +35,8 @@ keys exist.
   (`loyalty_points`, `loyalty_programs`, `set_loyalty_program`,
   `seller_loyalty_stats`, personal reward codes, P3-09), and audience tools
   (`live_viewers`, `live_viewer_list`, hidden comments, `chat_blocked_words`,
-  `live_mutes`, verified-only lives, `live_polls`, P3-10).
+  `live_mutes`, verified-only lives, `live_polls`, P3-10), and live stats
+  (`live_shares`, sellers reading their followers, P3-11).
 
   To hide a reported review (owner, SQL editor):
   `select * from reports where target_type = 'review';` then

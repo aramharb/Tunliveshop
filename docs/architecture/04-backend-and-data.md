@@ -140,6 +140,15 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - `live_polls` (2 to 4 answers, counts kept on the row, one open poll per live, closed
   when the live ends) and `live_poll_votes` (one per viewer, can move).
 
+### Live stats and seller analytics (P3-11)
+
+- `live_shares` (one row per person and live): the app adds the sharer's own row when
+  they share a live link. The sharer and the live's seller read it; nobody edits it.
+- `follows`: a seller can also read the rows of people who follow them, so the app
+  can count new followers during a live and over a period.
+- Everything else (on-air numbers, conversion per live, top products, the CSV export)
+  is worked out in the app from data the seller already reads.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
