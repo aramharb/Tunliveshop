@@ -179,7 +179,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(db.orders[theirs]!.status, OrderStatus.cancelled);
     expect(db.items['s1-2']!.stock, greaterThan(0));
-    expect(find.textContaining('Ma jawbech 3al telifoun'), findsOneWidget);
+    expect(find.textContaining('Ma jawbech 3al telifoun'), findsWidgets);
   });
 
   testWidgets('buyer finds their orders in the Orders tab', (tester) async {

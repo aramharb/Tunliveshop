@@ -50,4 +50,30 @@ abstract interface class OrderRepository {
     required String sellerId,
     required String reason,
   });
+
+  /// The seller moves the order one step on ([orderNextSteps]). A delivery
+  /// needs the cash collected and who took it ([RuleCode.invalidCash]); a
+  /// failed or refused delivery needs a [note] ([RuleCode.invalidReason]);
+  /// [restock] on return puts the products back in stock.
+  Future<Result<void>> advanceOrder({
+    required String orderId,
+    required String sellerId,
+    required OrderStatus to,
+    String? note,
+    int? cashMillimes,
+    CashCollector? collectedBy,
+    bool restock = false,
+  });
+
+  /// The buyer confirms a delivered package arrived (scope 3.10).
+  Future<Result<void>> confirmReceipt({
+    required String orderId,
+    required String buyerId,
+  });
+
+  /// The seller got the cash the delivery company held (scope 2.16).
+  Future<Result<void>> settleOrder({
+    required String orderId,
+    required String sellerId,
+  });
 }

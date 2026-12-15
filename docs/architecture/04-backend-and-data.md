@@ -70,7 +70,16 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   `confirm_order` and `cancel_order` (seller) and `expire_orders` (scheduled job)
   close or move it on; closing passes each product to the next buyer in line or
   back to stock (P1-12). The confirmation window is `shops.confirm_window_hours`
-  (24 h by default) from the end of the live.
+  (24 h by default) from the end of the live. After confirmation the seller moves it
+  one step at a time with `advance_order` (preparing, ready, shipped, out for
+  delivery, delivered, or delivery failed, refused, returning, returned; the table is
+  `order_next_steps`), the buyer confirms receipt with `confirm_receipt`, and
+  `order_housekeeping` completes it 7 days after delivery (P2-01). Cash
+  (`cash_status`: none, expected, collected, not collected) and the seller's
+  settlement (`settlement_status`: none, awaiting, settled) are columns of their own,
+  so a delivered package whose cash the courier still holds is visible.
+- `order_events`: every status change with its note and who made it, written by a
+  trigger on `orders`; buyer and seller read their order's history, nobody writes it.
 - `live_snapshot(live_id)`: one read of a live's whole state for joining and for the
   resync after a dropped connection (P1-09); runs with the caller's rights.
 - While an auction runs, its product's price, quantity, method and status can't change
@@ -87,6 +96,9 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `purchase-pass` | Calls `pass_to_next`: the next backup gets the unit, or it goes back to stock | App (seller) |
 | `order-confirm` | Calls `confirm_order`: the seller confirms a sent order (P1-12) | App (seller) |
 | `order-cancel` | Calls `cancel_order`: the seller cancels with a reason; each product goes to the next buyer in line or back to stock (P1-12) | App (seller) |
+| `order-advance` | Calls `advance_order`: the seller moves an order one step on; a delivery records the cash and who collected it, a failed or refused one needs a reason, a return can restock (P2-01) | App (seller) |
+| `order-receipt` | Calls `confirm_receipt`: the buyer confirms the package arrived (P2-01) | App (buyer) |
+| `order-settle` | Calls `settle_order`: the seller received the cash the delivery company held (P2-01) | App (seller) |
 | `order-checkout` | Calls `checkout_order`: copies the buyer's saved address into the order, sets the shop's fee for its governorate, sends it to the seller (P1-11) | App (buyer) |
 | `live-pin` | Calls `pin_item` (refuses a product without a code, a price and a quantity), or `unpin_item` when `itemId` is null | App (seller) |
 | `auction` | `start` (seller: start price, increment, duration, mode; pins the product), `bid` (buyer, idempotent on the bid id), `close` (anyone; refused before the deadline; the highest bidder gets a reservation at the bid price) | App |

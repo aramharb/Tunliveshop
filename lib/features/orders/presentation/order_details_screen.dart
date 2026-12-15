@@ -7,7 +7,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/orders/data/order_repository.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
@@ -15,8 +17,9 @@ import 'package:souk_live/features/orders/presentation/order_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// One order, for its buyer (scope 3.10) or its seller (scope 2.15): status,
-/// products, amounts and delivery. The buyer confirms an open order here;
-/// the seller confirms a sent one, or cancels with a reason.
+/// products, amounts, delivery, cash and history. The buyer confirms an open
+/// order and the receipt of a delivered one; the seller confirms, moves the
+/// order step by step (scope 11), records the cash, or cancels with a reason.
 class OrderDetailsScreen extends ConsumerWidget {
   const OrderDetailsScreen({required this.orderId, super.key});
 
@@ -55,6 +58,31 @@ class OrderDetailsScreen extends ConsumerWidget {
             ),
           if (order.cancelReason case final reason?)
             Text(l10n.orderCancelReason(reason)),
+          if (order.statusNote case final note?)
+            Text(l10n.orderStatusNote(note), key: const Key('orderStatusNote')),
+          if (orderCashLine(l10n, summary) case final cash?)
+            ListTile(
+              key: const Key('orderCash'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.payments_outlined),
+              title: Text(cash),
+              trailing:
+                  asSeller &&
+                      order.settlementStatus == SettlementStatus.awaiting
+                  ? TextButton(
+                      key: const Key('settleOrder'),
+                      onPressed: () => unawaited(
+                        _run(
+                          context,
+                          l10n.settleDone,
+                          (repo) =>
+                              repo.settleOrder(orderId: orderId, sellerId: me!),
+                        ),
+                      ),
+                      child: Text(l10n.settleOrder),
+                    )
+                  : null,
+            ),
           const SizedBox(height: 8),
           Text(
             asSeller
@@ -98,13 +126,138 @@ class OrderDetailsScreen extends ConsumerWidget {
               child: Text(l10n.sellerConfirmOrder),
             ),
           ],
-          if (asSeller && order.isActive)
+          if (asSeller)
+            for (final (i, to) in orderNextSteps(order.status).indexed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: i == 0
+                    ? FilledButton(
+                        key: Key('step-${to.name}'),
+                        onPressed: () =>
+                            unawaited(_step(context, ref, me!, to, summary)),
+                        child: Text(orderStepLabel(l10n, to)),
+                      )
+                    : OutlinedButton(
+                        key: Key('step-${to.name}'),
+                        onPressed: () =>
+                            unawaited(_step(context, ref, me!, to, summary)),
+                        child: Text(orderStepLabel(l10n, to)),
+                      ),
+              ),
+          if (!asSeller && order.status == OrderStatus.delivered)
+            FilledButton(
+              key: const Key('confirmReceipt'),
+              onPressed: () => unawaited(
+                _run(
+                  context,
+                  l10n.receiptDone,
+                  (repo) => repo.confirmReceipt(orderId: orderId, buyerId: me!),
+                ),
+              ),
+              child: Text(l10n.confirmReceipt),
+            ),
+          if (asSeller && order.canCancel)
             TextButton(
               key: const Key('sellerCancel'),
               onPressed: () => unawaited(_cancel(context, ref, me!)),
               child: Text(l10n.sellerCancelOrder),
             ),
+          if (summary.events.isNotEmpty) ...[
+            const Divider(),
+            Text(
+              l10n.orderHistory,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            for (final (i, e) in summary.events.reversed.indexed)
+              ListTile(
+                key: Key('orderEvent-$i'),
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                title: Text(orderStatusLabel(l10n, e.status)),
+                subtitle: e.note == null ? null : Text(e.note!),
+                trailing: Text(DateFormat('dd/MM HH:mm').format(e.at)),
+              ),
+          ],
         ],
+      ),
+    );
+  }
+
+  /// Runs one order action and shows [done] or the failure.
+  Future<void> _run(
+    BuildContext context,
+    String done,
+    Future<Result<void>> Function(OrderRepository repo) action,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final repo = ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(orderRepositoryProvider);
+    final result = await action(repo);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(switch (result) {
+          Ok() => done,
+          Err(:final failure) => failureText(l10n, failure),
+        }),
+      ),
+    );
+  }
+
+  /// One seller step; some ask for a reason, the cash or the restock first.
+  Future<void> _step(
+    BuildContext context,
+    WidgetRef ref,
+    String sellerId,
+    OrderStatus to,
+    OrderSummary summary,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    String? note;
+    int? cash;
+    CashCollector? collectedBy;
+    var restock = false;
+    if (stepNeedsNote(to)) {
+      note = await showDialog<String>(
+        context: context,
+        builder: (_) => _ReasonDialog(
+          title: l10n.stepNoteTitle,
+          hint: l10n.stepNoteHint,
+          submit: l10n.stepSubmit,
+          fieldKey: const Key('stepNote'),
+          submitKey: const Key('stepSubmit'),
+        ),
+      );
+      if (note == null) return;
+    } else if (to == OrderStatus.delivered) {
+      final got = await showDialog<(int, CashCollector)>(
+        context: context,
+        builder: (_) => _DeliverDialog(totalMillimes: summary.totalMillimes),
+      );
+      if (got == null) return;
+      (cash, collectedBy) = got;
+    } else if (to == OrderStatus.returned) {
+      final got = await showDialog<bool>(
+        context: context,
+        builder: (_) => const _ReturnDialog(),
+      );
+      if (got == null) return;
+      restock = got;
+    }
+    if (!context.mounted) return;
+    await _run(
+      context,
+      l10n.stepDone,
+      (repo) => repo.advanceOrder(
+        orderId: orderId,
+        sellerId: sellerId,
+        to: to,
+        note: note,
+        cashMillimes: cash,
+        collectedBy: collectedBy,
+        restock: restock,
       ),
     );
   }
@@ -138,7 +291,14 @@ class OrderDetailsScreen extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final reason = await showDialog<String>(
       context: context,
-      builder: (_) => const _CancelDialog(),
+      builder: (_) => _ReasonDialog(
+        title: l10n.sellerCancelTitle,
+        note: l10n.sellerCancelNote,
+        hint: l10n.sellerCancelHint,
+        submit: l10n.sellerCancelSubmit,
+        fieldKey: const Key('cancelReason'),
+        submitKey: const Key('cancelSubmit'),
+      ),
     );
     if (reason == null) return;
     final result = await ref
@@ -155,14 +315,29 @@ class OrderDetailsScreen extends ConsumerWidget {
   }
 }
 
-class _CancelDialog extends StatefulWidget {
-  const _CancelDialog();
+/// Asks for a reason of 3 to 300 characters.
+class _ReasonDialog extends StatefulWidget {
+  const _ReasonDialog({
+    required this.title,
+    required this.hint,
+    required this.submit,
+    required this.fieldKey,
+    required this.submitKey,
+    this.note,
+  });
+
+  final String title;
+  final String hint;
+  final String submit;
+  final String? note;
+  final Key fieldKey;
+  final Key submitKey;
 
   @override
-  State<_CancelDialog> createState() => _CancelDialogState();
+  State<_ReasonDialog> createState() => _ReasonDialogState();
 }
 
-class _CancelDialogState extends State<_CancelDialog> {
+class _ReasonDialogState extends State<_ReasonDialog> {
   final _reason = TextEditingController();
 
   @override
@@ -172,20 +347,95 @@ class _CancelDialogState extends State<_CancelDialog> {
   }
 
   @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(widget.title),
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (widget.note case final note?) Text(note),
+        TextField(
+          key: widget.fieldKey,
+          controller: _reason,
+          maxLength: 300,
+          decoration: InputDecoration(hintText: widget.hint),
+          onChanged: (_) => setState(() {}),
+        ),
+      ],
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.of(context).pop(),
+        child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+      ),
+      FilledButton(
+        key: widget.submitKey,
+        onPressed: validCancelReason(_reason.text) == null
+            ? null
+            : () => Navigator.of(context).pop(_reason.text),
+        child: Text(widget.submit),
+      ),
+    ],
+  );
+}
+
+/// The cash collected on delivery (prefilled with the order total) and who
+/// took it.
+class _DeliverDialog extends StatefulWidget {
+  const _DeliverDialog({required this.totalMillimes});
+
+  final int totalMillimes;
+
+  @override
+  State<_DeliverDialog> createState() => _DeliverDialogState();
+}
+
+class _DeliverDialogState extends State<_DeliverDialog> {
+  late final _amount = TextEditingController(
+    text: millimesToInput(widget.totalMillimes),
+  );
+  CashCollector _by = CashCollector.courier;
+
+  @override
+  void dispose() {
+    _amount.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final cash = parseDinars(_amount.text);
     return AlertDialog(
-      title: Text(l10n.sellerCancelTitle),
+      title: Text(l10n.deliverTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(l10n.sellerCancelNote),
           TextField(
-            key: const Key('cancelReason'),
-            controller: _reason,
-            maxLength: 300,
-            decoration: InputDecoration(hintText: l10n.sellerCancelHint),
+            key: const Key('cashAmount'),
+            controller: _amount,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(labelText: l10n.deliverAmount),
             onChanged: (_) => setState(() {}),
+          ),
+          RadioGroup<CashCollector>(
+            groupValue: _by,
+            onChanged: (v) => setState(() => _by = v ?? _by),
+            child: Column(
+              children: [
+                RadioListTile<CashCollector>(
+                  key: const Key('collectedByCourier'),
+                  value: CashCollector.courier,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.collectedByCourier),
+                ),
+                RadioListTile<CashCollector>(
+                  key: const Key('collectedBySeller'),
+                  value: CashCollector.seller,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.collectedBySeller),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -195,11 +445,49 @@ class _CancelDialogState extends State<_CancelDialog> {
           child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
         ),
         FilledButton(
-          key: const Key('cancelSubmit'),
-          onPressed: validCancelReason(_reason.text) == null
+          key: const Key('deliverSubmit'),
+          onPressed: cash == null
               ? null
-              : () => Navigator.of(context).pop(_reason.text),
-          child: Text(l10n.sellerCancelSubmit),
+              : () => Navigator.of(context).pop((cash, _by)),
+          child: Text(l10n.stepSubmit),
+        ),
+      ],
+    );
+  }
+}
+
+/// Confirms a return, with the products back in stock by default.
+class _ReturnDialog extends StatefulWidget {
+  const _ReturnDialog();
+
+  @override
+  State<_ReturnDialog> createState() => _ReturnDialogState();
+}
+
+class _ReturnDialogState extends State<_ReturnDialog> {
+  bool _restock = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.returnTitle),
+      content: CheckboxListTile(
+        key: const Key('restock'),
+        value: _restock,
+        contentPadding: EdgeInsets.zero,
+        title: Text(l10n.returnRestock),
+        onChanged: (v) => setState(() => _restock = v ?? true),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        FilledButton(
+          key: const Key('stepSubmit'),
+          onPressed: () => Navigator.of(context).pop(_restock),
+          child: Text(l10n.stepSubmit),
         ),
       ],
     );

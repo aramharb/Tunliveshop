@@ -98,6 +98,9 @@ enum RuleCode {
 
   /// Orders (P1-12): a cancel reason must be 3 to 300 characters.
   invalidReason,
+
+  /// Delivery (P2-01): the cash collected or who collected it is missing.
+  invalidCash,
 }
 
 final class UnknownFailure extends AppFailure {

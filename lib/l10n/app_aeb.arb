@@ -525,7 +525,7 @@
   "orderDelivery": "Livraison",
   "orderCashTotal": "Cash ki tousllek",
   "ruleWrongOrderStatus": "Ma tnajjemch ta3mel hedha fi 7alet el commande tawa",
-  "ruleInvalidReason": "Ekteb sbab el annulation (3 7rouf 3al a9al)",
+  "ruleInvalidReason": "Ekteb el sbab (3 7rouf 3al a9al)",
   "myOrdersTitle": "Commandeti",
   "myOrdersActive": "Jeyin",
   "myOrdersPast": "9dom",
@@ -598,5 +598,75 @@
   "homeUpcoming": "Jeyin",
   "followingEmpty": "Mazelt ma tab3t 7atta boutique. Lawwej 3la boutiquet t7ebha.",
   "switchToBuying": "Chri",
-  "switchToSelling": "Arja3 lel Seller Hub"
+  "switchToSelling": "Arja3 lel Seller Hub",
+  "orderStatusPreparing": "Fi west el t7adhir",
+  "orderStatusReady": "7adhra lel livreur",
+  "orderStatusShipped": "Kharjet",
+  "orderStatusOutForDelivery": "M3a el livreur",
+  "orderStatusDelivered": "Woslet",
+  "orderStatusCompleted": "Kmlet",
+  "orderStatusDeliveryFailed": "El livraison ma t3addetch",
+  "orderStatusRefused": "El client rfadh el colis",
+  "orderStatusReturning": "Rej3a lel boutique",
+  "orderStatusReturned": "Rej3et lel boutique",
+  "stepPreparing": "Bda t7adher",
+  "stepReady": "7adhra lel livreur",
+  "stepShipped": "Kharjet m3a el livreur",
+  "stepOutForDelivery": "Fi tri9ha lel client",
+  "stepDelivered": "Woslet w tkhalset",
+  "stepDeliveryFailed": "Ma t3addetch",
+  "stepRefused": "El client rfadh",
+  "stepReturning": "Rej3a lel boutique",
+  "stepReturned": "Woslet lel boutique",
+  "stepNoteTitle": "Chnowa sar?",
+  "stepNoteHint": "El sbab (mathalan: ma jawebch)",
+  "stepSubmit": "Sajjel",
+  "stepDone": "Tsajjel",
+  "deliverTitle": "El cash elli tkhallas",
+  "deliverAmount": "9addeh tkhallas (DT)",
+  "collectedBySeller": "Ena 9bedht el flous",
+  "collectedByCourier": "El livreur 9bedhom",
+  "returnTitle": "El colis rja3 lel boutique",
+  "returnRestock": "Rajja3 el produits lel stock",
+  "cashExpected": "Cash yetkhallas: {amount}",
+  "@cashExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cashCollectedBySeller": "Cash: {amount}, 9bedhtou enti",
+  "@cashCollectedBySeller": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cashCollectedByCourier": "Cash: {amount}, 9bedhou el livreur",
+  "@cashCollectedByCourier": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cashNotCollected": "Ma tkhallas chay",
+  "settlementAwaiting": "Testanna el flous mel livreur",
+  "settlementSettled": "El flous wosloulek",
+  "settleOrder": "Wosslouni el flous",
+  "settleDone": "Tsajjel: el flous wosloulek",
+  "confirmReceipt": "Wosolni el colis",
+  "receiptDone": "Ya3tik essa7a! El commande kmlet",
+  "orderHistory": "El 7araka mta3 el commande",
+  "orderStatusNote": "Mola7dha: {note}",
+  "@orderStatusNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleInvalidCash": "Ekteb 9addeh tkhallas w chkoun 9bedh el flous"
 }

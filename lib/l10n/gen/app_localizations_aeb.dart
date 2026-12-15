@@ -973,7 +973,7 @@ class AppLocalizationsAeb extends AppLocalizations {
       'Ma tnajjemch ta3mel hedha fi 7alet el commande tawa';
 
   @override
-  String get ruleInvalidReason => 'Ekteb sbab el annulation (3 7rouf 3al a9al)';
+  String get ruleInvalidReason => 'Ekteb el sbab (3 7rouf 3al a9al)';
 
   @override
   String get myOrdersTitle => 'Commandeti';
@@ -1081,4 +1081,138 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get switchToSelling => 'Arja3 lel Seller Hub';
+
+  @override
+  String get orderStatusPreparing => 'Fi west el t7adhir';
+
+  @override
+  String get orderStatusReady => '7adhra lel livreur';
+
+  @override
+  String get orderStatusShipped => 'Kharjet';
+
+  @override
+  String get orderStatusOutForDelivery => 'M3a el livreur';
+
+  @override
+  String get orderStatusDelivered => 'Woslet';
+
+  @override
+  String get orderStatusCompleted => 'Kmlet';
+
+  @override
+  String get orderStatusDeliveryFailed => 'El livraison ma t3addetch';
+
+  @override
+  String get orderStatusRefused => 'El client rfadh el colis';
+
+  @override
+  String get orderStatusReturning => 'Rej3a lel boutique';
+
+  @override
+  String get orderStatusReturned => 'Rej3et lel boutique';
+
+  @override
+  String get stepPreparing => 'Bda t7adher';
+
+  @override
+  String get stepReady => '7adhra lel livreur';
+
+  @override
+  String get stepShipped => 'Kharjet m3a el livreur';
+
+  @override
+  String get stepOutForDelivery => 'Fi tri9ha lel client';
+
+  @override
+  String get stepDelivered => 'Woslet w tkhalset';
+
+  @override
+  String get stepDeliveryFailed => 'Ma t3addetch';
+
+  @override
+  String get stepRefused => 'El client rfadh';
+
+  @override
+  String get stepReturning => 'Rej3a lel boutique';
+
+  @override
+  String get stepReturned => 'Woslet lel boutique';
+
+  @override
+  String get stepNoteTitle => 'Chnowa sar?';
+
+  @override
+  String get stepNoteHint => 'El sbab (mathalan: ma jawebch)';
+
+  @override
+  String get stepSubmit => 'Sajjel';
+
+  @override
+  String get stepDone => 'Tsajjel';
+
+  @override
+  String get deliverTitle => 'El cash elli tkhallas';
+
+  @override
+  String get deliverAmount => '9addeh tkhallas (DT)';
+
+  @override
+  String get collectedBySeller => 'Ena 9bedht el flous';
+
+  @override
+  String get collectedByCourier => 'El livreur 9bedhom';
+
+  @override
+  String get returnTitle => 'El colis rja3 lel boutique';
+
+  @override
+  String get returnRestock => 'Rajja3 el produits lel stock';
+
+  @override
+  String cashExpected(String amount) {
+    return 'Cash yetkhallas: $amount';
+  }
+
+  @override
+  String cashCollectedBySeller(String amount) {
+    return 'Cash: $amount, 9bedhtou enti';
+  }
+
+  @override
+  String cashCollectedByCourier(String amount) {
+    return 'Cash: $amount, 9bedhou el livreur';
+  }
+
+  @override
+  String get cashNotCollected => 'Ma tkhallas chay';
+
+  @override
+  String get settlementAwaiting => 'Testanna el flous mel livreur';
+
+  @override
+  String get settlementSettled => 'El flous wosloulek';
+
+  @override
+  String get settleOrder => 'Wosslouni el flous';
+
+  @override
+  String get settleDone => 'Tsajjel: el flous wosloulek';
+
+  @override
+  String get confirmReceipt => 'Wosolni el colis';
+
+  @override
+  String get receiptDone => 'Ya3tik essa7a! El commande kmlet';
+
+  @override
+  String get orderHistory => 'El 7araka mta3 el commande';
+
+  @override
+  String orderStatusNote(String note) {
+    return 'Mola7dha: $note';
+  }
+
+  @override
+  String get ruleInvalidCash => 'Ekteb 9addeh tkhallas w chkoun 9bedh el flous';
 }

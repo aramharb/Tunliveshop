@@ -168,4 +168,55 @@ String orderStatusLabel(AppLocalizations l10n, OrderStatus status) =>
       OrderStatus.confirmed => l10n.orderStatusConfirmed,
       OrderStatus.expired => l10n.orderStatusExpired,
       OrderStatus.cancelled => l10n.orderStatusCancelled,
+      OrderStatus.preparing => l10n.orderStatusPreparing,
+      OrderStatus.ready => l10n.orderStatusReady,
+      OrderStatus.shipped => l10n.orderStatusShipped,
+      OrderStatus.outForDelivery => l10n.orderStatusOutForDelivery,
+      OrderStatus.delivered => l10n.orderStatusDelivered,
+      OrderStatus.completed => l10n.orderStatusCompleted,
+      OrderStatus.deliveryFailed => l10n.orderStatusDeliveryFailed,
+      OrderStatus.refused => l10n.orderStatusRefused,
+      OrderStatus.returning => l10n.orderStatusReturning,
+      OrderStatus.returned => l10n.orderStatusReturned,
     };
+
+/// The seller's button for moving an order to [to].
+String orderStepLabel(AppLocalizations l10n, OrderStatus to) => switch (to) {
+  OrderStatus.preparing => l10n.stepPreparing,
+  OrderStatus.ready => l10n.stepReady,
+  OrderStatus.shipped => l10n.stepShipped,
+  OrderStatus.outForDelivery => l10n.stepOutForDelivery,
+  OrderStatus.delivered => l10n.stepDelivered,
+  OrderStatus.deliveryFailed => l10n.stepDeliveryFailed,
+  OrderStatus.refused => l10n.stepRefused,
+  OrderStatus.returning => l10n.stepReturning,
+  OrderStatus.returned => l10n.stepReturned,
+  _ => orderStatusLabel(l10n, to),
+};
+
+/// Where the cash stands, in one line; null before the order is confirmed.
+String? orderCashLine(AppLocalizations l10n, OrderSummary summary) {
+  final order = summary.order;
+  return switch (order.cashStatus) {
+    CashStatus.none => null,
+    CashStatus.expected => l10n.cashExpected(
+      formatMillimes(summary.totalMillimes),
+    ),
+    CashStatus.notCollected => l10n.cashNotCollected,
+    CashStatus.collected => [
+      switch (order.cashCollectedBy) {
+        CashCollector.seller => l10n.cashCollectedBySeller(
+          formatMillimes(order.cashCollectedMillimes ?? 0),
+        ),
+        _ => l10n.cashCollectedByCourier(
+          formatMillimes(order.cashCollectedMillimes ?? 0),
+        ),
+      },
+      switch (order.settlementStatus) {
+        SettlementStatus.awaiting => l10n.settlementAwaiting,
+        SettlementStatus.settled => l10n.settlementSettled,
+        SettlementStatus.none => '',
+      },
+    ].where((s) => s.isNotEmpty).join('\n'),
+  };
+}

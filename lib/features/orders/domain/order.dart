@@ -7,8 +7,8 @@ import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 part 'order.freezed.dart';
 
-/// Where an order stands. Phase 1 covers the first steps of scope section 11;
-/// the rest (preparing, shipped, delivered…) comes with P2-01.
+/// Where an order stands (scope section 11). The seller moves it on with
+/// [orderNextSteps]; the buyer confirms receipt of a delivered one.
 enum OrderStatus {
   /// The live is on and the buyer can still add products (scope 3.8).
   open,
@@ -18,7 +18,47 @@ enum OrderStatus {
   confirmed,
   expired,
   cancelled,
+  preparing,
+
+  /// Ready for the courier to pick up.
+  ready,
+  shipped,
+  outForDelivery,
+
+  /// The cash was collected on delivery.
+  delivered,
+
+  /// The buyer confirmed receipt, or 7 days passed after delivery.
+  completed,
+
+  /// A delivery attempt failed; the seller tries again or takes it back.
+  deliveryFailed,
+
+  /// The buyer refused the package.
+  refused,
+
+  /// On its way back to the seller.
+  returning,
+  returned,
 }
+
+/// Where the cash on delivery stands, apart from the order status (scope 11).
+enum CashStatus {
+  /// Nothing to collect yet: the order is not confirmed.
+  none,
+  expected,
+  collected,
+
+  /// Cancelled, refused or returned.
+  notCollected,
+}
+
+/// Whether the seller has the collected cash (scope 2.16): a delivered
+/// package does not mean the delivery company already handed it over.
+enum SettlementStatus { none, awaiting, settled }
+
+/// Who took the cash from the buyer.
+enum CashCollector { seller, courier }
 
 /// One buyer's purchases from one live, grouped into one order and one
 /// package (scope 3.8, section 10). Lines are the buyer's reserved
@@ -57,17 +97,112 @@ abstract class Order with _$Order {
 
     /// The seller's reason for cancelling (scope 2.15).
     String? cancelReason,
+    @Default(CashStatus.none) CashStatus cashStatus,
+    int? cashCollectedMillimes,
+    CashCollector? cashCollectedBy,
+    @Default(SettlementStatus.none) SettlementStatus settlementStatus,
+    DateTime? settledAt,
+
+    /// The seller's note on the latest step: why a delivery failed or was
+    /// refused.
+    String? statusNote,
+    DateTime? deliveredAt,
+    DateTime? completedAt,
   }) = _Order;
 
   const Order._();
 
-  /// Still going: the products are held for the buyer.
+  /// Not finished: shown under the buyer's active orders.
   bool get isActive => switch (status) {
+    OrderStatus.expired ||
+    OrderStatus.cancelled ||
+    OrderStatus.completed ||
+    OrderStatus.returned => false,
+    _ => true,
+  };
+
+  /// New purchases of the buyer in the same live join this order (scope
+  /// 3.8). Once the seller starts preparing it, a later one starts a new
+  /// order.
+  bool get acceptsLines => switch (status) {
     OrderStatus.open ||
     OrderStatus.awaitingSeller ||
     OrderStatus.confirmed => true,
-    OrderStatus.expired || OrderStatus.cancelled => false,
+    _ => false,
   };
+
+  /// The seller can still cancel: the package has not left.
+  bool get canCancel => switch (status) {
+    OrderStatus.open ||
+    OrderStatus.awaitingSeller ||
+    OrderStatus.confirmed ||
+    OrderStatus.preparing ||
+    OrderStatus.ready => true,
+    _ => false,
+  };
+}
+
+/// The steps a seller can take from [status] (scope 11). Same table as the
+/// server's `order_next_steps`.
+List<OrderStatus> orderNextSteps(OrderStatus status) => switch (status) {
+  OrderStatus.confirmed => const [OrderStatus.preparing],
+  OrderStatus.preparing => const [OrderStatus.ready],
+  OrderStatus.ready => const [OrderStatus.shipped],
+  OrderStatus.shipped => const [
+    OrderStatus.outForDelivery,
+    OrderStatus.delivered,
+    OrderStatus.deliveryFailed,
+    OrderStatus.refused,
+  ],
+  OrderStatus.outForDelivery => const [
+    OrderStatus.delivered,
+    OrderStatus.deliveryFailed,
+    OrderStatus.refused,
+  ],
+  OrderStatus.deliveryFailed => const [
+    OrderStatus.outForDelivery,
+    OrderStatus.returning,
+  ],
+  OrderStatus.refused => const [OrderStatus.returning],
+  OrderStatus.returning => const [OrderStatus.returned],
+  _ => const [],
+};
+
+/// Steps that need the seller's reason.
+bool stepNeedsNote(OrderStatus to) =>
+    to == OrderStatus.deliveryFailed || to == OrderStatus.refused;
+
+/// The cash follows the status, as the server's `order_cash_rules` trigger
+/// does: expected once confirmed, not collected when the order ends without
+/// a delivery.
+Order withCashRules(Order order) => switch (order.status) {
+  OrderStatus.confirmed when order.cashStatus == CashStatus.none =>
+    order.copyWith(cashStatus: CashStatus.expected),
+  OrderStatus.open || OrderStatus.awaitingSeller
+      when order.cashStatus == CashStatus.expected =>
+    order.copyWith(cashStatus: CashStatus.none),
+  OrderStatus.cancelled ||
+  OrderStatus.expired ||
+  OrderStatus.refused ||
+  OrderStatus.returning ||
+  OrderStatus.returned when order.cashStatus == CashStatus.expected =>
+    order.copyWith(cashStatus: CashStatus.notCollected),
+  _ => order,
+};
+
+/// A delivered order the buyer did not confirm completes after this.
+const Duration receiptWindow = Duration(days: 7);
+
+/// One change of status, for the history (scope 3.10 tracking).
+@freezed
+abstract class OrderEvent with _$OrderEvent {
+  const factory OrderEvent({
+    required String orderId,
+    required OrderStatus status,
+    required DateTime at,
+    String? note,
+    String? actorId,
+  }) = _OrderEvent;
 }
 
 /// How long a buyer has, after the live ends, to confirm an order before
@@ -87,7 +222,7 @@ DateTime? orderConfirmBy(Order order, DateTime? liveEndedAt) {
   return from.add(orderConfirmWindow);
 }
 
-/// Seller's cancel reason: 3 to 300 characters once trimmed.
+/// Seller's cancel reason or step note: 3 to 300 characters once trimmed.
 String? validCancelReason(String reason) {
   final r = reason.trim();
   return r.runes.length >= 3 && r.runes.length <= 300 ? r : null;
@@ -142,6 +277,9 @@ abstract class OrderSummary with _$OrderSummary {
 
     /// Open orders only: when it expires unless the buyer confirms.
     DateTime? confirmBy,
+
+    /// Every status it went through, oldest first.
+    @Default(<OrderEvent>[]) List<OrderEvent> events,
   }) = _OrderSummary;
 
   const OrderSummary._();

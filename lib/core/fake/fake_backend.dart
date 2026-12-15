@@ -46,6 +46,9 @@ class FakeBackend {
   /// Orders by id, one per (live, buyer) with a reservation.
   final Map<String, Order> orders = {};
 
+  /// Order history, oldest first.
+  final List<OrderEvent> orderEvents = [];
+
   /// Comments and seller messages by id (sale events are derived).
   final Map<String, ChatMessage> chat = {};
 

@@ -20,7 +20,7 @@ class FakeOrderRepository implements OrderRepository {
     () => _summaries().where((o) {
       return o.order.buyerId == buyerId &&
           o.order.liveId == liveId &&
-          o.order.isActive;
+          o.order.acceptsLines;
     }).firstOrNull,
   );
 
@@ -67,12 +67,16 @@ class FakeOrderRepository implements OrderRepository {
     }
     final shop =
         _db.shops[order.sellerId] ?? Shop(sellerId: order.sellerId, name: '');
-    _db.orders[orderId] = order.copyWith(
-      status: OrderStatus.awaitingSeller,
-      delivery: OrderDelivery.fromAddress(address),
-      deliveryFeeMillimes: deliveryFeeFor(shop, address.governorate),
-      checkedOutAt: _db.clock(),
-      confirmedSubtotalMillimes: summary.single.subtotalMillimes,
+    putFakeOrder(
+      _db,
+      actorId: buyerId,
+      order.copyWith(
+        status: OrderStatus.awaitingSeller,
+        delivery: OrderDelivery.fromAddress(address),
+        deliveryFeeMillimes: deliveryFeeFor(shop, address.governorate),
+        checkedOutAt: _db.clock(),
+        confirmedSubtotalMillimes: summary.single.subtotalMillimes,
+      ),
     );
     _db.notify();
     return Ok(_summaries().singleWhere((o) => o.order.id == orderId));
@@ -93,9 +97,13 @@ class FakeOrderRepository implements OrderRepository {
     if (order.status != OrderStatus.awaitingSeller) {
       return const Err(RuleFailure(RuleCode.wrongOrderStatus));
     }
-    _db.orders[orderId] = order.copyWith(
-      status: OrderStatus.confirmed,
-      sellerConfirmedAt: _db.clock(),
+    putFakeOrder(
+      _db,
+      actorId: sellerId,
+      order.copyWith(
+        status: OrderStatus.confirmed,
+        sellerConfirmedAt: _db.clock(),
+      ),
     );
     _db.notify();
     return const Ok(null);
@@ -114,14 +122,122 @@ class FakeOrderRepository implements OrderRepository {
     if (order.sellerId != sellerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
     }
-    if (!order.isActive) {
+    if (!order.canCancel) {
       return const Err(RuleFailure(RuleCode.wrongOrderStatus));
     }
     final why = validCancelReason(reason);
     if (why == null) return const Err(RuleFailure(RuleCode.invalidReason));
     closeFakeOrder(
       _db,
+      actorId: sellerId,
       order.copyWith(status: OrderStatus.cancelled, cancelReason: why),
+    );
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> advanceOrder({
+    required String orderId,
+    required String sellerId,
+    required OrderStatus to,
+    String? note,
+    int? cashMillimes,
+    CashCollector? collectedBy,
+    bool restock = false,
+  }) async {
+    await _db.delay();
+    syncFakeOrders(_db);
+    final order = _db.orders[orderId];
+    if (order == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (order.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (!orderNextSteps(order.status).contains(to)) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+    }
+    final trimmed = note?.trim() ?? '';
+    final why = trimmed.isEmpty ? null : validCancelReason(trimmed);
+    if ((stepNeedsNote(to) && why == null) ||
+        (trimmed.isNotEmpty && why == null)) {
+      return const Err(RuleFailure(RuleCode.invalidReason));
+    }
+    final delivered = to == OrderStatus.delivered;
+    if (delivered &&
+        (cashMillimes == null || cashMillimes < 0 || collectedBy == null)) {
+      return const Err(RuleFailure(RuleCode.invalidCash));
+    }
+    final now = _db.clock();
+    var next = order.copyWith(
+      status: to,
+      statusNote: stepNeedsNote(to) ? why : null,
+    );
+    if (delivered) {
+      final bySeller = collectedBy == CashCollector.seller;
+      next = next.copyWith(
+        cashStatus: CashStatus.collected,
+        cashCollectedMillimes: cashMillimes,
+        cashCollectedBy: collectedBy,
+        settlementStatus: bySeller
+            ? SettlementStatus.settled
+            : SettlementStatus.awaiting,
+        settledAt: bySeller ? now : null,
+        deliveredAt: now,
+      );
+    }
+    if (to == OrderStatus.returned) {
+      next = next.copyWith(closedAt: now);
+      if (restock) {
+        for (final p in orderPurchases(_db.purchases.values, orderId)) {
+          if (p.status != PurchaseStatus.reserved) continue;
+          final item = _db.items[p.itemId];
+          if (item != null) {
+            _db.items[p.itemId] = item.copyWith(stock: item.stock + 1);
+          }
+        }
+      }
+    }
+    putFakeOrder(_db, next, actorId: sellerId);
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> confirmReceipt({
+    required String orderId,
+    required String buyerId,
+  }) async {
+    await _db.delay();
+    syncFakeOrders(_db);
+    final order = _db.orders[orderId];
+    if (order == null || order.buyerId != buyerId) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    if (order.status != OrderStatus.delivered) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+    }
+    putFakeOrder(_db, _completed(order, _db.clock()), actorId: buyerId);
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
+  Future<Result<void>> settleOrder({
+    required String orderId,
+    required String sellerId,
+  }) async {
+    await _db.delay();
+    final order = _db.orders[orderId];
+    if (order == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (order.sellerId != sellerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (order.settlementStatus != SettlementStatus.awaiting) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
+    }
+    _db.orders[orderId] = order.copyWith(
+      settlementStatus: SettlementStatus.settled,
+      settledAt: _db.clock(),
     );
     _db.notify();
     return const Ok(null);
@@ -147,6 +263,10 @@ class FakeOrderRepository implements OrderRepository {
           sellerName: _db.users[order.sellerId]?.displayName ?? '',
           liveTitle: live?.title ?? '',
           confirmBy: orderConfirmBy(order, live?.endedAt),
+          events: [
+            for (final e in _db.orderEvents)
+              if (e.orderId == order.id) e,
+          ],
         ),
       );
     }
@@ -166,6 +286,12 @@ void syncFakeOrders(FakeBackend db) {
     if (by != null && !now.isBefore(by)) {
       closeFakeOrder(db, order.copyWith(status: OrderStatus.expired));
     }
+    final delivered = order.deliveredAt;
+    if (order.status == OrderStatus.delivered &&
+        delivered != null &&
+        !now.isBefore(delivered.add(receiptWindow))) {
+      putFakeOrder(db, _completed(order, now));
+    }
   }
   final reserved =
       db.purchases.values
@@ -175,7 +301,7 @@ void syncFakeOrders(FakeBackend db) {
   for (final p in reserved) {
     // One active order per buyer and live; a closed one is never reused.
     final active = db.orders.values.where(
-      (o) => o.liveId == p.liveId && o.buyerId == p.buyerId && o.isActive,
+      (o) => o.liveId == p.liveId && o.buyerId == p.buyerId && o.acceptsLines,
     );
     final String id;
     if (active.isNotEmpty) {
@@ -184,20 +310,23 @@ void syncFakeOrders(FakeBackend db) {
       continue; // already a line of a closed order
     } else {
       id = 'o-${10001 + db.orders.length}';
-      db.orders[id] = Order(
-        id: id,
-        number: 10001 + db.orders.length,
-        liveId: p.liveId,
-        sellerId: p.sellerId,
-        buyerId: p.buyerId,
-        createdAt: now,
+      putFakeOrder(
+        db,
+        Order(
+          id: id,
+          number: 10001 + db.orders.length,
+          liveId: p.liveId,
+          sellerId: p.sellerId,
+          buyerId: p.buyerId,
+          createdAt: now,
+        ),
       );
     }
     if (p.orderId != id) db.purchases[p.id] = p.copyWith(orderId: id);
   }
   for (final p in db.purchases.values.toList()) {
     if (p.status == PurchaseStatus.reserved || p.orderId == null) continue;
-    if (db.orders[p.orderId]?.isActive ?? false) {
+    if (db.orders[p.orderId]?.acceptsLines ?? false) {
       db.purchases[p.id] = p.copyWith(orderId: null);
     }
   }
@@ -206,14 +335,43 @@ void syncFakeOrders(FakeBackend db) {
       db.purchases.values,
       order.id,
     ).fold(0, (s, p) => s + p.priceMillimes);
-    db.orders[key] = reopenIfChanged(order, subtotal);
+    putFakeOrder(db, reopenIfChanged(db.orders[key]!, subtotal));
   }
 }
 
+/// Writes [order] as the server's triggers would: the cash follows the
+/// status, and a new status lands in the history with [actorId].
+void putFakeOrder(FakeBackend db, Order order, {String? actorId}) {
+  final before = db.orders[order.id];
+  final next = withCashRules(order);
+  db.orders[order.id] = next;
+  if (before?.status != next.status) {
+    db.orderEvents.add(
+      OrderEvent(
+        orderId: next.id,
+        status: next.status,
+        at: db.clock(),
+        note: switch (next.status) {
+          OrderStatus.cancelled => next.cancelReason,
+          OrderStatus.deliveryFailed || OrderStatus.refused => next.statusNote,
+          _ => null,
+        },
+        actorId: actorId,
+      ),
+    );
+  }
+}
+
+Order _completed(Order order, DateTime now) => order.copyWith(
+  status: OrderStatus.completed,
+  completedAt: now,
+  closedAt: now,
+);
+
 /// Closes [closed] (expired or cancelled): its products are released, so
 /// each goes to the next buyer in line or back to stock, and stay its lines.
-void closeFakeOrder(FakeBackend db, Order closed) {
-  db.orders[closed.id] = closed.copyWith(closedAt: db.clock());
+void closeFakeOrder(FakeBackend db, Order closed, {String? actorId}) {
+  putFakeOrder(db, closed.copyWith(closedAt: db.clock()), actorId: actorId);
   for (final p in orderPurchases(db.purchases.values, closed.id)) {
     releaseFakePurchase(db, p.id);
   }

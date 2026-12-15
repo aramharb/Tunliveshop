@@ -1,5 +1,6 @@
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/purchases/data/purchase_repository.dart';
 import 'package:souk_live/features/purchases/domain/buy_now.dart';
@@ -76,6 +77,16 @@ class FakePurchaseRepository implements PurchaseRepository {
     }
   }
 
+  /// The product is in an order being prepared or on its way (P2-01): it can
+  /// no longer be passed on and is no longer an open purchase.
+  bool _inProgress(Purchase p) {
+    final order = _db.orders[p.orderId];
+    return order != null &&
+        !order.acceptsLines &&
+        order.status != OrderStatus.cancelled &&
+        order.status != OrderStatus.expired;
+  }
+
   @override
   Future<Result<void>> passToNext({
     required String purchaseId,
@@ -86,6 +97,9 @@ class FakePurchaseRepository implements PurchaseRepository {
     if (purchase == null) return const Err(RuleFailure(RuleCode.notFound));
     if (purchase.sellerId != sellerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (_inProgress(purchase)) {
+      return const Err(RuleFailure(RuleCode.wrongOrderStatus));
     }
     releaseFakePurchase(_db, purchaseId);
     _db.notify();
@@ -105,7 +119,9 @@ class FakePurchaseRepository implements PurchaseRepository {
         _db.purchases.values
             .where(
               (p) =>
-                  p.sellerId == sellerId && p.status != PurchaseStatus.released,
+                  p.sellerId == sellerId &&
+                  p.status != PurchaseStatus.released &&
+                  !_inProgress(p),
             )
             .toList()
           ..sort((a, b) => a.createdAt.compareTo(b.createdAt)),

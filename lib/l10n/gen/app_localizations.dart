@@ -1846,7 +1846,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleInvalidReason.
   ///
   /// In aeb, this message translates to:
-  /// **'Ekteb sbab el annulation (3 7rouf 3al a9al)'**
+  /// **'Ekteb el sbab (3 7rouf 3al a9al)'**
   String get ruleInvalidReason;
 
   /// No description provided for @myOrdersTitle.
@@ -2034,6 +2034,258 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Arja3 lel Seller Hub'**
   String get switchToSelling;
+
+  /// No description provided for @orderStatusPreparing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fi west el t7adhir'**
+  String get orderStatusPreparing;
+
+  /// No description provided for @orderStatusReady.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7adhra lel livreur'**
+  String get orderStatusReady;
+
+  /// No description provided for @orderStatusShipped.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kharjet'**
+  String get orderStatusShipped;
+
+  /// No description provided for @orderStatusOutForDelivery.
+  ///
+  /// In aeb, this message translates to:
+  /// **'M3a el livreur'**
+  String get orderStatusOutForDelivery;
+
+  /// No description provided for @orderStatusDelivered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Woslet'**
+  String get orderStatusDelivered;
+
+  /// No description provided for @orderStatusCompleted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kmlet'**
+  String get orderStatusCompleted;
+
+  /// No description provided for @orderStatusDeliveryFailed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El livraison ma t3addetch'**
+  String get orderStatusDeliveryFailed;
+
+  /// No description provided for @orderStatusRefused.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El client rfadh el colis'**
+  String get orderStatusRefused;
+
+  /// No description provided for @orderStatusReturning.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Rej3a lel boutique'**
+  String get orderStatusReturning;
+
+  /// No description provided for @orderStatusReturned.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Rej3et lel boutique'**
+  String get orderStatusReturned;
+
+  /// No description provided for @stepPreparing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bda t7adher'**
+  String get stepPreparing;
+
+  /// No description provided for @stepReady.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7adhra lel livreur'**
+  String get stepReady;
+
+  /// No description provided for @stepShipped.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kharjet m3a el livreur'**
+  String get stepShipped;
+
+  /// No description provided for @stepOutForDelivery.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fi tri9ha lel client'**
+  String get stepOutForDelivery;
+
+  /// No description provided for @stepDelivered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Woslet w tkhalset'**
+  String get stepDelivered;
+
+  /// No description provided for @stepDeliveryFailed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma t3addetch'**
+  String get stepDeliveryFailed;
+
+  /// No description provided for @stepRefused.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El client rfadh'**
+  String get stepRefused;
+
+  /// No description provided for @stepReturning.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Rej3a lel boutique'**
+  String get stepReturning;
+
+  /// No description provided for @stepReturned.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Woslet lel boutique'**
+  String get stepReturned;
+
+  /// No description provided for @stepNoteTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chnowa sar?'**
+  String get stepNoteTitle;
+
+  /// No description provided for @stepNoteHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El sbab (mathalan: ma jawebch)'**
+  String get stepNoteHint;
+
+  /// No description provided for @stepSubmit.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel'**
+  String get stepSubmit;
+
+  /// No description provided for @stepDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsajjel'**
+  String get stepDone;
+
+  /// No description provided for @deliverTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El cash elli tkhallas'**
+  String get deliverTitle;
+
+  /// No description provided for @deliverAmount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addeh tkhallas (DT)'**
+  String get deliverAmount;
+
+  /// No description provided for @collectedBySeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ena 9bedht el flous'**
+  String get collectedBySeller;
+
+  /// No description provided for @collectedByCourier.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El livreur 9bedhom'**
+  String get collectedByCourier;
+
+  /// No description provided for @returnTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El colis rja3 lel boutique'**
+  String get returnTitle;
+
+  /// No description provided for @returnRestock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Rajja3 el produits lel stock'**
+  String get returnRestock;
+
+  /// No description provided for @cashExpected.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Cash yetkhallas: {amount}'**
+  String cashExpected(String amount);
+
+  /// No description provided for @cashCollectedBySeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Cash: {amount}, 9bedhtou enti'**
+  String cashCollectedBySeller(String amount);
+
+  /// No description provided for @cashCollectedByCourier.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Cash: {amount}, 9bedhou el livreur'**
+  String cashCollectedByCourier(String amount);
+
+  /// No description provided for @cashNotCollected.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma tkhallas chay'**
+  String get cashNotCollected;
+
+  /// No description provided for @settlementAwaiting.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Testanna el flous mel livreur'**
+  String get settlementAwaiting;
+
+  /// No description provided for @settlementSettled.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El flous wosloulek'**
+  String get settlementSettled;
+
+  /// No description provided for @settleOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wosslouni el flous'**
+  String get settleOrder;
+
+  /// No description provided for @settleDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsajjel: el flous wosloulek'**
+  String get settleDone;
+
+  /// No description provided for @confirmReceipt.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wosolni el colis'**
+  String get confirmReceipt;
+
+  /// No description provided for @receiptDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ya3tik essa7a! El commande kmlet'**
+  String get receiptDone;
+
+  /// No description provided for @orderHistory.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 7araka mta3 el commande'**
+  String get orderHistory;
+
+  /// No description provided for @orderStatusNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mola7dha: {note}'**
+  String orderStatusNote(String note);
+
+  /// No description provided for @ruleInvalidCash.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekteb 9addeh tkhallas w chkoun 9bedh el flous'**
+  String get ruleInvalidCash;
 }
 
 class _AppLocalizationsDelegate
