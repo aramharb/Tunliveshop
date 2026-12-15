@@ -21,7 +21,9 @@ keys exist.
   (`seller_expenses`, P2-07), and seller applications with the private
   `seller-documents` bucket (`seller_applications`, P2-08), and the live's peak
   viewer count (`lives.peak_viewer_count`, P2-09), and notifications written by
-  triggers (`notifications`, `notification_prefs`, `notify_user`, P2-10).
+  triggers (`notifications`, `notification_prefs`, `notify_user`, P2-10), and follows,
+  bookmarks and saved searches (`shops.follower_count`, `bookmarks`, `saved_searches`,
+  P3-01).
 
   To review an application (owner, SQL editor):
   `select * from seller_applications where status = 'pending';` then

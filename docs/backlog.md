@@ -51,7 +51,7 @@ until the owner gives real keys (P1-15).
 
 | ID | Feature | Scope refs | Depends on | Done when | Status |
 |---|---|---|---|---|---|
-| P3-01 | Follow sellers, Following feed, bookmarks of products and lives, saved searches, sharing links | 3.2, 3.3 | P1-13 | Following tab shows followed sellers' lives | todo |
+| P3-01 | Follow sellers, Following feed, bookmarks of products and lives, saved searches, sharing links | 3.2, 3.3 | P1-13 | Following tab shows followed sellers' lives | done (share links use a placeholder web address until the owner picks one) |
 | P3-02 | Home feed and discovery: live now, upcoming, popular, trending and new sellers, categories, filters by location, rating, format | 3.2 | P3-01 | Filters run on the server, paginated | todo |
 | P3-03 | Recommendations and seller ranking | 4.4, 2.19 | P3-02, P3-05 | Ranking uses rating, deliveries, cancellations | todo |
 | P3-04 | Private messaging between buyers and sellers, block and report | 2.20, 3.14 | P1-12 | Conversation per order works | todo |

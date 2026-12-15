@@ -2036,4 +2036,74 @@ class AppLocalizationsAeb extends AppLocalizations {
   @override
   String get notifApplicationRefused =>
       'Demande el vendeur ma t9ableteech, chouf el sebba';
+
+  @override
+  String get ruleLimitReached => 'Wselt lel 7add. Na77i 7aja 9bal ma tzid.';
+
+  @override
+  String get follow => 'Tba3';
+
+  @override
+  String get unfollow => 'Tba3t';
+
+  @override
+  String followerCount(String count) {
+    return '$count yetba3ou';
+  }
+
+  @override
+  String get shareShop => 'Partagi el boutique';
+
+  @override
+  String get shareLive => 'Partagi el live';
+
+  @override
+  String shareShopText(String name, String link) {
+    return 'Chouf el boutique $name 3la FripiLive: $link';
+  }
+
+  @override
+  String shareLiveText(String title, String link) {
+    return 'Live $title 3la FripiLive: $link';
+  }
+
+  @override
+  String get bookmark => 'Sajjel';
+
+  @override
+  String get unbookmark => 'Msajjel';
+
+  @override
+  String get followingLiveNow => 'Live tawa';
+
+  @override
+  String get followingUpcoming => 'Jeyin';
+
+  @override
+  String get followingSellers => 'El vendeurs eli tetba3hom';
+
+  @override
+  String get followingBookmarkedItems => 'Produits msajjlin';
+
+  @override
+  String get followingBookmarkedLives => 'Lives msajjlin';
+
+  @override
+  String get followingSavedSearches => 'Recherches msajjlin';
+
+  @override
+  String get followingNothingYet =>
+      'Tba3 vendeurs, sajjel produits w lives, w y\'odhrou lehna.';
+
+  @override
+  String get saveSearch => 'Sajjel el recherche';
+
+  @override
+  String get saveSearchName => 'Esm el recherche';
+
+  @override
+  String get saveSearchDone => 'Tsajjlet';
+
+  @override
+  String get deleteSavedSearch => 'Na77i';
 }

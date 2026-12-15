@@ -122,6 +122,9 @@ enum RuleCode {
 
   /// A seller application is already waiting for the owner (P2-08).
   applicationOpen,
+
+  /// A per-person limit is reached, such as 20 saved searches (P3-01).
+  limitReached,
 }
 
 final class UnknownFailure extends AppFailure {

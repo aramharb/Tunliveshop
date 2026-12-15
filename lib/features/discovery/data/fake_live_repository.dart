@@ -1,5 +1,6 @@
 import 'package:uuid/uuid.dart';
 
+import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/page.dart';
 import 'package:souk_live/core/result.dart';
@@ -177,7 +178,21 @@ class FakeLiveRepository implements LiveRepository {
     if (live.status != LiveStatus.scheduled) {
       return const Err(RuleFailure(RuleCode.liveNotEditable));
     }
-    _db.addLive(live.copyWith(status: LiveStatus.live, startedAt: _db.clock()));
+    _db.addLive(
+      live.copyWith(status: LiveStatus.live, startedAt: _db.clock()),
+      notifyListeners: false,
+    );
+    // Like `notify_live_started`: every follower hears about it (P2-10).
+    for (final MapEntry(key: follower, value: sellers) in _db.follows.entries) {
+      if (sellers.contains(live.sellerId)) {
+        _db.notifyUser(follower, NotificationKind.followedLive, {
+          'live_id': live.id,
+          'seller_id': live.sellerId,
+          'title': live.title,
+        });
+      }
+    }
+    _db.notify();
     return const Ok(null);
   }
 

@@ -19,6 +19,7 @@ import 'package:souk_live/features/live/presentation/live_video_view.dart';
 import 'package:souk_live/features/orders/presentation/order_widgets.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Buyer view of a live: the video, the product on show and "Echri taw".
@@ -144,6 +145,12 @@ class _TopBar extends ConsumerWidget {
         ),
         if (current != null && state is! LiveEnded)
           _SyncedViewers(liveId: current.id),
+        if (current != null)
+          ShareLinkButton.live(
+            liveId: current.id,
+            name: current.title,
+            color: Colors.white,
+          ),
         Flexible(child: LiveStateBanner(state: state)),
       ],
     );

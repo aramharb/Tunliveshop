@@ -53,6 +53,7 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidRequest => l10n.ruleInvalidRequest,
         RuleCode.alreadySeller => l10n.ruleAlreadySeller,
         RuleCode.applicationOpen => l10n.ruleApplicationOpen,
+        RuleCode.limitReached => l10n.ruleLimitReached,
       },
     };
 

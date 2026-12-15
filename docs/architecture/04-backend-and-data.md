@@ -53,6 +53,14 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   seller application decided. The owner reads their rows and may only set `read_at`.
 - `device_tokens.platform` (`android` or `ios`) for the push sender.
 
+### Social (P3-01)
+
+- `follows` only to a seller with a shop; `shops.follower_count` is kept by triggers on
+  `follows` so the shop page shows it without reading anyone's follows.
+- `bookmarks(user_id, item_id | live_id)`: one product or one live, once each.
+- `saved_searches(id, user_id, name, filter jsonb)`: the discovery filter as the app
+  sends it, 20 per person (`limitReached`). All three are private to their owner.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.

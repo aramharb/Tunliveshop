@@ -15,6 +15,7 @@ import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
+import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Public shop page (scope 2.2, 3.3): cover, logo, description, location,
@@ -38,7 +39,15 @@ class ShopScreen extends ConsumerWidget {
         .where((l) => l.status != LiveStatus.ended)
         .toList();
     return Scaffold(
-      appBar: AppBar(title: Text(shop.value?.name ?? sellerName)),
+      appBar: AppBar(
+        title: Text(shop.value?.name ?? sellerName),
+        actions: [
+          ShareLinkButton.shop(
+            sellerId: sellerId,
+            name: shop.value?.name ?? sellerName,
+          ),
+        ],
+      ),
       body: switch (shop) {
         AsyncLoading() => const Center(child: CircularProgressIndicator()),
         AsyncError() => Center(child: Text(l10n.liveFailed)),
@@ -46,6 +55,14 @@ class ShopScreen extends ConsumerWidget {
           key: const Key('shopPage'),
           children: [
             _Header(shop: value, fallbackName: sellerName),
+            if (value != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: FollowButton(sellerId: sellerId),
+                ),
+              ),
             if (value != null) _Details(shop: value),
             ListTile(
               title: Text(
@@ -214,6 +231,7 @@ class _LiveTile extends StatelessWidget {
       leading: Icon(isLive ? Icons.videocam : Icons.schedule),
       title: Text(live.title),
       subtitle: Text(isLive ? l10n.liveNowBadge : l10n.upcomingBadge),
+      trailing: isLive ? null : BookmarkButton(liveId: live.id),
       onTap: isLive
           ? () => unawaited(context.push(AppRoutes.liveRoomFor(live.id)))
           : null,
@@ -230,6 +248,7 @@ class _ProductTile extends StatelessWidget {
   Widget build(BuildContext context) => ListTile(
     key: Key('shopItem-${item.id}'),
     title: Text('${formatProductCode(item.code)} · ${item.title}'),
-    trailing: Text(formatMillimes(item.priceMillimes)),
+    subtitle: Text(formatMillimes(item.priceMillimes)),
+    trailing: BookmarkButton(itemId: item.id),
   );
 }

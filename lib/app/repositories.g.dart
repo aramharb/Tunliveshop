@@ -439,6 +439,57 @@ final class OrderRepositoryProvider
 
 String _$orderRepositoryHash() => r'e6eb254f5a80636e49d3080717e976908947422b';
 
+/// Follows, bookmarks and saved searches (P3-01).
+
+@ProviderFor(socialRepository)
+final socialRepositoryProvider = SocialRepositoryProvider._();
+
+/// Follows, bookmarks and saved searches (P3-01).
+
+final class SocialRepositoryProvider
+    extends
+        $FunctionalProvider<
+          SocialRepository,
+          SocialRepository,
+          SocialRepository
+        >
+    with $Provider<SocialRepository> {
+  /// Follows, bookmarks and saved searches (P3-01).
+  SocialRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'socialRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$socialRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SocialRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SocialRepository create(Ref ref) {
+    return socialRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SocialRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SocialRepository>(value),
+    );
+  }
+}
+
+String _$socialRepositoryHash() => r'c0ef25c32698880a5ef982e2a785337e8791908a';
+
 /// Notifications and their preferences (P2-10).
 
 @ProviderFor(notificationRepository)

@@ -1158,5 +1158,53 @@
     }
   },
   "notifApplicationApproved": "Demande el vendeur t9ablet, tnajem tebda tbi3",
-  "notifApplicationRefused": "Demande el vendeur ma t9ableteech, chouf el sebba"
+  "notifApplicationRefused": "Demande el vendeur ma t9ableteech, chouf el sebba",
+  "ruleLimitReached": "Wselt lel 7add. Na77i 7aja 9bal ma tzid.",
+  "follow": "Tba3",
+  "unfollow": "Tba3t",
+  "followerCount": "{count} yetba3ou",
+  "@followerCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "shareShop": "Partagi el boutique",
+  "shareLive": "Partagi el live",
+  "shareShopText": "Chouf el boutique {name} 3la FripiLive: {link}",
+  "@shareShopText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "shareLiveText": "Live {title} 3la FripiLive: {link}",
+  "@shareLiveText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "bookmark": "Sajjel",
+  "unbookmark": "Msajjel",
+  "followingLiveNow": "Live tawa",
+  "followingUpcoming": "Jeyin",
+  "followingSellers": "El vendeurs eli tetba3hom",
+  "followingBookmarkedItems": "Produits msajjlin",
+  "followingBookmarkedLives": "Lives msajjlin",
+  "followingSavedSearches": "Recherches msajjlin",
+  "followingNothingYet": "Tba3 vendeurs, sajjel produits w lives, w y'odhrou lehna.",
+  "saveSearch": "Sajjel el recherche",
+  "saveSearchName": "Esm el recherche",
+  "saveSearchDone": "Tsajjlet",
+  "deleteSavedSearch": "Na77i"
 }

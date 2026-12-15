@@ -23,8 +23,9 @@ abstract class DiscoveryState with _$DiscoveryState {
 }
 
 /// Search and filter across lives. Typing is debounced 300 ms and every
-/// filter goes to the server, one page at a time (FE-22).
-@riverpod
+/// filter goes to the server, one page at a time (FE-22). Kept alive so a
+/// saved search opened from Following is there when Discover shows.
+@Riverpod(keepAlive: true)
 class DiscoveryViewModel extends _$DiscoveryViewModel {
   static const Duration debounce = Duration(milliseconds: 300);
 
@@ -48,6 +49,13 @@ class DiscoveryViewModel extends _$DiscoveryViewModel {
 
   void setCategory(String? category) {
     state = state.copyWith(filter: state.filter.copyWith(category: category));
+    unawaited(_load(reset: true));
+  }
+
+  /// Opens a saved search (P3-01).
+  void applyFilter(LiveFilter filter) {
+    _debounce?.cancel();
+    state = state.copyWith(filter: filter.copyWith(page: 1));
     unawaited(_load(reset: true));
   }
 

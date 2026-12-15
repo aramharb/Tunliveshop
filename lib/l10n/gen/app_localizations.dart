@@ -3702,6 +3702,132 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Demande el vendeur ma t9ableteech, chouf el sebba'**
   String get notifApplicationRefused;
+
+  /// No description provided for @ruleLimitReached.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wselt lel 7add. Na77i 7aja 9bal ma tzid.'**
+  String get ruleLimitReached;
+
+  /// No description provided for @follow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tba3'**
+  String get follow;
+
+  /// No description provided for @unfollow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tba3t'**
+  String get unfollow;
+
+  /// No description provided for @followerCount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} yetba3ou'**
+  String followerCount(String count);
+
+  /// No description provided for @shareShop.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Partagi el boutique'**
+  String get shareShop;
+
+  /// No description provided for @shareLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Partagi el live'**
+  String get shareLive;
+
+  /// No description provided for @shareShopText.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chouf el boutique {name} 3la FripiLive: {link}'**
+  String shareShopText(String name, String link);
+
+  /// No description provided for @shareLiveText.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live {title} 3la FripiLive: {link}'**
+  String shareLiveText(String title, String link);
+
+  /// No description provided for @bookmark.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel'**
+  String get bookmark;
+
+  /// No description provided for @unbookmark.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Msajjel'**
+  String get unbookmark;
+
+  /// No description provided for @followingLiveNow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live tawa'**
+  String get followingLiveNow;
+
+  /// No description provided for @followingUpcoming.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jeyin'**
+  String get followingUpcoming;
+
+  /// No description provided for @followingSellers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El vendeurs eli tetba3hom'**
+  String get followingSellers;
+
+  /// No description provided for @followingBookmarkedItems.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Produits msajjlin'**
+  String get followingBookmarkedItems;
+
+  /// No description provided for @followingBookmarkedLives.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lives msajjlin'**
+  String get followingBookmarkedLives;
+
+  /// No description provided for @followingSavedSearches.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Recherches msajjlin'**
+  String get followingSavedSearches;
+
+  /// No description provided for @followingNothingYet.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tba3 vendeurs, sajjel produits w lives, w y\'odhrou lehna.'**
+  String get followingNothingYet;
+
+  /// No description provided for @saveSearch.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel el recherche'**
+  String get saveSearch;
+
+  /// No description provided for @saveSearchName.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esm el recherche'**
+  String get saveSearchName;
+
+  /// No description provided for @saveSearchDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsajjlet'**
+  String get saveSearchDone;
+
+  /// No description provided for @deleteSavedSearch.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i'**
+  String get deleteSavedSearch;
 }
 
 class _AppLocalizationsDelegate

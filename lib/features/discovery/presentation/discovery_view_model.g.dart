@@ -9,24 +9,27 @@ part of 'discovery_view_model.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Search and filter across lives. Typing is debounced 300 ms and every
-/// filter goes to the server, one page at a time (FE-22).
+/// filter goes to the server, one page at a time (FE-22). Kept alive so a
+/// saved search opened from Following is there when Discover shows.
 
 @ProviderFor(DiscoveryViewModel)
 final discoveryViewModelProvider = DiscoveryViewModelProvider._();
 
 /// Search and filter across lives. Typing is debounced 300 ms and every
-/// filter goes to the server, one page at a time (FE-22).
+/// filter goes to the server, one page at a time (FE-22). Kept alive so a
+/// saved search opened from Following is there when Discover shows.
 final class DiscoveryViewModelProvider
     extends $NotifierProvider<DiscoveryViewModel, DiscoveryState> {
   /// Search and filter across lives. Typing is debounced 300 ms and every
-  /// filter goes to the server, one page at a time (FE-22).
+  /// filter goes to the server, one page at a time (FE-22). Kept alive so a
+  /// saved search opened from Following is there when Discover shows.
   DiscoveryViewModelProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'discoveryViewModelProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -48,10 +51,11 @@ final class DiscoveryViewModelProvider
 }
 
 String _$discoveryViewModelHash() =>
-    r'2c45cbc24c9626c25359b2ff7dd70699974b75e2';
+    r'2a24da93b3cd3d3e45fdd4060096762a6e9a6d7b';
 
 /// Search and filter across lives. Typing is debounced 300 ms and every
-/// filter goes to the server, one page at a time (FE-22).
+/// filter goes to the server, one page at a time (FE-22). Kept alive so a
+/// saved search opened from Following is there when Discover shows.
 
 abstract class _$DiscoveryViewModel extends $Notifier<DiscoveryState> {
   DiscoveryState build();

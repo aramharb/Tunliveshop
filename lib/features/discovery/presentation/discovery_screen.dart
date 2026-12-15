@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
@@ -10,23 +11,54 @@ import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/discovery/domain/live_filter.dart';
+import 'package:souk_live/features/social/domain/social.dart';
+import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Buyer home: search and filter across lives (FE-22).
-class DiscoveryScreen extends ConsumerWidget {
+class DiscoveryScreen extends ConsumerStatefulWidget {
   const DiscoveryScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DiscoveryScreen> createState() => _DiscoveryScreenState();
+}
+
+class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
+  late final _query = TextEditingController(
+    text: ref.read(discoveryViewModelProvider).filter.query,
+  );
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final vm = ref.read(discoveryViewModelProvider.notifier);
+    // A saved search opened from Following puts its words in the box.
+    ref.listen(discoveryViewModelProvider.select((s) => s.filter.query), (
+      _,
+      query,
+    ) {
+      if (_query.text != query) _query.text = query;
+    });
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.discoveryTitle)),
+      appBar: AppBar(
+        title: Text(l10n.discoveryTitle),
+        actions: const [_SaveSearchButton()],
+      ),
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: SearchBar(
+              key: const Key('discoverySearch'),
+              controller: _query,
               hintText: l10n.discoverySearchHint,
               leading: const Icon(Icons.search),
               onChanged: vm.setQuery,
@@ -36,6 +68,110 @@ class DiscoveryScreen extends ConsumerWidget {
           const Expanded(child: _LiveList()),
         ],
       ),
+    );
+  }
+}
+
+/// Keeps the current search under a name (P3-01); shown once something is
+/// typed or a category is picked.
+class _SaveSearchButton extends ConsumerWidget {
+  const _SaveSearchButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final filter = ref.watch(
+      discoveryViewModelProvider.select((s) => s.filter),
+    );
+    final me = ref.watch(currentUserProvider).value?.id;
+    if (me == null || filter.query.trim().isEmpty && filter.category == null) {
+      return const SizedBox.shrink();
+    }
+    return IconButton(
+      key: const Key('saveSearch'),
+      tooltip: l10n.saveSearch,
+      icon: const Icon(Icons.bookmark_add_outlined),
+      onPressed: () => unawaited(_save(context, ref, me, filter)),
+    );
+  }
+
+  Future<void> _save(
+    BuildContext context,
+    WidgetRef ref,
+    String me,
+    LiveFilter filter,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (context) => _NameDialog(
+        initial: defaultSearchName(
+          filter,
+          category: (c) => categoryLabel(l10n, c),
+        ),
+      ),
+    );
+    if (name == null || !context.mounted) return;
+    final r = await ref
+        .read(socialRepositoryProvider)
+        .saveSearch(
+          id: const Uuid().v4(),
+          userId: me,
+          name: name,
+          filter: filter,
+        );
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(switch (r) {
+          Ok() => l10n.saveSearchDone,
+          Err(:final failure) => failureText(l10n, failure),
+        }),
+      ),
+    );
+  }
+}
+
+class _NameDialog extends StatefulWidget {
+  const _NameDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_NameDialog> createState() => _NameDialogState();
+}
+
+class _NameDialogState extends State<_NameDialog> {
+  late final _name = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.saveSearch),
+      content: TextField(
+        key: const Key('saveSearchName'),
+        controller: _name,
+        maxLength: 60,
+        decoration: InputDecoration(labelText: l10n.saveSearchName),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          key: const Key('saveSearchConfirm'),
+          onPressed: () => Navigator.of(context).pop(_name.text),
+          child: Text(l10n.save),
+        ),
+      ],
     );
   }
 }
@@ -168,12 +304,14 @@ class LiveTile extends ConsumerWidget {
             if (onAir) l10n.viewerCount(live.viewerCount),
           ].join(' · '),
         ),
-        trailing: Text(
-          onAir ? l10n.liveNowBadge : l10n.upcomingBadge,
-          style: theme.textTheme.labelMedium?.copyWith(
-            color: onAir ? theme.colorScheme.primary : null,
-          ),
-        ),
+        trailing: onAir
+            ? Text(
+                l10n.liveNowBadge,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              )
+            : BookmarkButton(liveId: live.id),
       ),
     );
   }

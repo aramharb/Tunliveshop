@@ -8,6 +8,7 @@ insert into public.profiles (id, display_name, is_seller) values
   ('00000000-0000-0000-0000-00000000b101', 'Seller', true),
   ('00000000-0000-0000-0000-00000000b102', 'B1', false),
   ('00000000-0000-0000-0000-00000000b103', 'B2', false);
+insert into public.shops (seller_id, name) values ('00000000-0000-0000-0000-00000000b101', 'Fripe');
 insert into public.follows (follower_id, seller_id) values
   ('00000000-0000-0000-0000-00000000b102', '00000000-0000-0000-0000-00000000b101'),
   ('00000000-0000-0000-0000-00000000b103', '00000000-0000-0000-0000-00000000b101');

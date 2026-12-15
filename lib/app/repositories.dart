@@ -14,6 +14,8 @@ import 'package:souk_live/features/discovery/data/live_repository.dart';
 import 'package:souk_live/features/finance/data/fake_finance_repository.dart';
 import 'package:souk_live/features/finance/data/finance_repository.dart';
 import 'package:souk_live/features/notifications/data/fake_notification_repository.dart';
+import 'package:souk_live/features/social/data/fake_social_repository.dart';
+import 'package:souk_live/features/social/data/social_repository.dart';
 import 'package:souk_live/features/notifications/data/notification_repository.dart';
 import 'package:souk_live/features/seller_application/data/fake_seller_application_repository.dart';
 import 'package:souk_live/features/seller_application/data/seller_application_repository.dart';
@@ -93,6 +95,13 @@ ChatRepository chatRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
 OrderRepository orderRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData
     ? FakeOrderRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// Follows, bookmarks and saved searches (P3-01).
+@Riverpod(keepAlive: true)
+SocialRepository socialRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeSocialRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// Notifications and their preferences (P2-10).

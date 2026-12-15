@@ -15,7 +15,11 @@ class AppEnv {
     this.supabaseUrl = '',
     this.supabaseAnonKey = '',
     this.liveKitUrl = '',
+    this.shareBaseUrl = defaultShareBaseUrl,
   });
+
+  /// Placeholder until the owner picks the app's web address (P3-01).
+  static const String defaultShareBaseUrl = 'https://fripilive.app';
 
   /// Reads the values given with `--dart-define`.
   factory AppEnv.fromDefines() {
@@ -28,6 +32,10 @@ class AppEnv {
       supabaseUrl: const String.fromEnvironment('SUPABASE_URL'),
       supabaseAnonKey: const String.fromEnvironment('SUPABASE_ANON_KEY'),
       liveKitUrl: const String.fromEnvironment('LIVEKIT_URL'),
+      shareBaseUrl: const String.fromEnvironment(
+        'SHARE_BASE_URL',
+        defaultValue: defaultShareBaseUrl,
+      ),
     );
   }
 
@@ -35,6 +43,9 @@ class AppEnv {
   final String supabaseUrl;
   final String supabaseAnonKey;
   final String liveKitUrl;
+
+  /// The web address that shared shop and live links start with.
+  final String shareBaseUrl;
 
   bool get usesFakeData => mode == AppMode.mock;
 
