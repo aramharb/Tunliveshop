@@ -20,7 +20,55 @@ export type RuleCode =
   | "notForSale"
   | "notOwner"
   | "notFound"
-  | "liveNotOn";
+  | "liveNotOn"
+  | "invalidUsername"
+  | "usernameTaken"
+  | "invalidPhone"
+  | "invalidName"
+  | "missingAddressField"
+  | "invalidFee"
+  | "itemHasSales"
+  | "invalidItem"
+  | "invalidLive"
+  | "scheduleInPast"
+  | "liveNotEditable"
+  | "invalidAuction"
+  | "auctionRunning"
+  | "auctionOver"
+  | "auctionNotOver"
+  | "bidTooLow"
+  | "alreadyHighest"
+  | "invalidComment"
+  | "notPinnableMessage";
+
+/** Every code, kept in step with `RuleCode` in lib/core/result.dart. */
+export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
+  "notPinnable",
+  "soldOut",
+  "notForSale",
+  "notOwner",
+  "notFound",
+  "liveNotOn",
+  "invalidUsername",
+  "usernameTaken",
+  "invalidPhone",
+  "invalidName",
+  "missingAddressField",
+  "invalidFee",
+  "itemHasSales",
+  "invalidItem",
+  "invalidLive",
+  "scheduleInPast",
+  "liveNotEditable",
+  "invalidAuction",
+  "auctionRunning",
+  "auctionOver",
+  "auctionNotOver",
+  "bidTooLow",
+  "alreadyHighest",
+  "invalidComment",
+  "notPinnableMessage",
+]);
 
 export function rule(code: RuleCode, status = 409): Response {
   return json({ error: code }, status);

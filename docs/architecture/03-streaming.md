@@ -40,16 +40,35 @@ confirmation.
 
 ## Data channel topics
 
+Every event carries `at` (server time) and the whole new value, never a difference,
+so a phone can apply it twice or late without harm (P1-09). Codec:
+`LiveEventCodec` in `lib/features/live/domain/live_sync.dart`; server side:
+`supabase/functions/_shared/live_events.ts`.
+
 | Topic | Sender | Payload (JSON) |
 |---|---|---|
-| `purchase.new` | buyer | `{id, liveId, itemId, buyerId, position, status}` |
-| `purchase.status` | seller | `{id, status}` |
-| `item.pinned` | seller | `{itemId}` |
-| `chat.message` | anyone | a `live_chat_lines` row, after the insert (P1-08) |
+| `item.pinned` | `live-pin`, `auction` (start) | `{itemId}` (null when unpinned) |
+| `item.updated` | `buy-now`, `auction` (close) | `{itemId, priceMillimes, stock}` |
+| `purchase.state` | `buy-now`, `auction` (close) | a purchase row (the line of up to 3 buyers) |
+| `auction.state` | `auction` (start, bid, close) | an auction row |
+| `live.viewers` | `livekit-webhook` | `{count}` |
+| `chat.message` | anyone, after the insert | a `live_chat_lines` row (P1-08) |
 | `reaction` | anyone | `{type}` (`heart`/`fire`/`laugh`/`wow`); taps are batched and only the total is stored with `add_reactions` (P1-08) |
 
-Persisted topics are written to Postgres first through Edge Functions; the data
-channel only speeds up delivery.
+Persisted topics are written to Postgres first; the data channel only speeds up
+delivery. Edge Functions publish with LiveKit's server API (`sendData`, room name =
+live id) after the rule passed; a failed publish never fails the action.
+
+### Re-sync (P1-09)
+
+- A phone starts from `live_snapshot(live_id)` (one SQL read: product on show,
+  prices and quantities, latest auction, purchases, viewers, last 100 chat lines,
+  pinned message, reaction total), then applies events.
+- Each part keeps the server time of its last change; an older or repeated event is
+  ignored, so order on the wire does not matter.
+- When LiveKit reports reconnecting, the state is marked stale (the screen dims what
+  may be behind). Back on air, the phone reads a new snapshot and applies on top the
+  events that arrived meanwhile. Events lost while offline are therefore repaired.
 
 ## Limits per stage
 

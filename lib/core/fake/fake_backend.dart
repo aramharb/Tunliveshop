@@ -104,7 +104,9 @@ class FakeBackend {
         controller.add(read());
         sub = _changes.stream.listen((_) => controller.add(read()));
       },
-      onCancel: () => sub?.cancel(),
+      // Not returning the cancel future: `.first` waits for it, and in
+      // widget tests it completes in a zone the test clock never runs.
+      onCancel: () => unawaited(sub?.cancel()),
     );
     return controller.stream;
   }

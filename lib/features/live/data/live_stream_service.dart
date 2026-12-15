@@ -7,6 +7,7 @@ import 'package:souk_live/core/app_logger.dart';
 import 'package:souk_live/features/live/data/media_permissions.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
+import 'package:souk_live/features/live/domain/live_sync.dart';
 
 /// One live connection. One instance per live screen (rule FE-10).
 abstract interface class LiveStreamService {
@@ -38,6 +39,9 @@ abstract interface class LiveStreamService {
 
   Future<void> sendEvent(String topic, List<int> payload);
 
+  /// Changes from the live's data channel, decoded (scope 4.2).
+  Stream<LiveEvent> get events;
+
   Future<void> dispose();
 }
 
@@ -62,6 +66,10 @@ class LiveKitStreamService implements LiveStreamService {
       ..on<TrackUnsubscribedEvent>((event) {
         if (identical(event.track, _video.value)) _video.value = null;
       })
+      ..on<DataReceivedEvent>((event) {
+        final decoded = LiveEventCodec.decode(event.topic, event.data);
+        if (decoded != null && !_events.isClosed) _events.add(decoded);
+      })
       ..on<ParticipantConnectionQualityUpdatedEvent>((event) {
         if (identical(event.participant, room.localParticipant)) {
           _quality.value = linkQualityOf(event.connectionQuality);
@@ -78,9 +86,14 @@ class LiveKitStreamService implements LiveStreamService {
   final ValueNotifier<LinkQuality> _quality = ValueNotifier(
     LinkQuality.unknown,
   );
+  final StreamController<LiveEvent> _events =
+      StreamController<LiveEvent>.broadcast();
 
   @override
   Stream<LiveConnectionState> get states => _states.stream;
+
+  @override
+  Stream<LiveEvent> get events => _events.stream;
 
   @override
   ValueListenable<VideoTrack?> get video => _video;
@@ -164,6 +177,7 @@ class LiveKitStreamService implements LiveStreamService {
     await room.disconnect();
     await room.dispose();
     await _states.close();
+    await _events.close();
     _video.dispose();
     _quality.dispose();
   }

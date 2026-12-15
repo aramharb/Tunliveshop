@@ -1,0 +1,62 @@
+{
+    "asOf": "2026-12-15T01:14:59.021132+00:00",
+    "chat": [
+        {
+            "id": "6c453f2d-b999-4b78-97f7-abcc4bb310f3",
+            "body": "",
+            "kind": "purchase",
+            "itemId": "00000000-0000-0000-0000-00000000caa1",
+            "liveId": "00000000-0000-0000-0000-00000000cab1",
+            "authorId": "00000000-0000-0000-0000-00000000ca02",
+            "itemCode": 1,
+            "createdAt": "2026-12-15T01:14:59.021132+00:00",
+            "authorName": "Mariem",
+            "amountMillimes": null
+        }
+    ],
+    "items": {
+        "00000000-0000-0000-0000-00000000caa1": {
+            "stock": 1,
+            "priceMillimes": 45000
+        },
+        "00000000-0000-0000-0000-00000000caa2": {
+            "stock": 1,
+            "priceMillimes": 20000
+        }
+    },
+    "liveId": "00000000-0000-0000-0000-00000000cab1",
+    "auction": {
+        "id": "55899bdd-1fbb-45d1-8c6b-4e96b1346655",
+        "mode": "suddenDeath",
+        "endsAt": "2026-12-15T01:15:29.021132+00:00",
+        "itemId": "00000000-0000-0000-0000-00000000caa2",
+        "liveId": "00000000-0000-0000-0000-00000000cab1",
+        "status": "running",
+        "sellerId": "00000000-0000-0000-0000-00000000ca01",
+        "startedAt": "2026-12-15T01:14:59.021132+00:00",
+        "bidderCount": 0,
+        "highestBidderId": null,
+        "winnerPurchaseId": null,
+        "highestBidMillimes": null,
+        "startPriceMillimes": 20000,
+        "minIncrementMillimes": 1000
+    },
+    "purchases": [
+        {
+            "id": "00000000-0000-0000-0000-00000000cad1",
+            "itemId": "00000000-0000-0000-0000-00000000caa1",
+            "liveId": "00000000-0000-0000-0000-00000000cab1",
+            "status": "reserved",
+            "buyerId": "00000000-0000-0000-0000-00000000ca02",
+            "position": 1,
+            "sellerId": "00000000-0000-0000-0000-00000000ca01",
+            "auctionId": null,
+            "createdAt": "2026-12-15T01:14:59.021132+00:00",
+            "priceMillimes": 45000
+        }
+    ],
+    "viewerCount": 42,
+    "pinnedItemId": "00000000-0000-0000-0000-00000000caa2",
+    "reactionCount": 0,
+    "pinnedMessageId": null
+}

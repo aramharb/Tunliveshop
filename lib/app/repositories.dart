@@ -11,6 +11,8 @@ import 'package:souk_live/features/auth/data/fake_auth_repository.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
+import 'package:souk_live/features/live/data/fake_live_sync.dart';
+import 'package:souk_live/features/live/data/live_sync_engine.dart';
 import 'package:souk_live/features/profile/data/fake_profile_repository.dart';
 import 'package:souk_live/features/profile/data/profile_repository.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
@@ -77,6 +79,13 @@ AuctionRepository auctionRepository(Ref ref) =>
 @Riverpod(keepAlive: true)
 ChatRepository chatRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
     ? FakeChatRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// Live snapshots for the resync after a dropped connection (P1-09).
+@Riverpod(keepAlive: true)
+LiveSnapshotSource liveSnapshotSource(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeLiveSnapshotSource(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// The clock the screens count down with: the fake backend's in mock mode,

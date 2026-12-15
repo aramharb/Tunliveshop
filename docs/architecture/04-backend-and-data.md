@@ -59,6 +59,8 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   `purchases` and `bids`, so nobody can fake one. `pin_message()` (the seller, typed
   lines only) and `add_reactions()` (1 to 20 per call, returns the total) are the only
   other writes.
+- `live_snapshot(live_id)`: one read of a live's whole state for joining and for the
+  resync after a dropped connection (P1-09); runs with the caller's rights.
 - While an auction runs, its product's price, quantity, method and status can't change
   (trigger `items_auction_guard`).
 - The service-role key lives only in Edge Function secrets, never in the app.
@@ -73,6 +75,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `purchase-pass` | Calls `pass_to_next`: the next backup gets the unit, or it goes back to stock | App (seller) |
 | `live-pin` | Calls `pin_item` (refuses a product without a code, a price and a quantity), or `unpin_item` when `itemId` is null | App (seller) |
 | `auction` | `start` (seller: start price, increment, duration, mode; pins the product), `bid` (buyer, idempotent on the bid id), `close` (anyone; refused before the deadline; the highest bidder gets a reservation at the bid price) | App |
+| (all of the above) | After the rule passes, tell the live's room what changed over the data channel (`_shared/live_events.ts`, P1-09) | — |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
 | `notify` | Sends FCM pushes (live started for followers, purchase updates) | Other functions |
 

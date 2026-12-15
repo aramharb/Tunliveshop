@@ -6,6 +6,12 @@
 // in SQL; the database clock decides the deadline.
 import { adminClient, callerId, corsHeaders, json } from "../_shared/http.ts";
 import { callRule } from "../_shared/rpc.ts";
+import {
+  publishAuction,
+  publishItem,
+  publishPinned,
+  publishPurchasesOf,
+} from "../_shared/live_events.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -26,6 +32,9 @@ Deno.serve(async (req) => {
         p_increment: increment,
         p_duration_seconds: durationSeconds,
         p_mode: mode === "suddenDeath" ? "sudden_death" : "standard",
+      }, async (data) => {
+        await publishAuction(admin, (data as { id: string }).id);
+        await publishPinned(admin, liveId);
       });
     }
     case "bid": {
@@ -36,11 +45,21 @@ Deno.serve(async (req) => {
         p_auction_id: auctionId,
         p_bidder_id: userId,
         p_amount: amount,
-      });
+      }, () => publishAuction(admin, auctionId));
     }
     case "close": {
       if (!body.auctionId) return json({ error: "badRequest" }, 400);
-      return callRule(admin, "close_auction", { p_auction_id: body.auctionId });
+      return callRule(
+        admin,
+        "close_auction",
+        { p_auction_id: body.auctionId },
+        async (data) => {
+          const a = data as { id: string; live_id: string; item_id: string };
+          await publishAuction(admin, a.id);
+          await publishPurchasesOf(admin, a.live_id, a.item_id);
+          await publishItem(admin, a.live_id, a.item_id);
+        },
+      );
     }
     default:
       return json({ error: "badRequest" }, 400);

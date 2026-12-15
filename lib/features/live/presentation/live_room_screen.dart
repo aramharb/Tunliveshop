@@ -138,8 +138,38 @@ class _TopBar extends ConsumerWidget {
             ],
           ),
         ),
-        LiveStateBanner(state: state),
+        if (current != null && state is! LiveEnded)
+          _SyncedViewers(liveId: current.id),
+        Flexible(child: LiveStateBanner(state: state)),
       ],
+    );
+  }
+}
+
+/// Viewers, from the synced live state; greyed while it may be behind.
+class _SyncedViewers extends ConsumerWidget {
+  const _SyncedViewers({required this.liveId});
+
+  final String liveId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(liveSyncProvider(liveId)).value;
+    if (state == null) return const SizedBox.shrink();
+    return Opacity(
+      key: const Key('syncedViewers'),
+      opacity: state.stale ? 0.5 : 1,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.visibility, size: 16, color: Colors.white),
+          const SizedBox(width: 4),
+          Text(
+            '${state.viewerCount}',
+            style: const TextStyle(color: Colors.white),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -262,7 +292,7 @@ class LiveStateBanner extends StatelessWidget {
     if (text == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.all(8),
-      child: Chip(label: Text(text)),
+      child: Chip(label: Text(text, overflow: TextOverflow.ellipsis)),
     );
   }
 }

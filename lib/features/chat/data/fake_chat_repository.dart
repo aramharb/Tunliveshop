@@ -104,9 +104,10 @@ class FakeChatRepository implements ChatRepository {
   }
 
   @override
-  Stream<LiveChat> watchChat(String liveId) => _db.watch(() => _read(liveId));
+  Stream<LiveChat> watchChat(String liveId) => _db.watch(() => read(liveId));
 
-  LiveChat _read(String liveId) {
+  /// The chat as it stands, without waiting.
+  LiveChat read(String liveId) {
     final typed = _db.chat.values.where((m) => m.liveId == liveId);
     final purchases = _db.purchases.values
         .where((p) => p.liveId == liveId)

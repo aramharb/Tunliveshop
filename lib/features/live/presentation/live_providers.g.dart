@@ -285,6 +285,95 @@ final class LiveConnectionFamily extends $Family
   String toString() => r'liveConnectionProvider';
 }
 
+/// The live as this phone sees it over the data channel, resynced after
+/// every dropped connection (scope 4.2). In mock mode the fake backend plays
+/// the server and sends the events.
+
+@ProviderFor(liveSync)
+final liveSyncProvider = LiveSyncFamily._();
+
+/// The live as this phone sees it over the data channel, resynced after
+/// every dropped connection (scope 4.2). In mock mode the fake backend plays
+/// the server and sends the events.
+
+final class LiveSyncProvider
+    extends
+        $FunctionalProvider<AsyncValue<LiveState>, LiveState, Stream<LiveState>>
+    with $FutureModifier<LiveState>, $StreamProvider<LiveState> {
+  /// The live as this phone sees it over the data channel, resynced after
+  /// every dropped connection (scope 4.2). In mock mode the fake backend plays
+  /// the server and sends the events.
+  LiveSyncProvider._({
+    required LiveSyncFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'liveSyncProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$liveSyncHash();
+
+  @override
+  String toString() {
+    return r'liveSyncProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<LiveState> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<LiveState> create(Ref ref) {
+    final argument = this.argument as String;
+    return liveSync(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is LiveSyncProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$liveSyncHash() => r'd51c784af6fabf0223143ffe15e7124b40e87bfa';
+
+/// The live as this phone sees it over the data channel, resynced after
+/// every dropped connection (scope 4.2). In mock mode the fake backend plays
+/// the server and sends the events.
+
+final class LiveSyncFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<LiveState>, String> {
+  LiveSyncFamily._()
+    : super(
+        retry: null,
+        name: r'liveSyncProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The live as this phone sees it over the data channel, resynced after
+  /// every dropped connection (scope 4.2). In mock mode the fake backend plays
+  /// the server and sends the events.
+
+  LiveSyncProvider call(String liveId) =>
+      LiveSyncProvider._(argument: liveId, from: this);
+
+  @override
+  String toString() => r'liveSyncProvider';
+}
+
 @ProviderFor(live)
 final liveProvider = LiveFamily._();
 

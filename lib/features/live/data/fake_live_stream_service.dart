@@ -8,6 +8,7 @@ import 'package:souk_live/features/live/data/live_stream_service.dart';
 import 'package:souk_live/features/live/data/media_permissions.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
+import 'package:souk_live/features/live/domain/live_sync.dart';
 
 /// Mock-mode live: no server. The seller sees their own camera locally;
 /// buyers see a placeholder. The connection goes Connecting -> On air.
@@ -28,7 +29,10 @@ class FakeLiveStreamService implements LiveStreamService {
   final ValueNotifier<LinkQuality> _quality = ValueNotifier(
     LinkQuality.unknown,
   );
+  final StreamController<LiveEvent> _events =
+      StreamController<LiveEvent>.broadcast();
   LocalVideoTrack? _camera;
+  bool _onAir = false;
 
   /// Last mute calls, so tests can see what reached the stream.
   bool cameraMuted = false;
@@ -45,6 +49,15 @@ class FakeLiveStreamService implements LiveStreamService {
   @override
   ValueListenable<LinkQuality> get quality => _quality;
 
+  @override
+  Stream<LiveEvent> get events => _events.stream;
+
+  /// Mock mode and tests: an event from the data channel. Lost while the
+  /// connection is down, like on a real network.
+  void deliver(LiveEvent event) {
+    if (_onAir && !_events.isClosed) _events.add(event);
+  }
+
   /// Mock mode and tests: plays a network drop or a quality change.
   void simulate({LiveConnectionState? state, LinkQuality? quality}) {
     if (state != null) _emit(state);
@@ -52,6 +65,7 @@ class FakeLiveStreamService implements LiveStreamService {
   }
 
   void _emit(LiveConnectionState state) {
+    _onAir = state is LiveOnAir;
     if (!_states.isClosed) _states.add(state);
   }
 
@@ -119,6 +133,7 @@ class FakeLiveStreamService implements LiveStreamService {
     await _camera?.stop();
     await _camera?.dispose();
     await _states.close();
+    await _events.close();
     _video.dispose();
     _quality.dispose();
   }

@@ -397,6 +397,59 @@ final class ChatRepositoryProvider
 
 String _$chatRepositoryHash() => r'd91f04d40427d1c70ff5278352b0c58f7e33f654';
 
+/// Live snapshots for the resync after a dropped connection (P1-09).
+
+@ProviderFor(liveSnapshotSource)
+final liveSnapshotSourceProvider = LiveSnapshotSourceProvider._();
+
+/// Live snapshots for the resync after a dropped connection (P1-09).
+
+final class LiveSnapshotSourceProvider
+    extends
+        $FunctionalProvider<
+          LiveSnapshotSource,
+          LiveSnapshotSource,
+          LiveSnapshotSource
+        >
+    with $Provider<LiveSnapshotSource> {
+  /// Live snapshots for the resync after a dropped connection (P1-09).
+  LiveSnapshotSourceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'liveSnapshotSourceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$liveSnapshotSourceHash();
+
+  @$internal
+  @override
+  $ProviderElement<LiveSnapshotSource> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  LiveSnapshotSource create(Ref ref) {
+    return liveSnapshotSource(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LiveSnapshotSource value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LiveSnapshotSource>(value),
+    );
+  }
+}
+
+String _$liveSnapshotSourceHash() =>
+    r'b319237c9412f8f2d0125f64ce61df86c54efbba';
+
 /// The clock the screens count down with: the fake backend's in mock mode,
 /// so tests can move time. The real app uses the phone clock; deadlines are
 /// always decided by the server (scope 4.3).

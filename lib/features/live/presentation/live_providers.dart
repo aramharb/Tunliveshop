@@ -5,10 +5,13 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/features/live/data/fake_live_stream_service.dart';
+import 'package:souk_live/features/live/data/fake_live_sync.dart';
+import 'package:souk_live/features/live/data/live_sync_engine.dart';
 import 'package:souk_live/features/live/data/live_stream_service.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/live/domain/live_sync.dart';
 import 'package:souk_live/features/purchases/data/fake_buyer_simulator.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -55,6 +58,44 @@ Stream<LiveConnectionState> liveConnection(
     controller.add(const LiveFailed('backend-not-wired'));
   }
   return controller.stream;
+}
+
+/// The live as this phone sees it over the data channel, resynced after
+/// every dropped connection (scope 4.2). In mock mode the fake backend plays
+/// the server and sends the events.
+@riverpod
+Stream<LiveState> liveSync(Ref ref, String liveId) {
+  final service = ref.watch(liveStreamServiceProvider(liveId));
+  final sync = LiveSync(
+    liveId: liveId,
+    source: ref.watch(liveSnapshotSourceProvider),
+  );
+  // Buffers until the provider listens, so the first snapshot is not lost.
+  final out = StreamController<LiveState>();
+  final subs = [
+    sync.states.listen(out.add),
+    service.events.listen(sync.onEvent),
+    service.states.listen(sync.onConnection),
+  ];
+  FakeLiveEventFeed? feed;
+  if (ref.watch(appEnvProvider).usesFakeData &&
+      service is FakeLiveStreamService) {
+    feed = FakeLiveEventFeed(
+      db: ref.watch(fakeBackendProvider),
+      liveId: liveId,
+      service: service,
+    )..start();
+  }
+  ref.onDispose(() {
+    for (final s in subs) {
+      unawaited(s.cancel());
+    }
+    unawaited(feed?.stop());
+    unawaited(sync.dispose());
+    unawaited(out.close());
+  });
+  unawaited(sync.resync());
+  return out.stream;
 }
 
 @riverpod
