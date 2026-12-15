@@ -33,6 +33,9 @@ _Shop _$ShopFromJson(Map<String, dynamic> json) => _Shop(
   exchangePolicy: json['exchangePolicy'] as String?,
   freeDeliveryFromMillimes: (json['freeDeliveryFromMillimes'] as num?)?.toInt(),
   returnWindowDays: (json['returnWindowDays'] as num?)?.toInt() ?? 7,
+  createdAt: json['createdAt'] == null
+      ? null
+      : DateTime.parse(json['createdAt'] as String),
 );
 
 Map<String, dynamic> _$ShopToJson(_Shop instance) => <String, dynamic>{
@@ -54,6 +57,7 @@ Map<String, dynamic> _$ShopToJson(_Shop instance) => <String, dynamic>{
   'exchangePolicy': instance.exchangePolicy,
   'freeDeliveryFromMillimes': instance.freeDeliveryFromMillimes,
   'returnWindowDays': instance.returnWindowDays,
+  'createdAt': instance.createdAt?.toIso8601String(),
 };
 
 const _$GovernorateEnumMap = {

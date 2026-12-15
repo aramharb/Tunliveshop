@@ -12,7 +12,9 @@ begin
     and pg_get_function_result(p.oid) <> 'trigger'
     and has_function_privilege('authenticated', p.oid, 'execute')
     and p.proname not in ('add_reactions', 'cancel_live', 'close_auction',
-                          'pin_message', 'is_seller');
+                          'pin_message', 'is_seller',
+                          -- P3-02: returns seller ids and public counts only.
+                          'home_sellers');
   if bad is not null then raise exception 'callable by authenticated: %', bad; end if;
 
   select string_agg(p.proname, ', ' order by p.proname) into bad

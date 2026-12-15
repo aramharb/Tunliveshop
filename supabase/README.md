@@ -24,7 +24,8 @@ keys exist.
   triggers (`notifications`, `notification_prefs`, `notify_user`, P2-10), and follows,
   bookmarks and saved searches (`shops.follower_count`, `bookmarks`, `saved_searches`,
   P3-01), and reviews (`reviews`, `submit_review`, `reply_review`, `shops.rating_avg`,
-  P3-05).
+  P3-05), and discovery filters by governorate, rating and format with the home
+  seller lists (`search_lives`, `home_sellers`, `shops.created_at`, P3-02).
 
   To hide a reported review (owner, SQL editor):
   `select * from reports where target_type = 'review';` then

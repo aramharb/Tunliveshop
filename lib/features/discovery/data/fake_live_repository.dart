@@ -9,6 +9,7 @@ import 'package:souk_live/features/discovery/data/live_repository.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/live/domain/live_plan.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/reviews/domain/review.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
@@ -38,6 +39,8 @@ class FakeLiveRepository implements LiveRepository {
         return false;
       }
       if (!_inPriceRange(live, filter)) return false;
+      if (!_matchesShop(live, filter)) return false;
+      if (!_hasFormat(live, filter.format)) return false;
       if (query.isEmpty) return true;
       final seller = _db.users[live.sellerId]?.displayName ?? '';
       final itemTitles = _db.items.values
@@ -67,6 +70,33 @@ class FakeLiveRepository implements LiveRepository {
           (min == null || i.priceMillimes >= min) &&
           (max == null || i.priceMillimes <= max),
     );
+  }
+
+  /// Governorate and rating come from the seller's shop, like `search_lives`.
+  bool _matchesShop(LiveSession live, LiveFilter filter) {
+    final governorate = filter.governorate;
+    if (governorate != null &&
+        _db.shops[live.sellerId]?.governorate != governorate) {
+      return false;
+    }
+    final minRating = filter.minRating;
+    if (minRating != null) {
+      final rating = shopRating(
+        _db.reviews.values.where((r) => r.sellerId == live.sellerId),
+      );
+      if ((rating.average ?? 0) < minRating) return false;
+    }
+    return true;
+  }
+
+  /// A live with its own product list shows those; otherwise every product
+  /// of the seller.
+  bool _hasFormat(LiveSession live, SellingMethod? format) {
+    if (format == null) return true;
+    final shown = live.productIds.isEmpty
+        ? _db.items.values.where((i) => i.sellerId == live.sellerId)
+        : live.productIds.map((id) => _db.items[id]).nonNulls;
+    return shown.any((i) => i.sellingMethod == format);
   }
 
   int _compare(LiveSession a, LiveSession b, LiveSort sort) {

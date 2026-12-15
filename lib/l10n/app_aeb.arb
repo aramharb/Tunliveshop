@@ -1262,5 +1262,27 @@
   "reviewAccuracy": "Kima fel description",
   "reviewBody": "Ktib ra2yek (ikhtiyari)",
   "reviewSend": "Ab3ath",
-  "reviewDone": "Ya3tik sa77a 3la ra2yek"
+  "reviewDone": "Ya3tik sa77a 3la ra2yek",
+  "homeCategories": "El categories",
+  "homePopularSellers": "El bayya3a el ma3roufin",
+  "homeTrendingSellers": "Tal3in el jem3a hedhi",
+  "homeNewSellers": "Bayya3a jdod",
+  "filterTitle": "Filtri",
+  "filterGovernorate": "Wilayet el bayya3",
+  "filterAnyGovernorate": "Kol el wilayet",
+  "filterRating": "Taqyim el bayya3",
+  "filterAny": "Ay wa7ed",
+  "filterRatingAtLeast": "{stars}+ ★",
+  "filterFormat": "Kifech yetba3",
+  "filterMinPrice": "Soum men (DT)",
+  "filterMaxPrice": "Soum ila (DT)",
+  "filterClear": "Fassa5 el kol",
+  "filterApply": "Warri el lives",
+  "@filterRatingAtLeast": {
+    "placeholders": {
+      "stars": {
+        "type": "String"
+      }
+    }
+  }
 }

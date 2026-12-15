@@ -11,6 +11,8 @@ import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/social/domain/social.dart';
@@ -50,7 +52,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.discoveryTitle),
-        actions: const [_SaveSearchButton()],
+        actions: const [_FilterButton(), _SaveSearchButton()],
       ),
       body: Column(
         children: [
@@ -84,7 +86,10 @@ class _SaveSearchButton extends ConsumerWidget {
       discoveryViewModelProvider.select((s) => s.filter),
     );
     final me = ref.watch(currentUserProvider).value?.id;
-    if (me == null || filter.query.trim().isEmpty && filter.category == null) {
+    if (me == null ||
+        filter.query.trim().isEmpty &&
+            filter.category == null &&
+            activeSheetFilters(filter) == 0) {
       return const SizedBox.shrink();
     }
     return IconButton(
@@ -130,6 +135,232 @@ class _SaveSearchButton extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Opens the filter sheet (P3-02); the badge counts the filters set there.
+class _FilterButton extends ConsumerWidget {
+  const _FilterButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final filter = ref.watch(
+      discoveryViewModelProvider.select((s) => s.filter),
+    );
+    final count = activeSheetFilters(filter);
+    return IconButton(
+      key: const Key('discoveryFilters'),
+      tooltip: l10n.filterTitle,
+      icon: Badge(
+        isLabelVisible: count > 0,
+        label: Text('$count'),
+        child: const Icon(Icons.tune),
+      ),
+      onPressed: () => unawaited(_open(context, ref, filter)),
+    );
+  }
+
+  Future<void> _open(
+    BuildContext context,
+    WidgetRef ref,
+    LiveFilter filter,
+  ) async {
+    final picked = await showModalBottomSheet<LiveFilter>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => FilterSheet(initial: filter),
+    );
+    if (picked == null) return;
+    ref.read(discoveryViewModelProvider.notifier).applyFilter(picked);
+  }
+}
+
+/// Governorate, seller rating, Buy Now or auction and price range. Pops the
+/// new filter on apply; the search words and category stay as they were.
+class FilterSheet extends StatefulWidget {
+  const FilterSheet({required this.initial, super.key});
+
+  final LiveFilter initial;
+
+  @override
+  State<FilterSheet> createState() => _FilterSheetState();
+}
+
+class _FilterSheetState extends State<FilterSheet> {
+  late Governorate? _governorate = widget.initial.governorate;
+  late double? _minRating = widget.initial.minRating;
+  late SellingMethod? _format = widget.initial.format;
+  late final _minPrice = TextEditingController(
+    text: _dinars(widget.initial.minPriceMillimes),
+  );
+  late final _maxPrice = TextEditingController(
+    text: _dinars(widget.initial.maxPriceMillimes),
+  );
+
+  static String _dinars(int? millimes) =>
+      millimes == null ? '' : (millimes / 1000).toStringAsFixed(0);
+
+  /// Whole or decimal dinars to millimes; empty or not a number is no limit.
+  static int? _millimes(String text) {
+    final value = double.tryParse(text.trim().replaceAll(',', '.'));
+    if (value == null || value < 0) return null;
+    return (value * 1000).round();
+  }
+
+  @override
+  void dispose() {
+    _minPrice.dispose();
+    _maxPrice.dispose();
+    super.dispose();
+  }
+
+  void _apply() {
+    var min = _millimes(_minPrice.text);
+    var max = _millimes(_maxPrice.text);
+    if (min != null && max != null && min > max) (min, max) = (max, min);
+    Navigator.of(context).pop(
+      widget.initial.copyWith(
+        governorate: _governorate,
+        minRating: _minRating,
+        format: _format,
+        minPriceMillimes: min,
+        maxPriceMillimes: max,
+      ),
+    );
+  }
+
+  void _clear() => Navigator.of(context).pop(
+    widget.initial.copyWith(
+      governorate: null,
+      minRating: null,
+      format: null,
+      minPriceMillimes: null,
+      maxPriceMillimes: null,
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final title = Theme.of(context).textTheme.titleSmall;
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              l10n.filterTitle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 16),
+            Text(l10n.filterGovernorate, style: title),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final g in <Governorate?>[null, ...Governorate.values])
+                  ChoiceChip(
+                    key: Key('filterGovernorate-${g?.name ?? 'any'}'),
+                    label: Text(g?.label ?? l10n.filterAnyGovernorate),
+                    selected: _governorate == g,
+                    onSelected: (_) => setState(() => _governorate = g),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.filterRating, style: title),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final stars in <double?>[null, ...ratingSteps])
+                  ChoiceChip(
+                    key: Key('filterRating-${stars ?? 'any'}'),
+                    label: Text(
+                      stars == null
+                          ? l10n.filterAny
+                          : l10n.filterRatingAtLeast(_stars(stars)),
+                    ),
+                    selected: _minRating == stars,
+                    onSelected: (_) => setState(() => _minRating = stars),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.filterFormat, style: title),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final method in <SellingMethod?>[
+                  null,
+                  ...SellingMethod.values,
+                ])
+                  ChoiceChip(
+                    key: Key('filterFormat-${method?.name ?? 'any'}'),
+                    label: Text(
+                      method == null
+                          ? l10n.filterAny
+                          : sellingMethodLabel(l10n, method),
+                    ),
+                    selected: _format == method,
+                    onSelected: (_) => setState(() => _format = method),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    key: const Key('filterMinPrice'),
+                    controller: _minPrice,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(labelText: l10n.filterMinPrice),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TextField(
+                    key: const Key('filterMaxPrice'),
+                    controller: _maxPrice,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(labelText: l10n.filterMaxPrice),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            OverflowBar(
+              alignment: MainAxisAlignment.spaceBetween,
+              overflowAlignment: OverflowBarAlignment.end,
+              overflowSpacing: 8,
+              children: [
+                TextButton(
+                  key: const Key('filterClear'),
+                  onPressed: _clear,
+                  child: Text(l10n.filterClear),
+                ),
+                FilledButton(
+                  key: const Key('filterApply'),
+                  onPressed: _apply,
+                  child: Text(l10n.filterApply),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static String _stars(double stars) =>
+      stars == stars.roundToDouble() ? '${stars.round()}' : '$stars';
 }
 
 class _NameDialog extends StatefulWidget {

@@ -5,6 +5,9 @@ import 'package:souk_live/features/profile/domain/tunisia.dart';
 part 'shop.freezed.dart';
 part 'shop.g.dart';
 
+/// A shop counts as new for this many days.
+const int newShopDays = 30;
+
 /// A seller's shop (scope 2.2). One per seller; [sellerId] is the key.
 /// Money is in millimes.
 @freezed
@@ -36,6 +39,10 @@ abstract class Shop with _$Shop {
     /// Days after delivery a buyer can report a problem or ask for a return
     /// (P2-06); 0 = no returns.
     @Default(7) int returnWindowDays,
+
+    /// When the shop was made; set by the server. Shops made in the last
+    /// [newShopDays] days show as new sellers on the home page (P3-02).
+    DateTime? createdAt,
   }) = _Shop;
 
   factory Shop.fromJson(Map<String, dynamic> json) => _$ShopFromJson(json);

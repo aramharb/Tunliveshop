@@ -53,3 +53,87 @@ final class HomeLivesProvider
 }
 
 String _$homeLivesHash() => r'd8349be820855d6ff59d40fd133a3afa98f3d7cb';
+
+/// Seller ids for one home list (P3-02); empty when the server is away.
+
+@ProviderFor(homeSellers)
+final homeSellersProvider = HomeSellersFamily._();
+
+/// Seller ids for one home list (P3-02); empty when the server is away.
+
+final class HomeSellersProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<String>>,
+          List<String>,
+          FutureOr<List<String>>
+        >
+    with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
+  /// Seller ids for one home list (P3-02); empty when the server is away.
+  HomeSellersProvider._({
+    required HomeSellersFamily super.from,
+    required HomeSellerKind super.argument,
+  }) : super(
+         retry: null,
+         name: r'homeSellersProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$homeSellersHash();
+
+  @override
+  String toString() {
+    return r'homeSellersProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<String>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<String>> create(Ref ref) {
+    final argument = this.argument as HomeSellerKind;
+    return homeSellers(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is HomeSellersProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$homeSellersHash() => r'6c55c84534d7fd25e975f83c34eb53ebc3383c30';
+
+/// Seller ids for one home list (P3-02); empty when the server is away.
+
+final class HomeSellersFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<String>>, HomeSellerKind> {
+  HomeSellersFamily._()
+    : super(
+        retry: null,
+        name: r'homeSellersProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Seller ids for one home list (P3-02); empty when the server is away.
+
+  HomeSellersProvider call(HomeSellerKind kind) =>
+      HomeSellersProvider._(argument: kind, from: this);
+
+  @override
+  String toString() => r'homeSellersProvider';
+}

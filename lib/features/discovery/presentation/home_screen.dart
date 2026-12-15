@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,10 +7,15 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_screen.dart';
+import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/shop/data/shop_repository.dart';
+import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 part 'home_screen.g.dart';
@@ -21,6 +28,16 @@ Future<List<LiveSession>> homeLives(Ref ref) async {
       .search(const LiveFilter());
   return switch (result) {
     Ok(:final value) => value.items,
+    Err() => const [],
+  };
+}
+
+/// Seller ids for one home list (P3-02); empty when the server is away.
+@riverpod
+Future<List<String>> homeSellers(Ref ref, HomeSellerKind kind) async {
+  final result = await ref.watch(shopRepositoryProvider).homeSellers(kind);
+  return switch (result) {
+    Ok(:final value) => value,
     Err() => const [],
   };
 }
@@ -50,7 +67,12 @@ class HomeScreen extends ConsumerWidget {
       body: lives.isLoading && all.isEmpty
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
-              onRefresh: () => ref.refresh(homeLivesProvider.future),
+              onRefresh: () {
+                for (final kind in HomeSellerKind.values) {
+                  ref.invalidate(homeSellersProvider(kind));
+                }
+                return ref.refresh(homeLivesProvider.future);
+              },
               child: ListView(
                 children: [
                   if (all.isEmpty)
@@ -70,6 +92,14 @@ class HomeScreen extends ConsumerWidget {
                       text: l10n.homeUpcoming,
                     ),
                   for (final live in soon) LiveTile(live: live),
+                  _Title(
+                    key: const Key('homeCategories'),
+                    text: l10n.homeCategories,
+                  ),
+                  const _CategoryRow(),
+                  for (final kind in HomeSellerKind.values)
+                    _SellerRow(kind: kind),
+                  const SizedBox(height: 16),
                 ],
               ),
             ),
@@ -87,4 +117,117 @@ class _Title extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
     child: Text(text, style: Theme.of(context).textTheme.titleMedium),
   );
+}
+
+/// Category chips: a tap opens Discover filtered on that category.
+class _CategoryRow extends ConsumerWidget {
+  const _CategoryRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return SizedBox(
+      height: 52,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        children: [
+          for (final category in Categories.all)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: ActionChip(
+                key: Key('homeCategory-$category'),
+                label: Text(categoryLabel(l10n, category)),
+                onPressed: () {
+                  ref
+                      .read(discoveryViewModelProvider.notifier)
+                      .applyFilter(LiveFilter(category: category));
+                  context.go(AppRoutes.discover);
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One horizontal list of sellers; hidden while empty.
+class _SellerRow extends ConsumerWidget {
+  const _SellerRow({required this.kind});
+
+  final HomeSellerKind kind;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final ids = ref.watch(homeSellersProvider(kind)).value ?? const [];
+    if (ids.isEmpty) return const SizedBox.shrink();
+    return Column(
+      key: Key('homeSellers-${kind.name}'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Title(
+          text: switch (kind) {
+            HomeSellerKind.popular => l10n.homePopularSellers,
+            HomeSellerKind.trending => l10n.homeTrendingSellers,
+            HomeSellerKind.newcomers => l10n.homeNewSellers,
+          },
+        ),
+        SizedBox(
+          height: 112,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            children: [
+              for (final id in ids)
+                _SellerCard(
+                  key: Key('homeSeller-${kind.name}-$id'),
+                  sellerId: id,
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SellerCard extends ConsumerWidget {
+  const _SellerCard({required this.sellerId, super.key});
+
+  final String sellerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final shop = ref.watch(shopProvider(sellerId)).value;
+    if (shop == null) return const SizedBox.shrink();
+    final name = shop.name;
+    return SizedBox(
+      width: 104,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => unawaited(context.push(AppRoutes.shopFor(sellerId))),
+        child: Padding(
+          padding: const EdgeInsets.all(4),
+          child: Column(
+            children: [
+              CircleAvatar(
+                radius: 32,
+                child: Text(name.isEmpty ? '?' : name.characters.first),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

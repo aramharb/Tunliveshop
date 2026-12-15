@@ -3960,6 +3960,96 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Ya3tik sa77a 3la ra2yek'**
   String get reviewDone;
+
+  /// No description provided for @homeCategories.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El categories'**
+  String get homeCategories;
+
+  /// No description provided for @homePopularSellers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El bayya3a el ma3roufin'**
+  String get homePopularSellers;
+
+  /// No description provided for @homeTrendingSellers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tal3in el jem3a hedhi'**
+  String get homeTrendingSellers;
+
+  /// No description provided for @homeNewSellers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bayya3a jdod'**
+  String get homeNewSellers;
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Filtri'**
+  String get filterTitle;
+
+  /// No description provided for @filterGovernorate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wilayet el bayya3'**
+  String get filterGovernorate;
+
+  /// No description provided for @filterAnyGovernorate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kol el wilayet'**
+  String get filterAnyGovernorate;
+
+  /// No description provided for @filterRating.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Taqyim el bayya3'**
+  String get filterRating;
+
+  /// No description provided for @filterAny.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ay wa7ed'**
+  String get filterAny;
+
+  /// No description provided for @filterRatingAtLeast.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{stars}+ ★'**
+  String filterRatingAtLeast(String stars);
+
+  /// No description provided for @filterFormat.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kifech yetba3'**
+  String get filterFormat;
+
+  /// No description provided for @filterMinPrice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum men (DT)'**
+  String get filterMinPrice;
+
+  /// No description provided for @filterMaxPrice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum ila (DT)'**
+  String get filterMaxPrice;
+
+  /// No description provided for @filterClear.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fassa5 el kol'**
+  String get filterClear;
+
+  /// No description provided for @filterApply.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Warri el lives'**
+  String get filterApply;
 }
 
 class _AppLocalizationsDelegate

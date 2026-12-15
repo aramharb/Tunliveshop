@@ -174,6 +174,14 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   `a7mar` finds `ahmar`.
 - Filters: text, category, price range, status (live now / upcoming), seller; sort by
   viewers or newest; keyset pagination (20 per page). The app debounces typing (300 ms).
+- P3-02 adds, in `search_lives`: the seller shop's governorate, a minimum shop rating
+  (`shops.rating_avg`, no review counts as 0) and the format (the live shows at least
+  one Buy Now or auction product: its `live_items`, or every product of the seller
+  when it has none).
+- Home page seller lists come from `home_sellers(kind, limit)` (security definer,
+  callable by the app; returns seller ids and a score only): `popular` by followers,
+  `trending` by Buy presses not released in the last 7 days (sellers with none left
+  out), `new` for shops made in the last 30 days (`shops.created_at`), at most 30.
 
 ## Code as files
 

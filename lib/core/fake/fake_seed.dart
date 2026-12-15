@@ -84,7 +84,7 @@ class FakeSeed {
 
   /// Shops of the seeded sellers except the dev seller (s1), who makes one
   /// from the studio.
-  List<Shop> get shops => const [
+  List<Shop> get shops => [
     Shop(
       sellerId: 's2',
       name: 'Sabbat Sami',
@@ -117,6 +117,8 @@ class FakeSeed {
       categories: [Categories.home],
       governorate: Governorate.bizerte,
       city: 'Bizerte',
+      // Opened this week: shows under "new sellers" on the home page.
+      createdAt: now.subtract(const Duration(days: 3)),
     ),
   ];
 

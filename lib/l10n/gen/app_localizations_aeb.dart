@@ -2181,4 +2181,51 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get reviewDone => 'Ya3tik sa77a 3la ra2yek';
+
+  @override
+  String get homeCategories => 'El categories';
+
+  @override
+  String get homePopularSellers => 'El bayya3a el ma3roufin';
+
+  @override
+  String get homeTrendingSellers => 'Tal3in el jem3a hedhi';
+
+  @override
+  String get homeNewSellers => 'Bayya3a jdod';
+
+  @override
+  String get filterTitle => 'Filtri';
+
+  @override
+  String get filterGovernorate => 'Wilayet el bayya3';
+
+  @override
+  String get filterAnyGovernorate => 'Kol el wilayet';
+
+  @override
+  String get filterRating => 'Taqyim el bayya3';
+
+  @override
+  String get filterAny => 'Ay wa7ed';
+
+  @override
+  String filterRatingAtLeast(String stars) {
+    return '$stars+ ★';
+  }
+
+  @override
+  String get filterFormat => 'Kifech yetba3';
+
+  @override
+  String get filterMinPrice => 'Soum men (DT)';
+
+  @override
+  String get filterMaxPrice => 'Soum ila (DT)';
+
+  @override
+  String get filterClear => 'Fassa5 el kol';
+
+  @override
+  String get filterApply => 'Warri el lives';
 }

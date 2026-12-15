@@ -47,6 +47,7 @@ String defaultSearchName(
 }) => [
   if (f.query.trim().isNotEmpty) f.query.trim(),
   if (f.category != null) category(f.category!),
+  if (f.governorate != null) f.governorate!.label,
 ].join(' · ');
 
 /// Following tab: followed sellers' lives on air (most watched first) and
