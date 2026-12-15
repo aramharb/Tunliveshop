@@ -13,6 +13,7 @@ erDiagram
   profiles ||--o{ purchases : makes
   lives ||--o{ auctions : runs
   auctions ||--o{ bids : receives
+  lives ||--o{ live_messages : "chat of"
   profiles ||--o{ follows : follows
   profiles ||--o{ reports : files
   profiles ||--o{ device_tokens : owns
@@ -22,7 +23,7 @@ erDiagram
 |---|---|
 | `profiles` | `id` (= auth user), `display_name`, `username` (unique), `avatar_path`, `city`, `is_seller` (not user-editable), `bio`, `created_at` |
 | `items` | `id`, `seller_id`, `code` (auto, unique per seller), `selling_method` (`fixed_price`/`auction`), `title`, `description`, `category`, `price_millimes` (int), `stock`, `size`, `color`, `condition` (new or second-hand), `photo_paths[]`, `search` (tsvector), `created_at`, `status` (draft/active/inactive), `live_only`, `sold_count` |
-| `lives` | `id`, `seller_id`, `title`, `description`, `category`, `tags[]` (max 10, lower case), `cover_path`, `status` (`scheduled`/`live`/`ended`/`cancelled`), `pinned_item_id`, `scheduled_at` (not in the past), `started_at`, `ended_at`, `viewer_count` |
+| `lives` | `id`, `seller_id`, `pinned_message_id` (chat), `title`, `description`, `category`, `tags[]` (max 10, lower case), `cover_path`, `status` (`scheduled`/`live`/`ended`/`cancelled`), `pinned_item_id`, `scheduled_at` (not in the past), `started_at`, `ended_at`, `viewer_count` |
 | `profile_contacts` | `user_id`, `phone` (`+216…`, owner only) |
 | `addresses` | `id`, `user_id`, `label`, `recipient_name`, `phone`, `second_phone`, `governorate` (24), `delegation`, `street`, `instructions`, `is_default` (one per user, kept by trigger) |
 | `shops` | `seller_id` (PK), `name`, `description`, `logo_path`, `cover_path`, `categories`, `contact_phone`, `governorate`, `city`, `default_delivery_fee_millimes`, policies |
@@ -30,6 +31,8 @@ erDiagram
 | `live_items` | `live_id`, `item_id`, `position` (presentation order), `pinned_at` |
 | `purchases` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `seller_id`, `price_millimes` (at the time of pressing), `position`, `status` (`reserved`/`backup`/`released`), `auction_id` (set for an auction win; the one-per-buyer rule covers Buy Now only), `created_at`, `released_at` |
 | `auctions` | `id`, `live_id`, `item_id`, `seller_id`, `start_price_millimes`, `min_increment_millimes`, `mode` (`standard`/`sudden_death`), `started_at`, `ends_at`, `status` (`running`/`sold`/`unsold`), `highest_bid_millimes`, `highest_bidder_id`, `bidder_count`, `winner_purchase_id`; one running auction per live (partial unique index) |
+| `live_messages` | `id` (client UUID for comments, PK), `live_id`, `author_id`, `kind` (`comment`/`seller`/`purchase`/`bid`/`auction_won`), `body` (1 to 200 characters for typed lines), `item_id`, `amount_millimes`, `created_at`; read through the view `live_chat_lines` (adds the author's name and the product code) |
+| `live_reaction_totals` | `live_id` (PK), `total`; kept apart from `lives` so a burst of hearts does not lock the live's row |
 | `bids` | `id` (client UUID, PK, so a retry is stored once), `auction_id`, `bidder_id`, `amount_millimes`, `created_at` |
 | `orders` | Dropped in F-00; comes back with bundling and COD checkout (P1-10, P1-11) |
 | `follows` | `follower_id`, `seller_id` |
@@ -50,6 +53,12 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - `auctions` and `bids`: everyone signed in reads them; writes go only through
   `start_auction`, `place_bid` (service role) and `close_auction`. The database clock
   decides the deadline; a standard-mode bid in the last 10 s moves the end to now + 10 s.
+- `live_messages`: everyone signed in reads. A person inserts only their own comment
+  while the live is on; a trigger trims it, checks 1 to 200 characters and sets the
+  kind (`seller` when the seller writes). Sale events are written by triggers on
+  `purchases` and `bids`, so nobody can fake one. `pin_message()` (the seller, typed
+  lines only) and `add_reactions()` (1 to 20 per call, returns the total) are the only
+  other writes.
 - While an auction runs, its product's price, quantity, method and status can't change
   (trigger `items_auction_guard`).
 - The service-role key lives only in Edge Function secrets, never in the app.

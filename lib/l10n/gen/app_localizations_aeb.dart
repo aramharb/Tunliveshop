@@ -806,4 +806,61 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get auctionStartButton => 'Enchère';
+
+  @override
+  String get ruleInvalidComment =>
+      'El commentaire lazem ykoun men 1 l 200 7arf';
+
+  @override
+  String get ruleNotPinnableMessage => 'Tnajjem tthabbet ken commentaire';
+
+  @override
+  String get chatHint => 'Ekteb commentaire…';
+
+  @override
+  String get chatSend => 'Ab3eth';
+
+  @override
+  String get chatEmpty => 'Mafamma 7atta commentaire, ebda enti';
+
+  @override
+  String get chatSellerBadge => 'Bayya3';
+
+  @override
+  String chatEventPurchase(String name, String code) {
+    return '🛒 $name · Echri taw $code';
+  }
+
+  @override
+  String chatEventBid(String name, String price) {
+    return '🔨 $name · mise $price';
+  }
+
+  @override
+  String chatEventWon(String name, String code, String price) {
+    return '🏆 $code mcha l $name b $price';
+  }
+
+  @override
+  String get chatPinned => 'Message mthabbet';
+
+  @override
+  String get pinMessage => 'Thabbet el message';
+
+  @override
+  String get unpinMessage => 'Na7i el tathbit';
+
+  @override
+  String reactionTotal(int count) {
+    return '$count réaction';
+  }
+
+  @override
+  String get moreReactions => 'Réactions o5rin';
+
+  @override
+  String get react => 'Réagi';
+
+  @override
+  String get tabChat => 'Chat';
 }

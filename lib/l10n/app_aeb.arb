@@ -412,5 +412,61 @@
   "auctionUnsold": "Ma tba3ech, rja3 lel stock",
   "auctionRestart": "3awed el enchère",
   "auctionExtended": "Zedna fel wa9t!",
-  "auctionStartButton": "Enchère"
+  "auctionStartButton": "Enchère",
+  "ruleInvalidComment": "El commentaire lazem ykoun men 1 l 200 7arf",
+  "ruleNotPinnableMessage": "Tnajjem tthabbet ken commentaire",
+  "chatHint": "Ekteb commentaire…",
+  "chatSend": "Ab3eth",
+  "chatEmpty": "Mafamma 7atta commentaire, ebda enti",
+  "chatSellerBadge": "Bayya3",
+  "chatEventPurchase": "🛒 {name} · Echri taw {code}",
+  "chatEventBid": "🔨 {name} · mise {price}",
+  "chatEventWon": "🏆 {code} mcha l {name} b {price}",
+  "chatPinned": "Message mthabbet",
+  "pinMessage": "Thabbet el message",
+  "unpinMessage": "Na7i el tathbit",
+  "reactionTotal": "{count} réaction",
+  "moreReactions": "Réactions o5rin",
+  "react": "Réagi",
+  "tabChat": "Chat",
+  "@chatEventPurchase": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@chatEventBid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@chatEventWon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@reactionTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

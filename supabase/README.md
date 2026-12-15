@@ -7,7 +7,8 @@ keys exist.
 - `migrations/`: schema, row-level security, the `normalize_arabizi` function
   (same rules as `lib/core/text/arabizi.dart`), the `search_lives` RPC, and
   Buy Now (`buy_now`, `pass_to_next`, `pin_item`, F-00), and live auctions
-  (`start_auction`, `place_bid`, `close_auction`, P1-07).
+  (`start_auction`, `place_bid`, `close_auction`, P1-07), and the live chat
+  (`live_messages`, `pin_message`, `add_reactions`, P1-08).
 - `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `live-pin`,
   `auction`, `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.

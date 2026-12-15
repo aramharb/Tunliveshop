@@ -38,6 +38,8 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.auctionNotOver => l10n.ruleAuctionNotOver,
         RuleCode.bidTooLow => l10n.ruleBidTooLow,
         RuleCode.alreadyHighest => l10n.ruleAlreadyHighest,
+        RuleCode.invalidComment => l10n.ruleInvalidComment,
+        RuleCode.notPinnableMessage => l10n.ruleNotPinnableMessage,
       },
     };
 

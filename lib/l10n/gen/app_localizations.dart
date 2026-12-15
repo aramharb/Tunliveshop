@@ -1572,6 +1572,102 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Enchère'**
   String get auctionStartButton;
+
+  /// No description provided for @ruleInvalidComment.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commentaire lazem ykoun men 1 l 200 7arf'**
+  String get ruleInvalidComment;
+
+  /// No description provided for @ruleNotPinnableMessage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tnajjem tthabbet ken commentaire'**
+  String get ruleNotPinnableMessage;
+
+  /// No description provided for @chatHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekteb commentaire…'**
+  String get chatHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3eth'**
+  String get chatSend;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mafamma 7atta commentaire, ebda enti'**
+  String get chatEmpty;
+
+  /// No description provided for @chatSellerBadge.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bayya3'**
+  String get chatSellerBadge;
+
+  /// No description provided for @chatEventPurchase.
+  ///
+  /// In aeb, this message translates to:
+  /// **'🛒 {name} · Echri taw {code}'**
+  String chatEventPurchase(String name, String code);
+
+  /// No description provided for @chatEventBid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'🔨 {name} · mise {price}'**
+  String chatEventBid(String name, String price);
+
+  /// No description provided for @chatEventWon.
+  ///
+  /// In aeb, this message translates to:
+  /// **'🏆 {code} mcha l {name} b {price}'**
+  String chatEventWon(String name, String code, String price);
+
+  /// No description provided for @chatPinned.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Message mthabbet'**
+  String get chatPinned;
+
+  /// No description provided for @pinMessage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Thabbet el message'**
+  String get pinMessage;
+
+  /// No description provided for @unpinMessage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na7i el tathbit'**
+  String get unpinMessage;
+
+  /// No description provided for @reactionTotal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} réaction'**
+  String reactionTotal(int count);
+
+  /// No description provided for @moreReactions.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Réactions o5rin'**
+  String get moreReactions;
+
+  /// No description provided for @react.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Réagi'**
+  String get react;
+
+  /// No description provided for @tabChat.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chat'**
+  String get tabChat;
 }
 
 class _AppLocalizationsDelegate

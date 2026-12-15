@@ -80,6 +80,12 @@ enum RuleCode {
   auctionNotOver,
   bidTooLow,
   alreadyHighest,
+
+  /// Live chat (P1-08): an empty comment or one over 200 characters.
+  invalidComment,
+
+  /// Live chat (P1-08): only comments and seller messages can be pinned.
+  notPinnableMessage,
 }
 
 final class UnknownFailure extends AppFailure {

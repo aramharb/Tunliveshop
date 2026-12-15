@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
+import 'package:souk_live/features/chat/domain/chat_message.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
@@ -40,6 +41,18 @@ class FakeBackend {
   final Map<String, Auction> auctions = {};
   final Map<String, Bid> bids = {};
   final Map<String, DeliveryAddress> addresses = {};
+
+  /// Comments and seller messages by id (sale events are derived).
+  final Map<String, ChatMessage> chat = {};
+
+  /// liveId -> pinned chat message id.
+  final Map<String, String> pinnedMessages = {};
+
+  /// liveId -> reaction total.
+  final Map<String, int> reactions = {};
+
+  /// liveId -> the latest reactions, newest last.
+  final Map<String, List<ReactionEvent>> recentReactions = {};
 
   /// sellerId -> shop.
   final Map<String, Shop> shops = {};

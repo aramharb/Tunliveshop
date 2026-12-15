@@ -11,6 +11,7 @@ import 'package:souk_live/core/app_logger.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
+import 'package:souk_live/features/chat/presentation/live_chat_view.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/broadcast_controls.dart';
@@ -141,6 +142,7 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
               children: [
                 RepaintBoundary(child: LiveVideoView(liveId: widget.liveId)),
                 if (!cameraOn) const CameraOffNotice(),
+                if (onAir) ReactionLayer(liveId: widget.liveId),
                 if (onAir && live != null)
                   Align(
                     alignment: Alignment.topLeft,
@@ -172,7 +174,10 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
           ),
           if (onAir && live != null) _ShowRow(live: live),
           if (onAir) AuctionPanel(liveId: widget.liveId, asSeller: true),
-          Expanded(flex: 2, child: _BuyersPanel(liveId: widget.liveId)),
+          Expanded(
+            flex: 2,
+            child: _BottomTabs(liveId: widget.liveId, onAir: onAir),
+          ),
         ],
       ),
     );
@@ -260,6 +265,53 @@ class _ShowRow extends ConsumerWidget {
   }
 }
 
+/// Buyers by product, and the chat with the seller's own messages
+/// (scope 2.12). Sales also show in the chat as events.
+class _BottomTabs extends StatelessWidget {
+  const _BottomTabs({required this.liveId, required this.onAir});
+
+  final String liveId;
+  final bool onAir;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return DefaultTabController(
+      length: 2,
+      child: Column(
+        children: [
+          TabBar(
+            tabs: [
+              Tab(key: const Key('tab-buyers'), text: l10n.buyersPanelTitle),
+              Tab(key: const Key('tab-chat'), text: l10n.tabChat),
+            ],
+          ),
+          Expanded(
+            child: TabBarView(
+              children: [
+                _BuyersPanel(liveId: liveId),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: ReactionTotal(liveId: liveId),
+                    ),
+                    Expanded(
+                      child: LiveChatList(liveId: liveId, asSeller: true),
+                    ),
+                    if (onAir) ChatInput(liveId: liveId),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Every product bought in this live with its buyers in order.
 class _BuyersPanel extends ConsumerWidget {
   const _BuyersPanel({required this.liveId});
@@ -274,13 +326,6 @@ class _BuyersPanel extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-          child: Text(
-            l10n.buyersPanelTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-        ),
         Expanded(
           child: byProduct.isEmpty
               ? Center(child: Text(l10n.buyersPanelEmpty))

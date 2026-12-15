@@ -45,7 +45,8 @@ confirmation.
 | `purchase.new` | buyer | `{id, liveId, itemId, buyerId, position, status}` |
 | `purchase.status` | seller | `{id, status}` |
 | `item.pinned` | seller | `{itemId}` |
-| `reaction` | anyone | `{type}` (not persisted) |
+| `chat.message` | anyone | a `live_chat_lines` row, after the insert (P1-08) |
+| `reaction` | anyone | `{type}` (`heart`/`fire`/`laugh`/`wow`); taps are batched and only the total is stored with `add_reactions` (P1-08) |
 
 Persisted topics are written to Postgres first through Edge Functions; the data
 channel only speeds up delivery.
