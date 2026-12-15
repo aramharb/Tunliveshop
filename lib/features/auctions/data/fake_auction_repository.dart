@@ -73,10 +73,30 @@ class FakeAuctionRepository implements AuctionRepository {
     );
     _db.auctions[auction.id] = auction;
     // The auctioned product goes on show (scope 2.9).
-    _db
-      ..pinned[liveId] = itemId
-      ..notify();
-    return Ok(auction);
+    _db.pinned[liveId] = itemId;
+    // Pre-bids that reach the start price become automatic bids, oldest
+    // first, and answer at once (P4-02).
+    final pre = _db.preBids.entries
+        .where((e) => e.key.$1 == liveId && e.key.$2 == itemId)
+        .toList();
+    for (final p in preBidsForStart(
+      pre.map((e) => e.value),
+      startPriceMillimes: startPriceMillimes,
+      sellerId: live.sellerId,
+    )) {
+      _db.autoBids[(auction.id, p.bidderId)] = AutoBid(
+        auctionId: auction.id,
+        bidderId: p.bidderId,
+        maxMillimes: p.maxMillimes,
+        seq: ++_db.autoBidSeq,
+      );
+    }
+    for (final e in pre) {
+      _db.preBids.remove(e.key);
+    }
+    _resolve(auction.id);
+    _db.notify();
+    return Ok(_db.auctions[auction.id]!);
   }
 
   @override
@@ -308,4 +328,119 @@ class FakeAuctionRepository implements AuctionRepository {
         _db.bids.values.where((b) => b.auctionId == auctionId).toList()
           ..sort((a, b) => b.amountMillimes.compareTo(a.amountMillimes)),
   );
+
+  @override
+  Future<Result<void>> setPreBidding({
+    required String callerId,
+    required String liveId,
+    required String itemId,
+    required bool enabled,
+  }) async {
+    await _db.delay();
+    final live = _db.lives[liveId];
+    if (live == null || !live.productIds.contains(itemId)) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    if (live.sellerId != callerId) {
+      return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    final key = (liveId, itemId);
+    if (enabled) {
+      if (_db.items[itemId]?.sellingMethod != SellingMethod.auction) {
+        return const Err(RuleFailure(RuleCode.notForSale));
+      }
+      _db.preBidding.add(key);
+    } else {
+      _db.preBidding.remove(key);
+      _db.preBids.removeWhere((k, _) => k.$1 == liveId && k.$2 == itemId);
+    }
+    _db.notify();
+    return const Ok(null);
+  }
+
+  @override
+  Stream<Set<String>> watchPreBidding(String liveId) => _db.watch(
+    () => {
+      for (final (l, i) in _db.preBidding)
+        if (l == liveId) i,
+    },
+  );
+
+  @override
+  Future<Result<PreBid>> placePreBid({
+    required String liveId,
+    required String itemId,
+    required String bidderId,
+    required int maxMillimes,
+  }) async {
+    await _db.delay();
+    final live = _db.lives[liveId];
+    final item = _db.items[itemId];
+    if (live == null || item == null || !live.productIds.contains(itemId)) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    final code =
+        checkPreBid(
+          liveEnded: live.status == LiveStatus.ended,
+          preBiddingOn: _db.preBidding.contains((liveId, itemId)),
+          forSale:
+              item.sellingMethod == SellingMethod.auction &&
+              item.status == ItemStatus.active &&
+              item.stock > 0 &&
+              bidderId != live.sellerId,
+          auctionStarted: _db.auctions.values.any(
+            (a) => a.liveId == liveId && a.itemId == itemId,
+          ),
+          priceMillimes: item.priceMillimes,
+          maxMillimes: maxMillimes,
+        ) ??
+        fakeBuyerRefusal(_db, liveId, bidderId) ??
+        fakeReservationRefusal(_db, bidderId);
+    if (code != null) return Err(RuleFailure(code));
+    final pre = PreBid(
+      liveId: liveId,
+      itemId: itemId,
+      bidderId: bidderId,
+      maxMillimes: maxMillimes,
+      // Raising a max counts as new for equal maxes.
+      seq: ++_db.autoBidSeq,
+    );
+    _db
+      ..preBids[(liveId, itemId, bidderId)] = pre
+      ..notify();
+    return Ok(pre);
+  }
+
+  @override
+  Future<Result<void>> cancelPreBid({
+    required String liveId,
+    required String itemId,
+    required String bidderId,
+  }) async {
+    await _db.delay();
+    _db
+      ..preBids.remove((liveId, itemId, bidderId))
+      ..notify();
+    return const Ok(null);
+  }
+
+  @override
+  Stream<Map<String, PreBid>> watchMyPreBids({
+    required String liveId,
+    required String userId,
+  }) => _db.watch(
+    () => {
+      for (final p in _db.preBids.values)
+        if (p.liveId == liveId && p.bidderId == userId) p.itemId: p,
+    },
+  );
+
+  @override
+  Stream<Map<String, int>> watchPreBidCounts(String liveId) => _db.watch(() {
+    final counts = <String, int>{};
+    for (final p in _db.preBids.values) {
+      if (p.liveId == liveId) counts[p.itemId] = (counts[p.itemId] ?? 0) + 1;
+    }
+    return counts;
+  });
 }

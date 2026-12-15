@@ -20,7 +20,7 @@ begin
                           -- P3-09: works on auth.uid() only.
                           'seller_loyalty_stats',
                           -- P3-10: checks the caller owns the live.
-                          'live_viewer_list', 'my_trust');
+                          'live_viewer_list', 'my_trust', 'pre_bid_counts');
   if bad is not null then raise exception 'callable by authenticated: %', bad; end if;
 
   select string_agg(p.proname, ', ' order by p.proname) into bad

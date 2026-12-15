@@ -189,6 +189,24 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - An automatic bid whose bidder is blocked or over the reservation limit is dropped
   before it bids. Automatic bids are not counted by the bid rate limit.
 
+### Pre-bids (P4-02)
+
+- `live_items.pre_bidding`: the seller turns it on for an auction product of the live
+  (direct write, RLS); the trigger `live_items_pre_bidding` refuses it on a
+  fixed-price product and drops the product's pre-bids when it is turned off.
+- `pre_bids` (live, product, bidder, max, `seq`): only the bidder reads their row;
+  writes go through `place_pre_bid` and `cancel_pre_bid` (Edge Function `auction`,
+  actions `preBid` and `cancelPreBid`). `place_pre_bid` refuses `preBiddingOff`, an
+  ended live (`liveNotOn`), the seller or a product not for sale (`notForSale`), a
+  product whose auction already started (`auctionRunning`), a max out of range
+  (`invalidAutoBid`) or under the product price (`bidTooLow`), then runs the usual
+  buyer checks and a rate limit of 10 per minute.
+- `pre_bid_counts(live)` gives the live's seller how many people pre-bid on each
+  product, never the amounts.
+- `start_auction` turns the pre-bids that reach the start price into automatic bids,
+  oldest first, deletes the pre-bids and calls `resolve_auto_bids`: the best pre-bid
+  is the opening bid.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
@@ -287,6 +305,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `offers` | `make` (buyer) and `answer` (accept, reject, counter, withdraw): calls `make_offer` and `answer_offer` (P3-07) | App |
 | `loyalty` | `setProgram` (seller): calls `set_loyalty_program` (P3-09) | App (seller) |
 | `auction` (P4-01 actions) | `autoBid` (`set_auto_bid`), `cancelAutoBid` | App |
+| `auction` (P4-02 actions) | `preBid` (`place_pre_bid`), `cancelPreBid` | App (buyer) |
 | `audience` | `hide`, `mute`, `addWord`, `removeWord`, `verifiedOnly`, `startPoll`, `closePoll` (seller) and `vote` (viewer) (P3-10) | App |
 | `messages` | `send` (idempotent on the client id) and `read`: calls `send_message` and `read_conversation` (P3-04) | App |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |

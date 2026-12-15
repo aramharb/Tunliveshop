@@ -1841,5 +1841,28 @@
   },
   "autoBidCancel": "Na77i el auto",
   "autoBidSaved": "Mzeyda auto msajla",
-  "autoBidTag": "auto"
+  "autoBidTag": "auto",
+  "rulePreBiddingOff": "El bayya3 ma 7allech el mzeyda 9bal el live 3la el 7aja hedhi",
+  "preBidOpen": "Mzeyda 9bal",
+  "preBidTitle": "Mzeyda 9bal el live",
+  "preBidHelp": "9oul akther soum t7ebb tod5el bih. Ki tebda el mzeyda, n7otlek mzeyda wa7da 3la wa7da 7atta l max mte3ek. 7add ma ychouf el max mte3ek.",
+  "preBidMine": "Mzeyda 9bal: 7atta {amount}",
+  "@preBidMine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "preBidSaved": "Mzeydtek msajla",
+  "preBidCancel": "Na77i el mzeyda",
+  "preBidToggle": "Mzeyda 9bal el live",
+  "preBidCount": "{count} mzeydin",
+  "@preBidCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

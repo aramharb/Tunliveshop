@@ -90,6 +90,12 @@ class FakeBackend {
   /// Automatic bids by (auction, bidder) (P4-01).
   final Map<(String, String), AutoBid> autoBids = {};
   int autoBidSeq = 0;
+
+  /// (live, item) pairs where the seller opened pre-bidding (P4-02).
+  final Set<(String, String)> preBidding = {};
+
+  /// Pre-bids by (live, item, bidder) (P4-02).
+  final Map<(String, String, String), PreBid> preBids = {};
   final Map<String, DeliveryAddress> addresses = {};
 
   /// Orders by id, one per (live, buyer) with a reservation.

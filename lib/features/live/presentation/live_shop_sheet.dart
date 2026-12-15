@@ -9,6 +9,8 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/auctions/domain/auction.dart';
+import 'package:souk_live/features/auctions/presentation/auction_providers.dart';
 import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
 import 'package:souk_live/features/flash_sales/presentation/flash_sale_widgets.dart';
 import 'package:souk_live/features/live/domain/live_shop.dart';
@@ -223,6 +225,17 @@ class _ShopList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     if (items.isEmpty) return Center(child: Text(l10n.liveShopEmpty));
+    final chosen = ref.watch(liveProvider(liveId)).value?.productIds ?? [];
+    final auctioned = {
+      for (final a in ref.watch(liveAuctionsProvider(liveId)).value ?? const [])
+        a.itemId,
+    };
+    final preBidCounts = asSeller
+        ? ref.watch(preBidCountsProvider(liveId)).value ?? const {}
+        : const <String, int>{};
+    final myPreBids = asSeller
+        ? const <String, PreBid>{}
+        : ref.watch(myPreBidsProvider(liveId)).value ?? const {};
     return ListView.builder(
       key: Key('shopList-${tab.name}'),
       itemCount: items.length,
@@ -242,10 +255,22 @@ class _ShopList extends ConsumerWidget {
               else
                 l10n.inventorySoldOut,
               if (asSeller && !canPin(item)) pinReadinessLabel(l10n, item),
+              if ((preBidCounts[item.id] ?? 0) > 0)
+                l10n.preBidCount(preBidCounts[item.id]!),
+              if (myPreBids[item.id] case final mine?)
+                l10n.preBidMine(formatMillimes(mine.maxMillimes)),
             ].join(' · '),
           ),
           trailing: asSeller
-              ? _SellerActions(liveId: liveId, item: item, pinned: pinned)
+              ? _SellerActions(
+                  liveId: liveId,
+                  item: item,
+                  pinned: pinned,
+                  canPreBid:
+                      item.sellingMethod == SellingMethod.auction &&
+                      chosen.contains(item.id) &&
+                      !auctioned.contains(item.id),
+                )
               : _BuyerAction(liveId: liveId, item: item, tab: tab),
         );
       },
@@ -258,11 +283,15 @@ class _SellerActions extends ConsumerWidget {
     required this.liveId,
     required this.item,
     required this.pinned,
+    required this.canPreBid,
   });
 
   final String liveId;
   final SellerItem item;
   final bool pinned;
+
+  /// An auction product chosen for this live: pre-bidding can open (P4-02).
+  final bool canPreBid;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -276,9 +305,36 @@ class _SellerActions extends ConsumerWidget {
       }
     }
 
+    final preBidding =
+        canPreBid &&
+        (ref.watch(preBiddingItemsProvider(liveId)).value ?? const {}).contains(
+          item.id,
+        );
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (canPreBid)
+          IconButton(
+            key: Key('preBidding-${item.id}'),
+            tooltip: l10n.preBidToggle,
+            isSelected: preBidding,
+            icon: const Icon(Icons.schedule_outlined),
+            selectedIcon: const Icon(Icons.schedule),
+            onPressed: () => unawaited(
+              run(
+                ref
+                    .read(auctionRepositoryProvider)
+                    .setPreBidding(
+                      callerId:
+                          ref.read(authRepositoryProvider).currentUser?.id ??
+                          '',
+                      liveId: liveId,
+                      itemId: item.id,
+                      enabled: !preBidding,
+                    ),
+              ),
+            ),
+          ),
         if (item.sellingMethod == SellingMethod.auction && item.stock > 0)
           IconButton(
             key: Key('startAuction-${item.id}'),
@@ -385,11 +441,124 @@ class _BuyerActionState extends ConsumerState<_BuyerAction> {
           ),
         ],
       ),
-      LiveShopTab.auction => Tooltip(
-        message: l10n.liveShopAuctionSoon,
-        child: const Icon(Icons.gavel),
+      LiveShopTab.auction => _PreBidAction(
+        liveId: widget.liveId,
+        item: widget.item,
       ),
       LiveShopTab.sold => const SizedBox.shrink(),
     };
+  }
+}
+
+/// A buyer's pre-bid on an auction product before its auction (P4-02);
+/// a gavel when the seller did not open pre-bidding.
+class _PreBidAction extends ConsumerStatefulWidget {
+  const _PreBidAction({required this.liveId, required this.item});
+
+  final String liveId;
+  final SellerItem item;
+
+  @override
+  ConsumerState<_PreBidAction> createState() => _PreBidActionState();
+}
+
+class _PreBidActionState extends ConsumerState<_PreBidAction> {
+  bool _sending = false;
+
+  Future<void> _run(Future<Result<Object?>> action, String okText) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _sending = true);
+    final result = await action;
+    if (!mounted) return;
+    setState(() => _sending = false);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(switch (result) {
+          Ok() => okText,
+          Err(:final failure) => failureText(l10n, failure),
+        }),
+      ),
+    );
+  }
+
+  Future<void> _open(int? current) async {
+    final l10n = AppLocalizations.of(context);
+    final user = ref.read(authRepositoryProvider).currentUser;
+    if (user == null) return;
+    final max = await showDialog<int>(
+      context: context,
+      builder: (_) => MaxBidDialog(
+        floor: widget.item.priceMillimes,
+        current: current,
+        preBid: true,
+      ),
+    );
+    if (max == null || !mounted) return;
+    await _run(
+      ref
+          .read(auctionRepositoryProvider)
+          .placePreBid(
+            liveId: widget.liveId,
+            itemId: widget.item.id,
+            bidderId: user.id,
+            maxMillimes: max,
+          ),
+      l10n.preBidSaved,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final open =
+        (ref.watch(preBiddingItemsProvider(widget.liveId)).value ?? const {})
+            .contains(widget.item.id);
+    final mine = ref
+        .watch(myPreBidsProvider(widget.liveId))
+        .value?[widget.item.id];
+    final started =
+        (ref.watch(liveAuctionsProvider(widget.liveId)).value ?? const []).any(
+          (a) => a.itemId == widget.item.id,
+        );
+    if (started || (!open && mine == null)) {
+      return Tooltip(
+        message: l10n.liveShopAuctionSoon,
+        child: const Icon(Icons.gavel),
+      );
+    }
+    final user = ref.read(authRepositoryProvider).currentUser;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (mine != null && user != null)
+          IconButton(
+            key: Key('preBidCancel-${widget.item.id}'),
+            tooltip: l10n.preBidCancel,
+            icon: const Icon(Icons.close),
+            onPressed: _sending
+                ? null
+                : () => unawaited(
+                    _run(
+                      ref
+                          .read(auctionRepositoryProvider)
+                          .cancelPreBid(
+                            liveId: widget.liveId,
+                            itemId: widget.item.id,
+                            bidderId: user.id,
+                          ),
+                      l10n.preBidCancel,
+                    ),
+                  ),
+          ),
+        TextButton(
+          key: Key('preBid-${widget.item.id}'),
+          onPressed: _sending || !open
+              ? null
+              : () => unawaited(_open(mine?.maxMillimes)),
+          child: Text(l10n.preBidOpen),
+        ),
+      ],
+    );
   }
 }

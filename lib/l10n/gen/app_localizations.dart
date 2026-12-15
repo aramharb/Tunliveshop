@@ -5334,6 +5334,60 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'auto'**
   String get autoBidTag;
+
+  /// No description provided for @rulePreBiddingOff.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El bayya3 ma 7allech el mzeyda 9bal el live 3la el 7aja hedhi'**
+  String get rulePreBiddingOff;
+
+  /// No description provided for @preBidOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeyda 9bal'**
+  String get preBidOpen;
+
+  /// No description provided for @preBidTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeyda 9bal el live'**
+  String get preBidTitle;
+
+  /// No description provided for @preBidHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9oul akther soum t7ebb tod5el bih. Ki tebda el mzeyda, n7otlek mzeyda wa7da 3la wa7da 7atta l max mte3ek. 7add ma ychouf el max mte3ek.'**
+  String get preBidHelp;
+
+  /// No description provided for @preBidMine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeyda 9bal: 7atta {amount}'**
+  String preBidMine(String amount);
+
+  /// No description provided for @preBidSaved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeydtek msajla'**
+  String get preBidSaved;
+
+  /// No description provided for @preBidCancel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i el mzeyda'**
+  String get preBidCancel;
+
+  /// No description provided for @preBidToggle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeyda 9bal el live'**
+  String get preBidToggle;
+
+  /// No description provided for @preBidCount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} mzeydin'**
+  String preBidCount(int count);
 }
 
 class _AppLocalizationsDelegate

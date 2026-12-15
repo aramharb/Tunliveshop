@@ -216,3 +216,49 @@ Result<Auction> decideBid(
     ),
   );
 }
+
+/// A buyer's pre-bid on an auction product before its auction starts
+/// (P4-02): the most they will pay. Only the bidder sees it.
+@freezed
+abstract class PreBid with _$PreBid {
+  const factory PreBid({
+    required String liveId,
+    required String itemId,
+    required String bidderId,
+    required int maxMillimes,
+    required int seq,
+  }) = _PreBid;
+}
+
+/// `place_pre_bid()` checks, in the same order as SQL. [forSale] is false
+/// when the product is not an auction product in stock or the bidder is the
+/// seller; [auctionStarted] once the product had an auction in this live.
+RuleCode? checkPreBid({
+  required bool liveEnded,
+  required bool preBiddingOn,
+  required bool forSale,
+  required bool auctionStarted,
+  required int priceMillimes,
+  required int maxMillimes,
+}) {
+  if (liveEnded) return RuleCode.liveNotOn;
+  if (!preBiddingOn) return RuleCode.preBiddingOff;
+  if (!forSale) return RuleCode.notForSale;
+  if (auctionStarted) return RuleCode.auctionRunning;
+  if (maxMillimes <= 0 || maxMillimes > maxAutoBidMillimes) {
+    return RuleCode.invalidAutoBid;
+  }
+  if (maxMillimes < priceMillimes) return RuleCode.bidTooLow;
+  return null;
+}
+
+/// The pre-bids that reach the start price, oldest first, as they turn
+/// into automatic bids when the auction starts (`start_auction()`).
+List<PreBid> preBidsForStart(
+  Iterable<PreBid> preBids, {
+  required int startPriceMillimes,
+  required String sellerId,
+}) => [
+  for (final p in preBids)
+    if (p.maxMillimes >= startPriceMillimes && p.bidderId != sellerId) p,
+]..sort((a, b) => a.seq.compareTo(b.seq));

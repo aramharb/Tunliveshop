@@ -2975,4 +2975,37 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get autoBidTag => 'auto';
+
+  @override
+  String get rulePreBiddingOff =>
+      'El bayya3 ma 7allech el mzeyda 9bal el live 3la el 7aja hedhi';
+
+  @override
+  String get preBidOpen => 'Mzeyda 9bal';
+
+  @override
+  String get preBidTitle => 'Mzeyda 9bal el live';
+
+  @override
+  String get preBidHelp =>
+      '9oul akther soum t7ebb tod5el bih. Ki tebda el mzeyda, n7otlek mzeyda wa7da 3la wa7da 7atta l max mte3ek. 7add ma ychouf el max mte3ek.';
+
+  @override
+  String preBidMine(String amount) {
+    return 'Mzeyda 9bal: 7atta $amount';
+  }
+
+  @override
+  String get preBidSaved => 'Mzeydtek msajla';
+
+  @override
+  String get preBidCancel => 'Na77i el mzeyda';
+
+  @override
+  String get preBidToggle => 'Mzeyda 9bal el live';
+
+  @override
+  String preBidCount(int count) {
+    return '$count mzeydin';
+  }
 }

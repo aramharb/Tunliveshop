@@ -69,7 +69,7 @@ until the owner gives real keys (P1-15).
 | ID | Feature | Scope refs | Depends on | Done when | Status |
 |---|---|---|---|---|---|
 | P4-01 | Automatic bidding (max bid) | 3.7 | P1-07 | Auto-bid outbids by the increment up to the max (test) | done |
-| P4-02 | Pre-bidding on upcoming auctions | 2.9, 3.7 | P1-07 | Pre-bid becomes the opening bid (test) | todo |
+| P4-02 | Pre-bidding on upcoming auctions | 2.9, 3.7 | P1-07 | Pre-bid becomes the opening bid (test) | done |
 | P4-03 | Live recordings, video receipts, clips | 2.6, 2.14, 4.6 | P1-15 | Costs storage money and needs the owner's retention decision | blocked: costs money |
 | P4-04 | Multi-device seller controls | 15 | P1-09 | Second device pins and sees orders | todo |
 | P4-05 | Advanced delivery bundling | 15 | P2-03 | Purchases from several lives of one seller can join one package | todo |

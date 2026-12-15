@@ -222,6 +222,9 @@ enum RuleCode {
   /// Auctions (P4-01): an automatic bid max must be above 0 and at most
   /// 100 000 DT.
   invalidAutoBid,
+
+  /// Pre-bids (P4-02): the seller did not open pre-bidding on this product.
+  preBiddingOff,
 }
 
 final class UnknownFailure extends AppFailure {

@@ -24,3 +24,23 @@ Stream<AutoBid?> myAutoBid(Ref ref, String auctionId) {
       .watch(auctionRepositoryProvider)
       .watchMyAutoBid(auctionId: auctionId, userId: user.id);
 }
+
+/// Products of the live with pre-bidding open (P4-02).
+@riverpod
+Stream<Set<String>> preBiddingItems(Ref ref, String liveId) =>
+    ref.watch(auctionRepositoryProvider).watchPreBidding(liveId);
+
+/// The signed-in buyer's pre-bids in the live, by product id (P4-02).
+@riverpod
+Stream<Map<String, PreBid>> myPreBids(Ref ref, String liveId) {
+  final user = ref.watch(currentUserProvider).value;
+  if (user == null) return Stream.value(const {});
+  return ref
+      .watch(auctionRepositoryProvider)
+      .watchMyPreBids(liveId: liveId, userId: user.id);
+}
+
+/// For the seller: how many people pre-bid on each product (P4-02).
+@riverpod
+Stream<Map<String, int>> preBidCounts(Ref ref, String liveId) =>
+    ref.watch(auctionRepositoryProvider).watchPreBidCounts(liveId);

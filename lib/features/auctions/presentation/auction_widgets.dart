@@ -543,7 +543,7 @@ class _BidControlsState extends ConsumerState<_BidControls> {
     final messenger = ScaffoldMessenger.of(context);
     final max = await showDialog<int>(
       context: context,
-      builder: (_) => _AutoBidDialog(
+      builder: (_) => MaxBidDialog(
         floor: minNextBid(widget.auction),
         current: current?.maxMillimes,
       ),
@@ -570,18 +570,25 @@ class _BidControlsState extends ConsumerState<_BidControls> {
   }
 }
 
-/// Asks for the most the bidder will pay; returns it in millimes.
-class _AutoBidDialog extends StatefulWidget {
-  const _AutoBidDialog({required this.floor, this.current});
+/// Asks for the most the bidder will pay; returns it in millimes. Used for
+/// automatic bids (P4-01) and, with [preBid], for pre-bids (P4-02).
+class MaxBidDialog extends StatefulWidget {
+  const MaxBidDialog({
+    required this.floor,
+    this.current,
+    this.preBid = false,
+    super.key,
+  });
 
   final int floor;
   final int? current;
+  final bool preBid;
 
   @override
-  State<_AutoBidDialog> createState() => _AutoBidDialogState();
+  State<MaxBidDialog> createState() => _MaxBidDialogState();
 }
 
-class _AutoBidDialogState extends State<_AutoBidDialog> {
+class _MaxBidDialogState extends State<MaxBidDialog> {
   late final TextEditingController _max = TextEditingController(
     text: millimesToInput(widget.current ?? widget.floor),
   );
@@ -596,12 +603,12 @@ class _AutoBidDialogState extends State<_AutoBidDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
-      title: Text(l10n.autoBidTitle),
+      title: Text(widget.preBid ? l10n.preBidTitle : l10n.autoBidTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.autoBidHelp),
+          Text(widget.preBid ? l10n.preBidHelp : l10n.autoBidHelp),
           TextField(
             key: const Key('autoBidMax'),
             controller: _max,

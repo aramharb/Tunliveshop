@@ -58,4 +58,43 @@ abstract interface class AuctionRepository {
     required String auctionId,
     required String userId,
   });
+
+  /// Opens or closes pre-bidding on an auction product of the seller's live
+  /// (P4-02). Closing it drops the product's pre-bids.
+  Future<Result<void>> setPreBidding({
+    required String callerId,
+    required String liveId,
+    required String itemId,
+    required bool enabled,
+  });
+
+  /// Products of the live with pre-bidding open.
+  Stream<Set<String>> watchPreBidding(String liveId);
+
+  /// Sets or raises a pre-bid before the product's auction starts. When the
+  /// seller starts it, the pre-bid becomes an automatic bid, so the best
+  /// pre-bid is the opening bid.
+  Future<Result<PreBid>> placePreBid({
+    required String liveId,
+    required String itemId,
+    required String bidderId,
+    required int maxMillimes,
+  });
+
+  /// Takes the pre-bid back.
+  Future<Result<void>> cancelPreBid({
+    required String liveId,
+    required String itemId,
+    required String bidderId,
+  });
+
+  /// The bidder's own pre-bids in the live, by product id.
+  Stream<Map<String, PreBid>> watchMyPreBids({
+    required String liveId,
+    required String userId,
+  });
+
+  /// For the seller: how many people pre-bid on each product, never how
+  /// much.
+  Stream<Map<String, int>> watchPreBidCounts(String liveId);
 }

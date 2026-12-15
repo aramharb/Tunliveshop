@@ -871,4 +871,280 @@ as int,
 
 }
 
+/// @nodoc
+mixin _$PreBid {
+
+ String get liveId; String get itemId; String get bidderId; int get maxMillimes; int get seq;
+/// Create a copy of PreBid
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PreBidCopyWith<PreBid> get copyWith => _$PreBidCopyWithImpl<PreBid>(this as PreBid, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PreBid;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PreBid&&(identical(other.liveId, _this.liveId) || other.liveId == _this.liveId)&&(identical(other.itemId, _this.itemId) || other.itemId == _this.itemId)&&(identical(other.bidderId, _this.bidderId) || other.bidderId == _this.bidderId)&&(identical(other.maxMillimes, _this.maxMillimes) || other.maxMillimes == _this.maxMillimes)&&(identical(other.seq, _this.seq) || other.seq == _this.seq));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as PreBid;
+  return Object.hash(runtimeType,_this.liveId,_this.itemId,_this.bidderId,_this.maxMillimes,_this.seq);
+}
+
+@override
+String toString() {
+  final _this = this as PreBid;
+  return 'PreBid(liveId: ${_this.liveId}, itemId: ${_this.itemId}, bidderId: ${_this.bidderId}, maxMillimes: ${_this.maxMillimes}, seq: ${_this.seq})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PreBidCopyWith<$Res>  {
+  factory $PreBidCopyWith(PreBid value, $Res Function(PreBid) _then) = _$PreBidCopyWithImpl;
+@useResult
+$Res call({
+ String liveId, String itemId, String bidderId, int maxMillimes, int seq
+});
+
+
+
+
+}
+/// @nodoc
+class _$PreBidCopyWithImpl<$Res>
+    implements $PreBidCopyWith<$Res> {
+  _$PreBidCopyWithImpl(this._self, this._then);
+
+  final PreBid _self;
+  final $Res Function(PreBid) _then;
+
+/// Create a copy of PreBid
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? liveId = null,Object? itemId = null,Object? bidderId = null,Object? maxMillimes = null,Object? seq = null,}) {
+  return _then(PreBid(
+liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
+as String,itemId: null == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
+as String,bidderId: null == bidderId ? _self.bidderId : bidderId // ignore: cast_nullable_to_non_nullable
+as String,maxMillimes: null == maxMillimes ? _self.maxMillimes : maxMillimes // ignore: cast_nullable_to_non_nullable
+as int,seq: null == seq ? _self.seq : seq // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PreBid].
+extension PreBidPatterns on PreBid {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PreBid value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PreBid() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PreBid value)  $default,){
+final _that = this;
+switch (_that) {
+case _PreBid():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PreBid value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PreBid() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String liveId,  String itemId,  String bidderId,  int maxMillimes,  int seq)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PreBid() when $default != null:
+return $default(_that.liveId,_that.itemId,_that.bidderId,_that.maxMillimes,_that.seq);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String liveId,  String itemId,  String bidderId,  int maxMillimes,  int seq)  $default,) {final _that = this;
+switch (_that) {
+case _PreBid():
+return $default(_that.liveId,_that.itemId,_that.bidderId,_that.maxMillimes,_that.seq);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String liveId,  String itemId,  String bidderId,  int maxMillimes,  int seq)?  $default,) {final _that = this;
+switch (_that) {
+case _PreBid() when $default != null:
+return $default(_that.liveId,_that.itemId,_that.bidderId,_that.maxMillimes,_that.seq);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _PreBid implements PreBid {
+  const _PreBid({required this.liveId, required this.itemId, required this.bidderId, required this.maxMillimes, required this.seq});
+  
+
+@override final  String liveId;
+@override final  String itemId;
+@override final  String bidderId;
+@override final  int maxMillimes;
+@override final  int seq;
+
+/// Create a copy of PreBid
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PreBidCopyWith<_PreBid> get copyWith => __$PreBidCopyWithImpl<_PreBid>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PreBid&&(identical(other.liveId, liveId) || other.liveId == liveId)&&(identical(other.itemId, itemId) || other.itemId == itemId)&&(identical(other.bidderId, bidderId) || other.bidderId == bidderId)&&(identical(other.maxMillimes, maxMillimes) || other.maxMillimes == maxMillimes)&&(identical(other.seq, seq) || other.seq == seq));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,liveId,itemId,bidderId,maxMillimes,seq);
+}
+
+@override
+String toString() {
+    return 'PreBid(liveId: $liveId, itemId: $itemId, bidderId: $bidderId, maxMillimes: $maxMillimes, seq: $seq)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PreBidCopyWith<$Res> implements $PreBidCopyWith<$Res> {
+  factory _$PreBidCopyWith(_PreBid value, $Res Function(_PreBid) _then) = __$PreBidCopyWithImpl;
+@override @useResult
+$Res call({
+ String liveId, String itemId, String bidderId, int maxMillimes, int seq
+});
+
+
+
+
+}
+/// @nodoc
+class __$PreBidCopyWithImpl<$Res>
+    implements _$PreBidCopyWith<$Res> {
+  __$PreBidCopyWithImpl(this._self, this._then);
+
+  final _PreBid _self;
+  final $Res Function(_PreBid) _then;
+
+/// Create a copy of PreBid
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? liveId = null,Object? itemId = null,Object? bidderId = null,Object? maxMillimes = null,Object? seq = null,}) {
+  return _then(_PreBid(
+liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
+as String,itemId: null == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
+as String,bidderId: null == bidderId ? _self.bidderId : bidderId // ignore: cast_nullable_to_non_nullable
+as String,maxMillimes: null == maxMillimes ? _self.maxMillimes : maxMillimes // ignore: cast_nullable_to_non_nullable
+as int,seq: null == seq ? _self.seq : seq // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
 // dart format on
