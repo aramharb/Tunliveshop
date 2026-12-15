@@ -13,6 +13,7 @@ insert into public.lives (id, seller_id, title, category, status) values
   ('00000000-0000-0000-0000-00000000e0b1', '00000000-0000-0000-0000-00000000e001', 'L1', 'hwayej', 'live');
 select public.buy_now(gen_random_uuid(), '00000000-0000-0000-0000-00000000e0b1',
   '00000000-0000-0000-0000-00000000e0a1', '00000000-0000-0000-0000-00000000e002');
+select set_config('test.order', (select id::text from public.orders limit 1), true);
 
 set local role authenticated;
 -- The buyer marks the order seen, then again (upsert).
@@ -32,10 +33,9 @@ do $$ begin
   if (select count(*) from public.order_reads) <> 0 then raise exception 'b2 sees b1 mark'; end if;
   begin
     insert into public.order_reads (order_id, user_id)
-    insert into public.order_reads (order_id, user_id)
-      values ((select id from public.orders limit 1), '00000000-0000-0000-0000-00000000e003');
+      values (current_setting('test.order')::uuid, '00000000-0000-0000-0000-00000000e003');
     raise exception 'b2 marked an order not theirs';
-  exception when insufficient_privilege or foreign_key_violation or not_null_violation then null;
+  exception when insufficient_privilege then null;
   end;
 end $$;
 -- The seller keeps a mark of their own.
