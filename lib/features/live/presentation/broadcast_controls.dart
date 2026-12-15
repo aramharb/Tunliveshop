@@ -1,0 +1,194 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/live/domain/broadcast.dart';
+import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/l10n/gen/app_localizations.dart';
+
+/// Viewers, time on air and connection quality, over the seller's video.
+class OnAirStats extends ConsumerWidget {
+  const OnAirStats({required this.live, super.key});
+
+  final LiveSession live;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final quality = ref.watch(liveStreamServiceProvider(live.id)).quality;
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        Chip(
+          key: const Key('viewerCount'),
+          avatar: const Icon(Icons.visibility, size: 18),
+          label: Text(l10n.viewerCount(live.viewerCount)),
+        ),
+        if (live.startedAt case final startedAt?)
+          ElapsedChip(key: const Key('elapsed'), since: startedAt),
+        ValueListenableBuilder<LinkQuality>(
+          valueListenable: quality,
+          builder: (context, value, _) => Tooltip(
+            message: linkQualityLabel(l10n, value),
+            child: Chip(
+              key: const Key('linkQuality'),
+              avatar: Icon(_qualityIcon(value), size: 18),
+              label: Text(linkQualityLabel(l10n, value)),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  static IconData _qualityIcon(LinkQuality quality) => switch (quality) {
+    LinkQuality.excellent || LinkQuality.good => Icons.signal_cellular_alt,
+    LinkQuality.poor => Icons.signal_cellular_alt_1_bar,
+    LinkQuality.lost => Icons.signal_cellular_connected_no_internet_0_bar,
+    LinkQuality.unknown => Icons.signal_cellular_null,
+  };
+}
+
+/// Time since [since], refreshed every second.
+class ElapsedChip extends StatefulWidget {
+  const ElapsedChip({required this.since, this.now = DateTime.now, super.key});
+
+  final DateTime since;
+  final DateTime Function() now;
+
+  @override
+  State<ElapsedChip> createState() => _ElapsedChipState();
+}
+
+class _ElapsedChipState extends State<ElapsedChip> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final time = formatElapsed(widget.now().difference(widget.since));
+    return Semantics(
+      label: AppLocalizations.of(context).elapsedLabel(time),
+      excludeSemantics: true,
+      child: Chip(
+        avatar: const Icon(Icons.timer_outlined, size: 18),
+        label: Text(time),
+      ),
+    );
+  }
+}
+
+/// Mic, camera on/off and camera switch for the seller.
+class BroadcastControlsBar extends ConsumerWidget {
+  const BroadcastControlsBar({required this.liveId, super.key});
+
+  final String liveId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final controls = ref.watch(broadcastProvider(liveId));
+    final notifier = ref.read(broadcastProvider(liveId).notifier);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton.filledTonal(
+          key: const Key('toggleMic'),
+          tooltip: controls.micOn ? l10n.micOff : l10n.micOn,
+          isSelected: !controls.micOn,
+          icon: Icon(controls.micOn ? Icons.mic : Icons.mic_off),
+          onPressed: () => unawaited(notifier.toggleMic()),
+        ),
+        const SizedBox(width: 12),
+        IconButton.filledTonal(
+          key: const Key('toggleCamera'),
+          tooltip: controls.cameraOn ? l10n.cameraOff : l10n.cameraOn,
+          isSelected: !controls.cameraOn,
+          icon: Icon(controls.cameraOn ? Icons.videocam : Icons.videocam_off),
+          onPressed: () => unawaited(notifier.toggleCamera()),
+        ),
+        const SizedBox(width: 12),
+        IconButton.filledTonal(
+          key: const Key('switchCamera'),
+          tooltip: l10n.switchCamera,
+          icon: const Icon(Icons.cameraswitch),
+          onPressed: controls.cameraOn
+              ? () => unawaited(notifier.switchCamera())
+              : null,
+        ),
+      ],
+    );
+  }
+}
+
+/// A clear message over the video while the network is being recovered.
+class ReconnectMessage extends StatelessWidget {
+  const ReconnectMessage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Card(
+        key: const Key('reconnectMessage'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox.square(
+                dimension: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              const SizedBox(width: 12),
+              Flexible(
+                child: Text(AppLocalizations.of(context).liveReconnecting),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Shown on the seller's screen while the camera is off.
+class CameraOffNotice extends StatelessWidget {
+  const CameraOffNotice({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: Colors.black87,
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.videocam_off, color: Colors.white70, size: 40),
+            const SizedBox(height: 8),
+            Text(
+              AppLocalizations.of(context).cameraOffNotice,
+              style: const TextStyle(color: Colors.white70),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

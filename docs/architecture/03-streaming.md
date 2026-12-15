@@ -22,13 +22,21 @@
 
 | Risk | Handling | Rule |
 |---|---|---|
-| Network drop / 3G↔4G switch | LiveKit auto-reconnect; UI shows `9a3ed yconnecti...`; keep last frame | FE-12 |
+| Network drop / 3G↔4G switch | LiveKit auto-reconnect; UI shows a clear reconnect message over the last frame; the seller sees their own connection quality (LiveKit `ConnectionQuality`) | FE-12 |
 | Lost data messages during a drop | Every purchase saved by Edge Function; re-sync from Postgres on `RoomReconnectedEvent` | FE-14 |
 | Duplicate purchases on retry | Client UUID; `buy_now` returns the existing row | FE-15 |
 | Chat/purchases freezing video | Video widget isolated, `RepaintBoundary`, lists lazy and capped | FE-13 |
-| Seller app goes to background | Camera muted (not unpublished), restored on resume; wakelock on in live | FE-16 |
+| Seller app goes to background | Camera muted (not unpublished), restored on resume only if the seller left it on; wakelock on in live | FE-16 |
 | Leaked room after leaving the screen | Room owned by an auto-dispose provider | FE-10 |
 | Token theft / abuse | Tokens minted by Edge Function only, short TTL (≈ 2 h), room-scoped | FE-18 |
+
+## Seller broadcast controls (P1-05)
+
+Mic and camera are **muted, never unpublished** (no renegotiation for viewers). The
+camera switch restarts the local track with the other `CameraPosition`. Viewer count
+comes from `lives.viewer_count` (kept by the LiveKit webhook, Milestone 4; simulated in
+mock mode); elapsed time from `lives.started_at`. Ending the live asks for
+confirmation.
 
 ## Data channel topics
 

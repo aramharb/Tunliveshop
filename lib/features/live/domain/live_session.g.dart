@@ -17,6 +17,9 @@ _LiveSession _$LiveSessionFromJson(Map<String, dynamic> json) => _LiveSession(
   scheduledAt: json['scheduledAt'] == null
       ? null
       : DateTime.parse(json['scheduledAt'] as String),
+  startedAt: json['startedAt'] == null
+      ? null
+      : DateTime.parse(json['startedAt'] as String),
   description: json['description'] as String?,
   tags:
       (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
@@ -38,6 +41,7 @@ Map<String, dynamic> _$LiveSessionToJson(_LiveSession instance) =>
       'viewerCount': instance.viewerCount,
       'thumbnailUrl': instance.thumbnailUrl,
       'scheduledAt': instance.scheduledAt?.toIso8601String(),
+      'startedAt': instance.startedAt?.toIso8601String(),
       'description': instance.description,
       'tags': instance.tags,
       'productIds': instance.productIds,

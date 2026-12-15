@@ -6,6 +6,7 @@ import 'package:livekit_client/livekit_client.dart';
 import 'package:souk_live/core/app_logger.dart';
 import 'package:souk_live/features/live/data/live_stream_service.dart';
 import 'package:souk_live/features/live/data/media_permissions.dart';
+import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 
 /// Mock-mode live: no server. The seller sees their own camera locally;
@@ -24,7 +25,15 @@ class FakeLiveStreamService implements LiveStreamService {
   final StreamController<LiveConnectionState> _states =
       StreamController<LiveConnectionState>.broadcast();
   final ValueNotifier<VideoTrack?> _video = ValueNotifier(null);
+  final ValueNotifier<LinkQuality> _quality = ValueNotifier(
+    LinkQuality.unknown,
+  );
   LocalVideoTrack? _camera;
+
+  /// Last mute calls, so tests can see what reached the stream.
+  bool cameraMuted = false;
+  bool micMuted = false;
+  bool frontCamera = true;
   bool _disposed = false;
 
   @override
@@ -32,6 +41,15 @@ class FakeLiveStreamService implements LiveStreamService {
 
   @override
   ValueListenable<VideoTrack?> get video => _video;
+
+  @override
+  ValueListenable<LinkQuality> get quality => _quality;
+
+  /// Mock mode and tests: plays a network drop or a quality change.
+  void simulate({LiveConnectionState? state, LinkQuality? quality}) {
+    if (state != null) _emit(state);
+    if (quality != null && !_disposed) _quality.value = quality;
+  }
 
   void _emit(LiveConnectionState state) {
     if (!_states.isClosed) _states.add(state);
@@ -47,6 +65,7 @@ class FakeLiveStreamService implements LiveStreamService {
     if (asSeller && useCamera) await _openCamera();
     await Future<void>.delayed(connectDelay);
     if (_disposed) return;
+    _quality.value = LinkQuality.excellent;
     _emit(const LiveOnAir());
   }
 
@@ -69,6 +88,7 @@ class FakeLiveStreamService implements LiveStreamService {
 
   @override
   Future<void> setCameraMuted({required bool muted}) async {
+    cameraMuted = muted;
     final camera = _camera;
     if (camera == null) return;
     if (muted) {
@@ -76,6 +96,17 @@ class FakeLiveStreamService implements LiveStreamService {
     } else {
       await camera.unmute();
     }
+  }
+
+  @override
+  Future<void> setMicMuted({required bool muted}) async => micMuted = muted;
+
+  @override
+  Future<void> switchCamera({required bool toFront}) async {
+    frontCamera = toFront;
+    await _camera?.setCameraPosition(
+      toFront ? CameraPosition.front : CameraPosition.back,
+    );
   }
 
   @override
@@ -89,5 +120,6 @@ class FakeLiveStreamService implements LiveStreamService {
     await _camera?.dispose();
     await _states.close();
     _video.dispose();
+    _quality.dispose();
   }
 }

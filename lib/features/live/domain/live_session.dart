@@ -18,6 +18,9 @@ abstract class LiveSession with _$LiveSession {
     @Default(0) int viewerCount,
     String? thumbnailUrl,
     DateTime? scheduledAt,
+
+    /// When the live went on air; drives the elapsed time (scope 2.6).
+    DateTime? startedAt,
     String? description,
     @Default(<String>[]) List<String> tags,
 

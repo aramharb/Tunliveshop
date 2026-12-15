@@ -21,11 +21,7 @@ void main() {
 
     // Saving without a price is refused; with one it is saved and coded.
     await tester.enterText(find.byKey(const Key('itemTitle')), 'Kabbout');
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('saveItem')),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await scrollTo(tester, find.byKey(const Key('saveItem')));
     await tester.tap(find.byKey(const Key('saveItem')));
     await tester.pumpAndSettle();
     expect(db.items.values.where((i) => i.title == 'Kabbout'), isEmpty);
@@ -35,11 +31,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.enterText(find.byKey(const Key('itemPrice')), '35');
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('saveItem')),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await scrollTo(tester, find.byKey(const Key('saveItem')));
     await tester.tap(find.byKey(const Key('saveItem')));
     await tester.pumpAndSettle();
 

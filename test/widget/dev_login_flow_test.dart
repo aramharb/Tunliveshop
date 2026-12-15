@@ -74,6 +74,8 @@ void main() {
     // Leave the live screen so its fake-buyer timer stops.
     await tester.tap(find.byKey(const Key('endLive')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('confirmEndLive')));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('buyers do not see the Studio tab', (tester) async {

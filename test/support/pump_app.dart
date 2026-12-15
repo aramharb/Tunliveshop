@@ -41,3 +41,25 @@ Future<void> pumpApp(
     await tester.pumpAndSettle();
   }
 }
+
+/// Scrolls the screen's main list until [finder] is built, then brings it
+/// fully on screen so a tap really hits it.
+Future<void> scrollTo(
+  WidgetTester tester,
+  Finder finder, {
+  double step = 300,
+}) async {
+  // A focused text field scrolls itself back on screen; drop the focus first.
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pump();
+  if (finder.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      finder,
+      step,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
+  // Centre it: at the edge a tap can land on the list's own padding.
+  await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
+  await tester.pumpAndSettle();
+}

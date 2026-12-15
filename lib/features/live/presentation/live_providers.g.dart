@@ -1008,3 +1008,122 @@ final class FakeBuyerSimulatorFamily extends $Family
   @override
   String toString() => r'fakeBuyerSimulatorProvider';
 }
+
+/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// change goes to the stream; the app going to the background only mutes the
+/// camera for a moment and keeps the seller's own choice.
+
+@ProviderFor(Broadcast)
+final broadcastProvider = BroadcastFamily._();
+
+/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// change goes to the stream; the app going to the background only mutes the
+/// camera for a moment and keeps the seller's own choice.
+final class BroadcastProvider
+    extends $NotifierProvider<Broadcast, BroadcastControls> {
+  /// The seller's mic, camera and camera side for one live (scope 2.6). Every
+  /// change goes to the stream; the app going to the background only mutes the
+  /// camera for a moment and keeps the seller's own choice.
+  BroadcastProvider._({
+    required BroadcastFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'broadcastProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$broadcastHash();
+
+  @override
+  String toString() {
+    return r'broadcastProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  Broadcast create() => Broadcast();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BroadcastControls value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BroadcastControls>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is BroadcastProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$broadcastHash() => r'329c763093dde4b85e91fdb983174b93790c9614';
+
+/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// change goes to the stream; the app going to the background only mutes the
+/// camera for a moment and keeps the seller's own choice.
+
+final class BroadcastFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          Broadcast,
+          BroadcastControls,
+          BroadcastControls,
+          BroadcastControls,
+          String
+        > {
+  BroadcastFamily._()
+    : super(
+        retry: null,
+        name: r'broadcastProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The seller's mic, camera and camera side for one live (scope 2.6). Every
+  /// change goes to the stream; the app going to the background only mutes the
+  /// camera for a moment and keeps the seller's own choice.
+
+  BroadcastProvider call(String liveId) =>
+      BroadcastProvider._(argument: liveId, from: this);
+
+  @override
+  String toString() => r'broadcastProvider';
+}
+
+/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// change goes to the stream; the app going to the background only mutes the
+/// camera for a moment and keeps the seller's own choice.
+
+abstract class _$Broadcast extends $Notifier<BroadcastControls> {
+  late final _$args = ref.$arg as String;
+  String get liveId => _$args;
+
+  BroadcastControls build(String liveId);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<BroadcastControls, BroadcastControls>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<BroadcastControls, BroadcastControls>,
+              BroadcastControls,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}

@@ -12,7 +12,8 @@ import 'package:souk_live/features/purchases/data/purchase_repository.dart';
 /// buyers.
 ///
 /// About one tick in four resends the previous press with the same id, like a
-/// phone retrying on a bad network; it must be stored once.
+/// phone retrying on a bad network; it must be stored once. Each tick also
+/// moves the viewer count a little.
 class FakeBuyerSimulator {
   FakeBuyerSimulator({
     required this._db,
@@ -44,6 +45,7 @@ class FakeBuyerSimulator {
 
   /// Presses Buy once, or resends the last press. Public for tests.
   Future<void> tick() async {
+    _driftViewers();
     final last = _last;
     if (last != null && _random.nextInt(4) == 0) {
       await _buy(last);
@@ -59,6 +61,17 @@ class FakeBuyerSimulator {
     );
     _last = press;
     await _buy(press);
+  }
+
+  /// Viewers come and go: mostly more, sometimes fewer, never below 0.
+  void _driftViewers() {
+    final live = _db.lives[liveId];
+    if (live == null) return;
+    _db.addLive(
+      live.copyWith(
+        viewerCount: max(0, live.viewerCount + _random.nextInt(5) - 1),
+      ),
+    );
   }
 
   Future<void> _buy(({String id, String itemId, String buyerId}) press) =>

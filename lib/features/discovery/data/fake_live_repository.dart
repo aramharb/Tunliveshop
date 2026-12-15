@@ -176,7 +176,7 @@ class FakeLiveRepository implements LiveRepository {
     if (live.status != LiveStatus.scheduled) {
       return const Err(RuleFailure(RuleCode.liveNotEditable));
     }
-    _db.addLive(live.copyWith(status: LiveStatus.live));
+    _db.addLive(live.copyWith(status: LiveStatus.live, startedAt: _db.clock()));
     return const Ok(null);
   }
 

@@ -10,9 +10,9 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/app_logger.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
-import 'package:souk_live/features/live/data/live_stream_service.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/live/presentation/broadcast_controls.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
 import 'package:souk_live/features/live/presentation/live_video_view.dart';
@@ -38,10 +38,11 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
   void initState() {
     super.initState();
     unawaited(_setWakelock(on: true));
-    // Mute, never unpublish, the camera in the background (FE-16).
+    // Mute, never unpublish, the camera in the background (FE-16), and
+    // bring it back only if the seller left it on.
     _lifecycle = AppLifecycleListener(
-      onHide: () => unawaited(_service.setCameraMuted(muted: true)),
-      onShow: () => unawaited(_service.setCameraMuted(muted: false)),
+      onHide: () => unawaited(_controls.appHidden()),
+      onShow: () => unawaited(_controls.appShown()),
     );
   }
 
@@ -52,8 +53,8 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
     super.dispose();
   }
 
-  LiveStreamService get _service =>
-      ref.read(liveStreamServiceProvider(widget.liveId));
+  Broadcast get _controls =>
+      ref.read(broadcastProvider(widget.liveId).notifier);
 
   static Future<void> _setWakelock({required bool on}) async {
     try {
@@ -63,7 +64,28 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
     }
   }
 
+  /// Ending cannot be undone, so the seller confirms first (scope 2.6).
   Future<void> _endLive() async {
+    final l10n = AppLocalizations.of(context);
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.endLiveConfirm),
+        content: Text(l10n.endLiveConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            key: const Key('confirmEndLive'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.endLiveYes),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
     final result = await ref
         .read(liveRepositoryProvider)
         .endLive(widget.liveId);
@@ -88,6 +110,9 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
     final connection = ref
         .watch(liveConnectionProvider(widget.liveId, asSeller: true))
         .value;
+    final cameraOn = ref.watch(
+      broadcastProvider(widget.liveId).select((c) => c.cameraOn),
+    );
     // Fake buyers run only while this screen is open and the live is on.
     if (onAir) ref.watch(fakeBuyerSimulatorProvider(widget.liveId));
 
@@ -113,6 +138,15 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
               fit: StackFit.expand,
               children: [
                 RepaintBoundary(child: LiveVideoView(liveId: widget.liveId)),
+                if (!cameraOn) const CameraOffNotice(),
+                if (onAir && live != null)
+                  Align(
+                    alignment: Alignment.topLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: OnAirStats(live: live),
+                    ),
+                  ),
                 Align(
                   alignment: Alignment.topRight,
                   child: LiveStateBanner(
@@ -121,6 +155,16 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
                         : const LiveEnded(),
                   ),
                 ),
+                if (onAir && connection is LiveReconnecting)
+                  const ReconnectMessage(),
+                if (onAir)
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: BroadcastControlsBar(liveId: widget.liveId),
+                    ),
+                  ),
               ],
             ),
           ),

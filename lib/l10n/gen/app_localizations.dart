@@ -1224,6 +1224,96 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'El live bda wala wfa, ma tnajjemch tbadlou'**
   String get ruleLiveNotEditable;
+
+  /// No description provided for @endLiveConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Twa99ef el live tawa?'**
+  String get endLiveConfirm;
+
+  /// No description provided for @endLiveConfirmBody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El viewers ykhorjou w ma tnajjemch tkammel nafs el live.'**
+  String get endLiveConfirmBody;
+
+  /// No description provided for @endLiveYes.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ey, wa99ef'**
+  String get endLiveYes;
+
+  /// No description provided for @micOff.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sakket el micro'**
+  String get micOff;
+
+  /// No description provided for @micOn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Khalli el micro'**
+  String get micOn;
+
+  /// No description provided for @cameraOff.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tafi el camera'**
+  String get cameraOff;
+
+  /// No description provided for @cameraOn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chaal el camera'**
+  String get cameraOn;
+
+  /// No description provided for @switchCamera.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Baddel el camera'**
+  String get switchCamera;
+
+  /// No description provided for @cameraOffNotice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El camera mtafya'**
+  String get cameraOffNotice;
+
+  /// No description provided for @linkExcellent.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Connexion behya barcha'**
+  String get linkExcellent;
+
+  /// No description provided for @linkGood.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Connexion behya'**
+  String get linkGood;
+
+  /// No description provided for @linkPoor.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Connexion dh3ifa'**
+  String get linkPoor;
+
+  /// No description provided for @linkLost.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Connexion ma9tou3a'**
+  String get linkLost;
+
+  /// No description provided for @linkUnknown.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Connexion: 9a3ed nchoufou'**
+  String get linkUnknown;
+
+  /// No description provided for @elapsedLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wa9t el live {time}'**
+  String elapsedLabel(String time);
 }
 
 class _AppLocalizationsDelegate

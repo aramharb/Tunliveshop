@@ -609,4 +609,52 @@ class AppLocalizationsAeb extends AppLocalizations {
   @override
   String get ruleLiveNotEditable =>
       'El live bda wala wfa, ma tnajjemch tbadlou';
+
+  @override
+  String get endLiveConfirm => 'Twa99ef el live tawa?';
+
+  @override
+  String get endLiveConfirmBody =>
+      'El viewers ykhorjou w ma tnajjemch tkammel nafs el live.';
+
+  @override
+  String get endLiveYes => 'Ey, wa99ef';
+
+  @override
+  String get micOff => 'Sakket el micro';
+
+  @override
+  String get micOn => 'Khalli el micro';
+
+  @override
+  String get cameraOff => 'Tafi el camera';
+
+  @override
+  String get cameraOn => 'Chaal el camera';
+
+  @override
+  String get switchCamera => 'Baddel el camera';
+
+  @override
+  String get cameraOffNotice => 'El camera mtafya';
+
+  @override
+  String get linkExcellent => 'Connexion behya barcha';
+
+  @override
+  String get linkGood => 'Connexion behya';
+
+  @override
+  String get linkPoor => 'Connexion dh3ifa';
+
+  @override
+  String get linkLost => 'Connexion ma9tou3a';
+
+  @override
+  String get linkUnknown => 'Connexion: 9a3ed nchoufou';
+
+  @override
+  String elapsedLabel(String time) {
+    return 'Wa9t el live $time';
+  }
 }

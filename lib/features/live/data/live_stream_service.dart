@@ -5,6 +5,7 @@ import 'package:livekit_client/livekit_client.dart';
 
 import 'package:souk_live/core/app_logger.dart';
 import 'package:souk_live/features/live/data/media_permissions.dart';
+import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 
 /// One live connection. One instance per live screen (rule FE-10).
@@ -22,8 +23,18 @@ abstract interface class LiveStreamService {
     required bool asSeller,
   });
 
-  /// Mute (not unpublish) the seller camera on app background (rule FE-16).
+  /// This device's connection quality, shown to the seller (scope 2.6).
+  ValueListenable<LinkQuality> get quality;
+
+  /// Mute (not unpublish) the seller camera: on app background (rule FE-16)
+  /// and when the seller turns the camera off.
   Future<void> setCameraMuted({required bool muted});
+
+  /// Mute (not unpublish) the seller microphone.
+  Future<void> setMicMuted({required bool muted});
+
+  /// Switches between the front and the back camera.
+  Future<void> switchCamera({required bool toFront});
 
   Future<void> sendEvent(String topic, List<int> payload);
 
@@ -50,6 +61,11 @@ class LiveKitStreamService implements LiveStreamService {
       })
       ..on<TrackUnsubscribedEvent>((event) {
         if (identical(event.track, _video.value)) _video.value = null;
+      })
+      ..on<ParticipantConnectionQualityUpdatedEvent>((event) {
+        if (identical(event.participant, room.localParticipant)) {
+          _quality.value = linkQualityOf(event.connectionQuality);
+        }
       });
   }
 
@@ -59,6 +75,9 @@ class LiveKitStreamService implements LiveStreamService {
   final StreamController<LiveConnectionState> _states =
       StreamController<LiveConnectionState>.broadcast();
   final ValueNotifier<VideoTrack?> _video = ValueNotifier(null);
+  final ValueNotifier<LinkQuality> _quality = ValueNotifier(
+    LinkQuality.unknown,
+  );
 
   @override
   Stream<LiveConnectionState> get states => _states.stream;
@@ -66,9 +85,17 @@ class LiveKitStreamService implements LiveStreamService {
   @override
   ValueListenable<VideoTrack?> get video => _video;
 
+  @override
+  ValueListenable<LinkQuality> get quality => _quality;
+
   void _emit(LiveConnectionState state) {
     if (!_states.isClosed) _states.add(state);
   }
+
+  LocalVideoTrack? get _camera => room.localParticipant?.videoTrackPublications
+      .where((p) => p.source == TrackSource.camera)
+      .firstOrNull
+      ?.track;
 
   @override
   Future<void> join({
@@ -101,16 +128,25 @@ class LiveKitStreamService implements LiveStreamService {
 
   @override
   Future<void> setCameraMuted({required bool muted}) async {
-    final track = room.localParticipant?.videoTrackPublications
-        .where((p) => p.source == TrackSource.camera)
-        .firstOrNull
-        ?.track;
+    final track = _camera;
     if (track == null) return;
     if (muted) {
       await track.mute();
     } else {
       await track.unmute();
     }
+  }
+
+  @override
+  Future<void> setMicMuted({required bool muted}) async {
+    await room.localParticipant?.setMicrophoneEnabled(!muted);
+  }
+
+  @override
+  Future<void> switchCamera({required bool toFront}) async {
+    await _camera?.setCameraPosition(
+      toFront ? CameraPosition.front : CameraPosition.back,
+    );
   }
 
   @override
@@ -129,5 +165,15 @@ class LiveKitStreamService implements LiveStreamService {
     await room.dispose();
     await _states.close();
     _video.dispose();
+    _quality.dispose();
   }
 }
+
+/// LiveKit's quality levels in the app's own terms.
+LinkQuality linkQualityOf(ConnectionQuality quality) => switch (quality) {
+  ConnectionQuality.unknown => LinkQuality.unknown,
+  ConnectionQuality.lost => LinkQuality.lost,
+  ConnectionQuality.poor => LinkQuality.poor,
+  ConnectionQuality.good => LinkQuality.good,
+  ConnectionQuality.excellent => LinkQuality.excellent,
+};

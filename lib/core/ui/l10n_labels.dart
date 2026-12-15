@@ -1,3 +1,4 @@
+import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
@@ -94,4 +95,13 @@ String stockFilterLabel(AppLocalizations l10n, StockFilter filter) =>
       StockFilter.inStock => l10n.stockFilterInStock,
       StockFilter.lowStock => l10n.inventoryLowStock,
       StockFilter.soldOut => l10n.inventorySoldOut,
+    };
+
+String linkQualityLabel(AppLocalizations l10n, LinkQuality quality) =>
+    switch (quality) {
+      LinkQuality.excellent => l10n.linkExcellent,
+      LinkQuality.good => l10n.linkGood,
+      LinkQuality.poor => l10n.linkPoor,
+      LinkQuality.lost => l10n.linkLost,
+      LinkQuality.unknown => l10n.linkUnknown,
     };

@@ -6,6 +6,7 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/features/live/data/fake_live_stream_service.dart';
 import 'package:souk_live/features/live/data/live_stream_service.dart';
+import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/purchases/data/fake_buyer_simulator.dart';
@@ -112,4 +113,38 @@ FakeBuyerSimulator? fakeBuyerSimulator(Ref ref, String liveId) {
   )..start();
   ref.onDispose(simulator.stop);
   return simulator;
+}
+
+/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// change goes to the stream; the app going to the background only mutes the
+/// camera for a moment and keeps the seller's own choice.
+@riverpod
+class Broadcast extends _$Broadcast {
+  @override
+  BroadcastControls build(String liveId) => const BroadcastControls();
+
+  LiveStreamService get _service => ref.read(liveStreamServiceProvider(liveId));
+
+  Future<void> toggleMic() async {
+    state = state.copyWith(micOn: !state.micOn);
+    await _service.setMicMuted(muted: !state.micOn);
+  }
+
+  Future<void> toggleCamera() async {
+    state = state.copyWith(cameraOn: !state.cameraOn);
+    await _service.setCameraMuted(muted: !state.cameraOn);
+  }
+
+  Future<void> switchCamera() async {
+    state = state.copyWith(frontCamera: !state.frontCamera);
+    await _service.switchCamera(toFront: state.frontCamera);
+  }
+
+  /// App to the background: mute, never unpublish (FE-16).
+  Future<void> appHidden() => _service.setCameraMuted(muted: true);
+
+  /// Back on screen: the camera comes back only if the seller left it on.
+  Future<void> appShown() async {
+    if (state.cameraOn) await _service.setCameraMuted(muted: false);
+  }
 }

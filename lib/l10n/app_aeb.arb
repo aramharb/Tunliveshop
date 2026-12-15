@@ -281,5 +281,27 @@
   "prepareNoProducts": "Ma 5tartech produits lel live. Tnajjem tpinni ay produit ma7loul.",
   "ruleInvalidLive": "Kammel el live: 3onwen w categorie, w ma t5tarech brouillon",
   "ruleScheduleInPast": "El wa9t fet, a5tar wa9t jey",
-  "ruleLiveNotEditable": "El live bda wala wfa, ma tnajjemch tbadlou"
+  "ruleLiveNotEditable": "El live bda wala wfa, ma tnajjemch tbadlou",
+  "endLiveConfirm": "Twa99ef el live tawa?",
+  "endLiveConfirmBody": "El viewers ykhorjou w ma tnajjemch tkammel nafs el live.",
+  "endLiveYes": "Ey, wa99ef",
+  "micOff": "Sakket el micro",
+  "micOn": "Khalli el micro",
+  "cameraOff": "Tafi el camera",
+  "cameraOn": "Chaal el camera",
+  "switchCamera": "Baddel el camera",
+  "cameraOffNotice": "El camera mtafya",
+  "linkExcellent": "Connexion behya barcha",
+  "linkGood": "Connexion behya",
+  "linkPoor": "Connexion dh3ifa",
+  "linkLost": "Connexion ma9tou3a",
+  "linkUnknown": "Connexion: 9a3ed nchoufou",
+  "elapsedLabel": "Wa9t el live {time}",
+  "@elapsedLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }
