@@ -182,6 +182,14 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   callable by the app; returns seller ids and a score only): `popular` by followers,
   `trending` by Buy presses not released in the last 7 days (sellers with none left
   out), `new` for shops made in the last 30 days (`shops.created_at`), at most 30.
+- P3-03 ranking: `seller_stats(seller)` (internal) gives a 0–100 score over the last
+  90 days: rating 40 (after 3 reviews), delivery success 25, seller cancels 15,
+  accepted complaints 10, followers 10 (log scale, accounts older than 7 days only, so
+  a burst of fake accounts moves nothing). `seller_performance()` returns the caller's
+  own row; `recommended_lives(limit)` scores lives for the caller (followed seller,
+  categories they bought or saved, sellers like the ones they follow, new shops, on
+  air, viewers, seller score). Computed on read; at larger scale it can move to a
+  table refreshed by a scheduled job. Fraud signals come in P3-12.
 
 ## Code as files
 

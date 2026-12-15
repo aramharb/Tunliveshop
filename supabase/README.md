@@ -25,7 +25,9 @@ keys exist.
   bookmarks and saved searches (`shops.follower_count`, `bookmarks`, `saved_searches`,
   P3-01), and reviews (`reviews`, `submit_review`, `reply_review`, `shops.rating_avg`,
   P3-05), and discovery filters by governorate, rating and format with the home
-  seller lists (`search_lives`, `home_sellers`, `shops.created_at`, P3-02).
+  seller lists (`search_lives`, `home_sellers`, `shops.created_at`, P3-02), and the
+  seller score and live picks (`seller_stats`, `seller_performance`,
+  `recommended_lives`, P3-03).
 
   To hide a reported review (owner, SQL editor):
   `select * from reports where target_type = 'review';` then
