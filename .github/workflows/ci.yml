@@ -81,6 +81,32 @@ jobs:
   # Unsigned iOS build: proves the app still builds for iOS. Signing and TestFlight
   # wait for the owner's Apple Developer account (ADR 0018). Runs after the checks
   # pass, on main and on demand only, to keep macOS minutes low.
+  web-build:
+    # The seller web dashboard (P4-08) must keep compiling for the browser.
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build
+
+      - name: Generate translations
+        run: flutter gen-l10n
+
+      - name: Build web
+        run: flutter build web --release
+
   ios-build:
     needs: check
     if: github.event_name != 'pull_request'

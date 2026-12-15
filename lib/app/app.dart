@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme.dart';
+import 'package:souk_live/app/web_dashboard.dart';
 import 'package:souk_live/l10n/aeb_fallback_localizations.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -13,6 +14,7 @@ class SoukLiveApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
+    final web = ref.watch(webDashboardProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: AppTheme.light(),
@@ -22,6 +24,18 @@ class SoukLiveApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: aebLocalizationsDelegates,
       debugShowCheckedModeBanner: false,
+      // In a wide browser window, pages stay readable in the middle.
+      builder: web
+          ? (context, child) => ColoredBox(
+              color: Theme.of(context).colorScheme.surfaceContainerLow,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: webMaxWidth),
+                  child: child,
+                ),
+              ),
+            )
+          : null,
     );
   }
 }

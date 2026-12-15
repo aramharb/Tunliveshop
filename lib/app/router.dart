@@ -26,6 +26,8 @@ import 'package:souk_live/features/seller_application/presentation/seller_applic
 import 'package:souk_live/features/seller_items/presentation/inventory_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/item_form_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
+import 'package:souk_live/app/web_dashboard.dart';
+import 'package:souk_live/app/web_sellers_only_screen.dart';
 import 'package:souk_live/features/live/presentation/pre_live_check_screen.dart';
 import 'package:souk_live/features/live/presentation/rehearsal_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
@@ -89,6 +91,7 @@ abstract final class AppRoutes {
   static const String sellerLive = '/seller/live/:liveId';
   static const String sellerControl = '/seller/control/:liveId';
   static const String liveCheck = '/seller/check/:liveId';
+  static const String webSellersOnly = '/web-sellers';
   static const String rehearsal = '/seller/rehearsal/:liveId';
   static const String liveSummary = '/seller/summary/:liveId';
 
@@ -125,6 +128,13 @@ abstract final class AppRoutes {
       '/profile/addresses/$addressId';
 
   /// Paths only sellers may open.
+  /// The buyer tabs of the bottom bar.
+  static bool isBuyerTab(String location) =>
+      location == discovery ||
+      location == discover ||
+      location == following ||
+      location == myOrders;
+
   static bool isSellerOnly(String location) => [
     studio,
     '/seller',
@@ -156,10 +166,27 @@ class _AuthRefresh extends ChangeNotifier {
 }
 
 /// Redirect rules: signed out goes to login; buyers never reach seller pages.
-String? authRedirect(AppUser? user, String location) {
+/// On the web dashboard ([web], P4-08) buyers get a page that sends them to
+/// the phone apps, and sellers open on the Hub instead of the buyer tabs.
+String? authRedirect(AppUser? user, String location, {bool web = false}) {
   final atLogin = location == AppRoutes.login;
   if (user == null) return atLogin ? null : AppRoutes.login;
-  if (atLogin) return AppRoutes.discovery;
+  if (web) {
+    if (!user.isSeller) {
+      return location == AppRoutes.webSellersOnly
+          ? null
+          : AppRoutes.webSellersOnly;
+    }
+    if (atLogin ||
+        location == AppRoutes.webSellersOnly ||
+        AppRoutes.isBuyerTab(location)) {
+      return AppRoutes.studio;
+    }
+    return null;
+  }
+  if (atLogin || location == AppRoutes.webSellersOnly) {
+    return AppRoutes.discovery;
+  }
   if (!user.isSeller && AppRoutes.isSellerOnly(location)) {
     return AppRoutes.discovery;
   }
@@ -169,15 +196,20 @@ String? authRedirect(AppUser? user, String location) {
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final refresh = _AuthRefresh(ref.watch(authRepositoryProvider));
+  final web = ref.watch(webDashboardProvider);
   final router = GoRouter(
     initialLocation: AppRoutes.discovery,
     refreshListenable: refresh,
     redirect: (context, state) =>
-        authRedirect(refresh.user, state.matchedLocation),
+        authRedirect(refresh.user, state.matchedLocation, web: web),
     routes: [
       GoRoute(
         path: AppRoutes.login,
         builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.webSellersOnly,
+        builder: (context, state) => const WebSellersOnlyScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),

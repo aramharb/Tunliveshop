@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/shopping_mode.dart';
+import 'package:souk_live/app/web_dashboard.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -37,7 +38,9 @@ class AppShell extends ConsumerWidget {
     final isSeller =
         ref.watch(currentUserProvider.select((u) => u.value?.isSeller)) ??
         false;
-    final shopping = ref.watch(shoppingModeProvider);
+    // The web dashboard is for selling only (P4-08).
+    final shopping =
+        ref.watch(shoppingModeProvider) && !ref.watch(webDashboardProvider);
     final index = shell.currentIndex;
     final sellerBar = isSeller && !shopping;
     final tabs = sellerBar ? Tabs.seller : Tabs.buyer;
@@ -84,17 +87,51 @@ class AppShell extends ConsumerWidget {
             ordersDest,
             _dest(Icons.person_outline, Icons.person, l10n.navProfile),
           ];
-    return Scaffold(
-      body: shell,
-      bottomNavigationBar: NavigationBar(
-        key: Key(sellerBar ? 'sellerBar' : 'buyerBar'),
-        selectedIndex: selected < 0 ? 0 : selected,
-        onDestinationSelected: (i) => shell.goBranch(
-          tabs[i],
-          initialLocation: tabs[i] == shell.currentIndex,
-        ),
-        destinations: destinations,
-      ),
+    void go(int i) =>
+        shell.goBranch(tabs[i], initialLocation: tabs[i] == shell.currentIndex);
+    final current = selected < 0 ? 0 : selected;
+    final barKey = Key(sellerBar ? 'sellerBar' : 'buyerBar');
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Wide screens (the web dashboard, tablets): a side rail (P4-08).
+        if (constraints.maxWidth >= railBreakpoint) {
+          final extended = constraints.maxWidth >= extendedRailBreakpoint;
+          return Scaffold(
+            body: Row(
+              children: [
+                NavigationRail(
+                  key: barKey,
+                  extended: extended,
+                  labelType: extended
+                      ? NavigationRailLabelType.none
+                      : NavigationRailLabelType.all,
+                  selectedIndex: current,
+                  onDestinationSelected: go,
+                  destinations: [
+                    for (final d in destinations)
+                      NavigationRailDestination(
+                        icon: KeyedSubtree(key: d.key, child: d.icon),
+                        selectedIcon: d.selectedIcon,
+                        label: Text(d.label),
+                      ),
+                  ],
+                ),
+                const VerticalDivider(width: 1),
+                Expanded(child: shell),
+              ],
+            ),
+          );
+        }
+        return Scaffold(
+          body: shell,
+          bottomNavigationBar: NavigationBar(
+            key: barKey,
+            selectedIndex: current,
+            onDestinationSelected: go,
+            destinations: destinations,
+          ),
+        );
+      },
     );
   }
 

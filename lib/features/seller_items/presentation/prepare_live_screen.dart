@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/web_dashboard.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -66,6 +67,7 @@ class _PrepareLiveScreenState extends ConsumerState<PrepareLiveScreen> {
         : [for (final id in planned) ?byId[id]];
     final onAir = live?.status == LiveStatus.live;
     final interested = ref.watch(interestedCountProvider(widget.liveId)).value;
+    final web = ref.watch(webDashboardProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -109,9 +111,19 @@ class _PrepareLiveScreenState extends ConsumerState<PrepareLiveScreen> {
           child: onAir
               ? FilledButton(
                   onPressed: () => context.pushReplacement(
-                    AppRoutes.sellerLiveFor(widget.liveId),
+                    web
+                        ? AppRoutes.sellerControlFor(widget.liveId)
+                        : AppRoutes.sellerLiveFor(widget.liveId),
                   ),
                   child: Text(l10n.studioOpenLive),
+                )
+              // The camera is the phone's: the web plans, the phone goes
+              // live (P4-08).
+              : web
+              ? ListTile(
+                  key: const Key('webGoLiveNote'),
+                  leading: const Icon(Icons.phone_android),
+                  title: Text(l10n.webGoLiveFromPhone),
                 )
               : Row(
                   children: [

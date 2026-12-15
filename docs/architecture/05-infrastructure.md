@@ -65,3 +65,14 @@ upload stays manual at launch.
 4. Search slow → Typesense.
 5. iOS → Apple Developer account + macOS builds.
 6. Payments → Konnect.
+
+## Seller web dashboard (P4-08)
+
+- Built from the same Flutter code with `flutter build web --release` and the
+  same `--dart-define` values as the phone apps. The output (`build/web`) is
+  static files, so any static host can serve it.
+- Not hosted yet: the owner picks the host and the address. That address is then
+  added to the Google OAuth web client's allowed origins and redirect URLs and to
+  Supabase Auth's redirect URLs.
+- Browser routes use the default hash addresses (`/#/stock`), so the host needs
+  no rewrite rules.

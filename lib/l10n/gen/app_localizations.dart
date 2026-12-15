@@ -5676,6 +5676,18 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'{count} mehtammin (7atouh fel favoris)'**
   String interestedCount(int count);
+
+  /// No description provided for @webSellersOnly.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El site hedha lel bayya3in barka. Bech techri, 7el l\'application FripiLive 3al telifoun.'**
+  String get webSellersOnly;
+
+  /// No description provided for @webGoLiveFromPhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ebda el live mel telifoun. Hna tnajjem tetsarref fih ki yabda.'**
+  String get webGoLiveFromPhone;
 }
 
 class _AppLocalizationsDelegate

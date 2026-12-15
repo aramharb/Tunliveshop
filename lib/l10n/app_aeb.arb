@@ -1975,5 +1975,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "webSellersOnly": "El site hedha lel bayya3in barka. Bech techri, 7el l'application FripiLive 3al telifoun.",
+  "webGoLiveFromPhone": "Ebda el live mel telifoun. Hna tnajjem tetsarref fih ki yabda."
 }

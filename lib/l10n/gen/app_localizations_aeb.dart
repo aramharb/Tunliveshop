@@ -3177,4 +3177,12 @@ class AppLocalizationsAeb extends AppLocalizations {
   String interestedCount(int count) {
     return '$count mehtammin (7atouh fel favoris)';
   }
+
+  @override
+  String get webSellersOnly =>
+      'El site hedha lel bayya3in barka. Bech techri, 7el l\'application FripiLive 3al telifoun.';
+
+  @override
+  String get webGoLiveFromPhone =>
+      'Ebda el live mel telifoun. Hna tnajjem tetsarref fih ki yabda.';
 }

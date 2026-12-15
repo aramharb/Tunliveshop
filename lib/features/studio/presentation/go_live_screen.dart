@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/web_dashboard.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -25,6 +26,7 @@ class GoLiveScreen extends ConsumerWidget {
     if (seller == null) return const SizedBox.shrink();
     final lives = ref.watch(sellerLivesProvider(seller.id)).value ?? [];
     final theme = Theme.of(context);
+    final web = ref.watch(webDashboardProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.studioMyLives)),
       floatingActionButton: FloatingActionButton.extended(
@@ -76,6 +78,10 @@ class GoLiveScreen extends ConsumerWidget {
                 onTap: switch (live.status) {
                   LiveStatus.scheduled => () => unawaited(
                     context.push(AppRoutes.prepareLiveFor(live.id)),
+                  ),
+                  // The browser has no camera role: controls only (P4-08).
+                  LiveStatus.live when web => () => unawaited(
+                    context.push(AppRoutes.sellerControlFor(live.id)),
                   ),
                   LiveStatus.live => () => unawaited(
                     _openOnAir(context, live.id),
