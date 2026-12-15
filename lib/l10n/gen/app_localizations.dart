@@ -2616,6 +2616,24 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'{count, plural, =1{1 commande} other{{count} commandes}} · {date}'**
   String settlementLine(int count, String date);
+
+  /// No description provided for @orderUpdated.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tbaddel'**
+  String get orderUpdated;
+
+  /// No description provided for @ordersUnseen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count, plural, =1{1 commande tbaddlet} other{{count} commandes tbaddlou}}'**
+  String ordersUnseen(int count);
+
+  /// No description provided for @orderTracking.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Win wosslet'**
+  String get orderTracking;
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/router.dart';
@@ -234,4 +235,99 @@ String? orderCashLine(AppLocalizations l10n, OrderSummary summary) {
       },
     ].where((s) => s.isNotEmpty).join('\n'),
   };
+}
+
+/// The delivery path of [summary] step by step (P2-05), with when each step
+/// was reached. Nothing for an order that left the path (cancelled,
+/// refused, returned…), whose status says it all.
+class OrderTracker extends StatelessWidget {
+  const OrderTracker({required this.summary, super.key});
+
+  final OrderSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final track = orderTrack(summary.order.status);
+    if (track == null) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
+    final colors = Theme.of(context).colorScheme;
+    final reached = <OrderStatus, DateTime>{
+      for (final e in summary.events) e.status: e.at,
+    };
+    final dates = DateFormat('dd/MM HH:mm');
+    return Column(
+      key: const Key('orderTracker'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (step, state) in track)
+          Semantics(
+            key: Key('track-${step.name}'),
+            container: true,
+            label: '${orderStatusLabel(l10n, step)}: ${state.name}',
+            excludeSemantics: true,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Row(
+                children: [
+                  Icon(
+                    switch (state) {
+                      TrackState.done => Icons.check_circle,
+                      TrackState.current => Icons.radio_button_checked,
+                      TrackState.problem => Icons.error,
+                      TrackState.todo => Icons.radio_button_unchecked,
+                    },
+                    size: 20,
+                    color: switch (state) {
+                      TrackState.done || TrackState.current => colors.primary,
+                      TrackState.problem => colors.error,
+                      TrackState.todo => colors.outline,
+                    },
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      state == TrackState.problem
+                          ? orderStatusLabel(l10n, OrderStatus.deliveryFailed)
+                          : orderStatusLabel(l10n, step),
+                      style: TextStyle(
+                        fontWeight:
+                            state == TrackState.current ||
+                                state == TrackState.problem
+                            ? FontWeight.bold
+                            : null,
+                        color: state == TrackState.todo
+                            ? colors.onSurfaceVariant
+                            : null,
+                      ),
+                    ),
+                  ),
+                  if (state != TrackState.todo && reached[step] != null)
+                    Text(
+                      dates.format(reached[step]!),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A dot on an order whose status changed since its reader last opened it.
+class OrderUpdateDot extends StatelessWidget {
+  const OrderUpdateDot({required this.orderId, super.key});
+
+  final String orderId;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    key: Key('orderUpdate-$orderId'),
+    label: AppLocalizations.of(context).orderUpdated,
+    child: Badge(
+      smallSize: 10,
+      backgroundColor: Theme.of(context).colorScheme.primary,
+    ),
+  );
 }

@@ -40,7 +40,7 @@ until the owner gives real keys (P1-15).
 | P2-02 | Seller order dashboard: search by buyer, phone, order number, code; filters; notes; packing list; partial cancellation; CSV export | 2.15 | P2-01 | CSV export matches the filtered list | done (16 Dec) |
 | P2-03 | Delivery management (manual): delivery fees per zone, free-delivery rule, split or group packages, shipment reference, tracking number, label as PDF, refused and failed deliveries, cash expected vs collected, record external settlements | 2.16 | P2-01 | Reconciliation shows cash awaiting settlement | done |
 | P2-04 | Delivery company integrations | 2.16 | P2-03 | Needs the owner to pick partners and contracts (section 17) | blocked: owner decision |
-| P2-05 | Shipment tracking for buyers and order receipt confirmation | 3.10 | P2-03 | Buyer sees each status change | todo |
+| P2-05 | Shipment tracking for buyers and order receipt confirmation | 3.10 | P2-03 | Buyer sees each status change | done |
 | P2-06 | Cancellations, returns and disputes: requests, reasons, photos, statuses, offline refunds recorded | 3.11, 2.15 | P2-01 | Return request flows to the seller and back | todo |
 | P2-07 | Financial dashboard: order values, delivered revenue, cash awaiting settlement, expenses, discounts, canceled/refused/returned values, periods, export | 2.17 | P2-03 | Totals match the orders in tests | todo |
 | P2-08 | Seller verification: apply, submit documents, track status (the owner reviews by hand, section 18.2) | 2.1, 4.5 | P1-02 | Seller sees pending, approved or refused | todo |

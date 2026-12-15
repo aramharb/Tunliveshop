@@ -1807,7 +1807,8 @@ mixin _$OrderSummary {
  DateTime? get confirmBy;/// Every status it went through, oldest first.
  List<OrderEvent> get events;/// The seller's private preparation note; only ever filled for the
 /// seller (P2-02).
- String? get sellerNote;
+ String? get sellerNote;/// The order changed since the person reading it last opened it (P2-05).
+ bool get hasUpdate;
 /// Create a copy of OrderSummary
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1819,20 +1820,20 @@ $OrderSummaryCopyWith<OrderSummary> get copyWith => _$OrderSummaryCopyWithImpl<O
 @override
 bool operator ==(Object other) {
   final _this = this as OrderSummary;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderSummary&&(identical(other.order, _this.order) || other.order == _this.order)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&(identical(other.buyerName, _this.buyerName) || other.buyerName == _this.buyerName)&&(identical(other.liveTitle, _this.liveTitle) || other.liveTitle == _this.liveTitle)&&(identical(other.sellerName, _this.sellerName) || other.sellerName == _this.sellerName)&&(identical(other.confirmBy, _this.confirmBy) || other.confirmBy == _this.confirmBy)&&const DeepCollectionEquality().equals(other.events, _this.events)&&(identical(other.sellerNote, _this.sellerNote) || other.sellerNote == _this.sellerNote));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderSummary&&(identical(other.order, _this.order) || other.order == _this.order)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&(identical(other.buyerName, _this.buyerName) || other.buyerName == _this.buyerName)&&(identical(other.liveTitle, _this.liveTitle) || other.liveTitle == _this.liveTitle)&&(identical(other.sellerName, _this.sellerName) || other.sellerName == _this.sellerName)&&(identical(other.confirmBy, _this.confirmBy) || other.confirmBy == _this.confirmBy)&&const DeepCollectionEquality().equals(other.events, _this.events)&&(identical(other.sellerNote, _this.sellerNote) || other.sellerNote == _this.sellerNote)&&(identical(other.hasUpdate, _this.hasUpdate) || other.hasUpdate == _this.hasUpdate));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OrderSummary;
-  return Object.hash(runtimeType,_this.order,const DeepCollectionEquality().hash(_this.lines),_this.buyerName,_this.liveTitle,_this.sellerName,_this.confirmBy,const DeepCollectionEquality().hash(_this.events),_this.sellerNote);
+  return Object.hash(runtimeType,_this.order,const DeepCollectionEquality().hash(_this.lines),_this.buyerName,_this.liveTitle,_this.sellerName,_this.confirmBy,const DeepCollectionEquality().hash(_this.events),_this.sellerNote,_this.hasUpdate);
 }
 
 @override
 String toString() {
   final _this = this as OrderSummary;
-  return 'OrderSummary(order: ${_this.order}, lines: ${_this.lines}, buyerName: ${_this.buyerName}, liveTitle: ${_this.liveTitle}, sellerName: ${_this.sellerName}, confirmBy: ${_this.confirmBy}, events: ${_this.events}, sellerNote: ${_this.sellerNote})';
+  return 'OrderSummary(order: ${_this.order}, lines: ${_this.lines}, buyerName: ${_this.buyerName}, liveTitle: ${_this.liveTitle}, sellerName: ${_this.sellerName}, confirmBy: ${_this.confirmBy}, events: ${_this.events}, sellerNote: ${_this.sellerNote}, hasUpdate: ${_this.hasUpdate})';
 }
 
 
@@ -1843,7 +1844,7 @@ abstract mixin class $OrderSummaryCopyWith<$Res>  {
   factory $OrderSummaryCopyWith(OrderSummary value, $Res Function(OrderSummary) _then) = _$OrderSummaryCopyWithImpl;
 @useResult
 $Res call({
- Order order, List<OrderLine> lines, String buyerName, String liveTitle, String sellerName, DateTime? confirmBy, List<OrderEvent> events, String? sellerNote
+ Order order, List<OrderLine> lines, String buyerName, String liveTitle, String sellerName, DateTime? confirmBy, List<OrderEvent> events, String? sellerNote, bool hasUpdate
 });
 
 
@@ -1860,7 +1861,7 @@ class _$OrderSummaryCopyWithImpl<$Res>
 
 /// Create a copy of OrderSummary
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? order = null,Object? lines = null,Object? buyerName = null,Object? liveTitle = null,Object? sellerName = null,Object? confirmBy = freezed,Object? events = null,Object? sellerNote = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? order = null,Object? lines = null,Object? buyerName = null,Object? liveTitle = null,Object? sellerName = null,Object? confirmBy = freezed,Object? events = null,Object? sellerNote = freezed,Object? hasUpdate = null,}) {
   return _then(OrderSummary(
 order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
 as Order,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
@@ -1870,7 +1871,8 @@ as String,sellerName: null == sellerName ? _self.sellerName : sellerName // igno
 as String,confirmBy: freezed == confirmBy ? _self.confirmBy : confirmBy // ignore: cast_nullable_to_non_nullable
 as DateTime?,events: null == events ? _self.events : events // ignore: cast_nullable_to_non_nullable
 as List<OrderEvent>,sellerNote: freezed == sellerNote ? _self.sellerNote : sellerNote // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,hasUpdate: null == hasUpdate ? _self.hasUpdate : hasUpdate // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of OrderSummary
@@ -1964,10 +1966,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle,  String sellerName,  DateTime? confirmBy,  List<OrderEvent> events,  String? sellerNote)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle,  String sellerName,  DateTime? confirmBy,  List<OrderEvent> events,  String? sellerNote,  bool hasUpdate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderSummary() when $default != null:
-return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.sellerName,_that.confirmBy,_that.events,_that.sellerNote);case _:
+return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.sellerName,_that.confirmBy,_that.events,_that.sellerNote,_that.hasUpdate);case _:
   return orElse();
 
 }
@@ -1985,10 +1987,10 @@ return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.se
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle,  String sellerName,  DateTime? confirmBy,  List<OrderEvent> events,  String? sellerNote)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle,  String sellerName,  DateTime? confirmBy,  List<OrderEvent> events,  String? sellerNote,  bool hasUpdate)  $default,) {final _that = this;
 switch (_that) {
 case _OrderSummary():
-return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.sellerName,_that.confirmBy,_that.events,_that.sellerNote);case _:
+return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.sellerName,_that.confirmBy,_that.events,_that.sellerNote,_that.hasUpdate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -2005,10 +2007,10 @@ return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.se
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle,  String sellerName,  DateTime? confirmBy,  List<OrderEvent> events,  String? sellerNote)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle,  String sellerName,  DateTime? confirmBy,  List<OrderEvent> events,  String? sellerNote,  bool hasUpdate)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderSummary() when $default != null:
-return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.sellerName,_that.confirmBy,_that.events,_that.sellerNote);case _:
+return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.sellerName,_that.confirmBy,_that.events,_that.sellerNote,_that.hasUpdate);case _:
   return null;
 
 }
@@ -2020,7 +2022,7 @@ return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.se
 
 
 class _OrderSummary extends OrderSummary {
-  const _OrderSummary({required this.order, required  List<OrderLine> lines, required this.buyerName, required this.liveTitle, this.sellerName = '', this.confirmBy,  List<OrderEvent> events = const <OrderEvent>[], this.sellerNote}): _lines = lines,_events = events,super._();
+  const _OrderSummary({required this.order, required  List<OrderLine> lines, required this.buyerName, required this.liveTitle, this.sellerName = '', this.confirmBy,  List<OrderEvent> events = const <OrderEvent>[], this.sellerNote, this.hasUpdate = false}): _lines = lines,_events = events,super._();
   
 
 @override final  Order order;
@@ -2048,6 +2050,8 @@ class _OrderSummary extends OrderSummary {
 /// The seller's private preparation note; only ever filled for the
 /// seller (P2-02).
 @override final  String? sellerNote;
+/// The order changed since the person reading it last opened it (P2-05).
+@override@JsonKey() final  bool hasUpdate;
 
 /// Create a copy of OrderSummary
 /// with the given fields replaced by the non-null parameter values.
@@ -2059,18 +2063,18 @@ _$OrderSummaryCopyWith<_OrderSummary> get copyWith => __$OrderSummaryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderSummary&&(identical(other.order, order) || other.order == order)&&const DeepCollectionEquality().equals(other.lines, _lines)&&(identical(other.buyerName, buyerName) || other.buyerName == buyerName)&&(identical(other.liveTitle, liveTitle) || other.liveTitle == liveTitle)&&(identical(other.sellerName, sellerName) || other.sellerName == sellerName)&&(identical(other.confirmBy, confirmBy) || other.confirmBy == confirmBy)&&const DeepCollectionEquality().equals(other.events, _events)&&(identical(other.sellerNote, sellerNote) || other.sellerNote == sellerNote));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderSummary&&(identical(other.order, order) || other.order == order)&&const DeepCollectionEquality().equals(other.lines, _lines)&&(identical(other.buyerName, buyerName) || other.buyerName == buyerName)&&(identical(other.liveTitle, liveTitle) || other.liveTitle == liveTitle)&&(identical(other.sellerName, sellerName) || other.sellerName == sellerName)&&(identical(other.confirmBy, confirmBy) || other.confirmBy == confirmBy)&&const DeepCollectionEquality().equals(other.events, _events)&&(identical(other.sellerNote, sellerNote) || other.sellerNote == sellerNote)&&(identical(other.hasUpdate, hasUpdate) || other.hasUpdate == hasUpdate));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,order,const DeepCollectionEquality().hash(_lines),buyerName,liveTitle,sellerName,confirmBy,const DeepCollectionEquality().hash(_events),sellerNote);
+    return Object.hash(runtimeType,order,const DeepCollectionEquality().hash(_lines),buyerName,liveTitle,sellerName,confirmBy,const DeepCollectionEquality().hash(_events),sellerNote,hasUpdate);
 }
 
 @override
 String toString() {
-    return 'OrderSummary(order: $order, lines: $lines, buyerName: $buyerName, liveTitle: $liveTitle, sellerName: $sellerName, confirmBy: $confirmBy, events: $events, sellerNote: $sellerNote)';
+    return 'OrderSummary(order: $order, lines: $lines, buyerName: $buyerName, liveTitle: $liveTitle, sellerName: $sellerName, confirmBy: $confirmBy, events: $events, sellerNote: $sellerNote, hasUpdate: $hasUpdate)';
 }
 
 
@@ -2081,7 +2085,7 @@ abstract mixin class _$OrderSummaryCopyWith<$Res> implements $OrderSummaryCopyWi
   factory _$OrderSummaryCopyWith(_OrderSummary value, $Res Function(_OrderSummary) _then) = __$OrderSummaryCopyWithImpl;
 @override @useResult
 $Res call({
- Order order, List<OrderLine> lines, String buyerName, String liveTitle, String sellerName, DateTime? confirmBy, List<OrderEvent> events, String? sellerNote
+ Order order, List<OrderLine> lines, String buyerName, String liveTitle, String sellerName, DateTime? confirmBy, List<OrderEvent> events, String? sellerNote, bool hasUpdate
 });
 
 
@@ -2098,7 +2102,7 @@ class __$OrderSummaryCopyWithImpl<$Res>
 
 /// Create a copy of OrderSummary
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? order = null,Object? lines = null,Object? buyerName = null,Object? liveTitle = null,Object? sellerName = null,Object? confirmBy = freezed,Object? events = null,Object? sellerNote = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? order = null,Object? lines = null,Object? buyerName = null,Object? liveTitle = null,Object? sellerName = null,Object? confirmBy = freezed,Object? events = null,Object? sellerNote = freezed,Object? hasUpdate = null,}) {
   return _then(_OrderSummary(
 order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
 as Order,lines: null == lines ? _self._lines : lines // ignore: cast_nullable_to_non_nullable
@@ -2108,7 +2112,8 @@ as String,sellerName: null == sellerName ? _self.sellerName : sellerName // igno
 as String,confirmBy: freezed == confirmBy ? _self.confirmBy : confirmBy // ignore: cast_nullable_to_non_nullable
 as DateTime?,events: null == events ? _self._events : events // ignore: cast_nullable_to_non_nullable
 as List<OrderEvent>,sellerNote: freezed == sellerNote ? _self.sellerNote : sellerNote // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,hasUpdate: null == hasUpdate ? _self.hasUpdate : hasUpdate // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

@@ -49,3 +49,18 @@ Stream<List<Settlement>> sellerSettlements(Ref ref) {
   if (sellerId == null) return Stream.value(const []);
   return ref.watch(orderRepositoryProvider).watchSettlements(sellerId);
 }
+
+/// How many of the signed-in buyer's orders changed since they last opened
+/// them (P2-05): the badge on the Orders tab.
+@riverpod
+int unseenBuyerOrders(Ref ref) =>
+    (ref.watch(buyerOrdersProvider).value ?? const [])
+        .where((o) => o.hasUpdate)
+        .length;
+
+/// The same for the signed-in seller's orders.
+@riverpod
+int unseenSellerOrders(Ref ref) =>
+    (ref.watch(sellerOrdersProvider).value ?? const [])
+        .where((o) => o.hasUpdate)
+        .length;

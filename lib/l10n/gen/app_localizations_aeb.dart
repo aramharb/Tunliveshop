@@ -1427,4 +1427,21 @@ class AppLocalizationsAeb extends AppLocalizations {
     );
     return '$_temp0 · $date';
   }
+
+  @override
+  String get orderUpdated => 'Tbaddel';
+
+  @override
+  String ordersUnseen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes tbaddlou',
+      one: '1 commande tbaddlet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderTracking => 'Win wosslet';
 }

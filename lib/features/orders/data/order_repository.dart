@@ -116,4 +116,8 @@ abstract interface class OrderRepository {
 
   /// The seller's settlements, newest first.
   Stream<List<Settlement>> watchSettlements(String sellerId);
+
+  /// [userId] (buyer or seller) opened the order: status changes up to now
+  /// are no longer new (P2-05). Best effort; never fails.
+  Future<void> markOrderSeen({required String orderId, required String userId});
 }

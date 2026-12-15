@@ -199,6 +199,64 @@ Order withCashRules(Order order) => switch (order.status) {
   _ => order,
 };
 
+/// Whether [events] hold a change made by someone other than [userId] after
+/// [seenAt] (never opened: any such change). A product joining an open order
+/// is not news.
+bool hasUnseenUpdate(
+  Iterable<OrderEvent> events,
+  String userId,
+  DateTime? seenAt,
+) => events.any(
+  (e) =>
+      e.actorId != userId &&
+      !(e.status == OrderStatus.open && e.actorId == null) &&
+      (seenAt == null || e.at.isAfter(seenAt)),
+);
+
+/// Where a step of the delivery path stands (P2-05).
+enum TrackState { done, current, problem, todo }
+
+/// The delivery path an order follows, step by step.
+const List<OrderStatus> orderTrackSteps = [
+  OrderStatus.awaitingSeller,
+  OrderStatus.confirmed,
+  OrderStatus.preparing,
+  OrderStatus.ready,
+  OrderStatus.shipped,
+  OrderStatus.outForDelivery,
+  OrderStatus.delivered,
+  OrderStatus.completed,
+];
+
+/// Each step of [orderTrackSteps] for an order in [status]; null when the
+/// order left the path (cancelled, expired, refused or returned) and only its
+/// status means anything. A failed delivery attempt shows as a problem on
+/// the "out for delivery" step.
+List<(OrderStatus, TrackState)>? orderTrack(OrderStatus status) {
+  final at = switch (status) {
+    OrderStatus.open => -1,
+    OrderStatus.deliveryFailed => orderTrackSteps.indexOf(
+      OrderStatus.outForDelivery,
+    ),
+    _ when orderTrackSteps.contains(status) => orderTrackSteps.indexOf(status),
+    _ => null,
+  };
+  if (at == null) return null;
+  return [
+    for (final (i, step) in orderTrackSteps.indexed)
+      (
+        step,
+        i < at || (i == at && status == OrderStatus.completed)
+            ? TrackState.done
+            : i == at
+            ? (status == OrderStatus.deliveryFailed
+                  ? TrackState.problem
+                  : TrackState.current)
+            : TrackState.todo,
+      ),
+  ];
+}
+
 /// The shipment details can be set from confirmation until delivery.
 bool canSetShipment(OrderStatus status) => switch (status) {
   OrderStatus.confirmed ||
@@ -367,6 +425,9 @@ abstract class OrderSummary with _$OrderSummary {
     /// The seller's private preparation note; only ever filled for the
     /// seller (P2-02).
     String? sellerNote,
+
+    /// The order changed since the person reading it last opened it (P2-05).
+    @Default(false) bool hasUpdate,
   }) = _OrderSummary;
 
   const OrderSummary._();

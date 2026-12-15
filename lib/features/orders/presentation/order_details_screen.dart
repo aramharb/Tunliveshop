@@ -48,10 +48,12 @@ class OrderDetailsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (me != null) _SeenMarker(summary: summary, userId: me),
           Chip(
             key: const Key('orderDetailsStatus'),
             label: Text(orderStatusLabel(l10n, order.status)),
           ),
+          OrderTracker(summary: summary),
           if (summary.confirmBy case final by?)
             Text(
               l10n.orderConfirmBy(DateFormat('dd/MM HH:mm').format(by)),
@@ -639,6 +641,49 @@ class _NoteDialogState extends State<_NoteDialog> {
       ],
     );
   }
+}
+
+/// Marks the order as seen while it shows a change its reader has not seen.
+class _SeenMarker extends ConsumerStatefulWidget {
+  const _SeenMarker({required this.summary, required this.userId});
+
+  final OrderSummary summary;
+  final String userId;
+
+  @override
+  ConsumerState<_SeenMarker> createState() => _SeenMarkerState();
+}
+
+class _SeenMarkerState extends ConsumerState<_SeenMarker> {
+  @override
+  void initState() {
+    super.initState();
+    _mark();
+  }
+
+  @override
+  void didUpdateWidget(_SeenMarker oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _mark();
+  }
+
+  void _mark() {
+    if (!widget.summary.hasUpdate) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(
+        ref
+            .read(orderRepositoryProvider)
+            .markOrderSeen(
+              orderId: widget.summary.order.id,
+              userId: widget.userId,
+            ),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
 /// The delivery company, the tracking number and the package count.

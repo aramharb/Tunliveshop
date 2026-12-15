@@ -811,5 +811,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "orderUpdated": "Tbaddel",
+  "ordersUnseen": "{count, plural, =1{1 commande tbaddlet} other{{count} commandes tbaddlou}}",
+  "@ordersUnseen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderTracking": "Win wosslet"
 }

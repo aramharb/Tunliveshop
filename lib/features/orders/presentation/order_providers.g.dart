@@ -311,3 +311,98 @@ final class SellerSettlementsProvider
 }
 
 String _$sellerSettlementsHash() => r'd9bb3dd20caecbd61733e1ff69e4490def8a5410';
+
+/// How many of the signed-in buyer's orders changed since they last opened
+/// them (P2-05): the badge on the Orders tab.
+
+@ProviderFor(unseenBuyerOrders)
+final unseenBuyerOrdersProvider = UnseenBuyerOrdersProvider._();
+
+/// How many of the signed-in buyer's orders changed since they last opened
+/// them (P2-05): the badge on the Orders tab.
+
+final class UnseenBuyerOrdersProvider extends $FunctionalProvider<int, int, int>
+    with $Provider<int> {
+  /// How many of the signed-in buyer's orders changed since they last opened
+  /// them (P2-05): the badge on the Orders tab.
+  UnseenBuyerOrdersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'unseenBuyerOrdersProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$unseenBuyerOrdersHash();
+
+  @$internal
+  @override
+  $ProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  int create(Ref ref) {
+    return unseenBuyerOrders(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int>(value),
+    );
+  }
+}
+
+String _$unseenBuyerOrdersHash() => r'e06a3d2768e14c3adff3a122654831d8e34553b1';
+
+/// The same for the signed-in seller's orders.
+
+@ProviderFor(unseenSellerOrders)
+final unseenSellerOrdersProvider = UnseenSellerOrdersProvider._();
+
+/// The same for the signed-in seller's orders.
+
+final class UnseenSellerOrdersProvider
+    extends $FunctionalProvider<int, int, int>
+    with $Provider<int> {
+  /// The same for the signed-in seller's orders.
+  UnseenSellerOrdersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'unseenSellerOrdersProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$unseenSellerOrdersHash();
+
+  @$internal
+  @override
+  $ProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  int create(Ref ref) {
+    return unseenSellerOrders(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int>(value),
+    );
+  }
+}
+
+String _$unseenSellerOrdersHash() =>
+    r'0318491e995dffcfe1fc03bdaa3796fdfacaec38';

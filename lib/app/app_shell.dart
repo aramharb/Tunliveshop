@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/shopping_mode.dart';
+import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Shell branch indexes (see the router).
@@ -48,27 +49,39 @@ class AppShell extends ConsumerWidget {
       );
     }
     final selected = tabs.indexOf(index);
+    final unseen = ref.watch(
+      sellerBar ? unseenSellerOrdersProvider : unseenBuyerOrdersProvider,
+    );
+    final ordersDest = NavigationDestination(
+      key: const Key('navOrders'),
+      icon: Badge(
+        isLabelVisible: unseen > 0,
+        label: Text('$unseen', key: const Key('ordersBadge')),
+        child: Semantics(
+          label: unseen > 0 ? l10n.ordersUnseen(unseen) : null,
+          child: const Icon(Icons.receipt_long_outlined),
+        ),
+      ),
+      selectedIcon: Badge(
+        isLabelVisible: unseen > 0,
+        label: Text('$unseen'),
+        child: const Icon(Icons.receipt_long),
+      ),
+      label: l10n.navOrders,
+    );
     final destinations = sellerBar
         ? [
             _dest(Icons.dashboard_outlined, Icons.dashboard, l10n.navHub),
             _dest(Icons.inventory_2_outlined, Icons.inventory_2, l10n.navStock),
             _dest(Icons.videocam_outlined, Icons.videocam, l10n.navGoLive),
-            _dest(
-              Icons.receipt_long_outlined,
-              Icons.receipt_long,
-              l10n.navOrders,
-            ),
+            ordersDest,
             _dest(Icons.person_outline, Icons.person, l10n.navProfile),
           ]
         : [
             _dest(Icons.home_outlined, Icons.home, l10n.navHome),
             _dest(Icons.search_outlined, Icons.search, l10n.navDiscover),
             _dest(Icons.favorite_outline, Icons.favorite, l10n.navFollowing),
-            _dest(
-              Icons.receipt_long_outlined,
-              Icons.receipt_long,
-              l10n.navOrders,
-            ),
+            ordersDest,
             _dest(Icons.person_outline, Icons.person, l10n.navProfile),
           ];
     return Scaffold(

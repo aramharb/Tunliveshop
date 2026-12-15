@@ -288,7 +288,13 @@ class _GroupedOrders extends StatelessWidget {
                   '${orderStatusLabel(l10n, o.order.status)} · '
                   '${l10n.orderRunning(o.itemCount, formatMillimes(o.subtotalMillimes))}',
                 ),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (o.hasUpdate) OrderUpdateDot(orderId: o.order.id),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
                 onTap: () =>
                     unawaited(context.push(AppRoutes.orderFor(o.order.id))),
               ),

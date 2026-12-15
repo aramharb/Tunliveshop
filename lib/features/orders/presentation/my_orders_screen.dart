@@ -65,11 +65,17 @@ class _OrderList extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
           subtitle: Text(
-            '${orderStatusLabel(l10n, o.order.status)}\n'
+            '${[orderStatusLabel(l10n, o.order.status), ?o.order.carrier, ?o.order.trackingNumber].join(' · ')}\n'
             '${l10n.orderRunning(o.itemCount, formatMillimes(o.totalMillimes))}',
           ),
           isThreeLine: true,
-          trailing: const Icon(Icons.chevron_right),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (o.hasUpdate) OrderUpdateDot(orderId: o.order.id),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
           onTap: () => unawaited(context.push(AppRoutes.orderFor(o.order.id))),
         );
       },

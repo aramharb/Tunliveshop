@@ -151,6 +151,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('orderDeliveryAddress')), findsOneWidget);
     expect(find.textContaining('+21622123456'), findsWidgets);
+    await scrollTo(tester, find.byKey(const Key('sellerConfirm')));
     await tester.tap(find.byKey(const Key('sellerConfirm')));
     await tester.pumpAndSettle();
     expect(db.orders[mine]!.status, OrderStatus.confirmed);
@@ -160,6 +161,7 @@ void main() {
 
     await tester.tap(find.byKey(Key('order-$theirs')));
     await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('sellerCancel')));
     await tester.tap(find.byKey(const Key('sellerCancel')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('cancelReason')), 'ok');

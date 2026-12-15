@@ -52,6 +52,9 @@ class FakeBackend {
   /// orderId -> the seller's private note.
   final Map<String, String> orderNotes = {};
 
+  /// (orderId, userId) -> when that person last opened the order.
+  final Map<(String, String), DateTime> orderReads = {};
+
   /// Cash handed over by delivery companies, by id.
   final Map<String, Settlement> settlements = {};
 

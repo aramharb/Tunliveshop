@@ -85,6 +85,8 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   reference; `record_settlement` writes it and marks those orders settled. Orders also
   keep their carrier, tracking number and package count (`set_shipment`), and
   `checkout_fee` applies the shop's free-delivery amount (P2-03).
+- `order_reads`: when each buyer or seller last opened an order; the app marks
+  changes made since by someone else (P2-05). Each person writes only their own row.
 - `order_events`: every status change with its note and who made it, written by a
   trigger on `orders`; buyer and seller read their order's history, nobody writes it.
 - `live_snapshot(live_id)`: one read of a live's whole state for joining and for the

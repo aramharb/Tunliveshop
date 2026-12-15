@@ -34,7 +34,10 @@ class FakeOrderRepository implements OrderRepository {
 
   @override
   Stream<List<OrderSummary>> watchBuyerOrders(String buyerId) => _db.watch(
-    () => _summaries().where((o) => o.order.buyerId == buyerId).toList(),
+    () =>
+        _summaries(forUser: buyerId)
+            .where((o) => o.order.buyerId == buyerId)
+            .toList(),
   );
 
   @override
@@ -298,6 +301,20 @@ class FakeOrderRepository implements OrderRepository {
   }
 
   @override
+  Future<void> markOrderSeen({
+    required String orderId,
+    required String userId,
+  }) async {
+    final order = _db.orders[orderId];
+    if (order == null ||
+        (order.buyerId != userId && order.sellerId != userId)) {
+      return;
+    }
+    _db.orderReads[(orderId, userId)] = _db.clock();
+    _db.notify();
+  }
+
+  @override
   Future<Result<void>> setShipment({
     required String orderId,
     required String sellerId,
@@ -435,6 +452,13 @@ class FakeOrderRepository implements OrderRepository {
           sellerNote: forUser == order.sellerId
               ? _db.orderNotes[order.id]
               : null,
+          hasUpdate:
+              forUser != null &&
+              hasUnseenUpdate(
+                _db.orderEvents.where((e) => e.orderId == order.id),
+                forUser,
+                _db.orderReads[(order.id, forUser)],
+              ),
         ),
       );
     }
