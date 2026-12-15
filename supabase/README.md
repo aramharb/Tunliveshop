@@ -17,7 +17,8 @@ keys exist.
   seller dashboard (`order_notes`, `cancel_order_line`, P2-02), and delivery
   management (`set_shipment`, `settlements`, `record_settlement`, `checkout_fee`, P2-03), and order
   tracking marks (`order_reads`, P2-05), and buyer requests
-  (`order_requests`, `order_request_messages`, P2-06).
+  (`order_requests`, `order_request_messages`, P2-06), and seller expenses
+  (`seller_expenses`, P2-07).
 - `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `order-confirm`, `order-cancel`, `order-advance`, `order-receipt`, `order-settle`, `order-line-cancel`, `order-shipment`, `settlement-record`, `order-request`, `order-request-answer`, `live-pin`,
   `auction`, `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.

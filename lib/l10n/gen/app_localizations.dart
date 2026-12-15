@@ -2958,6 +2958,264 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3.'**
   String get shopReturnWindowHelp;
+
+  /// No description provided for @financeOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 7sebet mte3i'**
+  String get financeOpen;
+
+  /// No description provided for @financeTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 7sebet'**
+  String get financeTitle;
+
+  /// No description provided for @financeRangeToday.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El yom'**
+  String get financeRangeToday;
+
+  /// No description provided for @financeRangeWeek.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekher 7 eyyem'**
+  String get financeRangeWeek;
+
+  /// No description provided for @financeRangeMonth.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El chhar hedha'**
+  String get financeRangeMonth;
+
+  /// No description provided for @financeRangeYear.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 3am hedha'**
+  String get financeRangeYear;
+
+  /// No description provided for @financeRangeAll.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mel lowel'**
+  String get financeRangeAll;
+
+  /// No description provided for @financeAllLives.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El lives lkol'**
+  String get financeAllLives;
+
+  /// No description provided for @financeLiveHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ki tekhtar live wa7ed, el masarif ma yetla3ouch fel 7seb.'**
+  String get financeLiveHint;
+
+  /// No description provided for @financeOrderCount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} commande'**
+  String financeOrderCount(int count);
+
+  /// No description provided for @financeTotalValue.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Qimet el commandes lkol'**
+  String get financeTotalValue;
+
+  /// No description provided for @financeConfirmed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandes confirmé'**
+  String get financeConfirmed;
+
+  /// No description provided for @financeActive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazel fi thniya (taqdir)'**
+  String get financeActive;
+
+  /// No description provided for @financeDelivered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Cash dkhal'**
+  String get financeDelivered;
+
+  /// No description provided for @financeCourier.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Menhom 9bedhou el livreur'**
+  String get financeCourier;
+
+  /// No description provided for @financeDeliveryCost.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Masarif el livraison'**
+  String get financeDeliveryCost;
+
+  /// No description provided for @financeOtherCost.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Masarif okhrin'**
+  String get financeOtherCost;
+
+  /// No description provided for @financeDiscounts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Remises'**
+  String get financeDiscounts;
+
+  /// No description provided for @financeRefunds.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Flous rja3et lel chari'**
+  String get financeRefunds;
+
+  /// No description provided for @financeCancelled.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandes tbattlou'**
+  String get financeCancelled;
+
+  /// No description provided for @financeRefused.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Rfadhouhom 3and el livraison'**
+  String get financeRefused;
+
+  /// No description provided for @financeReturned.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Raj3in wala rj3ou'**
+  String get financeReturned;
+
+  /// No description provided for @financeNet.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Er rbe7 es safi'**
+  String get financeNet;
+
+  /// No description provided for @financeStatsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Statistiques'**
+  String get financeStatsTitle;
+
+  /// No description provided for @financeStepDay.
+  ///
+  /// In aeb, this message translates to:
+  /// **'B nhar'**
+  String get financeStepDay;
+
+  /// No description provided for @financeStepWeek.
+  ///
+  /// In aeb, this message translates to:
+  /// **'B jom3a'**
+  String get financeStepWeek;
+
+  /// No description provided for @financeStepMonth.
+  ///
+  /// In aeb, this message translates to:
+  /// **'B chhar'**
+  String get financeStepMonth;
+
+  /// No description provided for @financeStepYear.
+  ///
+  /// In aeb, this message translates to:
+  /// **'B 3am'**
+  String get financeStepYear;
+
+  /// No description provided for @financeBucket.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} commande · {amount}'**
+  String financeBucket(int count, String amount);
+
+  /// No description provided for @financeExpensesTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El masarif'**
+  String get financeExpensesTitle;
+
+  /// No description provided for @financeExpensesEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma ktebt 7atta masrouf.'**
+  String get financeExpensesEmpty;
+
+  /// No description provided for @financeAddExpense.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid masrouf'**
+  String get financeAddExpense;
+
+  /// No description provided for @expenseDelivery.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Livraison'**
+  String get expenseDelivery;
+
+  /// No description provided for @expensePackaging.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Emballage'**
+  String get expensePackaging;
+
+  /// No description provided for @expenseOther.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Okhrin'**
+  String get expenseOther;
+
+  /// No description provided for @expenseCategory.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chnowa'**
+  String get expenseCategory;
+
+  /// No description provided for @expenseAmount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El mablagh (DT)'**
+  String get expenseAmount;
+
+  /// No description provided for @expenseNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mle7dha (ken t7eb)'**
+  String get expenseNote;
+
+  /// No description provided for @expenseDate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nhar: {date}'**
+  String expenseDate(String date);
+
+  /// No description provided for @expenseSave.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel'**
+  String get expenseSave;
+
+  /// No description provided for @expenseDelete.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fasakh el masrouf'**
+  String get expenseDelete;
+
+  /// No description provided for @expenseAdded.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El masrouf tsajjel'**
+  String get expenseAdded;
+
+  /// No description provided for @expenseInvalid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekteb mablagh s7i7'**
+  String get expenseInvalid;
 }
 
 class _AppLocalizationsDelegate

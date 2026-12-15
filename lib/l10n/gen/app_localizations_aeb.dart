@@ -1624,4 +1624,140 @@ class AppLocalizationsAeb extends AppLocalizations {
   @override
   String get shopReturnWindowHelp =>
       '9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3.';
+
+  @override
+  String get financeOpen => 'El 7sebet mte3i';
+
+  @override
+  String get financeTitle => 'El 7sebet';
+
+  @override
+  String get financeRangeToday => 'El yom';
+
+  @override
+  String get financeRangeWeek => 'Ekher 7 eyyem';
+
+  @override
+  String get financeRangeMonth => 'El chhar hedha';
+
+  @override
+  String get financeRangeYear => 'El 3am hedha';
+
+  @override
+  String get financeRangeAll => 'Mel lowel';
+
+  @override
+  String get financeAllLives => 'El lives lkol';
+
+  @override
+  String get financeLiveHint =>
+      'Ki tekhtar live wa7ed, el masarif ma yetla3ouch fel 7seb.';
+
+  @override
+  String financeOrderCount(int count) {
+    return '$count commande';
+  }
+
+  @override
+  String get financeTotalValue => 'Qimet el commandes lkol';
+
+  @override
+  String get financeConfirmed => 'Commandes confirmé';
+
+  @override
+  String get financeActive => 'Mazel fi thniya (taqdir)';
+
+  @override
+  String get financeDelivered => 'Cash dkhal';
+
+  @override
+  String get financeCourier => 'Menhom 9bedhou el livreur';
+
+  @override
+  String get financeDeliveryCost => 'Masarif el livraison';
+
+  @override
+  String get financeOtherCost => 'Masarif okhrin';
+
+  @override
+  String get financeDiscounts => 'Remises';
+
+  @override
+  String get financeRefunds => 'Flous rja3et lel chari';
+
+  @override
+  String get financeCancelled => 'Commandes tbattlou';
+
+  @override
+  String get financeRefused => 'Rfadhouhom 3and el livraison';
+
+  @override
+  String get financeReturned => 'Raj3in wala rj3ou';
+
+  @override
+  String get financeNet => 'Er rbe7 es safi';
+
+  @override
+  String get financeStatsTitle => 'Statistiques';
+
+  @override
+  String get financeStepDay => 'B nhar';
+
+  @override
+  String get financeStepWeek => 'B jom3a';
+
+  @override
+  String get financeStepMonth => 'B chhar';
+
+  @override
+  String get financeStepYear => 'B 3am';
+
+  @override
+  String financeBucket(int count, String amount) {
+    return '$count commande · $amount';
+  }
+
+  @override
+  String get financeExpensesTitle => 'El masarif';
+
+  @override
+  String get financeExpensesEmpty => 'Mazelt ma ktebt 7atta masrouf.';
+
+  @override
+  String get financeAddExpense => 'Zid masrouf';
+
+  @override
+  String get expenseDelivery => 'Livraison';
+
+  @override
+  String get expensePackaging => 'Emballage';
+
+  @override
+  String get expenseOther => 'Okhrin';
+
+  @override
+  String get expenseCategory => 'Chnowa';
+
+  @override
+  String get expenseAmount => 'El mablagh (DT)';
+
+  @override
+  String get expenseNote => 'Mle7dha (ken t7eb)';
+
+  @override
+  String expenseDate(String date) {
+    return 'Nhar: $date';
+  }
+
+  @override
+  String get expenseSave => 'Sajjel';
+
+  @override
+  String get expenseDelete => 'Fasakh el masrouf';
+
+  @override
+  String get expenseAdded => 'El masrouf tsajjel';
+
+  @override
+  String get expenseInvalid => 'Ekteb mablagh s7i7';
 }

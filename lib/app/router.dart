@@ -22,6 +22,7 @@ import 'package:souk_live/features/seller_items/presentation/item_form_screen.da
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
+import 'package:souk_live/features/finance/presentation/finance_screen.dart';
 import 'package:souk_live/features/orders/presentation/cash_screen.dart';
 import 'package:souk_live/features/orders/presentation/order_request_screens.dart';
 import 'package:souk_live/features/orders/presentation/checkout_screen.dart';
@@ -46,6 +47,7 @@ abstract final class AppRoutes {
   // Seller tabs (Seller Hub): Hub, Stock, Go Live, Orders, Profile.
   static const String studio = '/studio';
   static const String studioShop = '/studio/shop';
+  static const String finance = '/studio/finance';
   static const String inventory = '/stock';
   static const String goLive = '/golive';
   static const String sellerOrders = '/sales';
@@ -188,6 +190,11 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'shop',
                     builder: (context, state) => const ShopEditScreen(),
+                  ),
+                  // Money dashboard (scope 2.17).
+                  GoRoute(
+                    path: 'finance',
+                    builder: (context, state) => const FinanceScreen(),
                   ),
                 ],
               ),

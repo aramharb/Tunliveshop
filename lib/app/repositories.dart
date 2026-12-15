@@ -11,6 +11,8 @@ import 'package:souk_live/features/auth/data/fake_auth_repository.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
+import 'package:souk_live/features/finance/data/fake_finance_repository.dart';
+import 'package:souk_live/features/finance/data/finance_repository.dart';
 import 'package:souk_live/features/live/data/fake_live_sync.dart';
 import 'package:souk_live/features/live/data/live_sync_engine.dart';
 import 'package:souk_live/features/orders/data/fake_order_repository.dart';
@@ -87,6 +89,13 @@ ChatRepository chatRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
 OrderRepository orderRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData
     ? FakeOrderRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// The seller's expenses (P2-07).
+@Riverpod(keepAlive: true)
+FinanceRepository financeRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeFinanceRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// Live snapshots for the resync after a dropped connection (P1-09).

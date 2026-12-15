@@ -1,8 +1,11 @@
 /// Formats integer millimes as dinars, for example `45500` -> `45.500 DT`.
+/// A loss shows with a minus sign (`-500` -> `-0.500 DT`).
 String formatMillimes(int millimes) {
-  final dinars = millimes ~/ 1000;
-  final rest = (millimes % 1000).toString().padLeft(3, '0');
-  return '$dinars.$rest DT';
+  final sign = millimes < 0 ? '-' : '';
+  final abs = millimes.abs();
+  final dinars = abs ~/ 1000;
+  final rest = (abs % 1000).toString().padLeft(3, '0');
+  return '$sign$dinars.$rest DT';
 }
 
 /// Reads dinars typed by a user (`7`, `7.5`, `7,500`, `7.500 DT`) as

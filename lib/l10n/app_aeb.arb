@@ -903,5 +903,72 @@
   "requestBadge": "Talab",
   "stageRequests": "Talabat",
   "shopReturnWindow": "Ayyem bech yrajja3 el client",
-  "shopReturnWindowHelp": "9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3."
+  "shopReturnWindowHelp": "9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3.",
+  "financeOpen": "El 7sebet mte3i",
+  "financeTitle": "El 7sebet",
+  "financeRangeToday": "El yom",
+  "financeRangeWeek": "Ekher 7 eyyem",
+  "financeRangeMonth": "El chhar hedha",
+  "financeRangeYear": "El 3am hedha",
+  "financeRangeAll": "Mel lowel",
+  "financeAllLives": "El lives lkol",
+  "financeLiveHint": "Ki tekhtar live wa7ed, el masarif ma yetla3ouch fel 7seb.",
+  "financeOrderCount": "{count} commande",
+  "financeTotalValue": "Qimet el commandes lkol",
+  "financeConfirmed": "Commandes confirmé",
+  "financeActive": "Mazel fi thniya (taqdir)",
+  "financeDelivered": "Cash dkhal",
+  "financeCourier": "Menhom 9bedhou el livreur",
+  "financeDeliveryCost": "Masarif el livraison",
+  "financeOtherCost": "Masarif okhrin",
+  "financeDiscounts": "Remises",
+  "financeRefunds": "Flous rja3et lel chari",
+  "financeCancelled": "Commandes tbattlou",
+  "financeRefused": "Rfadhouhom 3and el livraison",
+  "financeReturned": "Raj3in wala rj3ou",
+  "financeNet": "Er rbe7 es safi",
+  "financeStatsTitle": "Statistiques",
+  "financeStepDay": "B nhar",
+  "financeStepWeek": "B jom3a",
+  "financeStepMonth": "B chhar",
+  "financeStepYear": "B 3am",
+  "financeBucket": "{count} commande · {amount}",
+  "financeExpensesTitle": "El masarif",
+  "financeExpensesEmpty": "Mazelt ma ktebt 7atta masrouf.",
+  "financeAddExpense": "Zid masrouf",
+  "expenseDelivery": "Livraison",
+  "expensePackaging": "Emballage",
+  "expenseOther": "Okhrin",
+  "expenseCategory": "Chnowa",
+  "expenseAmount": "El mablagh (DT)",
+  "expenseNote": "Mle7dha (ken t7eb)",
+  "expenseDate": "Nhar: {date}",
+  "expenseSave": "Sajjel",
+  "expenseDelete": "Fasakh el masrouf",
+  "expenseAdded": "El masrouf tsajjel",
+  "expenseInvalid": "Ekteb mablagh s7i7",
+  "@financeOrderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@financeBucket": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@expenseDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

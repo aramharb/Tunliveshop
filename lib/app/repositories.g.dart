@@ -439,6 +439,58 @@ final class OrderRepositoryProvider
 
 String _$orderRepositoryHash() => r'e6eb254f5a80636e49d3080717e976908947422b';
 
+/// The seller's expenses (P2-07).
+
+@ProviderFor(financeRepository)
+final financeRepositoryProvider = FinanceRepositoryProvider._();
+
+/// The seller's expenses (P2-07).
+
+final class FinanceRepositoryProvider
+    extends
+        $FunctionalProvider<
+          FinanceRepository,
+          FinanceRepository,
+          FinanceRepository
+        >
+    with $Provider<FinanceRepository> {
+  /// The seller's expenses (P2-07).
+  FinanceRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'financeRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$financeRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<FinanceRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  FinanceRepository create(Ref ref) {
+    return financeRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FinanceRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FinanceRepository>(value),
+    );
+  }
+}
+
+String _$financeRepositoryHash() => r'a920a74533abb2c63938a7f1fc1e7df1ebf21efa';
+
 /// Live snapshots for the resync after a dropped connection (P1-09).
 
 @ProviderFor(liveSnapshotSource)

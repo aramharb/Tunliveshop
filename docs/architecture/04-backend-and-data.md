@@ -89,6 +89,9 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   the seller's answer, a recorded offline refund and the dispute flag the owner
   handles by hand; `order_request_messages` holds what buyer and seller say about one
   (P2-06). Requests change only through their functions.
+- `seller_expenses`: what the seller writes down as spent (delivery, packaging, other),
+  for the money dashboard (P2-07). Each seller reads and writes only their own; the
+  dashboard's other figures are added up in the app from the seller's orders.
 - `order_reads`: when each buyer or seller last opened an order; the app marks
   changes made since by someone else (P2-05). Each person writes only their own row.
 - `order_events`: every status change with its note and who made it, written by a

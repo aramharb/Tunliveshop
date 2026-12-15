@@ -302,7 +302,15 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                 helperMaxLines: 3,
               ),
               items: [
-                for (final d in {0, 3, 7, 10, 14, 30, _returnDays}.toList()..sort())
+                for (final d in {
+                  0,
+                  3,
+                  7,
+                  10,
+                  14,
+                  30,
+                  _returnDays,
+                }.toList()..sort())
                   DropdownMenuItem(value: d, child: Text('$d')),
               ],
               onChanged: (v) => setState(() => _returnDays = v ?? _returnDays),
