@@ -70,9 +70,11 @@ class FakeBuyerSimulator {
   void _driftViewers() {
     final live = _db.lives[liveId];
     if (live == null) return;
+    final viewers = max(0, live.viewerCount + _random.nextInt(5) - 1);
     _db.addLive(
       live.copyWith(
-        viewerCount: max(0, live.viewerCount + _random.nextInt(5) - 1),
+        viewerCount: viewers,
+        peakViewerCount: max(live.peakViewerCount, viewers),
       ),
     );
   }

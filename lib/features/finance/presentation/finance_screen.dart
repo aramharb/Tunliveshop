@@ -99,7 +99,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                   for (final r in FinanceRange.values)
                     DropdownMenuItem(
                       value: r,
-                      child: Text(_rangeLabel(l10n, r)),
+                      child: Text(rangeLabel(l10n, r)),
                     ),
                 ],
                 onChanged: (r) => setState(() => _range = r ?? _range),
@@ -328,14 +328,6 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
     }
   }
 }
-
-String _rangeLabel(AppLocalizations l10n, FinanceRange r) => switch (r) {
-  FinanceRange.today => l10n.financeRangeToday,
-  FinanceRange.week => l10n.financeRangeWeek,
-  FinanceRange.month => l10n.financeRangeMonth,
-  FinanceRange.year => l10n.financeRangeYear,
-  FinanceRange.all => l10n.financeRangeAll,
-};
 
 String _stepLabel(AppLocalizations l10n, FinanceStep s) => switch (s) {
   FinanceStep.day => l10n.financeStepDay,

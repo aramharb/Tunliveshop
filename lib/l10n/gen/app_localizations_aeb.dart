@@ -1842,4 +1842,124 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get sellerStartSelling => 'Ebda tbi3';
+
+  @override
+  String get summaryTitle => 'Molakhas el live';
+
+  @override
+  String get summaryDuration => 'El modda';
+
+  @override
+  String get summaryPeakViewers => 'Akther 3dad tfarrjou m3a b3adhhom';
+
+  @override
+  String get summaryOrderValue => 'Qimet el bi3';
+
+  @override
+  String get summaryDeliveryFees => 'Masarif el livraison (taqdir)';
+
+  @override
+  String get summaryRequests => 'Talabet Buy Now';
+
+  @override
+  String get summaryConversion => 'Men el moutafarrjin chrew';
+
+  @override
+  String get summaryComments => 'Commentaires';
+
+  @override
+  String get summaryReactions => 'Reactions';
+
+  @override
+  String summarySold(int count) {
+    return 'Elli tba3 ($count)';
+  }
+
+  @override
+  String summaryUnsold(int count) {
+    return 'Elli ma tba3ch ($count)';
+  }
+
+  @override
+  String get summaryAuctions => 'Natayej el enchères';
+
+  @override
+  String summaryAuctionWon(String amount, int bidders) {
+    return '$amount · $bidders mzaydin';
+  }
+
+  @override
+  String get summaryAuctionNoWinner => 'Ma chrahech 7ad';
+
+  @override
+  String summaryBuyers(int count) {
+    return 'El chera ($count)';
+  }
+
+  @override
+  String summaryBuyerLine(int count, String amount) {
+    return '$count 7weyej · $amount';
+  }
+
+  @override
+  String get summaryPrepareOrders => '7adher el commandes';
+
+  @override
+  String get summaryNothing => 'Ma tba3 chay fel live hedha.';
+
+  @override
+  String get analyticsOpen => 'Statistiques mte3i';
+
+  @override
+  String get analyticsTitle => 'Statistiques';
+
+  @override
+  String get analyticsSales => 'El bi3';
+
+  @override
+  String analyticsPrevious(String amount) {
+    return '9bal: $amount';
+  }
+
+  @override
+  String get analyticsOrders => 'Commandes';
+
+  @override
+  String get analyticsCompleted => 'Commandes wosslet';
+
+  @override
+  String get analyticsProducts => '7weyej tba3ou';
+
+  @override
+  String get analyticsAverageOrder => 'Mo3addel el commande';
+
+  @override
+  String get analyticsAverageAuction => 'Mo3addel soum el enchère';
+
+  @override
+  String get analyticsConfirmation => 'Nesbet et-ta2kid';
+
+  @override
+  String get analyticsDelivery => 'Nesbet el livraison en-nej7a';
+
+  @override
+  String get analyticsCancellation => 'Nesbet el commandes elli tbattlou';
+
+  @override
+  String get analyticsRefusal => 'Nesbet er-rafdh 3and el bab';
+
+  @override
+  String get analyticsReturn => 'Nesbet el raj3in';
+
+  @override
+  String get analyticsRepeat => 'Chera rja3ou chrew marra okhra';
+
+  @override
+  String get analyticsTopLives => 'A7sen lives';
+
+  @override
+  String get analyticsTopCategories => 'A7sen catégories';
+
+  @override
+  String get analyticsEmpty => 'Mazel ma famma 7atta commande fel modda hedhi.';
 }

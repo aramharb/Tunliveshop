@@ -86,3 +86,87 @@ final class LatestAuctionFamily extends $Family
   @override
   String toString() => r'latestAuctionProvider';
 }
+
+/// Every auction of the live, oldest first (post-live summary, P2-09).
+
+@ProviderFor(liveAuctions)
+final liveAuctionsProvider = LiveAuctionsFamily._();
+
+/// Every auction of the live, oldest first (post-live summary, P2-09).
+
+final class LiveAuctionsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Auction>>,
+          List<Auction>,
+          Stream<List<Auction>>
+        >
+    with $FutureModifier<List<Auction>>, $StreamProvider<List<Auction>> {
+  /// Every auction of the live, oldest first (post-live summary, P2-09).
+  LiveAuctionsProvider._({
+    required LiveAuctionsFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'liveAuctionsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$liveAuctionsHash();
+
+  @override
+  String toString() {
+    return r'liveAuctionsProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<Auction>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<Auction>> create(Ref ref) {
+    final argument = this.argument as String;
+    return liveAuctions(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is LiveAuctionsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$liveAuctionsHash() => r'6e9527bf9a0affb7660c56dc511f146ed4641115';
+
+/// Every auction of the live, oldest first (post-live summary, P2-09).
+
+final class LiveAuctionsFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<Auction>>, String> {
+  LiveAuctionsFamily._()
+    : super(
+        retry: null,
+        name: r'liveAuctionsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Every auction of the live, oldest first (post-live summary, P2-09).
+
+  LiveAuctionsProvider call(String liveId) =>
+      LiveAuctionsProvider._(argument: liveId, from: this);
+
+  @override
+  String toString() => r'liveAuctionsProvider';
+}

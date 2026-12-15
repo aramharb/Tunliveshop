@@ -3372,6 +3372,222 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Ebda tbi3'**
   String get sellerStartSelling;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Molakhas el live'**
+  String get summaryTitle;
+
+  /// No description provided for @summaryDuration.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El modda'**
+  String get summaryDuration;
+
+  /// No description provided for @summaryPeakViewers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Akther 3dad tfarrjou m3a b3adhhom'**
+  String get summaryPeakViewers;
+
+  /// No description provided for @summaryOrderValue.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Qimet el bi3'**
+  String get summaryOrderValue;
+
+  /// No description provided for @summaryDeliveryFees.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Masarif el livraison (taqdir)'**
+  String get summaryDeliveryFees;
+
+  /// No description provided for @summaryRequests.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talabet Buy Now'**
+  String get summaryRequests;
+
+  /// No description provided for @summaryConversion.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Men el moutafarrjin chrew'**
+  String get summaryConversion;
+
+  /// No description provided for @summaryComments.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commentaires'**
+  String get summaryComments;
+
+  /// No description provided for @summaryReactions.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Reactions'**
+  String get summaryReactions;
+
+  /// No description provided for @summarySold.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Elli tba3 ({count})'**
+  String summarySold(int count);
+
+  /// No description provided for @summaryUnsold.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Elli ma tba3ch ({count})'**
+  String summaryUnsold(int count);
+
+  /// No description provided for @summaryAuctions.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Natayej el enchères'**
+  String get summaryAuctions;
+
+  /// No description provided for @summaryAuctionWon.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{amount} · {bidders} mzaydin'**
+  String summaryAuctionWon(String amount, int bidders);
+
+  /// No description provided for @summaryAuctionNoWinner.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma chrahech 7ad'**
+  String get summaryAuctionNoWinner;
+
+  /// No description provided for @summaryBuyers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El chera ({count})'**
+  String summaryBuyers(int count);
+
+  /// No description provided for @summaryBuyerLine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} 7weyej · {amount}'**
+  String summaryBuyerLine(int count, String amount);
+
+  /// No description provided for @summaryPrepareOrders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7adher el commandes'**
+  String get summaryPrepareOrders;
+
+  /// No description provided for @summaryNothing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma tba3 chay fel live hedha.'**
+  String get summaryNothing;
+
+  /// No description provided for @analyticsOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Statistiques mte3i'**
+  String get analyticsOpen;
+
+  /// No description provided for @analyticsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Statistiques'**
+  String get analyticsTitle;
+
+  /// No description provided for @analyticsSales.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El bi3'**
+  String get analyticsSales;
+
+  /// No description provided for @analyticsPrevious.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9bal: {amount}'**
+  String analyticsPrevious(String amount);
+
+  /// No description provided for @analyticsOrders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandes'**
+  String get analyticsOrders;
+
+  /// No description provided for @analyticsCompleted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandes wosslet'**
+  String get analyticsCompleted;
+
+  /// No description provided for @analyticsProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7weyej tba3ou'**
+  String get analyticsProducts;
+
+  /// No description provided for @analyticsAverageOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mo3addel el commande'**
+  String get analyticsAverageOrder;
+
+  /// No description provided for @analyticsAverageAuction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mo3addel soum el enchère'**
+  String get analyticsAverageAuction;
+
+  /// No description provided for @analyticsConfirmation.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nesbet et-ta2kid'**
+  String get analyticsConfirmation;
+
+  /// No description provided for @analyticsDelivery.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nesbet el livraison en-nej7a'**
+  String get analyticsDelivery;
+
+  /// No description provided for @analyticsCancellation.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nesbet el commandes elli tbattlou'**
+  String get analyticsCancellation;
+
+  /// No description provided for @analyticsRefusal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nesbet er-rafdh 3and el bab'**
+  String get analyticsRefusal;
+
+  /// No description provided for @analyticsReturn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nesbet el raj3in'**
+  String get analyticsReturn;
+
+  /// No description provided for @analyticsRepeat.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chera rja3ou chrew marra okhra'**
+  String get analyticsRepeat;
+
+  /// No description provided for @analyticsTopLives.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A7sen lives'**
+  String get analyticsTopLives;
+
+  /// No description provided for @analyticsTopCategories.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A7sen catégories'**
+  String get analyticsTopCategories;
+
+  /// No description provided for @analyticsEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazel ma famma 7atta commande fel modda hedhi.'**
+  String get analyticsEmpty;
 }
 
 class _AppLocalizationsDelegate

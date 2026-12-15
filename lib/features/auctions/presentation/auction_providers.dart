@@ -9,3 +9,8 @@ part 'auction_providers.g.dart';
 @riverpod
 Stream<Auction?> latestAuction(Ref ref, String liveId) =>
     ref.watch(auctionRepositoryProvider).watchLatest(liveId);
+
+/// Every auction of the live, oldest first (post-live summary, P2-09).
+@riverpod
+Stream<List<Auction>> liveAuctions(Ref ref, String liveId) =>
+    ref.watch(auctionRepositoryProvider).watchForLive(liveId);

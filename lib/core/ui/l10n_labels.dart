@@ -1,6 +1,7 @@
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/finance/domain/finance.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/inventory.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
@@ -125,3 +126,12 @@ String linkQualityLabel(AppLocalizations l10n, LinkQuality quality) =>
       LinkQuality.lost => l10n.linkLost,
       LinkQuality.unknown => l10n.linkUnknown,
     };
+
+/// The name of a dashboard range (P2-07, P2-09).
+String rangeLabel(AppLocalizations l10n, FinanceRange r) => switch (r) {
+  FinanceRange.today => l10n.financeRangeToday,
+  FinanceRange.week => l10n.financeRangeWeek,
+  FinanceRange.month => l10n.financeRangeMonth,
+  FinanceRange.year => l10n.financeRangeYear,
+  FinanceRange.all => l10n.financeRangeAll,
+};

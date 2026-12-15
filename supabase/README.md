@@ -19,7 +19,8 @@ keys exist.
   tracking marks (`order_reads`, P2-05), and buyer requests
   (`order_requests`, `order_request_messages`, P2-06), and seller expenses
   (`seller_expenses`, P2-07), and seller applications with the private
-  `seller-documents` bucket (`seller_applications`, P2-08).
+  `seller-documents` bucket (`seller_applications`, P2-08), and the live's peak
+  viewer count (`lives.peak_viewer_count`, P2-09).
 
   To review an application (owner, SQL editor):
   `select * from seller_applications where status = 'pending';` then

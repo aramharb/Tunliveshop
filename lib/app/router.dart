@@ -23,6 +23,8 @@ import 'package:souk_live/features/seller_items/presentation/item_form_screen.da
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
+import 'package:souk_live/features/analytics/presentation/analytics_screen.dart';
+import 'package:souk_live/features/analytics/presentation/live_summary_screen.dart';
 import 'package:souk_live/features/finance/presentation/finance_screen.dart';
 import 'package:souk_live/features/orders/presentation/cash_screen.dart';
 import 'package:souk_live/features/orders/presentation/order_request_screens.dart';
@@ -49,6 +51,7 @@ abstract final class AppRoutes {
   static const String studio = '/studio';
   static const String studioShop = '/studio/shop';
   static const String finance = '/studio/finance';
+  static const String analytics = '/studio/analytics';
   static const String inventory = '/stock';
   static const String goLive = '/golive';
   static const String sellerOrders = '/sales';
@@ -68,6 +71,7 @@ abstract final class AppRoutes {
   static const String order = '/orders/:orderId';
   static const String prepareLive = '/seller/prepare/:liveId';
   static const String sellerLive = '/seller/live/:liveId';
+  static const String liveSummary = '/seller/summary/:liveId';
 
   static String liveRoomFor(String liveId) => '/live/$liveId';
   static String checkoutFor(String orderId) => '/checkout/$orderId';
@@ -80,6 +84,7 @@ abstract final class AppRoutes {
       '/checkout/$orderId/address';
   static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
   static String sellerLiveFor(String liveId) => '/seller/live/$liveId';
+  static String liveSummaryFor(String liveId) => '/seller/summary/$liveId';
   static String liveNewItemFor(String liveId) =>
       '/seller/live/$liveId/item/new';
   static String liveEditItemFor(String liveId, String itemId) =>
@@ -204,6 +209,11 @@ GoRouter appRouter(Ref ref) {
                     path: 'finance',
                     builder: (context, state) => const FinanceScreen(),
                   ),
+                  // Basic analytics (scope 2.18).
+                  GoRoute(
+                    path: 'analytics',
+                    builder: (context, state) => const AnalyticsScreen(),
+                  ),
                 ],
               ),
             ],
@@ -305,6 +315,12 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.liveRoom,
         builder: (context, state) =>
             LiveRoomScreen(liveId: state.pathParameters['liveId']!),
+      ),
+      // Post-live summary (scope 2.14).
+      GoRoute(
+        path: AppRoutes.liveSummary,
+        builder: (context, state) =>
+            LiveSummaryScreen(liveId: state.pathParameters['liveId']!),
       ),
       GoRoute(
         path: AppRoutes.prepareLive,

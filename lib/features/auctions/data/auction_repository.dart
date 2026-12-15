@@ -29,6 +29,9 @@ abstract interface class AuctionRepository {
   /// more than once and from any phone.
   Future<Result<Auction>> closeAuction(String auctionId);
 
+  /// Every auction of the live, oldest first (post-live summary, P2-09).
+  Stream<List<Auction>> watchForLive(String liveId);
+
   /// The live's running auction, or the last one that ended.
   Stream<Auction?> watchLatest(String liveId);
 

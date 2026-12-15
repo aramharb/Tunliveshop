@@ -89,6 +89,10 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   the seller's answer, a recorded offline refund and the dispute flag the owner
   handles by hand; `order_request_messages` holds what buyer and seller say about one
   (P2-06). Requests change only through their functions.
+- `lives.peak_viewer_count`: the highest viewer count a live reached, kept by a
+  trigger whenever `viewer_count` changes (P2-09). The post-live summary and the basic
+  statistics are added up in the app from rows the seller already reads (purchases,
+  auctions, orders, chat).
 - `seller_applications`: a buyer's request to sell (shop name, phone, governorate,
   person or company with its name and registration number, ID card photos). One waits
   at a time. The owner reviews it by hand in the SQL editor with

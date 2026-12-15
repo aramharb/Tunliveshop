@@ -160,6 +160,13 @@ class FakeAuctionRepository implements AuctionRepository {
   }
 
   @override
+  Stream<List<Auction>> watchForLive(String liveId) => _db.watch(
+    () =>
+        _db.auctions.values.where((a) => a.liveId == liveId).toList()
+          ..sort((a, b) => a.startedAt.compareTo(b.startedAt)),
+  );
+
+  @override
   Stream<Auction?> watchLatest(String liveId) => _db.watch(() {
     final mine = _db.auctions.values.where((a) => a.liveId == liveId).toList()
       ..sort((a, b) => a.startedAt.compareTo(b.startedAt));

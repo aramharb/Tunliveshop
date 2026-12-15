@@ -1003,5 +1003,89 @@
       }
     }
   },
-  "sellerStartSelling": "Ebda tbi3"
+  "sellerStartSelling": "Ebda tbi3",
+  "summaryTitle": "Molakhas el live",
+  "summaryDuration": "El modda",
+  "summaryPeakViewers": "Akther 3dad tfarrjou m3a b3adhhom",
+  "summaryOrderValue": "Qimet el bi3",
+  "summaryDeliveryFees": "Masarif el livraison (taqdir)",
+  "summaryRequests": "Talabet Buy Now",
+  "summaryConversion": "Men el moutafarrjin chrew",
+  "summaryComments": "Commentaires",
+  "summaryReactions": "Reactions",
+  "summarySold": "Elli tba3 ({count})",
+  "summaryUnsold": "Elli ma tba3ch ({count})",
+  "summaryAuctions": "Natayej el enchères",
+  "summaryAuctionWon": "{amount} · {bidders} mzaydin",
+  "summaryAuctionNoWinner": "Ma chrahech 7ad",
+  "summaryBuyers": "El chera ({count})",
+  "summaryBuyerLine": "{count} 7weyej · {amount}",
+  "summaryPrepareOrders": "7adher el commandes",
+  "summaryNothing": "Ma tba3 chay fel live hedha.",
+  "analyticsOpen": "Statistiques mte3i",
+  "analyticsTitle": "Statistiques",
+  "analyticsSales": "El bi3",
+  "analyticsPrevious": "9bal: {amount}",
+  "analyticsOrders": "Commandes",
+  "analyticsCompleted": "Commandes wosslet",
+  "analyticsProducts": "7weyej tba3ou",
+  "analyticsAverageOrder": "Mo3addel el commande",
+  "analyticsAverageAuction": "Mo3addel soum el enchère",
+  "analyticsConfirmation": "Nesbet et-ta2kid",
+  "analyticsDelivery": "Nesbet el livraison en-nej7a",
+  "analyticsCancellation": "Nesbet el commandes elli tbattlou",
+  "analyticsRefusal": "Nesbet er-rafdh 3and el bab",
+  "analyticsReturn": "Nesbet el raj3in",
+  "analyticsRepeat": "Chera rja3ou chrew marra okhra",
+  "analyticsTopLives": "A7sen lives",
+  "analyticsTopCategories": "A7sen catégories",
+  "analyticsEmpty": "Mazel ma famma 7atta commande fel modda hedhi.",
+  "@summarySold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryUnsold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryBuyers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryAuctionWon": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "bidders": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryBuyerLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@analyticsPrevious": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

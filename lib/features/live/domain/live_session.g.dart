@@ -13,6 +13,7 @@ _LiveSession _$LiveSessionFromJson(Map<String, dynamic> json) => _LiveSession(
   category: json['category'] as String,
   status: $enumDecode(_$LiveStatusEnumMap, json['status']),
   viewerCount: (json['viewerCount'] as num?)?.toInt() ?? 0,
+  peakViewerCount: (json['peakViewerCount'] as num?)?.toInt() ?? 0,
   thumbnailUrl: json['thumbnailUrl'] as String?,
   scheduledAt: json['scheduledAt'] == null
       ? null
@@ -42,6 +43,7 @@ Map<String, dynamic> _$LiveSessionToJson(_LiveSession instance) =>
       'category': instance.category,
       'status': _$LiveStatusEnumMap[instance.status]!,
       'viewerCount': instance.viewerCount,
+      'peakViewerCount': instance.peakViewerCount,
       'thumbnailUrl': instance.thumbnailUrl,
       'scheduledAt': instance.scheduledAt?.toIso8601String(),
       'startedAt': instance.startedAt?.toIso8601String(),

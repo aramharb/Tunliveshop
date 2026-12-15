@@ -77,7 +77,10 @@ class GoLiveScreen extends ConsumerWidget {
                   LiveStatus.live => () => unawaited(
                     context.push(AppRoutes.sellerLiveFor(live.id)),
                   ),
-                  LiveStatus.ended || LiveStatus.cancelled => null,
+                  LiveStatus.ended => () => unawaited(
+                    context.push(AppRoutes.liveSummaryFor(live.id)),
+                  ),
+                  LiveStatus.cancelled => null,
                 },
                 trailing: live.status == LiveStatus.scheduled
                     ? _ScheduledLiveMenu(live: live)

@@ -16,6 +16,9 @@ abstract class LiveSession with _$LiveSession {
     required String category,
     required LiveStatus status,
     @Default(0) int viewerCount,
+
+    /// The highest [viewerCount] reached, kept by the server (P2-09).
+    @Default(0) int peakViewerCount,
     String? thumbnailUrl,
     DateTime? scheduledAt,
 
