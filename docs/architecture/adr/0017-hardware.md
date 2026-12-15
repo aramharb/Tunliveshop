@@ -1,6 +1,6 @@
 # ADR 0017: Hardware and platforms
 
-- Status: accepted
+- Status: accepted, platform part superseded by ADR 0018 (Android and iOS)
 - Date: 2026-12-14
 - Decided by: owner ("OK to all" on the minimum-cost plan)
 - Options compared: see `../options.md`

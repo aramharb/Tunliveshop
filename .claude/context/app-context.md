@@ -59,7 +59,7 @@ Code, identifiers, comments and commit messages stay in English.
 
 ## Validated architecture (14 Dec 2026)
 
-Minimum-cost launch, Android first: Flutter + Supabase Free (Postgres, Auth with Google
+Minimum-cost launch, Android and iOS (iOS built on GitHub's free macOS runner, ADR 0018): Flutter + Supabase Free (Postgres, Auth with Google
 sign-in, Edge Functions) + LiveKit (free cloud while building, self-hosted at launch) +
 Cloudflare R2 for photos + Firebase (push, crashes) + cash on delivery.
 Details: `docs/architecture/README.md`. Owner's open points:

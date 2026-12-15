@@ -59,7 +59,7 @@ the streaming rules (FE-10 to FE-19) are respected.
 
 ### Validated stack (ADRs in `docs/architecture/adr/`)
 
-Android first; iOS stays buildable but gets no work until an ADR adds it. Everything
+Android and iOS (ADR 0018): iOS is built unsigned on GitHub's macOS runner. Everything
 runs on free tiers at launch (`docs/architecture/08-costs.md`).
 
 | Concern | Choice | Package |
@@ -194,7 +194,7 @@ Validated architecture
 - FE-25 MUST read and write data only through `supabase_flutter` under RLS; privileged actions (LiveKit tokens, request decisions, orders, upload URLs, pushes) go only through Edge Functions. NEVER ship the service-role key.
 - FE-26 MUST write backend changes as code in `supabase/` (migrations, functions) and NEVER change the production dashboard by hand.
 - FE-27 MUST store and pass money as integer millimes (1 TND = 1000); NEVER `double` for money.
-- FE-28 MUST target Android first and test live features on a low-end Android over mobile data; no iOS-only work until an ADR adds iOS.
+- FE-28 MUST keep every feature working on Android and iOS (ADR 0018): native setup on both platforms, the CI iOS build green, and live features tested on a low-end Android over mobile data. No Mac purchase and no Apple account creation by an agent.
 - FE-29 MUST use Google sign-in as the only login method until an ADR adds another.
 
 Scope

@@ -9,7 +9,7 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application
-        android:label="souk_live"
+        android:label="FripiLive"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

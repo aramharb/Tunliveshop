@@ -1,11 +1,13 @@
-# Checks every push and pull request on a Linux runner (cheapest minutes,
-# ADR 0015). Runs in mock mode: no keys or secrets needed.
+# Checks every push and pull request on a Linux runner (ADR 0016), and builds an
+# unsigned iOS app on GitHub's macOS runner (ADR 0018). Runs in mock mode: no keys
+# or secrets needed.
 name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -42,3 +44,32 @@ jobs:
 
       - name: Test
         run: flutter test
+
+  # Unsigned iOS build: proves the app still builds for iOS. Signing and TestFlight
+  # wait for the owner's Apple Developer account (ADR 0018). Runs after the checks
+  # pass, on main and on demand only, to keep macOS minutes low.
+  ios-build:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build
+
+      - name: Generate translations
+        run: flutter gen-l10n
+
+      - name: Build iOS (no signing)
+        run: flutter build ios --release --no-codesign

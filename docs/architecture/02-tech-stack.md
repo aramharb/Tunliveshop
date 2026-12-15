@@ -3,7 +3,7 @@
 Package versions are the latest on pub.dev on 14 Dec 2026. Packages marked *later* are
 added by the flutter-engineer when the feature that needs them is built.
 
-## Client (Flutter 3.50.3, Dart 3.14.3, Android first)
+## Client (Flutter 3.50.3, Dart 3.14.3, Android and iOS, ADR 0018)
 
 | Concern | Choice | Package | In pubspec now |
 |---|---|---|---|

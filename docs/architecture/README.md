@@ -1,11 +1,11 @@
 # Souk Live · Architecture
 
-Status: **validated 14 Dec 2026** (minimum-cost launch plan, Android first).
+Status: **validated 14 Dec 2026** (minimum-cost launch plan; Android and iOS since ADR 0018).
 Every choice here comes from `options.md` and is recorded in `adr/`.
 
 ## In one paragraph
 
-A Flutter app (Android first) talks to **Supabase** (Postgres, Auth, Edge Functions)
+A Flutter app (Android and iOS) talks to **Supabase** (Postgres, Auth, Edge Functions)
 for everything except video. Live video and in-live events go through **LiveKit**
 (free LiveKit Cloud while building, self-hosted on one small EU server at public
 launch). Item photos live in **Cloudflare R2**. Push notifications and crash reports go

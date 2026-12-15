@@ -2,7 +2,7 @@
 
 | Component | Responsibility | Talks to | Interface |
 |---|---|---|---|
-| **Flutter app** (Android first) | All UI in Arabizi; buyer and seller flows; live room; Buy Now and the line of buyers | Supabase, LiveKit, R2, Firebase | `supabase_flutter`, `livekit_client`, HTTPS to presigned R2 URLs, `firebase_messaging` |
+| **Flutter app** (Android and iOS) | All UI in Arabizi; buyer and seller flows; live room; Buy Now and the line of buyers | Supabase, LiveKit, R2, Firebase | `supabase_flutter`, `livekit_client`, HTTPS to presigned R2 URLs, `firebase_messaging` |
 | **Supabase Auth** | Accounts, Google sign-in, JWT sessions | App, Postgres (RLS uses `auth.uid()`) | Supabase Auth API |
 | **Supabase Postgres** | Source of truth: profiles, items, lives, purchases, orders, follows, reports | App (through RLS), Edge Functions (service role) | PostgREST via `supabase_flutter`; SQL |
 | **Edge Functions** | Trusted server logic: LiveKit tokens, LiveKit webhooks, R2 upload URLs, Buy Now and pinning, push sending | Postgres, LiveKit, R2, FCM | HTTPS (`supabase.functions.invoke`) |
