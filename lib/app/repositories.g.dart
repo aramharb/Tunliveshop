@@ -268,6 +268,47 @@ final class ProfileRepositoryProvider
 
 String _$profileRepositoryHash() => r'70bcbb0a8c2d4c1eea458939c2568f71767ebdb3';
 
+@ProviderFor(shopRepository)
+final shopRepositoryProvider = ShopRepositoryProvider._();
+
+final class ShopRepositoryProvider
+    extends $FunctionalProvider<ShopRepository, ShopRepository, ShopRepository>
+    with $Provider<ShopRepository> {
+  ShopRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'shopRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$shopRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ShopRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ShopRepository create(Ref ref) {
+    return shopRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ShopRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ShopRepository>(value),
+    );
+  }
+}
+
+String _$shopRepositoryHash() => r'35a1ac96e15d5c577cc964fd1c374ea8c2961920';
+
 /// The signed-in user, or null.
 
 @ProviderFor(currentUser)

@@ -164,5 +164,35 @@
   "ruleInvalidUsername": "Username ghalet: men 3 l 20 7arf, a-z 0-9 _ .",
   "ruleUsernameTaken": "El username hedha 5dhih 7ad e5er",
   "ruleInvalidName": "Ekteb esm s7i7",
-  "ruleMissingAddressField": "Kammel el adresse: chkoun yestlem, el mo3tamdiya w el adresse"
+  "ruleMissingAddressField": "Kammel el adresse: chkoun yestlem, el mo3tamdiya w el adresse",
+  "shopEditTitle": "El boutique mte3i",
+  "shopMyShop": "El boutique mte3i",
+  "shopSetUp": "7adher el boutique mte3ek",
+  "shopName": "Esm el boutique",
+  "shopDescription": "3la el boutique",
+  "shopCategories": "Chnowa tbi3",
+  "shopPhone": "Noumrou el contact",
+  "shopCity": "El blasa (mdina)",
+  "shopDefaultFee": "Soum el livraison el 3adi",
+  "shopFeesPerGovernorate": "Soum el livraison 7asb el wilaya",
+  "shopFeesPerGovernorateHelp": "Fergha = el soum el 3adi",
+  "shopPickLogo": "Logo",
+  "shopPickCover": "Taswira el foug",
+  "shopDeliveryPolicy": "El livraison",
+  "shopReturnPolicy": "El rajja3",
+  "shopExchangePolicy": "El tabdil",
+  "shopLives": "El lives",
+  "shopNoLives": "Mafamma 7atta live taw",
+  "shopProducts": "El produits",
+  "shopNoProducts": "Mafamma 7atta produit",
+  "shopDeliveryFrom": "Livraison men {fee}",
+  "@shopDeliveryFrom": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "shopOpen": "Chouf el boutique",
+  "ruleInvalidFee": "Soum el livraison ghalet (men 0 l 100 DT)"
 }

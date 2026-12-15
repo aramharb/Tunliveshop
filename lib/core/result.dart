@@ -58,6 +58,9 @@ enum RuleCode {
   invalidPhone,
   invalidName,
   missingAddressField,
+
+  /// Shop (P1-02): a delivery fee below 0 or above the limit.
+  invalidFee,
 }
 
 final class UnknownFailure extends AppFailure {

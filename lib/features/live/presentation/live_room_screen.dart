@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -87,9 +88,20 @@ class _TopBar extends ConsumerWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               if (seller.isNotEmpty)
-                Text(
-                  l10n.sellerBy(seller),
-                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                GestureDetector(
+                  key: const Key('openShop'),
+                  onTap: () => unawaited(
+                    context.push(AppRoutes.shopFor(current!.sellerId)),
+                  ),
+                  child: Text(
+                    l10n.sellerBy(seller),
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 12,
+                      decoration: TextDecoration.underline,
+                      decorationColor: Colors.white70,
+                    ),
+                  ),
                 ),
             ],
           ),

@@ -65,6 +65,20 @@ class StudioScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 96),
         children: [
+          ListTile(
+            key: const Key('myShop'),
+            leading: const Icon(Icons.storefront_outlined),
+            title: Text(l10n.shopMyShop),
+            subtitle: Text(l10n.shopSetUp),
+            onTap: () => unawaited(context.push(AppRoutes.studioShop)),
+          ),
+          ListTile(
+            key: const Key('viewMyShop'),
+            leading: const Icon(Icons.visibility_outlined),
+            title: Text(l10n.shopOpen),
+            onTap: () => unawaited(context.push(AppRoutes.shopFor(seller.id))),
+          ),
+          const Divider(),
           _SectionTitle(text: l10n.studioOpenPurchasesTitle),
           if (byProduct.isEmpty)
             ListTile(title: Text(l10n.studioOpenPurchasesEmpty))

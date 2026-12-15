@@ -366,4 +366,75 @@ class AppLocalizationsAeb extends AppLocalizations {
   @override
   String get ruleMissingAddressField =>
       'Kammel el adresse: chkoun yestlem, el mo3tamdiya w el adresse';
+
+  @override
+  String get shopEditTitle => 'El boutique mte3i';
+
+  @override
+  String get shopMyShop => 'El boutique mte3i';
+
+  @override
+  String get shopSetUp => '7adher el boutique mte3ek';
+
+  @override
+  String get shopName => 'Esm el boutique';
+
+  @override
+  String get shopDescription => '3la el boutique';
+
+  @override
+  String get shopCategories => 'Chnowa tbi3';
+
+  @override
+  String get shopPhone => 'Noumrou el contact';
+
+  @override
+  String get shopCity => 'El blasa (mdina)';
+
+  @override
+  String get shopDefaultFee => 'Soum el livraison el 3adi';
+
+  @override
+  String get shopFeesPerGovernorate => 'Soum el livraison 7asb el wilaya';
+
+  @override
+  String get shopFeesPerGovernorateHelp => 'Fergha = el soum el 3adi';
+
+  @override
+  String get shopPickLogo => 'Logo';
+
+  @override
+  String get shopPickCover => 'Taswira el foug';
+
+  @override
+  String get shopDeliveryPolicy => 'El livraison';
+
+  @override
+  String get shopReturnPolicy => 'El rajja3';
+
+  @override
+  String get shopExchangePolicy => 'El tabdil';
+
+  @override
+  String get shopLives => 'El lives';
+
+  @override
+  String get shopNoLives => 'Mafamma 7atta live taw';
+
+  @override
+  String get shopProducts => 'El produits';
+
+  @override
+  String get shopNoProducts => 'Mafamma 7atta produit';
+
+  @override
+  String shopDeliveryFrom(String fee) {
+    return 'Livraison men $fee';
+  }
+
+  @override
+  String get shopOpen => 'Chouf el boutique';
+
+  @override
+  String get ruleInvalidFee => 'Soum el livraison ghalet (men 0 l 100 DT)';
 }

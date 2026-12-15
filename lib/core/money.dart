@@ -4,3 +4,28 @@ String formatMillimes(int millimes) {
   final rest = (millimes % 1000).toString().padLeft(3, '0');
   return '$dinars.$rest DT';
 }
+
+/// Reads dinars typed by a user (`7`, `7.5`, `7,500`, `7.500 DT`) as
+/// millimes. Null when it is not a number with at most 3 decimals.
+int? parseDinars(String input) {
+  final text = input
+      .trim()
+      .toUpperCase()
+      .replaceAll('DT', '')
+      .replaceAll('TND', '')
+      .trim()
+      .replaceAll(',', '.');
+  final match = RegExp(r'^(\d{1,7})(?:\.(\d{1,3}))?$').firstMatch(text);
+  if (match == null) return null;
+  final dinars = int.parse(match.group(1)!);
+  final decimals = (match.group(2) ?? '').padRight(3, '0');
+  return dinars * 1000 + int.parse(decimals);
+}
+
+/// `7.500` for an input field (no currency sign, trailing zeros kept short).
+String millimesToInput(int millimes) {
+  final dinars = millimes ~/ 1000;
+  final rest = millimes % 1000;
+  if (rest == 0) return '$dinars';
+  return '$dinars.${rest.toString().padLeft(3, '0').replaceFirst(RegExp(r'0+$'), '')}';
+}

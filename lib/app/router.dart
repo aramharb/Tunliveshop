@@ -17,6 +17,8 @@ import 'package:souk_live/features/profile/presentation/addresses_screen.dart';
 import 'package:souk_live/features/profile/presentation/edit_profile_screen.dart';
 import 'package:souk_live/features/profile/presentation/profile_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
+import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
+import 'package:souk_live/features/shop/presentation/shop_screen.dart';
 import 'package:souk_live/features/studio/presentation/studio_screen.dart';
 
 part 'router.g.dart';
@@ -26,6 +28,8 @@ abstract final class AppRoutes {
   static const String login = '/login';
   static const String discovery = '/';
   static const String studio = '/studio';
+  static const String studioShop = '/studio/shop';
+  static const String shop = '/shop/:sellerId';
   static const String profile = '/profile';
   static const String editProfile = '/profile/edit';
   static const String addresses = '/profile/addresses';
@@ -38,6 +42,7 @@ abstract final class AppRoutes {
   static String liveRoomFor(String liveId) => '/live/$liveId';
   static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
   static String sellerLiveFor(String liveId) => '/seller/live/$liveId';
+  static String shopFor(String sellerId) => '/shop/$sellerId';
   static String editAddressFor(String addressId) =>
       '/profile/addresses/$addressId';
 
@@ -107,6 +112,12 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: AppRoutes.studio,
                 builder: (context, state) => const StudioScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'shop',
+                    builder: (context, state) => const ShopEditScreen(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -141,6 +152,11 @@ GoRouter appRouter(Ref ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.shop,
+        builder: (context, state) =>
+            ShopScreen(sellerId: state.pathParameters['sellerId']!),
       ),
       GoRoute(
         path: AppRoutes.liveRoom,

@@ -147,6 +147,7 @@ class LiveTile extends ConsumerWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: ListTile(
+        key: Key('live-${live.id}'),
         onTap: onAir
             ? () => unawaited(context.push(AppRoutes.liveRoomFor(live.id)))
             : null,

@@ -3,6 +3,7 @@ import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/shop/domain/shop.dart';
 
 /// Ids the dev login signs in as.
 abstract final class FakeIds {
@@ -78,6 +79,44 @@ class FakeSeed {
       delegation: 'Ariana Ville',
       street: 'Nahj el Yasmine 12',
       isDefault: true,
+    ),
+  ];
+
+  /// Shops of the seeded sellers except the dev seller (s1), who makes one
+  /// from the studio.
+  List<Shop> get shops => const [
+    Shop(
+      sellerId: 's2',
+      name: 'Sabbat Sami',
+      description: 'Sbabet jdod w mesta3mlin, kol 9yes.',
+      categories: [Categories.shoes],
+      governorate: Governorate.sfax,
+      city: 'Sfax',
+      contactPhone: '+21625111222',
+      defaultDeliveryFeeMillimes: 8000,
+      deliveryFees: {Governorate.sfax: 5000},
+      returnPolicy: 'Rajja3 fi 3 iyem ken el 9yes mayjich.',
+    ),
+    Shop(
+      sellerId: 's3',
+      name: 'Beauty by Amira',
+      categories: [Categories.beauty],
+      governorate: Governorate.sousse,
+      city: 'Sousse',
+    ),
+    Shop(
+      sellerId: 's4',
+      name: 'Tech Hamma',
+      categories: [Categories.tech],
+      governorate: Governorate.nabeul,
+      city: 'Nabeul',
+    ),
+    Shop(
+      sellerId: 's5',
+      name: 'Dar Zina',
+      categories: [Categories.home],
+      governorate: Governorate.bizerte,
+      city: 'Bizerte',
     ),
   ];
 

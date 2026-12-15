@@ -24,6 +24,7 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidPhone => l10n.ruleInvalidPhone,
         RuleCode.invalidName => l10n.ruleInvalidName,
         RuleCode.missingAddressField => l10n.ruleMissingAddressField,
+        RuleCode.invalidFee => l10n.ruleInvalidFee,
       },
     };
 

@@ -5,6 +5,7 @@ import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 /// In-memory stand-in for Supabase in mock mode. All fake repositories share
@@ -37,6 +38,9 @@ class FakeBackend {
   final Map<String, Purchase> purchases = {};
   final Map<String, DeliveryAddress> addresses = {};
 
+  /// sellerId -> shop.
+  final Map<String, Shop> shops = {};
+
   /// The signed-in user in mock mode.
   String? currentUserId;
 
@@ -55,6 +59,9 @@ class FakeBackend {
     pinned.addAll(seed.pinned);
     for (final a in seed.addresses) {
       addresses[a.id] = a;
+    }
+    for (final s in seed.shops) {
+      shops[s.sellerId] = s;
     }
   }
 

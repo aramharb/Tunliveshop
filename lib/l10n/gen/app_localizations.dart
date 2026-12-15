@@ -768,6 +768,144 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Kammel el adresse: chkoun yestlem, el mo3tamdiya w el adresse'**
   String get ruleMissingAddressField;
+
+  /// No description provided for @shopEditTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El boutique mte3i'**
+  String get shopEditTitle;
+
+  /// No description provided for @shopMyShop.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El boutique mte3i'**
+  String get shopMyShop;
+
+  /// No description provided for @shopSetUp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7adher el boutique mte3ek'**
+  String get shopSetUp;
+
+  /// No description provided for @shopName.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esm el boutique'**
+  String get shopName;
+
+  /// No description provided for @shopDescription.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3la el boutique'**
+  String get shopDescription;
+
+  /// No description provided for @shopCategories.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chnowa tbi3'**
+  String get shopCategories;
+
+  /// No description provided for @shopPhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Noumrou el contact'**
+  String get shopPhone;
+
+  /// No description provided for @shopCity.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El blasa (mdina)'**
+  String get shopCity;
+
+  /// No description provided for @shopDefaultFee.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum el livraison el 3adi'**
+  String get shopDefaultFee;
+
+  /// No description provided for @shopFeesPerGovernorate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum el livraison 7asb el wilaya'**
+  String get shopFeesPerGovernorate;
+
+  /// No description provided for @shopFeesPerGovernorateHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fergha = el soum el 3adi'**
+  String get shopFeesPerGovernorateHelp;
+
+  /// No description provided for @shopPickLogo.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Logo'**
+  String get shopPickLogo;
+
+  /// No description provided for @shopPickCover.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Taswira el foug'**
+  String get shopPickCover;
+
+  /// No description provided for @shopDeliveryPolicy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El livraison'**
+  String get shopDeliveryPolicy;
+
+  /// No description provided for @shopReturnPolicy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El rajja3'**
+  String get shopReturnPolicy;
+
+  /// No description provided for @shopExchangePolicy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El tabdil'**
+  String get shopExchangePolicy;
+
+  /// No description provided for @shopLives.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El lives'**
+  String get shopLives;
+
+  /// No description provided for @shopNoLives.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mafamma 7atta live taw'**
+  String get shopNoLives;
+
+  /// No description provided for @shopProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produits'**
+  String get shopProducts;
+
+  /// No description provided for @shopNoProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mafamma 7atta produit'**
+  String get shopNoProducts;
+
+  /// No description provided for @shopDeliveryFrom.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Livraison men {fee}'**
+  String shopDeliveryFrom(String fee);
+
+  /// No description provided for @shopOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chouf el boutique'**
+  String get shopOpen;
+
+  /// No description provided for @ruleInvalidFee.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum el livraison ghalet (men 0 l 100 DT)'**
+  String get ruleInvalidFee;
 }
 
 class _AppLocalizationsDelegate
