@@ -281,7 +281,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 
 | Function | Does | Called by |
 |---|---|---|
-| `livekit-token` | Checks the user and the live; only the live's seller gets publish rights; returns a room token (TTL ≈ 2 h) | App |
+| `livekit-token` | Checks the user and the live; only the live's seller gets publish rights; returns a room token (TTL ≈ 2 h). `role: "control"` (seller only, P4-04): identity `<seller>:control`, no publishing, hidden | App |
 | `livekit-webhook` | Verifies LiveKit's signature; updates `lives.status`, `viewer_count` | LiveKit |
 | `buy-now` | Calls `buy_now`: atomic reservation, up to 2 backups, idempotent on the client UUID | App (buyer) |
 | `purchase-pass` | Calls `pass_to_next`: the next backup gets the unit, or it goes back to stock | App (seller) |

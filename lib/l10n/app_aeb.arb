@@ -1864,5 +1864,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "openCamera": "El camera men hna",
+  "openCameraHelp": "Telifoun hedha y-bath el live",
+  "openControls": "Télécommande",
+  "openControlsHelp": "Telifoun theni: pin, mzeydet w commandes, bla camera",
+  "controlsBanner": "Télécommande · el camera fi telifoun e5er",
+  "liveOrdersTab": "Commandes",
+  "liveOrdersEmpty": "Mazelt 7atta commande fel live hedha"
 }

@@ -25,6 +25,7 @@ import 'package:souk_live/features/live/domain/live_shop.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
 import 'package:souk_live/features/live/presentation/live_shop_sheet.dart';
 import 'package:souk_live/features/live/presentation/live_video_view.dart';
+import 'package:souk_live/features/live/presentation/seller_control_screen.dart';
 import 'package:souk_live/features/purchases/presentation/product_line_card.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -177,12 +178,12 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
               ],
             ),
           ),
-          if (onAir && live != null) _ShowRow(live: live),
+          if (onAir && live != null) SellerShowRow(live: live),
           if (onAir) AuctionPanel(liveId: widget.liveId, asSeller: true),
           if (onAir) FlashSalePanel(liveId: widget.liveId, asSeller: true),
           Expanded(
             flex: 2,
-            child: _BottomTabs(liveId: widget.liveId, onAir: onAir),
+            child: SellerLiveTabs(liveId: widget.liveId, onAir: onAir),
           ),
         ],
       ),
@@ -192,8 +193,8 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
 
 /// The product on show, with the live shop, unpin and next product
 /// (scope 2.7). The shop opens over the video, which keeps playing.
-class _ShowRow extends ConsumerWidget {
-  const _ShowRow({required this.live});
+class SellerShowRow extends ConsumerWidget {
+  const SellerShowRow({required this.live, super.key});
 
   final LiveSession live;
 
@@ -273,25 +274,36 @@ class _ShowRow extends ConsumerWidget {
 
 /// Buyers by product, and the chat with the seller's own messages
 /// (scope 2.12). Sales also show in the chat as events.
-class _BottomTabs extends StatelessWidget {
-  const _BottomTabs({required this.liveId, required this.onAir});
+class SellerLiveTabs extends StatelessWidget {
+  const SellerLiveTabs({
+    required this.liveId,
+    required this.onAir,
+    this.withOrders = false,
+    super.key,
+  });
 
   final String liveId;
   final bool onAir;
+
+  /// Adds the live's orders, for the controls phone (P4-04).
+  final bool withOrders;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return DefaultTabController(
-      length: 4,
+      length: withOrders ? 5 : 4,
       child: Column(
         children: [
           TabBar(
+            isScrollable: withOrders,
             tabs: [
               Tab(key: const Key('tab-buyers'), text: l10n.buyersPanelTitle),
               Tab(key: const Key('tab-offers'), child: _OffersTabLabel(liveId)),
               Tab(key: const Key('tab-chat'), text: l10n.tabChat),
               Tab(key: const Key('tab-audience'), text: l10n.audienceTab),
+              if (withOrders)
+                Tab(key: const Key('tab-orders'), text: l10n.liveOrdersTab),
             ],
           ),
           Expanded(
@@ -309,6 +321,7 @@ class _BottomTabs extends StatelessWidget {
                   ],
                 ),
                 AudiencePanel(liveId: liveId, onAir: onAir),
+                if (withOrders) LiveOrdersList(liveId: liveId),
               ],
             ),
           ),

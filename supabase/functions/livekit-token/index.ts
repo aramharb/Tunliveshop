@@ -1,6 +1,9 @@
 // Mints a LiveKit room token. Only the live's seller gets publish rights
 // (no item check since scope 18.2). Secrets: LIVEKIT_API_KEY,
 // LIVEKIT_API_SECRET (function secrets only, never in the app).
+// { liveId, role: "control" } is the seller's second phone (P4-04): its own
+// identity, so it never replaces the camera phone, no publishing, and hidden
+// from viewers and from the viewer count.
 import { AccessToken } from "npm:livekit-server-sdk@2";
 import { adminClient, callerId, corsHeaders, json, rule } from "../_shared/http.ts";
 
@@ -10,7 +13,7 @@ Deno.serve(async (req) => {
   const userId = await callerId(req, admin);
   if (!userId) return json({ error: "unauthorized" }, 401);
 
-  const { liveId } = await req.json();
+  const { liveId, role } = await req.json();
   const { data: live } = await admin.from("lives").select("id, seller_id, status").eq("id", liveId).single();
   if (!live) return rule("notFound", 404);
 
@@ -18,18 +21,21 @@ Deno.serve(async (req) => {
   if (!isSeller && live.status !== "live") {
     return rule("liveNotOn");
   }
+  const control = role === "control";
+  if (control && !isSeller) return rule("notOwner", 403);
 
   const token = new AccessToken(
     Deno.env.get("LIVEKIT_API_KEY")!,
     Deno.env.get("LIVEKIT_API_SECRET")!,
-    { identity: userId, ttl: "2h" },
+    { identity: control ? `${userId}:control` : userId, ttl: "2h" },
   );
   token.addGrant({
     room: liveId,
     roomJoin: true,
-    canPublish: isSeller,
+    canPublish: isSeller && !control,
     canPublishData: true,
     canSubscribe: true,
+    hidden: control,
   });
   return json({ token: await token.toJwt(), url: Deno.env.get("LIVEKIT_URL") });
 });

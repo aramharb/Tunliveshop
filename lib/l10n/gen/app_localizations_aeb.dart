@@ -3008,4 +3008,26 @@ class AppLocalizationsAeb extends AppLocalizations {
   String preBidCount(int count) {
     return '$count mzeydin';
   }
+
+  @override
+  String get openCamera => 'El camera men hna';
+
+  @override
+  String get openCameraHelp => 'Telifoun hedha y-bath el live';
+
+  @override
+  String get openControls => 'Télécommande';
+
+  @override
+  String get openControlsHelp =>
+      'Telifoun theni: pin, mzeydet w commandes, bla camera';
+
+  @override
+  String get controlsBanner => 'Télécommande · el camera fi telifoun e5er';
+
+  @override
+  String get liveOrdersTab => 'Commandes';
+
+  @override
+  String get liveOrdersEmpty => 'Mazelt 7atta commande fel live hedha';
 }

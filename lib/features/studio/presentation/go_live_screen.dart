@@ -75,7 +75,7 @@ class GoLiveScreen extends ConsumerWidget {
                     context.push(AppRoutes.prepareLiveFor(live.id)),
                   ),
                   LiveStatus.live => () => unawaited(
-                    context.push(AppRoutes.sellerLiveFor(live.id)),
+                    _openOnAir(context, live.id),
                   ),
                   LiveStatus.ended => () => unawaited(
                     context.push(AppRoutes.liveSummaryFor(live.id)),
@@ -149,4 +149,38 @@ class _ScheduledLiveMenu extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// A live on air opens on this phone as the camera, or as a second phone
+/// with the controls only (P4-04).
+Future<void> _openOnAir(BuildContext context, String liveId) async {
+  final l10n = AppLocalizations.of(context);
+  final route = await showModalBottomSheet<String>(
+    context: context,
+    showDragHandle: true,
+    builder: (context) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            key: const Key('openCamera'),
+            leading: const Icon(Icons.videocam),
+            title: Text(l10n.openCamera),
+            subtitle: Text(l10n.openCameraHelp),
+            onTap: () =>
+                Navigator.of(context).pop(AppRoutes.sellerLiveFor(liveId)),
+          ),
+          ListTile(
+            key: const Key('openControls'),
+            leading: const Icon(Icons.settings_remote),
+            title: Text(l10n.openControls),
+            subtitle: Text(l10n.openControlsHelp),
+            onTap: () =>
+                Navigator.of(context).pop(AppRoutes.sellerControlFor(liveId)),
+          ),
+        ],
+      ),
+    ),
+  );
+  if (route != null && context.mounted) await context.push(route);
 }

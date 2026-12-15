@@ -89,3 +89,14 @@ live id) after the rule passed; a failed publish never fails the action.
 
 Recording/replays (ADR 0013), co-hosts, auctions with timed bids. If auctions are
 added, bids are accepted only by an Edge Function, never by the app.
+
+## Seller's second phone (P4-04)
+
+- A live on air opens from Go Live as **the camera** (this phone broadcasts) or as
+  **controls** (`/seller/control/:liveId`): no camera, the same live shop, pin, next
+  product, auction and flash-sale panels, buyers, offers, chat and audience, plus the
+  live's orders. Every action is a server call, so both phones stay in step.
+- When the controls phone joins the room it asks `livekit-token` for
+  `role: "control"`: identity `<seller>:control` (never the camera's identity, so it
+  cannot replace the camera), no publishing, hidden. `livekit-webhook` leaves it out
+  of the viewer count.

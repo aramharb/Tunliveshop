@@ -12,6 +12,7 @@ import 'package:souk_live/features/auth/presentation/login_screen.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_screen.dart';
 import 'package:souk_live/features/live/presentation/live_form_screen.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
+import 'package:souk_live/features/live/presentation/seller_control_screen.dart';
 import 'package:souk_live/features/live/presentation/seller_live_screen.dart';
 import 'package:souk_live/features/messages/presentation/inbox_screen.dart';
 import 'package:souk_live/features/messages/presentation/thread_screen.dart';
@@ -84,6 +85,7 @@ abstract final class AppRoutes {
   static const String order = '/orders/:orderId';
   static const String prepareLive = '/seller/prepare/:liveId';
   static const String sellerLive = '/seller/live/:liveId';
+  static const String sellerControl = '/seller/control/:liveId';
   static const String liveSummary = '/seller/summary/:liveId';
 
   static String liveRoomFor(String liveId) => '/live/$liveId';
@@ -98,6 +100,7 @@ abstract final class AppRoutes {
       '/checkout/$orderId/address';
   static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
   static String sellerLiveFor(String liveId) => '/seller/live/$liveId';
+  static String sellerControlFor(String liveId) => '/seller/control/$liveId';
   static String liveSummaryFor(String liveId) => '/seller/summary/$liveId';
   static String liveNewItemFor(String liveId) =>
       '/seller/live/$liveId/item/new';
@@ -384,6 +387,12 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.prepareLive,
         builder: (context, state) =>
             PrepareLiveScreen(liveId: state.pathParameters['liveId']!),
+      ),
+      // The seller's second phone: controls without the camera (P4-04).
+      GoRoute(
+        path: AppRoutes.sellerControl,
+        builder: (context, state) =>
+            SellerControlScreen(liveId: state.pathParameters['liveId']!),
       ),
       GoRoute(
         path: AppRoutes.sellerLive,

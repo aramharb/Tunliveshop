@@ -5388,6 +5388,48 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'{count} mzeydin'**
   String preBidCount(int count);
+
+  /// No description provided for @openCamera.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El camera men hna'**
+  String get openCamera;
+
+  /// No description provided for @openCameraHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Telifoun hedha y-bath el live'**
+  String get openCameraHelp;
+
+  /// No description provided for @openControls.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Télécommande'**
+  String get openControls;
+
+  /// No description provided for @openControlsHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Telifoun theni: pin, mzeydet w commandes, bla camera'**
+  String get openControlsHelp;
+
+  /// No description provided for @controlsBanner.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Télécommande · el camera fi telifoun e5er'**
+  String get controlsBanner;
+
+  /// No description provided for @liveOrdersTab.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandes'**
+  String get liveOrdersTab;
+
+  /// No description provided for @liveOrdersEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt 7atta commande fel live hedha'**
+  String get liveOrdersEmpty;
 }
 
 class _AppLocalizationsDelegate
