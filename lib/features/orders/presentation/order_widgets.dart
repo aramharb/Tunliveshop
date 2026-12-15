@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
@@ -65,9 +67,26 @@ class _OrderSheet extends ConsumerWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 4),
-            Text(l10n.orderOneParcel),
+            Text(
+              '${l10n.orderOneParcel} · ${orderStatusLabel(l10n, order.order.status)}',
+              key: const Key('orderStatus'),
+            ),
             const SizedBox(height: 8),
-            OrderLines(order: order),
+            Flexible(
+              child: SingleChildScrollView(child: OrderLines(order: order)),
+            ),
+            if (order.order.status == OrderStatus.open) ...[
+              const SizedBox(height: 12),
+              FilledButton(
+                key: const Key('goCheckout'),
+                onPressed: () {
+                  final router = GoRouter.of(context);
+                  Navigator.of(context).pop();
+                  unawaited(router.push(AppRoutes.checkoutFor(order.order.id)));
+                },
+                child: Text(l10n.orderGoCheckout),
+              ),
+            ],
           ],
         ),
       ),
@@ -103,17 +122,50 @@ class OrderLines extends StatelessWidget {
             trailing: Text(formatMillimes(line.priceMillimes)),
           ),
         const Divider(),
-        Row(
-          children: [
-            Expanded(child: Text(l10n.orderSubtotal)),
-            Text(
-              formatMillimes(order.subtotalMillimes),
-              key: const Key('orderSubtotal'),
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ],
+        _AmountRow(
+          label: l10n.orderSubtotal,
+          amount: order.subtotalMillimes,
+          amountKey: const Key('orderSubtotal'),
         ),
+        if (order.order.deliveryFeeMillimes case final fee?) ...[
+          _AmountRow(label: l10n.orderDelivery, amount: fee),
+          _AmountRow(
+            label: l10n.orderCashTotal,
+            amount: order.totalMillimes,
+            amountKey: const Key('orderTotal'),
+          ),
+        ],
       ],
     );
   }
 }
+
+class _AmountRow extends StatelessWidget {
+  const _AmountRow({required this.label, required this.amount, this.amountKey});
+
+  final String label;
+  final int amount;
+  final Key? amountKey;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(child: Text(label)),
+      Text(
+        formatMillimes(amount),
+        key: amountKey,
+        style: const TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ],
+  );
+}
+
+/// Arabizi label for an order status.
+String orderStatusLabel(AppLocalizations l10n, OrderStatus status) =>
+    switch (status) {
+      OrderStatus.open => l10n.orderStatusOpen,
+      OrderStatus.awaitingSeller => l10n.orderStatusAwaitingSeller,
+      OrderStatus.confirmed => l10n.orderStatusConfirmed,
+      OrderStatus.expired => l10n.orderStatusExpired,
+      OrderStatus.cancelled => l10n.orderStatusCancelled,
+    };

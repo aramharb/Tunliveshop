@@ -917,4 +917,60 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get studioOrders => 'El commandes';
+
+  @override
+  String get ruleOrderNotOpen => 'El commande hedhi tba3thet walla tsakret';
+
+  @override
+  String get ruleEmptyOrder => 'Ma fama 7atta produit fel commande';
+
+  @override
+  String get checkoutTitle => 'Ta2kid el commande';
+
+  @override
+  String get checkoutAddress => 'Win tousllek?';
+
+  @override
+  String get checkoutAddAddress => 'Zid adresse';
+
+  @override
+  String get checkoutDeliveryOption => 'Livraison m3a el boutique';
+
+  @override
+  String get checkoutCashTotal => 'Tkhallas cash ki tousllek';
+
+  @override
+  String get checkoutCashNote =>
+      'Ma fama la carte la paiement en ligne: tkhallas el livreur cash ki tousllek el colis.';
+
+  @override
+  String get checkoutConfirm => 'Akked el commande';
+
+  @override
+  String get checkoutSent =>
+      'El commande tba3thet lel boutique, testanna ta2kidha';
+
+  @override
+  String get orderGoCheckout => 'Akked el commande';
+
+  @override
+  String get orderStatusOpen => 'Mazelt ma akkedtech';
+
+  @override
+  String get orderStatusAwaitingSeller => 'Testanna ta2kid el boutique';
+
+  @override
+  String get orderStatusConfirmed => 'Mta2kda';
+
+  @override
+  String get orderStatusExpired => 'Wfet el wa9t';
+
+  @override
+  String get orderStatusCancelled => 'Tna77at';
+
+  @override
+  String get orderDelivery => 'Livraison';
+
+  @override
+  String get orderCashTotal => 'Cash ki tousllek';
 }

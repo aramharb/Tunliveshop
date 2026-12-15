@@ -1,7 +1,9 @@
 import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/orders/data/order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/shop/domain/shop.dart';
 
 /// Mock-mode orders, grouped like the SQL trigger groups them.
 class FakeOrderRepository implements OrderRepository {
@@ -28,6 +30,50 @@ class FakeOrderRepository implements OrderRepository {
   Stream<List<OrderSummary>> watchBuyerOrders(String buyerId) => _db.watch(
     () => _summaries().where((o) => o.order.buyerId == buyerId).toList(),
   );
+
+  @override
+  Stream<OrderSummary?> watchOrder({
+    required String orderId,
+    required String userId,
+  }) => _db.watch(
+    () => _summaries().where((o) {
+      return o.order.id == orderId &&
+          (o.order.buyerId == userId || o.order.sellerId == userId);
+    }).firstOrNull,
+  );
+
+  @override
+  Future<Result<OrderSummary>> checkout({
+    required String orderId,
+    required String buyerId,
+    required String addressId,
+  }) async {
+    await _db.delay();
+    final summary = _summaries().where((o) => o.order.id == orderId);
+    final order = _db.orders[orderId];
+    if (order == null || order.buyerId != buyerId) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    if (order.status != OrderStatus.open) {
+      return const Err(RuleFailure(RuleCode.orderNotOpen));
+    }
+    if (summary.isEmpty) return const Err(RuleFailure(RuleCode.emptyOrder));
+    final address = _db.addresses[addressId];
+    if (address == null || address.userId != buyerId) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    final shop =
+        _db.shops[order.sellerId] ?? Shop(sellerId: order.sellerId, name: '');
+    _db.orders[orderId] = order.copyWith(
+      status: OrderStatus.awaitingSeller,
+      delivery: OrderDelivery.fromAddress(address),
+      deliveryFeeMillimes: deliveryFeeFor(shop, address.governorate),
+      checkedOutAt: _db.clock(),
+      confirmedSubtotalMillimes: summary.single.subtotalMillimes,
+    );
+    _db.notify();
+    return Ok(_summaries().singleWhere((o) => o.order.id == orderId));
+  }
 
   /// Orders with at least one line, newest first. Mock mode creates them
   /// here, on read, as the server's trigger would have on the reservation.
@@ -58,7 +104,8 @@ class FakeOrderRepository implements OrderRepository {
 }
 
 /// Gives every (live, buyer) with a reserved purchase its order, numbered in
-/// the order they appeared. Idempotent.
+/// the order they appeared, and reopens a sent order whose products changed.
+/// Idempotent.
 void syncFakeOrders(FakeBackend db) {
   final reserved =
       db.purchases.values
@@ -76,6 +123,14 @@ void syncFakeOrders(FakeBackend db) {
       buyerId: p.buyerId,
       createdAt: p.createdAt,
     );
+  }
+  for (final MapEntry(:key, value: order) in db.orders.entries.toList()) {
+    final subtotal = orderPurchases(
+      db.purchases.values,
+      liveId: order.liveId,
+      buyerId: order.buyerId,
+    ).fold(0, (s, p) => s + p.priceMillimes);
+    db.orders[key] = reopenIfChanged(order, subtotal);
   }
 }
 

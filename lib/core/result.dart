@@ -86,6 +86,12 @@ enum RuleCode {
 
   /// Live chat (P1-08): only comments and seller messages can be pinned.
   notPinnableMessage,
+
+  /// Checkout (P1-11): the order was already sent, confirmed or closed.
+  orderNotOpen,
+
+  /// Checkout (P1-11): nothing reserved in the order any more.
+  emptyOrder,
 }
 
 final class UnknownFailure extends AppFailure {

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 
 import '../support/pump_app.dart';
@@ -30,6 +31,38 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('orderSubtotal'))).data,
       '120.000 DT',
     );
+
+    // COD checkout: the default address, the shop's fee, the cash total.
+    await tester.tap(find.byKey(const Key('goCheckout')));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(const Key('checkoutFee'))).data,
+      '8.000 DT',
+    );
+    expect(
+      tester.widget<Text>(find.byKey(const Key('checkoutTotal'))).data,
+      '128.000 DT',
+    );
+    // Let the Buy Now snackbar go before tapping near the bottom.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('confirmOrder')));
+    await tester.tap(find.byKey(const Key('confirmOrder')));
+    await tester.pumpAndSettle();
+    expect(db.orders.values.single.status, OrderStatus.awaitingSeller);
+    expect(find.byKey(const Key('confirmOrder')), findsNothing);
+
+    // Back in the live, the order shows its status and the cash total.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('currentOrder')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Testanna ta2kid el boutique'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('orderTotal'))).data,
+      '128.000 DT',
+    );
+    expect(find.byKey(const Key('goCheckout')), findsNothing);
   });
 
   testWidgets('seller sees orders by live and by buyer', (tester) async {

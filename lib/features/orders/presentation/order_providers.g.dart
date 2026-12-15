@@ -137,3 +137,87 @@ final class SellerOrdersProvider
 }
 
 String _$sellerOrdersHash() => r'22e2755f6f5cbd8bfe9f3fb438310479354c6cc8';
+
+/// One order of the signed-in person (buyer or seller).
+
+@ProviderFor(order)
+final orderProvider = OrderFamily._();
+
+/// One order of the signed-in person (buyer or seller).
+
+final class OrderProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<OrderSummary?>,
+          OrderSummary?,
+          Stream<OrderSummary?>
+        >
+    with $FutureModifier<OrderSummary?>, $StreamProvider<OrderSummary?> {
+  /// One order of the signed-in person (buyer or seller).
+  OrderProvider._({
+    required OrderFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'orderProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$orderHash();
+
+  @override
+  String toString() {
+    return r'orderProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<OrderSummary?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<OrderSummary?> create(Ref ref) {
+    final argument = this.argument as String;
+    return order(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is OrderProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$orderHash() => r'0111ab5b9b01258dae838c2b02b552abf07b97e4';
+
+/// One order of the signed-in person (buyer or seller).
+
+final class OrderFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<OrderSummary?>, String> {
+  OrderFamily._()
+    : super(
+        retry: null,
+        name: r'orderProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// One order of the signed-in person (buyer or seller).
+
+  OrderProvider call(String orderId) =>
+      OrderProvider._(argument: orderId, from: this);
+
+  @override
+  String toString() => r'orderProvider';
+}

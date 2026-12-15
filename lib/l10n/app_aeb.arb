@@ -507,5 +507,23 @@
       }
     }
   },
-  "studioOrders": "El commandes"
+  "studioOrders": "El commandes",
+  "ruleOrderNotOpen": "El commande hedhi tba3thet walla tsakret",
+  "ruleEmptyOrder": "Ma fama 7atta produit fel commande",
+  "checkoutTitle": "Ta2kid el commande",
+  "checkoutAddress": "Win tousllek?",
+  "checkoutAddAddress": "Zid adresse",
+  "checkoutDeliveryOption": "Livraison m3a el boutique",
+  "checkoutCashTotal": "Tkhallas cash ki tousllek",
+  "checkoutCashNote": "Ma fama la carte la paiement en ligne: tkhallas el livreur cash ki tousllek el colis.",
+  "checkoutConfirm": "Akked el commande",
+  "checkoutSent": "El commande tba3thet lel boutique, testanna ta2kidha",
+  "orderGoCheckout": "Akked el commande",
+  "orderStatusOpen": "Mazelt ma akkedtech",
+  "orderStatusAwaitingSeller": "Testanna ta2kid el boutique",
+  "orderStatusConfirmed": "Mta2kda",
+  "orderStatusExpired": "Wfet el wa9t",
+  "orderStatusCancelled": "Tna77at",
+  "orderDelivery": "Livraison",
+  "orderCashTotal": "Cash ki tousllek"
 }

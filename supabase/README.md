@@ -10,8 +10,9 @@ keys exist.
   (`start_auction`, `place_bid`, `close_auction`, P1-07), and the live chat
   (`live_messages`, `pin_message`, `add_reactions`, P1-08), and `live_snapshot` for
   the resync after a dropped connection (P1-09), and bundled orders (`orders`,
-  `order_summaries`, filled by a trigger on `purchases`, P1-10).
-- `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `live-pin`,
+  `order_summaries`, filled by a trigger on `purchases`, P1-10), and the
+  cash-on-delivery checkout (`checkout_order`, P1-11).
+- `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `live-pin`,
   `auction`, `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.
 - `tests/`: SQL checks for a local Postgres 16: run `00_local_auth_stub.sql`, the

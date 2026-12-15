@@ -23,3 +23,13 @@ Stream<List<OrderSummary>> sellerOrders(Ref ref) {
   if (sellerId == null) return Stream.value(const []);
   return ref.watch(orderRepositoryProvider).watchSellerOrders(sellerId);
 }
+
+/// One order of the signed-in person (buyer or seller).
+@riverpod
+Stream<OrderSummary?> order(Ref ref, String orderId) {
+  final userId = ref.watch(currentUserProvider.select((u) => u.value?.id));
+  if (userId == null) return Stream.value(null);
+  return ref
+      .watch(orderRepositoryProvider)
+      .watchOrder(orderId: orderId, userId: userId);
+}

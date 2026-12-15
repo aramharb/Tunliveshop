@@ -1740,6 +1740,114 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'El commandes'**
   String get studioOrders;
+
+  /// No description provided for @ruleOrderNotOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commande hedhi tba3thet walla tsakret'**
+  String get ruleOrderNotOpen;
+
+  /// No description provided for @ruleEmptyOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma fama 7atta produit fel commande'**
+  String get ruleEmptyOrder;
+
+  /// No description provided for @checkoutTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ta2kid el commande'**
+  String get checkoutTitle;
+
+  /// No description provided for @checkoutAddress.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Win tousllek?'**
+  String get checkoutAddress;
+
+  /// No description provided for @checkoutAddAddress.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid adresse'**
+  String get checkoutAddAddress;
+
+  /// No description provided for @checkoutDeliveryOption.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Livraison m3a el boutique'**
+  String get checkoutDeliveryOption;
+
+  /// No description provided for @checkoutCashTotal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tkhallas cash ki tousllek'**
+  String get checkoutCashTotal;
+
+  /// No description provided for @checkoutCashNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma fama la carte la paiement en ligne: tkhallas el livreur cash ki tousllek el colis.'**
+  String get checkoutCashNote;
+
+  /// No description provided for @checkoutConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Akked el commande'**
+  String get checkoutConfirm;
+
+  /// No description provided for @checkoutSent.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commande tba3thet lel boutique, testanna ta2kidha'**
+  String get checkoutSent;
+
+  /// No description provided for @orderGoCheckout.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Akked el commande'**
+  String get orderGoCheckout;
+
+  /// No description provided for @orderStatusOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma akkedtech'**
+  String get orderStatusOpen;
+
+  /// No description provided for @orderStatusAwaitingSeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Testanna ta2kid el boutique'**
+  String get orderStatusAwaitingSeller;
+
+  /// No description provided for @orderStatusConfirmed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mta2kda'**
+  String get orderStatusConfirmed;
+
+  /// No description provided for @orderStatusExpired.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wfet el wa9t'**
+  String get orderStatusExpired;
+
+  /// No description provided for @orderStatusCancelled.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tna77at'**
+  String get orderStatusCancelled;
+
+  /// No description provided for @orderDelivery.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Livraison'**
+  String get orderDelivery;
+
+  /// No description provided for @orderCashTotal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Cash ki tousllek'**
+  String get orderCashTotal;
 }
 
 class _AppLocalizationsDelegate

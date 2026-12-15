@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'package:souk_live/features/profile/domain/delivery_address.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
@@ -33,7 +35,44 @@ abstract class Order with _$Order {
     required String buyerId,
     required DateTime createdAt,
     @Default(OrderStatus.open) OrderStatus status,
+
+    /// Where the package goes, copied from the buyer's address at checkout
+    /// (P1-11), so a later change of address book does not move it.
+    OrderDelivery? delivery,
+
+    /// The shop's fee for [delivery]'s governorate, set at checkout.
+    int? deliveryFeeMillimes,
+    DateTime? checkedOutAt,
+
+    /// The subtotal the buyer confirmed. When products are added or passed
+    /// on afterwards, the order goes back to [OrderStatus.open] and the buyer
+    /// confirms the new amount.
+    int? confirmedSubtotalMillimes,
   }) = _Order;
+}
+
+/// The delivery details of an order (scope 3.9).
+@freezed
+abstract class OrderDelivery with _$OrderDelivery {
+  const factory OrderDelivery({
+    required String recipientName,
+    required String phone,
+    required Governorate governorate,
+    required String delegation,
+    required String street,
+    String? secondPhone,
+    String? instructions,
+  }) = _OrderDelivery;
+
+  factory OrderDelivery.fromAddress(DeliveryAddress a) => OrderDelivery(
+    recipientName: a.recipientName,
+    phone: a.phone,
+    governorate: a.governorate,
+    delegation: a.delegation,
+    street: a.street,
+    secondPhone: a.secondPhone,
+    instructions: a.instructions,
+  );
 }
 
 /// A product in an order, as bought.
@@ -63,7 +102,23 @@ abstract class OrderSummary with _$OrderSummary {
 
   int get subtotalMillimes => lines.fold(0, (sum, l) => sum + l.priceMillimes);
   int get itemCount => lines.length;
+
+  /// Cash to pay the courier: subtotal plus delivery (section 10). Before
+  /// checkout the delivery fee is not known yet and counts as 0.
+  int get totalMillimes => subtotalMillimes + (order.deliveryFeeMillimes ?? 0);
 }
+
+/// Cash total for a checkout preview: [subtotalMillimes] plus [feeMillimes].
+int codTotal(int subtotalMillimes, int feeMillimes) =>
+    subtotalMillimes + feeMillimes;
+
+/// An order sent at checkout whose products changed since goes back to
+/// [OrderStatus.open], so the buyer confirms the new amount (P1-11).
+Order reopenIfChanged(Order order, int subtotalMillimes) =>
+    order.status == OrderStatus.awaitingSeller &&
+        order.confirmedSubtotalMillimes != subtotalMillimes
+    ? order.copyWith(status: OrderStatus.open)
+    : order;
 
 /// `FRP-10248`.
 String formatOrderNumber(int number) => 'FRP-$number';

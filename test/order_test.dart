@@ -7,8 +7,12 @@ import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/orders/data/fake_order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
+import 'package:souk_live/features/profile/domain/delivery_address.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+
+import 'profile_test.dart' show failsWith;
 
 void main() {
   late DateTime now;
@@ -117,5 +121,76 @@ void main() {
     expect(byBuyer.keys, ['b2', 'b1']); // Mariem, then Yassine
     expect(byBuyer['b1']!.single.subtotalMillimes, 95000 + 55000);
     expect(await orders.watchSellerOrders('s3').first, isEmpty);
+  });
+
+  group('COD checkout (P1-11)', () {
+    Future<Result<OrderSummary>> checkout(
+      String orderId, {
+      String buyer = 'b1',
+      String address = 'a-b1-1',
+    }) => orders.checkout(orderId: orderId, buyerId: buyer, addressId: address);
+
+    test('total = subtotal + the shop fee for the governorate; sent to the '
+        'seller', () async {
+      await buy('s2-2', 'b1');
+      await winAuction('b1', 21000);
+      final id = (await myOrder('b1'))!.order.id;
+      final sent = (await checkout(id) as Ok<OrderSummary>).value;
+      // Sabbat Sami: 8 DT anywhere but Sfax; Yassine lives in Ariana.
+      expect(sent.order.deliveryFeeMillimes, 8000);
+      expect(sent.totalMillimes, 55000 + 21000 + 8000);
+      expect(sent.order.status, OrderStatus.awaitingSeller);
+      expect(sent.order.delivery!.recipientName, 'Yassine');
+      expect(sent.order.delivery!.governorate, Governorate.ariana);
+      expect(sent.order.checkedOutAt, now);
+
+      // Sending twice is refused.
+      expect(await checkout(id), failsWith(RuleCode.orderNotOpen));
+    });
+
+    test('the governorate fee applies; the address is copied', () async {
+      db.addresses['a-sfax'] = const DeliveryAddress(
+        id: 'a-sfax',
+        userId: 'b1',
+        recipientName: 'Yassine',
+        phone: '+21622123456',
+        governorate: Governorate.sfax,
+        delegation: 'Sfax Ville',
+        street: 'Route Gremda km 4',
+      );
+      await buy('s2-2', 'b1');
+      final id = (await myOrder('b1'))!.order.id;
+      final sent =
+          (await checkout(id, address: 'a-sfax') as Ok<OrderSummary>).value;
+      expect(sent.totalMillimes, 55000 + 5000);
+      db.addresses.remove('a-sfax');
+      expect(
+        (await myOrder('b1'))!.order.delivery!.street,
+        'Route Gremda km 4',
+      );
+    });
+
+    test("someone else's order or address is refused", () async {
+      await buy('s2-2', 'b1');
+      await buy('s2-3', 'b2');
+      final id = (await myOrder('b1'))!.order.id;
+      expect(await checkout(id, buyer: 'b2'), failsWith(RuleCode.notFound));
+      final other = (await myOrder('b2'))!.order.id;
+      expect(await checkout(other, buyer: 'b2'), failsWith(RuleCode.notFound));
+      expect(db.orders[id]!.status, OrderStatus.open);
+    });
+
+    test('a product added after checkout reopens the order for a new '
+        'confirmation', () async {
+      await buy('s2-2', 'b1');
+      final id = (await myOrder('b1'))!.order.id;
+      await checkout(id);
+      await buy('s2-3', 'b1');
+      final reopened = (await myOrder('b1'))!;
+      expect(reopened.order.status, OrderStatus.open);
+      expect(reopened.subtotalMillimes, 55000 + 95000);
+      final again = (await checkout(id) as Ok<OrderSummary>).value;
+      expect(again.order.confirmedSubtotalMillimes, 150000);
+    });
   });
 }

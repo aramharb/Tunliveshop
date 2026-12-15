@@ -40,6 +40,8 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.alreadyHighest => l10n.ruleAlreadyHighest,
         RuleCode.invalidComment => l10n.ruleInvalidComment,
         RuleCode.notPinnableMessage => l10n.ruleNotPinnableMessage,
+        RuleCode.orderNotOpen => l10n.ruleOrderNotOpen,
+        RuleCode.emptyOrder => l10n.ruleEmptyOrder,
       },
     };
 

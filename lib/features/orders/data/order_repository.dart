@@ -1,3 +1,4 @@
+import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 
 /// Orders (scope 3.8, 2.15). An order is created by the server the first
@@ -16,4 +17,21 @@ abstract interface class OrderRepository {
 
   /// Every order of the buyer, newest first.
   Stream<List<OrderSummary>> watchBuyerOrders(String buyerId);
+
+  /// One order, for its buyer or its seller; null when it is not theirs.
+  Stream<OrderSummary?> watchOrder({
+    required String orderId,
+    required String userId,
+  });
+
+  /// Cash-on-delivery checkout (scope 3.9): the server copies the buyer's
+  /// saved address [addressId] into the order, sets the shop's delivery fee
+  /// for its governorate and sends the order to the seller
+  /// ([OrderStatus.awaitingSeller]). Refused with [RuleCode.orderNotOpen]
+  /// unless the order is open, and [RuleCode.emptyOrder] without lines.
+  Future<Result<OrderSummary>> checkout({
+    required String orderId,
+    required String buyerId,
+    required String addressId,
+  });
 }
