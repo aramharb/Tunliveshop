@@ -1,3 +1,4 @@
+import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/orders/data/order_repository.dart';
@@ -263,7 +264,7 @@ class FakeOrderRepository implements OrderRepository {
     if (lines.length < 2) return const Err(RuleFailure(RuleCode.lastLine));
     releaseFakePurchase(_db, purchaseId);
     syncFakeOrders(_db);
-    _db.orderEvents.add(
+    _db.addOrderEvent(
       OrderEvent(
         orderId: orderId,
         status: _db.orders[orderId]!.status,
@@ -531,6 +532,7 @@ class FakeOrderRepository implements OrderRepository {
       updatedBy: buyerId,
     );
     _db.orderRequests[requestId] = request;
+    _notifyRequest(request);
     _db.notify();
     return Ok(request);
   }
@@ -544,8 +546,28 @@ class FakeOrderRepository implements OrderRepository {
   }
 
   void _putRequest(OrderRequest r, String by) {
-    _db.orderRequests[r.id] = r.copyWith(updatedAt: _db.clock(), updatedBy: by);
+    final before = _db.orderRequests[r.id];
+    final next = r.copyWith(updatedAt: _db.clock(), updatedBy: by);
+    _db.orderRequests[r.id] = next;
+    if (before?.status != next.status) _notifyRequest(next);
     _db.notify();
+  }
+
+  /// Like `notify_order_request`: the buyer's moves go to the seller, the
+  /// seller's answers to the buyer.
+  void _notifyRequest(OrderRequest r) {
+    final toSeller = r.updatedBy != r.sellerId;
+    _db.notifyUser(
+      toSeller ? r.sellerId : r.buyerId,
+      NotificationKind.requestUpdate,
+      {
+        'to_seller': toSeller,
+        'order_id': r.orderId,
+        'request_id': r.id,
+        'kind': r.kind.name,
+        'status': r.status.name,
+      },
+    );
   }
 
   @override
@@ -869,7 +891,7 @@ void putFakeOrder(FakeBackend db, Order order, {String? actorId}) {
   final next = withCashRules(order);
   db.orders[order.id] = next;
   if (before?.status != next.status) {
-    db.orderEvents.add(
+    db.addOrderEvent(
       OrderEvent(
         orderId: next.id,
         status: next.status,

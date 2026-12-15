@@ -3588,6 +3588,120 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Mazel ma famma 7atta commande fel modda hedhi.'**
   String get analyticsEmpty;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsTile.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTile;
+
+  /// No description provided for @notificationsUnread.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} jdod'**
+  String notificationsUnread(String count);
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mafamma 7atta notification lin tawa'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationPrefsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chnowa t7eb tousslek'**
+  String get notificationPrefsTitle;
+
+  /// No description provided for @notificationGroupLives.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lives mta3 el vendeurs eli tetba3hom'**
+  String get notificationGroupLives;
+
+  /// No description provided for @notificationGroupAuctions.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Enchères (7ad 3adda 3lik, rba7t)'**
+  String get notificationGroupAuctions;
+
+  /// No description provided for @notificationGroupOrders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Achats w commandes'**
+  String get notificationGroupOrders;
+
+  /// No description provided for @notificationGroupSelling.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bi3 (stock 9lil, demande vendeur)'**
+  String get notificationGroupSelling;
+
+  /// No description provided for @notificationPushNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Les notifications 3al telephone yemchiw ki ykoun el serveur jehez. Tawa tal9ahom lehna.'**
+  String get notificationPushNote;
+
+  /// No description provided for @notifFollowedLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live bda tawa: {title}'**
+  String notifFollowedLive(String title);
+
+  /// No description provided for @notifPurchaseConfirmed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mabrouk! El produit mte3ek b {amount}'**
+  String notifPurchaseConfirmed(String amount);
+
+  /// No description provided for @notifOutbid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7ad 3adda 3lik: {amount}'**
+  String notifOutbid(String amount);
+
+  /// No description provided for @notifAuctionWon.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Rba7t el enchère b {amount}'**
+  String notifAuctionWon(String amount);
+
+  /// No description provided for @notifOrderUpdate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commande {number} tbadlet'**
+  String notifOrderUpdate(String number);
+
+  /// No description provided for @notifRequestUpdate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Famma jdid 3la demande mte3ek'**
+  String get notifRequestUpdate;
+
+  /// No description provided for @notifLowStock.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Stock 9lil: {title} (b9a {stock})'**
+  String notifLowStock(String title, String stock);
+
+  /// No description provided for @notifApplicationApproved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Demande el vendeur t9ablet, tnajem tebda tbi3'**
+  String get notifApplicationApproved;
+
+  /// No description provided for @notifApplicationRefused.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Demande el vendeur ma t9ableteech, chouf el sebba'**
+  String get notifApplicationRefused;
 }
 
 class _AppLocalizationsDelegate

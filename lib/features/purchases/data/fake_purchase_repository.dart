@@ -1,3 +1,4 @@
+import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
@@ -70,7 +71,8 @@ class FakePurchaseRepository implements PurchaseRepository {
         );
         _db.purchases[purchaseId] = purchase;
         if (status == PurchaseStatus.reserved) {
-          _db.items[itemId] = item.copyWith(stock: item.stock - 1);
+          _db.takeOneFromStock(item);
+          _notifyHeld(_db, purchase);
         }
         _db.notify();
         return Ok(purchase);
@@ -156,8 +158,17 @@ void releaseFakePurchase(FakeBackend db, String purchaseId) {
   final next = nextBackup(line);
   if (next != null) {
     db.purchases[next.id] = next.copyWith(status: PurchaseStatus.reserved);
+    _notifyHeld(db, next);
   } else {
     final item = db.items[purchase.itemId];
     if (item != null) db.items[item.id] = item.copyWith(stock: item.stock + 1);
   }
 }
+
+/// Like `notify_purchase`: the buyer now holds the product.
+void _notifyHeld(FakeBackend db, Purchase p) =>
+    db.notifyUser(p.buyerId, NotificationKind.purchaseConfirmed, {
+      'live_id': p.liveId,
+      'item_id': p.itemId,
+      'amount_millimes': p.priceMillimes,
+    });

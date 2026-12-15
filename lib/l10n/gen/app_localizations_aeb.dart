@@ -1962,4 +1962,78 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get analyticsEmpty => 'Mazel ma famma 7atta commande fel modda hedhi.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsTile => 'Notifications';
+
+  @override
+  String notificationsUnread(String count) {
+    return '$count jdod';
+  }
+
+  @override
+  String get notificationsEmpty => 'Mafamma 7atta notification lin tawa';
+
+  @override
+  String get notificationPrefsTitle => 'Chnowa t7eb tousslek';
+
+  @override
+  String get notificationGroupLives => 'Lives mta3 el vendeurs eli tetba3hom';
+
+  @override
+  String get notificationGroupAuctions => 'Enchères (7ad 3adda 3lik, rba7t)';
+
+  @override
+  String get notificationGroupOrders => 'Achats w commandes';
+
+  @override
+  String get notificationGroupSelling => 'Bi3 (stock 9lil, demande vendeur)';
+
+  @override
+  String get notificationPushNote =>
+      'Les notifications 3al telephone yemchiw ki ykoun el serveur jehez. Tawa tal9ahom lehna.';
+
+  @override
+  String notifFollowedLive(String title) {
+    return 'Live bda tawa: $title';
+  }
+
+  @override
+  String notifPurchaseConfirmed(String amount) {
+    return 'Mabrouk! El produit mte3ek b $amount';
+  }
+
+  @override
+  String notifOutbid(String amount) {
+    return '7ad 3adda 3lik: $amount';
+  }
+
+  @override
+  String notifAuctionWon(String amount) {
+    return 'Rba7t el enchère b $amount';
+  }
+
+  @override
+  String notifOrderUpdate(String number) {
+    return 'Commande $number tbadlet';
+  }
+
+  @override
+  String get notifRequestUpdate => 'Famma jdid 3la demande mte3ek';
+
+  @override
+  String notifLowStock(String title, String stock) {
+    return 'Stock 9lil: $title (b9a $stock)';
+  }
+
+  @override
+  String get notifApplicationApproved =>
+      'Demande el vendeur t9ablet, tnajem tebda tbi3';
+
+  @override
+  String get notifApplicationRefused =>
+      'Demande el vendeur ma t9ableteech, chouf el sebba';
 }

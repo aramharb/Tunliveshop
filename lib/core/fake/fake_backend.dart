@@ -5,6 +5,7 @@ import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/chat/domain/chat_message.dart';
 import 'package:souk_live/features/finance/domain/finance.dart';
+import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/features/seller_application/domain/seller_application.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
@@ -61,6 +62,67 @@ class FakeBackend {
   /// Buyer requests on orders, by id (P2-06).
   final Map<String, OrderRequest> orderRequests = {};
   final List<RequestMessage> requestMessages = [];
+
+  /// Notifications, oldest first, and preferences by user (P2-10).
+  final List<AppNotification> notifications = [];
+  final Map<String, NotificationPrefs> notificationPrefs = {};
+
+  /// Writes a notification like the server's `notify_user`: nothing when
+  /// the person turned that group off.
+  void notifyUser(
+    String? userId,
+    NotificationKind kind, [
+    Map<String, Object?> data = const {},
+  ]) {
+    if (userId == null) return;
+    if (!(notificationPrefs[userId] ?? const NotificationPrefs()).allows(
+      kind,
+    )) {
+      return;
+    }
+    notifications.add(
+      AppNotification(
+        id: 'n-${notifications.length + 1}',
+        userId: userId,
+        kind: kind,
+        createdAt: clock(),
+        data: data,
+      ),
+    );
+  }
+
+  /// Takes one piece out of stock and warns the seller when it runs low,
+  /// like the server's `notify_low_stock`.
+  void takeOneFromStock(SellerItem item) {
+    final left = item.stock - 1;
+    items[item.id] = item.copyWith(stock: left);
+    if (item.stock > lowStockThreshold && left <= lowStockThreshold) {
+      notifyUser(item.sellerId, NotificationKind.lowStock, {
+        'item_id': item.id,
+        'title': item.title,
+        'stock': left,
+      });
+    }
+  }
+
+  /// Adds to the order history and tells the other party, like the
+  /// server's `notify_order_event`.
+  void addOrderEvent(OrderEvent event) {
+    orderEvents.add(event);
+    final order = orders[event.orderId];
+    if (order == null || event.status == OrderStatus.open) return;
+    final toSeller = event.actorId == order.buyerId;
+    notifyUser(
+      toSeller ? order.sellerId : order.buyerId,
+      NotificationKind.orderUpdate,
+      {
+        'order_id': order.id,
+        'number': order.number,
+        'status': event.status.name,
+        'to_seller': toSeller,
+      },
+    );
+  }
 
   /// Applications to sell, by id (P2-08).
   final Map<String, SellerApplication> sellerApplications = {};

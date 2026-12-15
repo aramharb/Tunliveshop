@@ -45,7 +45,7 @@ until the owner gives real keys (P1-15).
 | P2-07 | Financial dashboard: order values, delivered revenue, cash awaiting settlement, expenses, discounts, canceled/refused/returned values, periods, export | 2.17 | P2-03 | Totals match the orders in tests | done |
 | P2-08 | Seller verification: apply, submit documents, track status (the owner reviews by hand, section 18.2) | 2.1, 4.5 | P1-02 | Seller sees pending, approved or refused | done |
 | P2-09 | Basic seller analytics and post-live summary | 2.13, 2.14, 2.18 (basic) | P1-10 | Summary lists sold, unsold, buyers, order value | done |
-| P2-10 | Push notifications (FCM, free): followed seller live, purchase, outbid, order status | 3.15, 2.3 (low stock) | P1-12 | Notification events written by the backend; device push needs keys | todo |
+| P2-10 | Push notifications (FCM, free): followed seller live, purchase, outbid, order status | 3.15, 2.3 (low stock) | P1-12 | Notification events written by the backend; device push needs keys | done (in-app list and switches; phone push waits for the Firebase keys, M4) |
 
 ## Phase 3 — Community and growth
 

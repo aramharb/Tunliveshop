@@ -13,6 +13,7 @@ import 'package:souk_live/features/discovery/presentation/discovery_screen.dart'
 import 'package:souk_live/features/live/presentation/live_form_screen.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
 import 'package:souk_live/features/live/presentation/seller_live_screen.dart';
+import 'package:souk_live/features/notifications/presentation/notifications_screen.dart';
 import 'package:souk_live/features/profile/presentation/address_form_screen.dart';
 import 'package:souk_live/features/profile/presentation/addresses_screen.dart';
 import 'package:souk_live/features/profile/presentation/edit_profile_screen.dart';
@@ -63,6 +64,7 @@ abstract final class AppRoutes {
   static const String editProfile = '/profile/edit';
   static const String addresses = '/profile/addresses';
   static const String sellerApplication = '/profile/seller';
+  static const String notifications = '/profile/notifications';
   static const String newAddress = '/profile/addresses/new';
   static const String editAddress = '/profile/addresses/:addressId';
   static const String liveRoom = '/live/:liveId';
@@ -167,6 +169,11 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'edit',
                     builder: (context, state) => const EditProfileScreen(),
+                  ),
+                  // Notifications and their switches (P2-10).
+                  GoRoute(
+                    path: 'notifications',
+                    builder: (context, state) => const NotificationsScreen(),
                   ),
                   // Apply to sell (P2-08).
                   GoRoute(

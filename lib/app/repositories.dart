@@ -13,6 +13,8 @@ import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
 import 'package:souk_live/features/finance/data/fake_finance_repository.dart';
 import 'package:souk_live/features/finance/data/finance_repository.dart';
+import 'package:souk_live/features/notifications/data/fake_notification_repository.dart';
+import 'package:souk_live/features/notifications/data/notification_repository.dart';
 import 'package:souk_live/features/seller_application/data/fake_seller_application_repository.dart';
 import 'package:souk_live/features/seller_application/data/seller_application_repository.dart';
 import 'package:souk_live/features/live/data/fake_live_sync.dart';
@@ -91,6 +93,13 @@ ChatRepository chatRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
 OrderRepository orderRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData
     ? FakeOrderRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// Notifications and their preferences (P2-10).
+@Riverpod(keepAlive: true)
+NotificationRepository notificationRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeNotificationRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// Applying to sell (P2-08).

@@ -1,5 +1,6 @@
 import 'package:uuid/uuid.dart';
 
+import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/auctions/data/auction_repository.dart';
@@ -98,6 +99,15 @@ class FakeAuctionRepository implements AuctionRepository {
     );
     if (decided case Ok(:final value)) {
       _db.auctions[auctionId] = value;
+      final before = auction.highestBidderId;
+      if (before != null && before != value.highestBidderId) {
+        _db.notifyUser(before, NotificationKind.outbid, {
+          'live_id': value.liveId,
+          'auction_id': value.id,
+          'item_id': value.itemId,
+          'amount_millimes': value.highestBidMillimes,
+        });
+      }
       _db.bids[bidId] = Bid(
         id: bidId,
         auctionId: auctionId,
@@ -153,8 +163,14 @@ class FakeAuctionRepository implements AuctionRepository {
     );
     _db
       ..purchases[purchase.id] = purchase
-      ..items[item.id] = item.copyWith(stock: item.stock - 1)
+      ..takeOneFromStock(item)
       ..auctions[auctionId] = sold
+      ..notifyUser(winner, NotificationKind.auctionWon, {
+        'live_id': sold.liveId,
+        'auction_id': sold.id,
+        'item_id': sold.itemId,
+        'amount_millimes': sold.highestBidMillimes,
+      })
       ..notify();
     return Ok(sold);
   }

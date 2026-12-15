@@ -43,6 +43,16 @@ erDiagram
 
 Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 
+### Notifications (P2-10)
+
+- `notifications(id, user_id, kind, data jsonb, created_at, read_at, pushed_at)`:
+  written only by triggers through `notify_user(user, kind, data)`, which skips a
+  group the person switched off in `notification_prefs(user_id, lives, auctions,
+  orders, selling)`. Triggers: a live starts (followers), purchase held, outbid,
+  auction won, order step (the other party), order request, stock at 1 or less,
+  seller application decided. The owner reads their rows and may only set `read_at`.
+- `device_tokens.platform` (`android` or `ios`) for the push sender.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
@@ -137,7 +147,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `auction` | `start` (seller: start price, increment, duration, mode; pins the product), `bid` (buyer, idempotent on the bid id), `close` (anyone; refused before the deadline; the highest bidder gets a reservation at the bid price) | App |
 | (all of the above) | After the rule passes, tell the live's room what changed over the data channel (`_shared/live_events.ts`, P1-09) | — |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
-| `notify` | Sends FCM pushes (live started for followers, purchase updates) | Other functions |
+| `notify` | Sends the FCM push for each new `notifications` row and sets `pushed_at` (waits for the Firebase keys) | Database webhook |
 
 ## Search and filtering
 

@@ -1,3 +1,4 @@
+import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/seller_application/data/seller_application_repository.dart';
@@ -78,7 +79,12 @@ class FakeSellerApplicationRepository implements SellerApplicationRepository {
       ownerNote: reason.isEmpty ? null : reason,
       reviewedAt: _db.clock(),
     );
-    _db.sellerApplications[app.id] = done;
+    _db
+      ..sellerApplications[app.id] = done
+      ..notifyUser(app.userId, NotificationKind.applicationReviewed, {
+        'application_id': app.id,
+        'status': done.status.name,
+      });
     if (approve) {
       final user = _db.users[app.userId];
       if (user != null) _db.users[app.userId] = user.copyWith(isSeller: true);

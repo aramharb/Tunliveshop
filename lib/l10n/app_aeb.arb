@@ -1087,5 +1087,76 @@
         "type": "String"
       }
     }
-  }
+  },
+  "notificationsTitle": "Notifications",
+  "notificationsTile": "Notifications",
+  "notificationsUnread": "{count} jdod",
+  "@notificationsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsEmpty": "Mafamma 7atta notification lin tawa",
+  "notificationPrefsTitle": "Chnowa t7eb tousslek",
+  "notificationGroupLives": "Lives mta3 el vendeurs eli tetba3hom",
+  "notificationGroupAuctions": "Enchères (7ad 3adda 3lik, rba7t)",
+  "notificationGroupOrders": "Achats w commandes",
+  "notificationGroupSelling": "Bi3 (stock 9lil, demande vendeur)",
+  "notificationPushNote": "Les notifications 3al telephone yemchiw ki ykoun el serveur jehez. Tawa tal9ahom lehna.",
+  "notifFollowedLive": "Live bda tawa: {title}",
+  "@notifFollowedLive": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPurchaseConfirmed": "Mabrouk! El produit mte3ek b {amount}",
+  "@notifPurchaseConfirmed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOutbid": "7ad 3adda 3lik: {amount}",
+  "@notifOutbid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAuctionWon": "Rba7t el enchère b {amount}",
+  "@notifAuctionWon": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOrderUpdate": "Commande {number} tbadlet",
+  "@notifOrderUpdate": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRequestUpdate": "Famma jdid 3la demande mte3ek",
+  "notifLowStock": "Stock 9lil: {title} (b9a {stock})",
+  "@notifLowStock": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "notifApplicationApproved": "Demande el vendeur t9ablet, tnajem tebda tbi3",
+  "notifApplicationRefused": "Demande el vendeur ma t9ableteech, chouf el sebba"
 }
