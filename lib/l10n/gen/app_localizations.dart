@@ -4506,6 +4506,162 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Ta5fidh ({code})'**
   String orderDiscount(String code);
+
+  /// No description provided for @ruleInvalidOffer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Es-soum lazem ykoun men nos soum el 7aja w a9al menou'**
+  String get ruleInvalidOffer;
+
+  /// No description provided for @ruleOfferClosed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El offre hedhi wfét wala jéha jweb'**
+  String get ruleOfferClosed;
+
+  /// No description provided for @ruleOfferAlreadyOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3andek deja offre 3al 7aja hedhi'**
+  String get ruleOfferAlreadyOpen;
+
+  /// No description provided for @offerMake.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A3ti soumek'**
+  String get offerMake;
+
+  /// No description provided for @offerRegular.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soumha: {price}'**
+  String offerRegular(String price);
+
+  /// No description provided for @offerRange.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bin {min} w a9al men {price}'**
+  String offerRange(String min, String price);
+
+  /// No description provided for @offerTheirs.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Offre mta3ou: {amount}'**
+  String offerTheirs(String amount);
+
+  /// No description provided for @offerAmountLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Es-soum (DT)'**
+  String get offerAmountLabel;
+
+  /// No description provided for @offerSend.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath'**
+  String get offerSend;
+
+  /// No description provided for @offerSent.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Offre tba3thet lel bayya3'**
+  String get offerSent;
+
+  /// No description provided for @offerPending.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Offre {amount} · testanna fil bayya3'**
+  String offerPending(String amount);
+
+  /// No description provided for @offerCountered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El bayya3 y9ollek {amount}'**
+  String offerCountered(String amount);
+
+  /// No description provided for @offerWithdraw.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i'**
+  String get offerWithdraw;
+
+  /// No description provided for @offerAccept.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9bel'**
+  String get offerAccept;
+
+  /// No description provided for @offerReject.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Erfedh'**
+  String get offerReject;
+
+  /// No description provided for @offerCounter.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A3ti soum e5er'**
+  String get offerCounter;
+
+  /// No description provided for @offerCounterTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum e5er'**
+  String get offerCounterTitle;
+
+  /// No description provided for @offerAccepted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tfehmtou! El 7aja m7jouza b {amount}'**
+  String offerAccepted(String amount);
+
+  /// No description provided for @sellerOffersTab.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Offres'**
+  String get sellerOffersTab;
+
+  /// No description provided for @sellerOffersEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma famma 7atta offre'**
+  String get sellerOffersEmpty;
+
+  /// No description provided for @sellerOfferLine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{name} y9ollek {amount} (soumha {price})'**
+  String sellerOfferLine(String name, String amount, String price);
+
+  /// No description provided for @sellerOfferCountered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{name}: 9otlou {amount}, testanna fih'**
+  String sellerOfferCountered(String name, String amount);
+
+  /// No description provided for @notifOfferReceived.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Offre jdida {amount} 3la {title}'**
+  String notifOfferReceived(String amount, String title);
+
+  /// No description provided for @notifOfferCountered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El bayya3 y9ollek {amount} 3la {title}'**
+  String notifOfferCountered(String amount, String title);
+
+  /// No description provided for @notifOfferAccepted.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Offre ma9boula: {title} b {amount}'**
+  String notifOfferAccepted(String title, String amount);
+
+  /// No description provided for @notifOfferRejected.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Offre marfoudha: {title}'**
+  String notifOfferRejected(String title);
 }
 
 class _AppLocalizationsDelegate

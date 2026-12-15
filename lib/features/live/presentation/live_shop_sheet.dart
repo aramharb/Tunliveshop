@@ -15,6 +15,7 @@ import 'package:souk_live/features/live/domain/live_shop.dart';
 import 'package:souk_live/features/live/presentation/buy_now_action.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/live/presentation/product_picker.dart';
+import 'package:souk_live/features/offers/presentation/offer_widgets.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -349,21 +350,40 @@ class _BuyerActionState extends ConsumerState<_BuyerAction> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return switch (widget.tab) {
-      LiveShopTab.buyNow => FilledButton(
-        key: Key('buy-${widget.item.id}'),
-        onPressed: _sending
-            ? null
-            : () async {
-                setState(() => _sending = true);
-                await buyNowAndTell(
+      LiveShopTab.buyNow => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (widget.item.stock > 0)
+            IconButton(
+              key: Key('offer-${widget.item.id}'),
+              tooltip: l10n.offerMake,
+              icon: const Icon(Icons.local_offer_outlined),
+              onPressed: () => unawaited(
+                makeOfferFlow(
                   context,
                   ref,
                   liveId: widget.liveId,
-                  itemId: widget.item.id,
-                );
-                if (mounted) setState(() => _sending = false);
-              },
-        child: Text(l10n.buyNow),
+                  item: widget.item,
+                ),
+              ),
+            ),
+          FilledButton(
+            key: Key('buy-${widget.item.id}'),
+            onPressed: _sending
+                ? null
+                : () async {
+                    setState(() => _sending = true);
+                    await buyNowAndTell(
+                      context,
+                      ref,
+                      liveId: widget.liveId,
+                      itemId: widget.item.id,
+                    );
+                    if (mounted) setState(() => _sending = false);
+                  },
+            child: Text(l10n.buyNow),
+          ),
+        ],
       ),
       LiveShopTab.auction => Tooltip(
         message: l10n.liveShopAuctionSoon,

@@ -18,6 +18,7 @@ _Purchase _$PurchaseFromJson(Map<String, dynamic> json) => _Purchase(
   createdAt: DateTime.parse(json['createdAt'] as String),
   auctionId: json['auctionId'] as String?,
   flashSaleId: json['flashSaleId'] as String?,
+  offerId: json['offerId'] as String?,
   orderId: json['orderId'] as String?,
 );
 
@@ -33,6 +34,7 @@ Map<String, dynamic> _$PurchaseToJson(_Purchase instance) => <String, dynamic>{
   'createdAt': instance.createdAt.toIso8601String(),
   'auctionId': instance.auctionId,
   'flashSaleId': instance.flashSaleId,
+  'offerId': instance.offerId,
   'orderId': instance.orderId,
 };
 

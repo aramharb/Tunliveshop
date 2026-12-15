@@ -32,6 +32,9 @@ abstract class Purchase with _$Purchase {
     /// Set when the buyer got the flash sale price (P3-06).
     String? flashSaleId,
 
+    /// The price offer it came from (P3-07), if any.
+    String? offerId,
+
     /// The order it is a line of (P1-10): set while reserved, kept after the
     /// order itself expired or was cancelled, so the order keeps its history.
     String? orderId,

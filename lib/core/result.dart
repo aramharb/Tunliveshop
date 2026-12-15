@@ -162,6 +162,17 @@ enum RuleCode {
 
   /// Coupons (P3-07): only for the shop followers.
   couponFollowersOnly,
+
+  /// Price offers (P3-07): an amount below half the price or not below it,
+  /// or a counter not between the offer and the price.
+  invalidOffer,
+
+  /// Price offers (P3-07): already answered, withdrawn, expired or the live
+  /// is over.
+  offerClosed,
+
+  /// Price offers (P3-07): this buyer already has an open offer on it.
+  offerAlreadyOpen,
 }
 
 final class UnknownFailure extends AppFailure {

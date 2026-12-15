@@ -10,6 +10,7 @@ import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
 import 'package:souk_live/features/flash_sales/presentation/flash_sale_widgets.dart';
+import 'package:souk_live/features/offers/presentation/offer_widgets.dart';
 import 'package:souk_live/features/chat/presentation/live_chat_view.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -86,6 +87,7 @@ class LiveRoomScreen extends ConsumerWidget {
                   ),
                 if (!ended) AuctionPanel(liveId: liveId, asSeller: false),
                 if (!ended) FlashSalePanel(liveId: liveId, asSeller: false),
+                if (!ended) BuyerOffersPanel(liveId: liveId),
                 if (!ended) _PinnedItemPanel(liveId: liveId),
                 if (!ended) ChatInput(liveId: liveId, onVideo: true),
               ],

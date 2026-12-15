@@ -15,6 +15,8 @@ enum NotificationKind {
   applicationReviewed,
   reviewReceived,
   messageReceived,
+  offerReceived,
+  offerAnswered,
 }
 
 /// The switches on the preferences screen.
@@ -27,10 +29,12 @@ NotificationGroup groupOf(NotificationKind kind) => switch (kind) {
   NotificationKind.auctionWon => NotificationGroup.auctions,
   NotificationKind.lowStock ||
   NotificationKind.applicationReviewed ||
-  NotificationKind.reviewReceived => NotificationGroup.selling,
+  NotificationKind.reviewReceived ||
+  NotificationKind.offerReceived => NotificationGroup.selling,
   NotificationKind.purchaseConfirmed ||
   NotificationKind.orderUpdate ||
-  NotificationKind.requestUpdate => NotificationGroup.orders,
+  NotificationKind.requestUpdate ||
+  NotificationKind.offerAnswered => NotificationGroup.orders,
 };
 
 @freezed

@@ -123,6 +123,8 @@ IconData _icon(NotificationKind kind) => switch (kind) {
   NotificationKind.applicationReviewed => Icons.verified_outlined,
   NotificationKind.reviewReceived => Icons.star_outline,
   NotificationKind.messageReceived => Icons.chat_bubble_outline,
+  NotificationKind.offerReceived ||
+  NotificationKind.offerAnswered => Icons.local_offer_outlined,
 };
 
 String _str(AppNotification n, String key) => '${n.data[key] ?? ''}';
@@ -155,6 +157,15 @@ String notificationText(AppLocalizations l10n, AppNotification n) =>
         _str(n, 'stars'),
         _str(n, 'number'),
       ),
+      NotificationKind.offerReceived => l10n.notifOfferReceived(
+        _amount(n),
+        _str(n, 'title'),
+      ),
+      NotificationKind.offerAnswered => switch (_str(n, 'status')) {
+        'countered' => l10n.notifOfferCountered(_amount(n), _str(n, 'title')),
+        'accepted' => l10n.notifOfferAccepted(_str(n, 'title'), _amount(n)),
+        _ => l10n.notifOfferRejected(_str(n, 'title')),
+      },
       NotificationKind.applicationReviewed =>
         _str(n, 'status') == 'approved'
             ? l10n.notifApplicationApproved
@@ -167,7 +178,10 @@ String? notificationTarget(AppNotification n) {
   final order = n.data['order_id'];
   final toSeller = n.data['to_seller'] == true;
   return switch (n.kind) {
+    NotificationKind.offerAnswered when toSeller && live is String =>
+      AppRoutes.sellerLiveFor(live),
     NotificationKind.followedLive ||
+    NotificationKind.offerAnswered ||
     NotificationKind.purchaseConfirmed ||
     NotificationKind.outbid ||
     NotificationKind.auctionWon when live is String => AppRoutes.liveRoomFor(
@@ -179,6 +193,8 @@ String? notificationTarget(AppNotification n) {
         when order is String =>
       AppRoutes.orderFor(order),
     NotificationKind.lowStock => AppRoutes.inventory,
+    NotificationKind.offerReceived when live is String =>
+      AppRoutes.sellerLiveFor(live),
     NotificationKind.applicationReviewed => AppRoutes.sellerApplication,
     NotificationKind.messageReceived when n.data['from_id'] is String =>
       AppRoutes.threadWith(n.data['from_id']! as String),

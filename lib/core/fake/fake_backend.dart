@@ -4,6 +4,7 @@ import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/features/messages/domain/direct_message.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/coupons/domain/coupon.dart';
+import 'package:souk_live/features/offers/domain/price_offer.dart';
 import 'package:souk_live/features/flash_sales/domain/flash_sale.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/chat/domain/chat_message.dart';
@@ -55,6 +56,9 @@ class FakeBackend {
 
   /// Flash sales by id (P3-06).
   final Map<String, FlashSale> flashSales = {};
+
+  /// Buyer price offers by id (P3-07).
+  final Map<String, PriceOffer> offers = {};
   final Map<String, Bid> bids = {};
   final Map<String, DeliveryAddress> addresses = {};
 

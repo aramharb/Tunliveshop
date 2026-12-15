@@ -2493,4 +2493,107 @@ class AppLocalizationsAeb extends AppLocalizations {
   String orderDiscount(String code) {
     return 'Ta5fidh ($code)';
   }
+
+  @override
+  String get ruleInvalidOffer =>
+      'Es-soum lazem ykoun men nos soum el 7aja w a9al menou';
+
+  @override
+  String get ruleOfferClosed => 'El offre hedhi wfét wala jéha jweb';
+
+  @override
+  String get ruleOfferAlreadyOpen => '3andek deja offre 3al 7aja hedhi';
+
+  @override
+  String get offerMake => 'A3ti soumek';
+
+  @override
+  String offerRegular(String price) {
+    return 'Soumha: $price';
+  }
+
+  @override
+  String offerRange(String min, String price) {
+    return 'Bin $min w a9al men $price';
+  }
+
+  @override
+  String offerTheirs(String amount) {
+    return 'Offre mta3ou: $amount';
+  }
+
+  @override
+  String get offerAmountLabel => 'Es-soum (DT)';
+
+  @override
+  String get offerSend => 'Ab3ath';
+
+  @override
+  String get offerSent => 'Offre tba3thet lel bayya3';
+
+  @override
+  String offerPending(String amount) {
+    return 'Offre $amount · testanna fil bayya3';
+  }
+
+  @override
+  String offerCountered(String amount) {
+    return 'El bayya3 y9ollek $amount';
+  }
+
+  @override
+  String get offerWithdraw => 'Na77i';
+
+  @override
+  String get offerAccept => '9bel';
+
+  @override
+  String get offerReject => 'Erfedh';
+
+  @override
+  String get offerCounter => 'A3ti soum e5er';
+
+  @override
+  String get offerCounterTitle => 'Soum e5er';
+
+  @override
+  String offerAccepted(String amount) {
+    return 'Tfehmtou! El 7aja m7jouza b $amount';
+  }
+
+  @override
+  String get sellerOffersTab => 'Offres';
+
+  @override
+  String get sellerOffersEmpty => 'Ma famma 7atta offre';
+
+  @override
+  String sellerOfferLine(String name, String amount, String price) {
+    return '$name y9ollek $amount (soumha $price)';
+  }
+
+  @override
+  String sellerOfferCountered(String name, String amount) {
+    return '$name: 9otlou $amount, testanna fih';
+  }
+
+  @override
+  String notifOfferReceived(String amount, String title) {
+    return 'Offre jdida $amount 3la $title';
+  }
+
+  @override
+  String notifOfferCountered(String amount, String title) {
+    return 'El bayya3 y9ollek $amount 3la $title';
+  }
+
+  @override
+  String notifOfferAccepted(String title, String amount) {
+    return 'Offre ma9boula: $title b $amount';
+  }
+
+  @override
+  String notifOfferRejected(String title) {
+    return 'Offre marfoudha: $title';
+  }
 }

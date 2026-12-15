@@ -1471,5 +1471,136 @@
         "type": "String"
       }
     }
+  },
+  "ruleInvalidOffer": "Es-soum lazem ykoun men nos soum el 7aja w a9al menou",
+  "ruleOfferClosed": "El offre hedhi wfét wala jéha jweb",
+  "ruleOfferAlreadyOpen": "3andek deja offre 3al 7aja hedhi",
+  "offerMake": "A3ti soumek",
+  "offerRegular": "Soumha: {price}",
+  "@offerRegular": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "offerRange": "Bin {min} w a9al men {price}",
+  "@offerRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "offerTheirs": "Offre mta3ou: {amount}",
+  "@offerTheirs": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offerAmountLabel": "Es-soum (DT)",
+  "offerSend": "Ab3ath",
+  "offerSent": "Offre tba3thet lel bayya3",
+  "offerPending": "Offre {amount} · testanna fil bayya3",
+  "@offerPending": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offerCountered": "El bayya3 y9ollek {amount}",
+  "@offerCountered": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offerWithdraw": "Na77i",
+  "offerAccept": "9bel",
+  "offerReject": "Erfedh",
+  "offerCounter": "A3ti soum e5er",
+  "offerCounterTitle": "Soum e5er",
+  "offerAccepted": "Tfehmtou! El 7aja m7jouza b {amount}",
+  "@offerAccepted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerOffersTab": "Offres",
+  "sellerOffersEmpty": "Ma famma 7atta offre",
+  "sellerOfferLine": "{name} y9ollek {amount} (soumha {price})",
+  "@sellerOfferLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerOfferCountered": "{name}: 9otlou {amount}, testanna fih",
+  "@sellerOfferCountered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOfferReceived": "Offre jdida {amount} 3la {title}",
+  "@notifOfferReceived": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOfferCountered": "El bayya3 y9ollek {amount} 3la {title}",
+  "@notifOfferCountered": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOfferAccepted": "Offre ma9boula: {title} b {amount}",
+  "@notifOfferAccepted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOfferRejected": "Offre marfoudha: {title}",
+  "@notifOfferRejected": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -12,6 +12,9 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
 import 'package:souk_live/features/flash_sales/presentation/flash_sale_widgets.dart';
+import 'package:souk_live/features/offers/domain/price_offer.dart';
+import 'package:souk_live/features/offers/presentation/offer_providers.dart';
+import 'package:souk_live/features/offers/presentation/offer_widgets.dart';
 import 'package:souk_live/features/chat/presentation/live_chat_view.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -279,12 +282,13 @@ class _BottomTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Column(
         children: [
           TabBar(
             tabs: [
               Tab(key: const Key('tab-buyers'), text: l10n.buyersPanelTitle),
+              Tab(key: const Key('tab-offers'), child: _OffersTabLabel(liveId)),
               Tab(key: const Key('tab-chat'), text: l10n.tabChat),
             ],
           ),
@@ -292,6 +296,7 @@ class _BottomTabs extends StatelessWidget {
             child: TabBarView(
               children: [
                 _BuyersPanel(liveId: liveId),
+                SellerOffersPanel(liveId: liveId),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -311,6 +316,23 @@ class _BottomTabs extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// "Offres" with the number waiting for an answer.
+class _OffersTabLabel extends ConsumerWidget {
+  const _OffersTabLabel(this.liveId);
+
+  final String liveId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = ref.read(appClockProvider)();
+    final waiting = (ref.watch(liveOffersProvider(liveId)).value ?? const [])
+        .where((o) => o.status == OfferStatus.pending && o.isOpenAt(now))
+        .length;
+    final label = AppLocalizations.of(context).sellerOffersTab;
+    return Text(waiting == 0 ? label : '$label ($waiting)');
   }
 }
 

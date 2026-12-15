@@ -64,7 +64,10 @@ export type RuleCode =
   | "couponNotValid"
   | "couponMinimum"
   | "couponUsedUp"
-  | "couponFollowersOnly";
+  | "couponFollowersOnly"
+  | "invalidOffer"
+  | "offerClosed"
+  | "offerAlreadyOpen";
 
 /** Every code, kept in step with `RuleCode` in lib/core/result.dart. */
 export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
@@ -118,6 +121,9 @@ export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
   "couponMinimum",
   "couponUsedUp",
   "couponFollowersOnly",
+  "invalidOffer",
+  "offerClosed",
+  "offerAlreadyOpen",
 ]);
 
 export function rule(code: RuleCode, status = 409): Response {

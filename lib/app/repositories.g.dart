@@ -593,6 +593,53 @@ final class CouponRepositoryProvider
 
 String _$couponRepositoryHash() => r'6f88f556437121cc2b57a0ff94bac9afa883daa8';
 
+/// Buyer price offers in a live (P3-07).
+
+@ProviderFor(offerRepository)
+final offerRepositoryProvider = OfferRepositoryProvider._();
+
+/// Buyer price offers in a live (P3-07).
+
+final class OfferRepositoryProvider
+    extends
+        $FunctionalProvider<OfferRepository, OfferRepository, OfferRepository>
+    with $Provider<OfferRepository> {
+  /// Buyer price offers in a live (P3-07).
+  OfferRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'offerRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$offerRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<OfferRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  OfferRepository create(Ref ref) {
+    return offerRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(OfferRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<OfferRepository>(value),
+    );
+  }
+}
+
+String _$offerRepositoryHash() => r'e17110ba033adfdc3f826eea784893e7fb3fffc3';
+
 /// Flash sales in a live (P3-06).
 
 @ProviderFor(flashSaleRepository)

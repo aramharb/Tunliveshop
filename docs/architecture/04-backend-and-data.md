@@ -105,6 +105,16 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   cancelled or expired order gives its use back. `order_summaries` has
   `discount_millimes`; the free-delivery threshold looks at the subtotal before it.
 
+### Price offers (P3-07)
+
+- `price_offers`: a buyer's offer on a fixed-price product in a live on air, with the
+  seller's counter, a status (pending, countered, accepted, rejected, withdrawn) and a
+  24-hour deadline. Each side reads only their own; written only by `make_offer` and
+  `answer_offer`.
+- Accepting inserts a reserved purchase at the agreed price (`purchases.offer_id`),
+  so the order trigger puts it in the buyer's order like Buy now. Notifications
+  `offer_received` (seller) and `offer_answered`.
+
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
@@ -200,6 +210,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | (all of the above) | After the rule passes, tell the live's room what changed over the data channel (`_shared/live_events.ts`, P1-09) | — |
 | `flash-sale` | `start` (seller: discount, sale pieces, minutes; pins the product) and `end`: calls `start_flash_sale` and `end_flash_sale` (P3-06) | App (seller) |
 | `coupon` | `create`, `setActive` (seller) and `preview` (buyer, at checkout): calls `create_coupon`, `set_coupon_active` and `preview_coupon` (P3-07) | App |
+| `offers` | `make` (buyer) and `answer` (accept, reject, counter, withdraw): calls `make_offer` and `answer_offer` (P3-07) | App |
 | `messages` | `send` (idempotent on the client id) and `read`: calls `send_message` and `read_conversation` (P3-04) | App |
 | `r2-upload-url` | Returns a presigned PUT URL for one photo (size and type limited) | App (seller) |
 | `notify` | Sends the FCM push for each new `notifications` row and sets `pushed_at` (waits for the Firebase keys) | Database webhook |

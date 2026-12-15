@@ -75,7 +75,7 @@ class FakePurchaseRepository implements PurchaseRepository {
         _db.purchases[purchaseId] = purchase;
         if (status == PurchaseStatus.reserved) {
           _db.takeOneFromStock(item);
-          _notifyHeld(_db, purchase);
+          notifyFakeHeld(_db, purchase);
         }
         _db.notify();
         return Ok(purchase);
@@ -161,7 +161,7 @@ void releaseFakePurchase(FakeBackend db, String purchaseId) {
   final next = nextBackup(line);
   if (next != null) {
     db.purchases[next.id] = next.copyWith(status: PurchaseStatus.reserved);
-    _notifyHeld(db, next);
+    notifyFakeHeld(db, next);
   } else {
     final item = db.items[purchase.itemId];
     if (item != null) db.items[item.id] = item.copyWith(stock: item.stock + 1);
@@ -169,7 +169,8 @@ void releaseFakePurchase(FakeBackend db, String purchaseId) {
 }
 
 /// Like `notify_purchase`: the buyer now holds the product.
-void _notifyHeld(FakeBackend db, Purchase p) =>
+/// Tells the buyer a piece is held for them (`notify_purchase`).
+void notifyFakeHeld(FakeBackend db, Purchase p) =>
     db.notifyUser(p.buyerId, NotificationKind.purchaseConfirmed, {
       'live_id': p.liveId,
       'item_id': p.itemId,
