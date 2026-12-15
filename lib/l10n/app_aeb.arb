@@ -970,5 +970,38 @@
         "type": "String"
       }
     }
-  }
+  },
+  "ruleAlreadySeller": "Enti deja bayya3",
+  "ruleApplicationOpen": "Talbek mazel yestanna fel mouraj3a",
+  "sellerApplyTile": "Walli bayya3 3al FripiLive",
+  "sellerApplyTileHint": "Ab3ath talbek w nrodou 3lik",
+  "sellerApplyTitle": "Talab bech twalli bayya3",
+  "sellerApplyIntro": "Nchoufou talbek b yedna. Ki nqablouh, tet7al el boutique mte3ek w tnajjem ta3mel lives.",
+  "sellerApplyShopName": "Esm el boutique",
+  "sellerApplyPhone": "Noumrou el telifoun",
+  "sellerApplyGovernorate": "El wilaya",
+  "sellerApplyKindIndividual": "Chakhs",
+  "sellerApplyKindCompany": "Charika",
+  "sellerApplyBusinessName": "Esm ech charika",
+  "sellerApplyRegistration": "Noumrou et-tasjil (RNE)",
+  "sellerApplyIdFront": "Taswira l9oddem mta3 el carte d'identité",
+  "sellerApplyIdBack": "Taswira mel lteli mta3 el carte",
+  "sellerApplySelfie": "Selfie bel carte (ken t7eb)",
+  "sellerApplyPrivacy": "Tsawer el carte ma yrahomch ken enti w fari9 FripiLive.",
+  "sellerApplySend": "Ab3ath et-talab",
+  "sellerApplySent": "Talbek wsel",
+  "sellerStatusPending": "Talbek yestanna fel mouraj3a",
+  "sellerStatusApproved": "Mabrouk! Talbek tqabel, enti tawa bayya3",
+  "sellerStatusRefused": "Talbek ma tqabelch",
+  "sellerStatusReason": "Es-sabab: {reason}",
+  "sellerApplyAgain": "3awed ab3ath talab",
+  "sellerVerified": "Bayya3 mwatheq",
+  "@sellerStatusReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerStartSelling": "Ebda tbi3"
 }

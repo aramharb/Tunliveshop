@@ -10,6 +10,8 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
+import 'package:souk_live/features/seller_application/domain/seller_application.dart';
+import 'package:souk_live/features/seller_application/presentation/seller_application_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// The signed-in account: picture, name, username, phone, role, links to
@@ -23,6 +25,7 @@ class ProfileScreen extends ConsumerWidget {
     final user = ref.watch(currentUserProvider).value;
     final env = ref.watch(appEnvProvider);
     final shopping = ref.watch(shoppingModeProvider);
+    final application = ref.watch(mySellerApplicationProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navProfile)),
       body: ListView(
@@ -72,6 +75,18 @@ class ProfileScreen extends ConsumerWidget {
                     .set(shopping: !shopping);
                 context.go(shopping ? AppRoutes.studio : AppRoutes.discovery);
               },
+            ),
+          if (user != null && !user.isSeller)
+            ListTile(
+              key: const Key('becomeSeller'),
+              leading: const Icon(Icons.storefront_outlined),
+              title: Text(l10n.sellerApplyTile),
+              subtitle: Text(switch (application?.status) {
+                ApplicationStatus.pending => l10n.sellerStatusPending,
+                ApplicationStatus.refused => l10n.sellerStatusRefused,
+                _ => l10n.sellerApplyTileHint,
+              }),
+              onTap: () => unawaited(context.push(AppRoutes.sellerApplication)),
             ),
           ListTile(
             key: const Key('addresses'),

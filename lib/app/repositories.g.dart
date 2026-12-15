@@ -439,6 +439,60 @@ final class OrderRepositoryProvider
 
 String _$orderRepositoryHash() => r'e6eb254f5a80636e49d3080717e976908947422b';
 
+/// Applying to sell (P2-08).
+
+@ProviderFor(sellerApplicationRepository)
+final sellerApplicationRepositoryProvider =
+    SellerApplicationRepositoryProvider._();
+
+/// Applying to sell (P2-08).
+
+final class SellerApplicationRepositoryProvider
+    extends
+        $FunctionalProvider<
+          SellerApplicationRepository,
+          SellerApplicationRepository,
+          SellerApplicationRepository
+        >
+    with $Provider<SellerApplicationRepository> {
+  /// Applying to sell (P2-08).
+  SellerApplicationRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sellerApplicationRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sellerApplicationRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<SellerApplicationRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SellerApplicationRepository create(Ref ref) {
+    return sellerApplicationRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SellerApplicationRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SellerApplicationRepository>(value),
+    );
+  }
+}
+
+String _$sellerApplicationRepositoryHash() =>
+    r'a826902fba81856d8c56eeb4d35fec9ff4ee36c3';
+
 /// The seller's expenses (P2-07).
 
 @ProviderFor(financeRepository)

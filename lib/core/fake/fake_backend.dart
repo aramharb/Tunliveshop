@@ -5,6 +5,7 @@ import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/chat/domain/chat_message.dart';
 import 'package:souk_live/features/finance/domain/finance.dart';
+import 'package:souk_live/features/seller_application/domain/seller_application.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/domain/order_request.dart';
@@ -60,6 +61,9 @@ class FakeBackend {
   /// Buyer requests on orders, by id (P2-06).
   final Map<String, OrderRequest> orderRequests = {};
   final List<RequestMessage> requestMessages = [];
+
+  /// Applications to sell, by id (P2-08).
+  final Map<String, SellerApplication> sellerApplications = {};
 
   /// Sellers' expenses, by id (P2-07).
   final Map<String, Expense> expenses = {};

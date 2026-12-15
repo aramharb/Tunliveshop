@@ -3216,6 +3216,162 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Ekteb mablagh s7i7'**
   String get expenseInvalid;
+
+  /// No description provided for @ruleAlreadySeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Enti deja bayya3'**
+  String get ruleAlreadySeller;
+
+  /// No description provided for @ruleApplicationOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talbek mazel yestanna fel mouraj3a'**
+  String get ruleApplicationOpen;
+
+  /// No description provided for @sellerApplyTile.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Walli bayya3 3al FripiLive'**
+  String get sellerApplyTile;
+
+  /// No description provided for @sellerApplyTileHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath talbek w nrodou 3lik'**
+  String get sellerApplyTileHint;
+
+  /// No description provided for @sellerApplyTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talab bech twalli bayya3'**
+  String get sellerApplyTitle;
+
+  /// No description provided for @sellerApplyIntro.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nchoufou talbek b yedna. Ki nqablouh, tet7al el boutique mte3ek w tnajjem ta3mel lives.'**
+  String get sellerApplyIntro;
+
+  /// No description provided for @sellerApplyShopName.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esm el boutique'**
+  String get sellerApplyShopName;
+
+  /// No description provided for @sellerApplyPhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Noumrou el telifoun'**
+  String get sellerApplyPhone;
+
+  /// No description provided for @sellerApplyGovernorate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El wilaya'**
+  String get sellerApplyGovernorate;
+
+  /// No description provided for @sellerApplyKindIndividual.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chakhs'**
+  String get sellerApplyKindIndividual;
+
+  /// No description provided for @sellerApplyKindCompany.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Charika'**
+  String get sellerApplyKindCompany;
+
+  /// No description provided for @sellerApplyBusinessName.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esm ech charika'**
+  String get sellerApplyBusinessName;
+
+  /// No description provided for @sellerApplyRegistration.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Noumrou et-tasjil (RNE)'**
+  String get sellerApplyRegistration;
+
+  /// No description provided for @sellerApplyIdFront.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Taswira l9oddem mta3 el carte d\'identité'**
+  String get sellerApplyIdFront;
+
+  /// No description provided for @sellerApplyIdBack.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Taswira mel lteli mta3 el carte'**
+  String get sellerApplyIdBack;
+
+  /// No description provided for @sellerApplySelfie.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Selfie bel carte (ken t7eb)'**
+  String get sellerApplySelfie;
+
+  /// No description provided for @sellerApplyPrivacy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tsawer el carte ma yrahomch ken enti w fari9 FripiLive.'**
+  String get sellerApplyPrivacy;
+
+  /// No description provided for @sellerApplySend.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ab3ath et-talab'**
+  String get sellerApplySend;
+
+  /// No description provided for @sellerApplySent.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talbek wsel'**
+  String get sellerApplySent;
+
+  /// No description provided for @sellerStatusPending.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talbek yestanna fel mouraj3a'**
+  String get sellerStatusPending;
+
+  /// No description provided for @sellerStatusApproved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mabrouk! Talbek tqabel, enti tawa bayya3'**
+  String get sellerStatusApproved;
+
+  /// No description provided for @sellerStatusRefused.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Talbek ma tqabelch'**
+  String get sellerStatusRefused;
+
+  /// No description provided for @sellerStatusReason.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Es-sabab: {reason}'**
+  String sellerStatusReason(String reason);
+
+  /// No description provided for @sellerApplyAgain.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3awed ab3ath talab'**
+  String get sellerApplyAgain;
+
+  /// No description provided for @sellerVerified.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bayya3 mwatheq'**
+  String get sellerVerified;
+
+  /// No description provided for @sellerStartSelling.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ebda tbi3'**
+  String get sellerStartSelling;
 }
 
 class _AppLocalizationsDelegate

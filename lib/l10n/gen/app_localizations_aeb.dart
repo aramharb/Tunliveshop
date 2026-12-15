@@ -1760,4 +1760,86 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get expenseInvalid => 'Ekteb mablagh s7i7';
+
+  @override
+  String get ruleAlreadySeller => 'Enti deja bayya3';
+
+  @override
+  String get ruleApplicationOpen => 'Talbek mazel yestanna fel mouraj3a';
+
+  @override
+  String get sellerApplyTile => 'Walli bayya3 3al FripiLive';
+
+  @override
+  String get sellerApplyTileHint => 'Ab3ath talbek w nrodou 3lik';
+
+  @override
+  String get sellerApplyTitle => 'Talab bech twalli bayya3';
+
+  @override
+  String get sellerApplyIntro =>
+      'Nchoufou talbek b yedna. Ki nqablouh, tet7al el boutique mte3ek w tnajjem ta3mel lives.';
+
+  @override
+  String get sellerApplyShopName => 'Esm el boutique';
+
+  @override
+  String get sellerApplyPhone => 'Noumrou el telifoun';
+
+  @override
+  String get sellerApplyGovernorate => 'El wilaya';
+
+  @override
+  String get sellerApplyKindIndividual => 'Chakhs';
+
+  @override
+  String get sellerApplyKindCompany => 'Charika';
+
+  @override
+  String get sellerApplyBusinessName => 'Esm ech charika';
+
+  @override
+  String get sellerApplyRegistration => 'Noumrou et-tasjil (RNE)';
+
+  @override
+  String get sellerApplyIdFront => 'Taswira l9oddem mta3 el carte d\'identité';
+
+  @override
+  String get sellerApplyIdBack => 'Taswira mel lteli mta3 el carte';
+
+  @override
+  String get sellerApplySelfie => 'Selfie bel carte (ken t7eb)';
+
+  @override
+  String get sellerApplyPrivacy =>
+      'Tsawer el carte ma yrahomch ken enti w fari9 FripiLive.';
+
+  @override
+  String get sellerApplySend => 'Ab3ath et-talab';
+
+  @override
+  String get sellerApplySent => 'Talbek wsel';
+
+  @override
+  String get sellerStatusPending => 'Talbek yestanna fel mouraj3a';
+
+  @override
+  String get sellerStatusApproved => 'Mabrouk! Talbek tqabel, enti tawa bayya3';
+
+  @override
+  String get sellerStatusRefused => 'Talbek ma tqabelch';
+
+  @override
+  String sellerStatusReason(String reason) {
+    return 'Es-sabab: $reason';
+  }
+
+  @override
+  String get sellerApplyAgain => '3awed ab3ath talab';
+
+  @override
+  String get sellerVerified => 'Bayya3 mwatheq';
+
+  @override
+  String get sellerStartSelling => 'Ebda tbi3';
 }

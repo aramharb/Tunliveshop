@@ -89,6 +89,13 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   the seller's answer, a recorded offline refund and the dispute flag the owner
   handles by hand; `order_request_messages` holds what buyer and seller say about one
   (P2-06). Requests change only through their functions.
+- `seller_applications`: a buyer's request to sell (shop name, phone, governorate,
+  person or company with its name and registration number, ID card photos). One waits
+  at a time. The owner reviews it by hand in the SQL editor with
+  `review_seller_application(id, approve, note)`; an approval sets `is_seller` and opens
+  the shop (P2-08, section 18.2). The ID photos go to the private Supabase Storage
+  bucket `seller-documents` (free tier), under the user's own folder, never to the
+  public R2 media bucket.
 - `seller_expenses`: what the seller writes down as spent (delivery, packaging, other),
   for the money dashboard (P2-07). Each seller reads and writes only their own; the
   dashboard's other figures are added up in the app from the seller's orders.
@@ -117,6 +124,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `order-shipment` | Calls `set_shipment`: carrier, tracking number and package count of an order (P2-03) | App (seller) |
 | `settlement-record` | Calls `record_settlement`: the cash of the ticked orders came in, as one settlement (P2-03) | App (seller) |
 | `order-request` | Buyer opens, withdraws or escalates a request on an order (P2-06) | App (buyer) |
+| `seller-application` | A buyer applies to become a seller (P2-08) | App (buyer) |
 | `order-request-answer` | Seller accepts or refuses a request, then records the refund (P2-06) | App (seller) |
 | `order-receipt` | Calls `confirm_receipt`: the buyer confirms the package arrived (P2-01) | App (buyer) |
 | `order-settle` | Calls `settle_order`: the seller received the cash the delivery company held (P2-01) | App (seller) |

@@ -134,6 +134,19 @@ class _Details extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(shop.name, style: Theme.of(context).textTheme.titleLarge),
+          // A shop opens only once the owner approved the seller (P2-08).
+          Row(
+            key: const Key('sellerVerified'),
+            children: [
+              Icon(
+                Icons.verified,
+                size: 16,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(width: 4),
+              Text(l10n.sellerVerified),
+            ],
+          ),
           if (shop.categories.isNotEmpty)
             Wrap(
               spacing: 6,

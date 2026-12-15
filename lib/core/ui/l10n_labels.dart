@@ -50,6 +50,8 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.requestOpen => l10n.ruleRequestOpen,
         RuleCode.returnWindowClosed => l10n.ruleReturnWindowClosed,
         RuleCode.invalidRequest => l10n.ruleInvalidRequest,
+        RuleCode.alreadySeller => l10n.ruleAlreadySeller,
+        RuleCode.applicationOpen => l10n.ruleApplicationOpen,
       },
     };
 

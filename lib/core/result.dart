@@ -116,6 +116,12 @@ enum RuleCode {
 
   /// Requests (P2-06): more than 5 photos, or a refund above the order total.
   invalidRequest,
+
+  /// Already a seller: nothing to apply for (P2-08).
+  alreadySeller,
+
+  /// A seller application is already waiting for the owner (P2-08).
+  applicationOpen,
 }
 
 final class UnknownFailure extends AppFailure {
