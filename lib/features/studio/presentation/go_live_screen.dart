@@ -68,6 +68,9 @@ class GoLiveScreen extends ConsumerWidget {
                       DateFormat('dd/MM HH:mm').format(live.scheduledAt!),
                     if (live.productIds.isNotEmpty)
                       l10n.liveProducts(live.productIds.length),
+                    if (live.repeatWeekly &&
+                        live.status == LiveStatus.scheduled)
+                      l10n.liveWeekly,
                   ].join(' · '),
                 ),
                 onTap: switch (live.status) {
@@ -105,7 +108,11 @@ class _ScheduledLiveMenu extends ConsumerWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.liveCancelConfirm),
-        content: Text(live.title),
+        content: Text(
+          live.repeatWeekly
+              ? '${live.title}\n\n${l10n.liveCancelStopsSeries}'
+              : live.title,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),

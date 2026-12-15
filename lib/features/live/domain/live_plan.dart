@@ -57,3 +57,48 @@ List<String> moveProduct(List<String> ids, int from, int to) {
   list.insert(to, id);
   return list;
 }
+
+/// `next_weekly_start()` in SQL: whole weeks after [base], the first one
+/// after [now].
+DateTime nextWeeklyStart(DateTime base, DateTime now) {
+  const week = Duration(days: 7);
+  var weeks = 1;
+  if (now.isAfter(base)) {
+    weeks = now.difference(base).inSeconds ~/ week.inSeconds + 1;
+  }
+  return base.add(week * weeks);
+}
+
+/// The live planned when a weekly live ends (`plan_next_weekly_live()`):
+/// same title, description, tags, cover and settings, a week later, with the
+/// products still active and in stock in the same order. Null for a live
+/// that does not repeat.
+LiveSession? nextWeeklyLive(
+  LiveSession ended, {
+  required String id,
+  required DateTime now,
+  required Map<String, SellerItem> items,
+}) {
+  if (!ended.repeatWeekly) return null;
+  final base = ended.scheduledAt ?? ended.startedAt ?? now;
+  return LiveSession(
+    id: id,
+    sellerId: ended.sellerId,
+    title: ended.title,
+    category: ended.category,
+    status: LiveStatus.scheduled,
+    scheduledAt: nextWeeklyStart(base, now),
+    description: ended.description,
+    tags: ended.tags,
+    thumbnailUrl: ended.thumbnailUrl,
+    verifiedBuyersOnly: ended.verifiedBuyersOnly,
+    repeatWeekly: true,
+    repeatOf: ended.id,
+    productIds: [
+      for (final itemId in ended.productIds)
+        if (items[itemId] case final item?
+            when item.status == ItemStatus.active && item.stock > 0)
+          itemId,
+    ],
+  );
+}

@@ -116,6 +116,16 @@ class FakeLiveRepository implements LiveRepository {
       _db.watch(() => _db.lives[liveId]);
 
   @override
+  Stream<int?> watchInterestedCount({
+    required String callerId,
+    required String liveId,
+  }) => _db.watch(() {
+    final live = _db.lives[liveId];
+    if (live == null || live.sellerId != callerId) return null;
+    return _db.bookmarks.where((b) => b.liveId == liveId).length;
+  });
+
+  @override
   Stream<List<LiveSession>> watchSellerLives(String sellerId) => _db.watch(
     () => _db.lives.values.where((l) => l.sellerId == sellerId).toList()
       ..sort((a, b) => _db.liveOrder[b.id]!.compareTo(_db.liveOrder[a.id]!)),
@@ -131,6 +141,7 @@ class FakeLiveRepository implements LiveRepository {
     String? coverUrl,
     DateTime? scheduledAt,
     List<String> productIds = const [],
+    bool repeatWeekly = false,
   }) async {
     await _db.delay();
     final seller = _db.users[sellerId];
@@ -149,6 +160,7 @@ class FakeLiveRepository implements LiveRepository {
         tags: tags,
         thumbnailUrl: coverUrl,
         productIds: productIds,
+        repeatWeekly: repeatWeekly,
       ),
       now: _db.clock(),
       items: _db.items,
@@ -234,13 +246,24 @@ class FakeLiveRepository implements LiveRepository {
     final live = _db.lives[liveId];
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
     _db.pinned.remove(liveId);
-    _db.addLive(
-      live.copyWith(
-        status: LiveStatus.ended,
-        viewerCount: 0,
-        endedAt: _db.clock(),
-      ),
+    final ended = live.copyWith(
+      status: LiveStatus.ended,
+      viewerCount: 0,
+      endedAt: _db.clock(),
     );
+    _db.addLive(ended);
+    // Like `plan_next_weekly_live`: a weekly live plans the next week once.
+    final next = live.status == LiveStatus.ended
+        ? null
+        : nextWeeklyLive(
+            ended,
+            id: _uuid.v4(),
+            now: _db.clock(),
+            items: _db.items,
+          );
+    if (next != null && !_db.lives.values.any((l) => l.repeatOf == live.id)) {
+      _db.addLive(next);
+    }
     return const Ok(null);
   }
 

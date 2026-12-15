@@ -65,6 +65,7 @@ class _PrepareLiveScreenState extends ConsumerState<PrepareLiveScreen> {
             ..sort((a, b) => a.code.compareTo(b.code)))
         : [for (final id in planned) ?byId[id]];
     final onAir = live?.status == LiveStatus.live;
+    final interested = ref.watch(interestedCountProvider(widget.liveId)).value;
 
     return Scaffold(
       appBar: AppBar(
@@ -84,6 +85,15 @@ class _PrepareLiveScreenState extends ConsumerState<PrepareLiveScreen> {
           ? Center(child: Text(l10n.noItems))
           : ListView(
               children: [
+                if (interested != null)
+                  ListTile(
+                    key: const Key('interestedCount'),
+                    leading: const Icon(Icons.bookmark_outline),
+                    title: Text(l10n.interestedCount(interested)),
+                    subtitle: live?.repeatWeekly ?? false
+                        ? Text(l10n.liveWeekly)
+                        : null,
+                  ),
                 if (planned.isEmpty)
                   ListTile(
                     leading: const Icon(Icons.info_outline),

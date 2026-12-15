@@ -41,6 +41,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
   String? _cover;
   DateTime? _scheduledAt;
   List<String> _productIds = [];
+  bool _repeatWeekly = false;
   LiveSession? _editing;
   bool _saving = false;
 
@@ -63,6 +64,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
       _cover = live.thumbnailUrl;
       _scheduledAt = live.scheduledAt;
       _productIds = [...live.productIds];
+      _repeatWeekly = live.repeatWeekly;
     });
   }
 
@@ -132,6 +134,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
             coverUrl: _cover,
             scheduledAt: _scheduledAt,
             productIds: _productIds,
+            repeatWeekly: _repeatWeekly,
           )
         : await repo.updateLive(
             callerId: user.id,
@@ -143,6 +146,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
               thumbnailUrl: _cover,
               scheduledAt: _scheduledAt ?? DateTime.now(),
               productIds: _productIds,
+              repeatWeekly: _repeatWeekly,
             ),
           );
     if (!mounted) return;
@@ -252,6 +256,14 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
                 trailing: Text(l10n.liveReschedule),
                 onTap: () => unawaited(_pickSchedule()),
               ),
+            SwitchListTile(
+              key: const Key('liveRepeatWeekly'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.liveRepeatWeekly),
+              subtitle: Text(l10n.liveRepeatWeeklyHelp),
+              value: _repeatWeekly,
+              onChanged: (v) => setState(() => _repeatWeekly = v),
+            ),
             const Divider(),
             ListTile(
               contentPadding: EdgeInsets.zero,

@@ -25,6 +25,7 @@ abstract interface class LiveRepository {
     String? coverUrl,
     DateTime? scheduledAt,
     List<String> productIds = const [],
+    bool repeatWeekly = false,
   });
 
   /// Edits, reorders the products of, or reschedules a live that has not
@@ -63,6 +64,13 @@ abstract interface class LiveRepository {
   });
 
   Stream<String?> watchPinnedItem(String liveId);
+
+  /// How many buyers bookmarked the live (scope 2.4). Null unless
+  /// [callerId] is its seller. Server: `interested_count`.
+  Stream<int?> watchInterestedCount({
+    required String callerId,
+    required String liveId,
+  });
 
   /// Lives picked for [userId], best first (P3-03). Server:
   /// `recommended_lives`.

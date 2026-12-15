@@ -21,7 +21,9 @@ mixin _$LiveSession {
  DateTime? get startedAt;/// When the seller ended it; starts the buyers' confirmation window.
  DateTime? get endedAt; String? get description; List<String> get tags;/// Products to present, in presentation order (scope 2.4).
  List<String> get productIds;/// Only buyers who already received an order may buy or bid (P3-10).
- bool get verifiedBuyersOnly;
+ bool get verifiedBuyersOnly;/// When it ends, the next live is planned a week later (P4-07).
+ bool get repeatWeekly;/// The weekly live this one follows, if any.
+ String? get repeatOf;
 /// Create a copy of LiveSession
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -35,20 +37,20 @@ $LiveSessionCopyWith<LiveSession> get copyWith => _$LiveSessionCopyWithImpl<Live
 @override
 bool operator ==(Object other) {
   final _this = this as LiveSession;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LiveSession&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.viewerCount, _this.viewerCount) || other.viewerCount == _this.viewerCount)&&(identical(other.peakViewerCount, _this.peakViewerCount) || other.peakViewerCount == _this.peakViewerCount)&&(identical(other.thumbnailUrl, _this.thumbnailUrl) || other.thumbnailUrl == _this.thumbnailUrl)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.endedAt, _this.endedAt) || other.endedAt == _this.endedAt)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&const DeepCollectionEquality().equals(other.productIds, _this.productIds)&&(identical(other.verifiedBuyersOnly, _this.verifiedBuyersOnly) || other.verifiedBuyersOnly == _this.verifiedBuyersOnly));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LiveSession&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.viewerCount, _this.viewerCount) || other.viewerCount == _this.viewerCount)&&(identical(other.peakViewerCount, _this.peakViewerCount) || other.peakViewerCount == _this.peakViewerCount)&&(identical(other.thumbnailUrl, _this.thumbnailUrl) || other.thumbnailUrl == _this.thumbnailUrl)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt)&&(identical(other.endedAt, _this.endedAt) || other.endedAt == _this.endedAt)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&const DeepCollectionEquality().equals(other.productIds, _this.productIds)&&(identical(other.verifiedBuyersOnly, _this.verifiedBuyersOnly) || other.verifiedBuyersOnly == _this.verifiedBuyersOnly)&&(identical(other.repeatWeekly, _this.repeatWeekly) || other.repeatWeekly == _this.repeatWeekly)&&(identical(other.repeatOf, _this.repeatOf) || other.repeatOf == _this.repeatOf));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LiveSession;
-  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.category,_this.status,_this.viewerCount,_this.peakViewerCount,_this.thumbnailUrl,_this.scheduledAt,_this.startedAt,_this.endedAt,_this.description,const DeepCollectionEquality().hash(_this.tags),const DeepCollectionEquality().hash(_this.productIds),_this.verifiedBuyersOnly);
+  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.category,_this.status,_this.viewerCount,_this.peakViewerCount,_this.thumbnailUrl,_this.scheduledAt,_this.startedAt,_this.endedAt,_this.description,const DeepCollectionEquality().hash(_this.tags),const DeepCollectionEquality().hash(_this.productIds),_this.verifiedBuyersOnly,_this.repeatWeekly,_this.repeatOf);
 }
 
 @override
 String toString() {
   final _this = this as LiveSession;
-  return 'LiveSession(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, category: ${_this.category}, status: ${_this.status}, viewerCount: ${_this.viewerCount}, peakViewerCount: ${_this.peakViewerCount}, thumbnailUrl: ${_this.thumbnailUrl}, scheduledAt: ${_this.scheduledAt}, startedAt: ${_this.startedAt}, endedAt: ${_this.endedAt}, description: ${_this.description}, tags: ${_this.tags}, productIds: ${_this.productIds}, verifiedBuyersOnly: ${_this.verifiedBuyersOnly})';
+  return 'LiveSession(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, category: ${_this.category}, status: ${_this.status}, viewerCount: ${_this.viewerCount}, peakViewerCount: ${_this.peakViewerCount}, thumbnailUrl: ${_this.thumbnailUrl}, scheduledAt: ${_this.scheduledAt}, startedAt: ${_this.startedAt}, endedAt: ${_this.endedAt}, description: ${_this.description}, tags: ${_this.tags}, productIds: ${_this.productIds}, verifiedBuyersOnly: ${_this.verifiedBuyersOnly}, repeatWeekly: ${_this.repeatWeekly}, repeatOf: ${_this.repeatOf})';
 }
 
 
@@ -59,7 +61,7 @@ abstract mixin class $LiveSessionCopyWith<$Res>  {
   factory $LiveSessionCopyWith(LiveSession value, $Res Function(LiveSession) _then) = _$LiveSessionCopyWithImpl;
 @useResult
 $Res call({
- String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, int peakViewerCount, String? thumbnailUrl, DateTime? scheduledAt, DateTime? startedAt, DateTime? endedAt, String? description, List<String> tags, List<String> productIds, bool verifiedBuyersOnly
+ String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, int peakViewerCount, String? thumbnailUrl, DateTime? scheduledAt, DateTime? startedAt, DateTime? endedAt, String? description, List<String> tags, List<String> productIds, bool verifiedBuyersOnly, bool repeatWeekly, String? repeatOf
 });
 
 
@@ -76,7 +78,7 @@ class _$LiveSessionCopyWithImpl<$Res>
 
 /// Create a copy of LiveSession
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? peakViewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,Object? startedAt = freezed,Object? endedAt = freezed,Object? description = freezed,Object? tags = null,Object? productIds = null,Object? verifiedBuyersOnly = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? peakViewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,Object? startedAt = freezed,Object? endedAt = freezed,Object? description = freezed,Object? tags = null,Object? productIds = null,Object? verifiedBuyersOnly = null,Object? repeatWeekly = null,Object? repeatOf = freezed,}) {
   return _then(LiveSession(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
@@ -93,7 +95,9 @@ as DateTime?,description: freezed == description ? _self.description : descripti
 as String?,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
 as List<String>,productIds: null == productIds ? _self.productIds : productIds // ignore: cast_nullable_to_non_nullable
 as List<String>,verifiedBuyersOnly: null == verifiedBuyersOnly ? _self.verifiedBuyersOnly : verifiedBuyersOnly // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,repeatWeekly: null == repeatWeekly ? _self.repeatWeekly : repeatWeekly // ignore: cast_nullable_to_non_nullable
+as bool,repeatOf: freezed == repeatOf ? _self.repeatOf : repeatOf // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -178,10 +182,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  int peakViewerCount,  String? thumbnailUrl,  DateTime? scheduledAt,  DateTime? startedAt,  DateTime? endedAt,  String? description,  List<String> tags,  List<String> productIds,  bool verifiedBuyersOnly)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  int peakViewerCount,  String? thumbnailUrl,  DateTime? scheduledAt,  DateTime? startedAt,  DateTime? endedAt,  String? description,  List<String> tags,  List<String> productIds,  bool verifiedBuyersOnly,  bool repeatWeekly,  String? repeatOf)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LiveSession() when $default != null:
-return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.peakViewerCount,_that.thumbnailUrl,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.description,_that.tags,_that.productIds,_that.verifiedBuyersOnly);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.peakViewerCount,_that.thumbnailUrl,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.description,_that.tags,_that.productIds,_that.verifiedBuyersOnly,_that.repeatWeekly,_that.repeatOf);case _:
   return orElse();
 
 }
@@ -199,10 +203,10 @@ return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  int peakViewerCount,  String? thumbnailUrl,  DateTime? scheduledAt,  DateTime? startedAt,  DateTime? endedAt,  String? description,  List<String> tags,  List<String> productIds,  bool verifiedBuyersOnly)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  int peakViewerCount,  String? thumbnailUrl,  DateTime? scheduledAt,  DateTime? startedAt,  DateTime? endedAt,  String? description,  List<String> tags,  List<String> productIds,  bool verifiedBuyersOnly,  bool repeatWeekly,  String? repeatOf)  $default,) {final _that = this;
 switch (_that) {
 case _LiveSession():
-return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.peakViewerCount,_that.thumbnailUrl,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.description,_that.tags,_that.productIds,_that.verifiedBuyersOnly);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.peakViewerCount,_that.thumbnailUrl,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.description,_that.tags,_that.productIds,_that.verifiedBuyersOnly,_that.repeatWeekly,_that.repeatOf);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -219,10 +223,10 @@ return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  int peakViewerCount,  String? thumbnailUrl,  DateTime? scheduledAt,  DateTime? startedAt,  DateTime? endedAt,  String? description,  List<String> tags,  List<String> productIds,  bool verifiedBuyersOnly)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  String category,  LiveStatus status,  int viewerCount,  int peakViewerCount,  String? thumbnailUrl,  DateTime? scheduledAt,  DateTime? startedAt,  DateTime? endedAt,  String? description,  List<String> tags,  List<String> productIds,  bool verifiedBuyersOnly,  bool repeatWeekly,  String? repeatOf)?  $default,) {final _that = this;
 switch (_that) {
 case _LiveSession() when $default != null:
-return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.peakViewerCount,_that.thumbnailUrl,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.description,_that.tags,_that.productIds,_that.verifiedBuyersOnly);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,_that.viewerCount,_that.peakViewerCount,_that.thumbnailUrl,_that.scheduledAt,_that.startedAt,_that.endedAt,_that.description,_that.tags,_that.productIds,_that.verifiedBuyersOnly,_that.repeatWeekly,_that.repeatOf);case _:
   return null;
 
 }
@@ -234,7 +238,7 @@ return $default(_that.id,_that.sellerId,_that.title,_that.category,_that.status,
 @JsonSerializable()
 
 class _LiveSession implements LiveSession {
-  const _LiveSession({required this.id, required this.sellerId, required this.title, required this.category, required this.status, this.viewerCount = 0, this.peakViewerCount = 0, this.thumbnailUrl, this.scheduledAt, this.startedAt, this.endedAt, this.description,  List<String> tags = const <String>[],  List<String> productIds = const <String>[], this.verifiedBuyersOnly = false}): _tags = tags,_productIds = productIds;
+  const _LiveSession({required this.id, required this.sellerId, required this.title, required this.category, required this.status, this.viewerCount = 0, this.peakViewerCount = 0, this.thumbnailUrl, this.scheduledAt, this.startedAt, this.endedAt, this.description,  List<String> tags = const <String>[],  List<String> productIds = const <String>[], this.verifiedBuyersOnly = false, this.repeatWeekly = false, this.repeatOf}): _tags = tags,_productIds = productIds;
   factory _LiveSession.fromJson(Map<String, dynamic> json) => _$LiveSessionFromJson(json);
 
 @override final  String id;
@@ -270,6 +274,10 @@ class _LiveSession implements LiveSession {
 
 /// Only buyers who already received an order may buy or bid (P3-10).
 @override@JsonKey() final  bool verifiedBuyersOnly;
+/// When it ends, the next live is planned a week later (P4-07).
+@override@JsonKey() final  bool repeatWeekly;
+/// The weekly live this one follows, if any.
+@override final  String? repeatOf;
 
 /// Create a copy of LiveSession
 /// with the given fields replaced by the non-null parameter values.
@@ -284,18 +292,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LiveSession&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.category, category) || other.category == category)&&(identical(other.status, status) || other.status == status)&&(identical(other.viewerCount, viewerCount) || other.viewerCount == viewerCount)&&(identical(other.peakViewerCount, peakViewerCount) || other.peakViewerCount == peakViewerCount)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.endedAt, endedAt) || other.endedAt == endedAt)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tags, _tags)&&const DeepCollectionEquality().equals(other.productIds, _productIds)&&(identical(other.verifiedBuyersOnly, verifiedBuyersOnly) || other.verifiedBuyersOnly == verifiedBuyersOnly));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LiveSession&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.category, category) || other.category == category)&&(identical(other.status, status) || other.status == status)&&(identical(other.viewerCount, viewerCount) || other.viewerCount == viewerCount)&&(identical(other.peakViewerCount, peakViewerCount) || other.peakViewerCount == peakViewerCount)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt)&&(identical(other.endedAt, endedAt) || other.endedAt == endedAt)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tags, _tags)&&const DeepCollectionEquality().equals(other.productIds, _productIds)&&(identical(other.verifiedBuyersOnly, verifiedBuyersOnly) || other.verifiedBuyersOnly == verifiedBuyersOnly)&&(identical(other.repeatWeekly, repeatWeekly) || other.repeatWeekly == repeatWeekly)&&(identical(other.repeatOf, repeatOf) || other.repeatOf == repeatOf));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,sellerId,title,category,status,viewerCount,peakViewerCount,thumbnailUrl,scheduledAt,startedAt,endedAt,description,const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_productIds),verifiedBuyersOnly);
+    return Object.hash(runtimeType,id,sellerId,title,category,status,viewerCount,peakViewerCount,thumbnailUrl,scheduledAt,startedAt,endedAt,description,const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_productIds),verifiedBuyersOnly,repeatWeekly,repeatOf);
 }
 
 @override
 String toString() {
-    return 'LiveSession(id: $id, sellerId: $sellerId, title: $title, category: $category, status: $status, viewerCount: $viewerCount, peakViewerCount: $peakViewerCount, thumbnailUrl: $thumbnailUrl, scheduledAt: $scheduledAt, startedAt: $startedAt, endedAt: $endedAt, description: $description, tags: $tags, productIds: $productIds, verifiedBuyersOnly: $verifiedBuyersOnly)';
+    return 'LiveSession(id: $id, sellerId: $sellerId, title: $title, category: $category, status: $status, viewerCount: $viewerCount, peakViewerCount: $peakViewerCount, thumbnailUrl: $thumbnailUrl, scheduledAt: $scheduledAt, startedAt: $startedAt, endedAt: $endedAt, description: $description, tags: $tags, productIds: $productIds, verifiedBuyersOnly: $verifiedBuyersOnly, repeatWeekly: $repeatWeekly, repeatOf: $repeatOf)';
 }
 
 
@@ -306,7 +314,7 @@ abstract mixin class _$LiveSessionCopyWith<$Res> implements $LiveSessionCopyWith
   factory _$LiveSessionCopyWith(_LiveSession value, $Res Function(_LiveSession) _then) = __$LiveSessionCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, int peakViewerCount, String? thumbnailUrl, DateTime? scheduledAt, DateTime? startedAt, DateTime? endedAt, String? description, List<String> tags, List<String> productIds, bool verifiedBuyersOnly
+ String id, String sellerId, String title, String category, LiveStatus status, int viewerCount, int peakViewerCount, String? thumbnailUrl, DateTime? scheduledAt, DateTime? startedAt, DateTime? endedAt, String? description, List<String> tags, List<String> productIds, bool verifiedBuyersOnly, bool repeatWeekly, String? repeatOf
 });
 
 
@@ -323,7 +331,7 @@ class __$LiveSessionCopyWithImpl<$Res>
 
 /// Create a copy of LiveSession
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? peakViewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,Object? startedAt = freezed,Object? endedAt = freezed,Object? description = freezed,Object? tags = null,Object? productIds = null,Object? verifiedBuyersOnly = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? category = null,Object? status = null,Object? viewerCount = null,Object? peakViewerCount = null,Object? thumbnailUrl = freezed,Object? scheduledAt = freezed,Object? startedAt = freezed,Object? endedAt = freezed,Object? description = freezed,Object? tags = null,Object? productIds = null,Object? verifiedBuyersOnly = null,Object? repeatWeekly = null,Object? repeatOf = freezed,}) {
   return _then(_LiveSession(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
@@ -340,7 +348,9 @@ as DateTime?,description: freezed == description ? _self.description : descripti
 as String?,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
 as List<String>,productIds: null == productIds ? _self._productIds : productIds // ignore: cast_nullable_to_non_nullable
 as List<String>,verifiedBuyersOnly: null == verifiedBuyersOnly ? _self.verifiedBuyersOnly : verifiedBuyersOnly // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,repeatWeekly: null == repeatWeekly ? _self.repeatWeekly : repeatWeekly // ignore: cast_nullable_to_non_nullable
+as bool,repeatOf: freezed == repeatOf ? _self.repeatOf : repeatOf // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

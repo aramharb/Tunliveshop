@@ -19,11 +19,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('newLiveTitle')), 'Fripe');
 
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('liveChooseProducts')),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await scrollTo(tester, find.byKey(const Key('liveChooseProducts')));
     await tester.tap(find.byKey(const Key('liveChooseProducts')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('pick-s1-1')));

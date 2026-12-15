@@ -3158,4 +3158,23 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get rehearsalEnd => 'Kammel el prova';
+
+  @override
+  String get liveRepeatWeekly => 'Kol jem3a';
+
+  @override
+  String get liveRepeatWeeklyHelp =>
+      'Ki youfa el live, el live eli ba3dou yetbarmej wa7dou jem3a ba3d, b nafs el produits eli mazelou.';
+
+  @override
+  String get liveWeekly => 'Kol jem3a';
+
+  @override
+  String get liveCancelStopsSeries =>
+      'El annulation to9ef el lives mta3 kol jem3a. Bech tfawet jem3a, badel el wa9t 5ir.';
+
+  @override
+  String interestedCount(int count) {
+    return '$count mehtammin (7atouh fel favoris)';
+  }
 }

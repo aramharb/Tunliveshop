@@ -208,3 +208,14 @@ class Broadcast extends _$Broadcast {
     if (state.cameraOn) await _service.setCameraMuted(muted: false);
   }
 }
+
+/// How many buyers bookmarked the live; null unless the signed-in user is
+/// its seller (P4-07).
+@riverpod
+Stream<int?> interestedCount(Ref ref, String liveId) {
+  final user = ref.watch(currentUserProvider).value;
+  if (user == null) return Stream.value(null);
+  return ref
+      .watch(liveRepositoryProvider)
+      .watchInterestedCount(callerId: user.id, liveId: liveId);
+}

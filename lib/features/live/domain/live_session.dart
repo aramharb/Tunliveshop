@@ -35,6 +35,12 @@ abstract class LiveSession with _$LiveSession {
 
     /// Only buyers who already received an order may buy or bid (P3-10).
     @Default(false) bool verifiedBuyersOnly,
+
+    /// When it ends, the next live is planned a week later (P4-07).
+    @Default(false) bool repeatWeekly,
+
+    /// The weekly live this one follows, if any.
+    String? repeatOf,
   }) = _LiveSession;
 
   factory LiveSession.fromJson(Map<String, dynamic> json) =>

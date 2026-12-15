@@ -74,7 +74,7 @@ until the owner gives real keys (P1-15).
 | P4-04 | Multi-device seller controls | 15 | P1-09 | Second device pins and sees orders | done |
 | P4-05 | Advanced delivery bundling | 15 | P2-03 | Purchases from several lives of one seller can join one package | done |
 | P4-06 | Pre-live tech test and private rehearsal mode | 2.5 | P1-05 | Rehearsal purchases never create orders | done |
-| P4-07 | Recurring lives and interested-buyer count | 2.4 | P3-01 | Weekly live repeats | todo |
+| P4-07 | Recurring lives and interested-buyer count | 2.4 | P3-01 | Weekly live repeats | done |
 | P4-08 | Web seller dashboard | 1, 18.2 | Phase 2 | After the phone apps | todo |
 
 ## Not planned (owner decisions)

@@ -1329,3 +1329,86 @@ abstract class _$Broadcast extends $Notifier<BroadcastControls> {
     return element.handleCreate(ref, () => build(_$args));
   }
 }
+
+/// How many buyers bookmarked the live; null unless the signed-in user is
+/// its seller (P4-07).
+
+@ProviderFor(interestedCount)
+final interestedCountProvider = InterestedCountFamily._();
+
+/// How many buyers bookmarked the live; null unless the signed-in user is
+/// its seller (P4-07).
+
+final class InterestedCountProvider
+    extends $FunctionalProvider<AsyncValue<int?>, int?, Stream<int?>>
+    with $FutureModifier<int?>, $StreamProvider<int?> {
+  /// How many buyers bookmarked the live; null unless the signed-in user is
+  /// its seller (P4-07).
+  InterestedCountProvider._({
+    required InterestedCountFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'interestedCountProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$interestedCountHash();
+
+  @override
+  String toString() {
+    return r'interestedCountProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<int?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<int?> create(Ref ref) {
+    final argument = this.argument as String;
+    return interestedCount(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is InterestedCountProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$interestedCountHash() => r'13cf0466ee56e8e4fb412b58577ebe75f0415196';
+
+/// How many buyers bookmarked the live; null unless the signed-in user is
+/// its seller (P4-07).
+
+final class InterestedCountFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<int?>, String> {
+  InterestedCountFamily._()
+    : super(
+        retry: null,
+        name: r'interestedCountProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// How many buyers bookmarked the live; null unless the signed-in user is
+  /// its seller (P4-07).
+
+  InterestedCountProvider call(String liveId) =>
+      InterestedCountProvider._(argument: liveId, from: this);
+
+  @override
+  String toString() => r'interestedCountProvider';
+}

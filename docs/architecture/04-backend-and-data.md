@@ -358,3 +358,13 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 Migrations, RLS policies and Edge Functions live in the repo under `supabase/`
 (`supabase/migrations`, `supabase/functions`) and are applied with the Supabase CLI.
 Nothing is changed by hand in the production dashboard.
+
+## Weekly lives and interested buyers (P4-07)
+
+- `lives.repeat_weekly` and `lives.repeat_of` (unique). The trigger
+  `lives_plan_next_weekly` (after update of status, `plan_next_weekly_live()`)
+  inserts the next scheduled live when a weekly live ends, at
+  `next_weekly_start(scheduled_at, now())`, and copies the products that are
+  still active and in stock in their order.
+- `interested_count(live_id)`: security definer, granted to authenticated;
+  the bookmark count for the live's seller, null for anyone else.

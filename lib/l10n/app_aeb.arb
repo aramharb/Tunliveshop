@@ -1963,5 +1963,17 @@
       }
     }
   },
-  "rehearsalEnd": "Kammel el prova"
+  "rehearsalEnd": "Kammel el prova",
+  "liveRepeatWeekly": "Kol jem3a",
+  "liveRepeatWeeklyHelp": "Ki youfa el live, el live eli ba3dou yetbarmej wa7dou jem3a ba3d, b nafs el produits eli mazelou.",
+  "liveWeekly": "Kol jem3a",
+  "liveCancelStopsSeries": "El annulation to9ef el lives mta3 kol jem3a. Bech tfawet jem3a, badel el wa9t 5ir.",
+  "interestedCount": "{count} mehtammin (7atouh fel favoris)",
+  "@interestedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

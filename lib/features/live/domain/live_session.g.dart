@@ -34,6 +34,8 @@ _LiveSession _$LiveSessionFromJson(Map<String, dynamic> json) => _LiveSession(
           .toList() ??
       const <String>[],
   verifiedBuyersOnly: json['verifiedBuyersOnly'] as bool? ?? false,
+  repeatWeekly: json['repeatWeekly'] as bool? ?? false,
+  repeatOf: json['repeatOf'] as String?,
 );
 
 Map<String, dynamic> _$LiveSessionToJson(_LiveSession instance) =>
@@ -53,6 +55,8 @@ Map<String, dynamic> _$LiveSessionToJson(_LiveSession instance) =>
       'tags': instance.tags,
       'productIds': instance.productIds,
       'verifiedBuyersOnly': instance.verifiedBuyersOnly,
+      'repeatWeekly': instance.repeatWeekly,
+      'repeatOf': instance.repeatOf,
     };
 
 const _$LiveStatusEnumMap = {

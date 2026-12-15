@@ -5646,6 +5646,36 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Kammel el prova'**
   String get rehearsalEnd;
+
+  /// No description provided for @liveRepeatWeekly.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kol jem3a'**
+  String get liveRepeatWeekly;
+
+  /// No description provided for @liveRepeatWeeklyHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ki youfa el live, el live eli ba3dou yetbarmej wa7dou jem3a ba3d, b nafs el produits eli mazelou.'**
+  String get liveRepeatWeeklyHelp;
+
+  /// No description provided for @liveWeekly.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kol jem3a'**
+  String get liveWeekly;
+
+  /// No description provided for @liveCancelStopsSeries.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El annulation to9ef el lives mta3 kol jem3a. Bech tfawet jem3a, badel el wa9t 5ir.'**
+  String get liveCancelStopsSeries;
+
+  /// No description provided for @interestedCount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} mehtammin (7atouh fel favoris)'**
+  String interestedCount(int count);
 }
 
 class _AppLocalizationsDelegate
