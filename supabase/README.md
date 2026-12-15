@@ -16,8 +16,11 @@ keys exist.
 - `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `order-confirm`, `order-cancel`, `live-pin`,
   `auction`, `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.
-- `tests/`: SQL checks for a local Postgres 16: run `00_local_auth_stub.sql`, the
-  migrations in order, then each `*_test.sql` with `psql -v ON_ERROR_STOP=1`.
+- `tests/`: SQL checks for a local Postgres 16. `tests/run.sh` creates a fresh
+  database, applies `00_local_auth_stub.sql` and every migration in order, then runs
+  each `*_test.sql` (set `PGHOST`, `PGPORT`, `PGUSER` as for psql). CI runs it on
+  every push, with `deno check` on each Edge Function (job `backend`).
+- `config.toml`: Supabase CLI settings; secrets are read from the environment.
 
 Apply later with the Supabase CLI: `supabase link`, `supabase db push`,
 `supabase functions deploy <name>`. Secrets go in `supabase secrets set`, never

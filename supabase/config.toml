@@ -1,0 +1,27 @@
+# Supabase CLI settings (P1-14). Nothing here is secret: keys are read from the
+# environment with env(...) and set by the owner in Milestone 4 (P1-15).
+project_id = "fripilive"
+
+[api]
+schemas = ["public"]
+
+[db]
+major_version = 16
+
+[auth]
+site_url = "fripilive://login"
+additional_redirect_urls = ["fripilive://login"]
+# Google sign-in only (owner decision, 14 Dec 2026); no SMS.
+enable_signup = true
+
+[auth.email]
+enable_signup = false
+
+[auth.sms]
+enable_signup = false
+
+[auth.external.google]
+enabled = true
+client_id = "env(GOOGLE_WEB_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = true

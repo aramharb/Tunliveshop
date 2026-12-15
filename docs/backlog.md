@@ -29,7 +29,7 @@ until the owner gives real keys (P1-15).
 | P1-11 | COD checkout: recipient, governorate, delegation, address, second phone, instructions, delivery fee from the shop, total in TND, confirm | 3.9 | P1-01, P1-02, P1-10 | Order total = subtotal + delivery fee; confirm moves it to "awaiting seller confirmation" | done (15 Dec) |
 | P1-12 | Order lifecycle (part 1): statuses 1 to 3 and expiry of unconfirmed reservations; buyer order list and details; seller confirms or cancels with a reason | 11, 2.15 (confirm), 3.10 (view) | P1-11 | Test: expired reservation returns stock and passes to the next buyer in line | done (15 Dec) |
 | P1-13 | Navigation per scope: buyer Home, Discover, Following, Orders, Profile; seller Hub, Stock, Go Live, Orders, Profile | 14 | P1-03, P1-12 | Both bottom bars match section 14 | done (15 Dec) |
-| P1-14 | Backend as code for Phase 1: tables, RLS, RPCs for buy now, bids, orders; Edge Functions updated | 4.3, 16 | P1-12 | Migration runs on a local Postgres; RPC tests pass | todo |
+| P1-14 | Backend as code for Phase 1: tables, RLS, RPCs for buy now, bids, orders; Edge Functions updated | 4.3, 16 | P1-12 | Migration runs on a local Postgres; RPC tests pass | done (15 Dec) |
 | P1-15 | Wire the real backend (Supabase, LiveKit, Firebase, R2) | 16 | P1-14 | Needs the owner's keys and accounts | blocked: needs keys |
 
 ## Phase 2 — Business operations

@@ -46,6 +46,38 @@ jobs:
       - name: Test
         run: flutter test
 
+  # Backend as code (P1-14): every migration on a fresh Postgres 16, the SQL
+  # tests, and a type check of the Edge Functions. No Supabase project or keys.
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Migrations and SQL tests
+        run: supabase/tests/run.sh
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Type-check Edge Functions
+        run: for f in supabase/functions/*/index.ts; do deno check "$f"; done
+
   # Unsigned iOS build: proves the app still builds for iOS. Signing and TestFlight
   # wait for the owner's Apple Developer account (ADR 0018). Runs after the checks
   # pass, on main and on demand only, to keep macOS minutes low.

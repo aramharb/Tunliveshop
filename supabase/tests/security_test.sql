@@ -1,0 +1,38 @@
+-- P1-14: what the app (anon, authenticated) may call or write directly.
+-- Runs with Supabase's default grants (see 00_local_auth_stub.sql).
+do $$
+declare
+  bad text;
+begin
+  -- Security-definer functions run with the owner's rights. Only these may be
+  -- called from the app; the rest take a user id and go through Edge Functions.
+  select string_agg(p.proname, ', ' order by p.proname) into bad
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'public' and p.prosecdef
+    and pg_get_function_result(p.oid) <> 'trigger'
+    and has_function_privilege('authenticated', p.oid, 'execute')
+    and p.proname not in ('add_reactions', 'cancel_live', 'close_auction',
+                          'pin_message', 'is_seller');
+  if bad is not null then raise exception 'callable by authenticated: %', bad; end if;
+
+  select string_agg(p.proname, ', ' order by p.proname) into bad
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'public' and p.prosecdef
+    and pg_get_function_result(p.oid) <> 'trigger'
+    and has_function_privilege('anon', p.oid, 'execute')
+    and p.proname not in ('is_seller');
+  if bad is not null then raise exception 'callable by anon: %', bad; end if;
+
+  -- Every table has row-level security.
+  select string_agg(c.relname, ', ') into bad
+  from pg_class c join pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity;
+  if bad is not null then raise exception 'no RLS: %', bad; end if;
+
+  -- Money rows are never written by the app.
+  if has_table_privilege('authenticated', 'public.orders', 'insert')
+     or has_table_privilege('authenticated', 'public.orders', 'update') then
+    raise exception 'orders writable by the app';
+  end if;
+end $$;
+\echo security ok
