@@ -48,7 +48,49 @@ abstract class Order with _$Order {
     /// on afterwards, the order goes back to [OrderStatus.open] and the buyer
     /// confirms the new amount.
     int? confirmedSubtotalMillimes,
+
+    /// When the seller confirmed it (P1-12).
+    DateTime? sellerConfirmedAt,
+
+    /// When it expired or was cancelled.
+    DateTime? closedAt,
+
+    /// The seller's reason for cancelling (scope 2.15).
+    String? cancelReason,
   }) = _Order;
+
+  const Order._();
+
+  /// Still going: the products are held for the buyer.
+  bool get isActive => switch (status) {
+    OrderStatus.open ||
+    OrderStatus.awaitingSeller ||
+    OrderStatus.confirmed => true,
+    OrderStatus.expired || OrderStatus.cancelled => false,
+  };
+}
+
+/// How long a buyer has, after the live ends, to confirm an order before
+/// its products go to the next buyer in line or back to stock (scope 12,
+/// "reservation expiration"). The server keeps it per shop, 24 h by default.
+const Duration orderConfirmWindow = Duration(hours: 24);
+
+/// When an open order expires: [orderConfirmWindow] after its live ended,
+/// or after the order was made if that is later (a backup who got the
+/// product after the live gets a full window). Null while the live is on or
+/// when the order is not open.
+DateTime? orderConfirmBy(Order order, DateTime? liveEndedAt) {
+  if (order.status != OrderStatus.open || liveEndedAt == null) return null;
+  final from = order.createdAt.isAfter(liveEndedAt)
+      ? order.createdAt
+      : liveEndedAt;
+  return from.add(orderConfirmWindow);
+}
+
+/// Seller's cancel reason: 3 to 300 characters once trimmed.
+String? validCancelReason(String reason) {
+  final r = reason.trim();
+  return r.runes.length >= 3 && r.runes.length <= 300 ? r : null;
 }
 
 /// The delivery details of an order (scope 3.9).
@@ -96,6 +138,10 @@ abstract class OrderSummary with _$OrderSummary {
     required List<OrderLine> lines,
     required String buyerName,
     required String liveTitle,
+    @Default('') String sellerName,
+
+    /// Open orders only: when it expires unless the buyer confirms.
+    DateTime? confirmBy,
   }) = _OrderSummary;
 
   const OrderSummary._();
@@ -123,21 +169,9 @@ Order reopenIfChanged(Order order, int subtotalMillimes) =>
 /// `FRP-10248`.
 String formatOrderNumber(int number) => 'FRP-$number';
 
-/// The purchases that make the lines of one buyer's order in one live:
-/// reserved ones only, oldest first.
-List<Purchase> orderPurchases(
-  Iterable<Purchase> purchases, {
-  required String liveId,
-  required String buyerId,
-}) =>
-    purchases
-        .where(
-          (p) =>
-              p.liveId == liveId &&
-              p.buyerId == buyerId &&
-              p.status == PurchaseStatus.reserved,
-        )
-        .toList()
+/// The purchases that are the lines of an order, oldest first.
+List<Purchase> orderPurchases(Iterable<Purchase> purchases, String orderId) =>
+    purchases.where((p) => p.orderId == orderId).toList()
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
 
 /// Builds the lines; [itemOf] finds the product of each purchase.

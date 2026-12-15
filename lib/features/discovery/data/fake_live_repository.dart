@@ -187,7 +187,13 @@ class FakeLiveRepository implements LiveRepository {
     final live = _db.lives[liveId];
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
     _db.pinned.remove(liveId);
-    _db.addLive(live.copyWith(status: LiveStatus.ended, viewerCount: 0));
+    _db.addLive(
+      live.copyWith(
+        status: LiveStatus.ended,
+        viewerCount: 0,
+        endedAt: _db.clock(),
+      ),
+    );
     return const Ok(null);
   }
 

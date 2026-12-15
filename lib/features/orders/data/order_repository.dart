@@ -5,8 +5,8 @@ import 'package:souk_live/features/orders/domain/order.dart';
 /// time a buyer gets a reserved product in a live; every later reservation
 /// of that buyer in that live joins it, auction wins included.
 abstract interface class OrderRepository {
-  /// The buyer's order in one live, with its running total; null before the
-  /// first reservation.
+  /// The buyer's active order in one live, with its running total; null
+  /// before the first reservation and once it expired or was cancelled.
   Stream<OrderSummary?> watchMyOrderInLive({
     required String buyerId,
     required String liveId,
@@ -33,5 +33,21 @@ abstract interface class OrderRepository {
     required String orderId,
     required String buyerId,
     required String addressId,
+  });
+
+  /// The seller confirms an order the buyer sent (scope 11, step 3).
+  /// Refused with [RuleCode.wrongOrderStatus] unless it awaits the seller.
+  Future<Result<void>> confirmOrder({
+    required String orderId,
+    required String sellerId,
+  });
+
+  /// The seller cancels an order that is not closed yet, with a reason of 3
+  /// to 300 characters ([RuleCode.invalidReason]). Each product goes to the
+  /// next buyer in line, or back to stock.
+  Future<Result<void>> cancelOrder({
+    required String orderId,
+    required String sellerId,
+    required String reason,
   });
 }

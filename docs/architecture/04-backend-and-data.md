@@ -36,7 +36,7 @@ erDiagram
 | `live_messages` | `id` (client UUID for comments, PK), `live_id`, `author_id`, `kind` (`comment`/`seller`/`purchase`/`bid`/`auction_won`), `body` (1 to 200 characters for typed lines), `item_id`, `amount_millimes`, `created_at`; read through the view `live_chat_lines` (adds the author's name and the product code) |
 | `live_reaction_totals` | `live_id` (PK), `total`; kept apart from `lives` so a burst of hearts does not lock the live's row |
 | `bids` | `id` (client UUID, PK, so a retry is stored once), `auction_id`, `bidder_id`, `amount_millimes`, `created_at` |
-| `orders` | `id`, `number` (sequence from 10001, shown as FRP-10001), `live_id`, `seller_id`, `buyer_id`, `status` (`open`/`awaiting_seller`/`confirmed`/`expired`/`cancelled`), `created_at`, `updated_at`; one per buyer and live. Its lines are the reserved `purchases` with that `order_id`; the view `order_summaries` adds `subtotal_millimes` and `item_count`. Checkout (P1-11) adds `recipient_name`, `phone`, `second_phone`, `governorate`, `delegation`, `street`, `instructions` (copied from the address), `delivery_fee_millimes`, `checked_out_at`, `confirmed_subtotal_millimes`; the view adds `total_millimes` (cash to pay the courier). A sent order must have all of them |
+| `orders` | `id`, `number` (sequence from 10001, shown as FRP-10001), `live_id`, `seller_id`, `buyer_id`, `status` (`open`/`awaiting_seller`/`confirmed`/`expired`/`cancelled`), `created_at`, `updated_at`; one per buyer and live. Its lines are the reserved `purchases` with that `order_id`; the view `order_summaries` adds `subtotal_millimes` and `item_count`. Checkout (P1-11) adds `recipient_name`, `phone`, `second_phone`, `governorate`, `delegation`, `street`, `instructions` (copied from the address), `delivery_fee_millimes`, `checked_out_at`, `confirmed_subtotal_millimes`; the view adds `total_millimes` (cash to pay the courier). A sent order must have all of them. P1-12 adds `seller_confirmed_at`, `closed_at`, `cancel_reason`; one active order per buyer and live (partial unique index), closed ones kept as history with their lines; the view adds `confirm_by` |
 | `follows` | `follower_id`, `seller_id` |
 | `reports` / `blocks` | reporter, target (user/live/item), reason |
 | `device_tokens` | `user_id`, `fcm_token`, `updated_at` |
@@ -67,6 +67,10 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   and takes the line out when the purchase leaves `reserved` (P1-10). The buyer sends
   it only through `checkout_order` (P1-11); if its products change afterwards, a
   second trigger puts it back to `open` so the buyer confirms the new amount.
+  `confirm_order` and `cancel_order` (seller) and `expire_orders` (scheduled job)
+  close or move it on; closing passes each product to the next buyer in line or
+  back to stock (P1-12). The confirmation window is `shops.confirm_window_hours`
+  (24 h by default) from the end of the live.
 - `live_snapshot(live_id)`: one read of a live's whole state for joining and for the
   resync after a dropped connection (P1-09); runs with the caller's rights.
 - While an auction runs, its product's price, quantity, method and status can't change
@@ -81,6 +85,8 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `livekit-webhook` | Verifies LiveKit's signature; updates `lives.status`, `viewer_count` | LiveKit |
 | `buy-now` | Calls `buy_now`: atomic reservation, up to 2 backups, idempotent on the client UUID | App (buyer) |
 | `purchase-pass` | Calls `pass_to_next`: the next backup gets the unit, or it goes back to stock | App (seller) |
+| `order-confirm` | Calls `confirm_order`: the seller confirms a sent order (P1-12) | App (seller) |
+| `order-cancel` | Calls `cancel_order`: the seller cancels with a reason; each product goes to the next buyer in line or back to stock (P1-12) | App (seller) |
 | `order-checkout` | Calls `checkout_order`: copies the buyer's saved address into the order, sets the shop's fee for its governorate, sends it to the seller (P1-11) | App (buyer) |
 | `live-pin` | Calls `pin_item` (refuses a product without a code, a price and a quantity), or `unpin_item` when `itemId` is null | App (seller) |
 | `auction` | `start` (seller: start price, increment, duration, mode; pins the product), `bid` (buyer, idempotent on the bid id), `close` (anyone; refused before the deadline; the highest bidder gets a reservation at the bid price) | App |

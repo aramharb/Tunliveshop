@@ -23,6 +23,8 @@ import 'package:souk_live/features/seller_items/presentation/prepare_live_screen
 import 'package:souk_live/features/shop/presentation/shop_edit_screen.dart';
 import 'package:souk_live/features/shop/presentation/shop_screen.dart';
 import 'package:souk_live/features/orders/presentation/checkout_screen.dart';
+import 'package:souk_live/features/orders/presentation/my_orders_screen.dart';
+import 'package:souk_live/features/orders/presentation/order_details_screen.dart';
 import 'package:souk_live/features/orders/presentation/seller_orders_screen.dart';
 import 'package:souk_live/features/studio/presentation/studio_screen.dart';
 
@@ -46,11 +48,14 @@ abstract final class AppRoutes {
   static const String editAddress = '/profile/addresses/:addressId';
   static const String liveRoom = '/live/:liveId';
   static const String checkout = '/checkout/:orderId';
+  static const String myOrders = '/orders';
+  static const String order = '/orders/:orderId';
   static const String prepareLive = '/seller/prepare/:liveId';
   static const String sellerLive = '/seller/live/:liveId';
 
   static String liveRoomFor(String liveId) => '/live/$liveId';
   static String checkoutFor(String orderId) => '/checkout/$orderId';
+  static String orderFor(String orderId) => '/orders/$orderId';
   static String checkoutAddressFor(String orderId) =>
       '/checkout/$orderId/address';
   static String prepareLiveFor(String liveId) => '/seller/prepare/$liveId';
@@ -205,6 +210,15 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.shop,
         builder: (context, state) =>
             ShopScreen(sellerId: state.pathParameters['sellerId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.myOrders,
+        builder: (context, state) => const MyOrdersScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.order,
+        builder: (context, state) =>
+            OrderDetailsScreen(orderId: state.pathParameters['orderId']!),
       ),
       GoRoute(
         path: AppRoutes.checkout,

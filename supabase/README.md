@@ -11,8 +11,9 @@ keys exist.
   (`live_messages`, `pin_message`, `add_reactions`, P1-08), and `live_snapshot` for
   the resync after a dropped connection (P1-09), and bundled orders (`orders`,
   `order_summaries`, filled by a trigger on `purchases`, P1-10), and the
-  cash-on-delivery checkout (`checkout_order`, P1-11).
-- `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `live-pin`,
+  cash-on-delivery checkout (`checkout_order`, P1-11), and the order lifecycle
+  (`confirm_order`, `cancel_order`, `expire_orders`, P1-12).
+- `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `order-confirm`, `order-cancel`, `live-pin`,
   `auction`, `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.
 - `tests/`: SQL checks for a local Postgres 16: run `00_local_auth_stub.sql`, the
@@ -21,3 +22,12 @@ keys exist.
 Apply later with the Supabase CLI: `supabase link`, `supabase db push`,
 `supabase functions deploy <name>`. Secrets go in `supabase secrets set`, never
 in the repo.
+
+## Scheduled job: order expiry (P1-12)
+
+Unconfirmed orders expire through `expire_orders()`. On the Supabase project,
+enable the free `pg_cron` extension and schedule it once (SQL editor):
+
+```sql
+select cron.schedule('expire-orders', '*/5 * * * *', 'select public.expire_orders()');
+```

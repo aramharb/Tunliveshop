@@ -4,6 +4,7 @@ import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/auctions/data/fake_auction_repository.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
+import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/orders/data/fake_order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
@@ -191,6 +192,97 @@ void main() {
       expect(reopened.subtotalMillimes, 55000 + 95000);
       final again = (await checkout(id) as Ok<OrderSummary>).value;
       expect(again.order.confirmedSubtotalMillimes, 150000);
+    });
+  });
+
+  group('order lifecycle (P1-12)', () {
+    void endLive() => db.lives['l1'] = db.lives['l1']!.copyWith(
+      status: LiveStatus.ended,
+      endedAt: now,
+    );
+
+    test('expired reservation returns stock and passes to the next buyer in '
+        'line', () async {
+      await buy('s2-1', 'b1'); // the last unit
+      await buy('s2-1', 'b2'); // backup
+      await buy('s2-2', 'b1'); // stock 4 -> 3
+      final first = (await myOrder('b1'))!;
+      endLive();
+      expect((await myOrder('b1'))!.confirmBy, now.add(orderConfirmWindow));
+
+      now = now.add(orderConfirmWindow);
+      expect(await myOrder('b1'), isNull);
+      final expired = db.orders[first.order.id]!;
+      expect(expired.status, OrderStatus.expired);
+      expect(expired.closedAt, now);
+      // s2-1 went to b2, who now has an order to confirm; s2-2 is back.
+      final next = (await myOrder('b2'))!;
+      expect(next.lines.single.itemId, 's2-1');
+      expect(next.confirmBy, now.add(orderConfirmWindow));
+      expect(db.items['s2-1']!.stock, 0);
+      expect(db.items['s2-2']!.stock, 4);
+      // The expired order keeps its lines for the buyer's history.
+      final history = await orders.watchBuyerOrders('b1').first;
+      expect(history.single.order.status, OrderStatus.expired);
+      expect(history.single.itemCount, 2);
+    });
+
+    test('a sent order does not expire', () async {
+      await buy('s2-2', 'b1');
+      final id = (await myOrder('b1'))!.order.id;
+      await orders.checkout(orderId: id, buyerId: 'b1', addressId: 'a-b1-1');
+      endLive();
+      now = now.add(const Duration(days: 3));
+      expect((await myOrder('b1'))!.order.status, OrderStatus.awaitingSeller);
+    });
+
+    test('seller confirms a sent order, only then', () async {
+      await buy('s2-2', 'b1');
+      final id = (await myOrder('b1'))!.order.id;
+      expect(
+        await orders.confirmOrder(orderId: id, sellerId: 's2'),
+        failsWith(RuleCode.wrongOrderStatus),
+      );
+      await orders.checkout(orderId: id, buyerId: 'b1', addressId: 'a-b1-1');
+      expect(
+        await orders.confirmOrder(orderId: id, sellerId: 's3'),
+        failsWith(RuleCode.notOwner),
+      );
+      expect(await orders.confirmOrder(orderId: id, sellerId: 's2'), isA<Ok>());
+      expect(db.orders[id]!.status, OrderStatus.confirmed);
+      expect(db.orders[id]!.sellerConfirmedAt, now);
+    });
+
+    test('seller cancels with a reason; products go on; a new purchase '
+        'makes a new order', () async {
+      await buy('s2-1', 'b1');
+      await buy('s2-1', 'b2');
+      final id = (await myOrder('b1'))!.order.id;
+      expect(
+        await orders.cancelOrder(orderId: id, sellerId: 's2', reason: ' x '),
+        failsWith(RuleCode.invalidReason),
+      );
+      expect(
+        await orders.cancelOrder(
+          orderId: id,
+          sellerId: 's2',
+          reason: ' Ma jawbech 3al telifoun ',
+        ),
+        isA<Ok>(),
+      );
+      final cancelled = db.orders[id]!;
+      expect(cancelled.status, OrderStatus.cancelled);
+      expect(cancelled.cancelReason, 'Ma jawbech 3al telifoun');
+      expect((await myOrder('b2'))!.lines.single.itemId, 's2-1');
+      expect(
+        await orders.cancelOrder(orderId: id, sellerId: 's2', reason: 'again'),
+        failsWith(RuleCode.wrongOrderStatus),
+      );
+
+      await buy('s2-2', 'b1');
+      final again = (await myOrder('b1'))!;
+      expect(again.order.id, isNot(id));
+      expect(again.lines.single.itemId, 's2-2');
     });
   });
 }

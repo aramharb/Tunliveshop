@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
@@ -104,7 +108,7 @@ class _GroupedOrders extends StatelessWidget {
               ),
             ),
             for (final o in orders)
-              ExpansionTile(
+              ListTile(
                 key: Key('order-${o.order.id}'),
                 title: Text(
                   '${formatOrderNumber(o.order.number)} · '
@@ -112,13 +116,12 @@ class _GroupedOrders extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 subtitle: Text(
-                  l10n.orderRunning(
-                    o.itemCount,
-                    formatMillimes(o.subtotalMillimes),
-                  ),
+                  '${orderStatusLabel(l10n, o.order.status)} · '
+                  '${l10n.orderRunning(o.itemCount, formatMillimes(o.subtotalMillimes))}',
                 ),
-                childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
-                children: [OrderLines(order: o)],
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () =>
+                    unawaited(context.push(AppRoutes.orderFor(o.order.id))),
               ),
             const Divider(),
           ],

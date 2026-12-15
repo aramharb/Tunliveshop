@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/orders/data/fake_order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 
@@ -106,5 +107,109 @@ void main() {
     expect(find.text('Mariem'), findsWidgets);
     expect(find.text('1 commande · 42.000 DT'), findsOneWidget);
     expect(find.text('1 commande · 8.000 DT'), findsOneWidget);
+  });
+
+  testWidgets('seller confirms a sent order and cancels another with a '
+      'reason; the buyer sees both in their orders', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    db.lives['l9'] = db.lives['l1']!.copyWith(
+      id: 'l9',
+      sellerId: 's1',
+      title: 'Live Lina',
+      status: LiveStatus.ended,
+    );
+    final at = DateTime.now();
+    var n = 0;
+    void sold(String item, String buyer, int price) =>
+        db.purchases['p${++n}'] = Purchase(
+          id: 'p$n',
+          liveId: 'l9',
+          itemId: item,
+          buyerId: buyer,
+          sellerId: 's1',
+          priceMillimes: price,
+          position: 1,
+          status: PurchaseStatus.reserved,
+          createdAt: at,
+        );
+    sold('s1-1', 'b1', 30000);
+    sold('s1-2', 'b2', 12000);
+    final repo = FakeOrderRepository(db);
+    final mine = (await repo.watchBuyerOrders('b1').first).single.order.id;
+    final theirs = (await repo.watchBuyerOrders('b2').first).single.order.id;
+    await repo.checkout(orderId: mine, buyerId: 'b1', addressId: 'a-b1-1');
+
+    await pumpApp(tester, db, signInAsSeller: true);
+    await tester.tap(find.text('Studio'));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('openOrders')));
+    await tester.tap(find.byKey(const Key('openOrders')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(Key('order-$mine')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('orderDeliveryAddress')), findsOneWidget);
+    expect(find.textContaining('+21622123456'), findsWidgets);
+    await tester.tap(find.byKey(const Key('sellerConfirm')));
+    await tester.pumpAndSettle();
+    expect(db.orders[mine]!.status, OrderStatus.confirmed);
+    expect(find.byKey(const Key('sellerConfirm')), findsNothing);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(Key('order-$theirs')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('sellerCancel')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('cancelReason')), 'ok');
+    await tester.pump();
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('cancelSubmit')))
+          .onPressed,
+      isNull,
+    );
+    await tester.enterText(
+      find.byKey(const Key('cancelReason')),
+      'Ma jawbech 3al telifoun',
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('cancelSubmit')));
+    await tester.pumpAndSettle();
+    expect(db.orders[theirs]!.status, OrderStatus.cancelled);
+    expect(db.items['s1-2']!.stock, greaterThan(0));
+    expect(find.textContaining('Ma jawbech 3al telifoun'), findsOneWidget);
+  });
+
+  testWidgets('buyer finds their orders in the profile', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await pumpApp(tester, db, signInAsSeller: false);
+    await tester.tap(find.byKey(const Key('live-l1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('buyNow')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('myOrders')));
+    await tester.pumpAndSettle();
+    final id = db.orders.keys.single;
+    expect(find.byKey(Key('myOrder-$id')), findsOneWidget);
+    await tester.tap(find.byKey(Key('myOrder-$id')));
+    await tester.pumpAndSettle();
+    expect(find.text('Boutique: Sabbat Sami'), findsOneWidget);
+    expect(find.byKey(const Key('goCheckout')), findsOneWidget);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ordersPast')));
+    await tester.pumpAndSettle();
+    expect(find.text('Ma 3andek 7atta commande houni'), findsOneWidget);
   });
 }

@@ -28,6 +28,10 @@ abstract class Purchase with _$Purchase {
 
     /// Set when the purchase is an auction win (P1-07).
     String? auctionId,
+
+    /// The order it is a line of (P1-10): set while reserved, kept after the
+    /// order itself expired or was cancelled, so the order keeps its history.
+    String? orderId,
   }) = _Purchase;
 
   factory Purchase.fromJson(Map<String, dynamic> json) =>

@@ -33,3 +33,11 @@ Stream<OrderSummary?> order(Ref ref, String orderId) {
       .watch(orderRepositoryProvider)
       .watchOrder(orderId: orderId, userId: userId);
 }
+
+/// The signed-in buyer's orders, newest first.
+@riverpod
+Stream<List<OrderSummary>> buyerOrders(Ref ref) {
+  final buyerId = ref.watch(currentUserProvider.select((u) => u.value?.id));
+  if (buyerId == null) return Stream.value(const []);
+  return ref.watch(orderRepositoryProvider).watchBuyerOrders(buyerId);
+}

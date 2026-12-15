@@ -92,6 +92,12 @@ enum RuleCode {
 
   /// Checkout (P1-11): nothing reserved in the order any more.
   emptyOrder,
+
+  /// Orders (P1-12): not possible in the order's current status.
+  wrongOrderStatus,
+
+  /// Orders (P1-12): a cancel reason must be 3 to 300 characters.
+  invalidReason,
 }
 
 final class UnknownFailure extends AppFailure {

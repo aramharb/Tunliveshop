@@ -87,24 +87,7 @@ class FakePurchaseRepository implements PurchaseRepository {
     if (purchase.sellerId != sellerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
     }
-    // Passing twice is a no-op.
-    if (purchase.status == PurchaseStatus.released) return const Ok(null);
-
-    final wasHolding = purchase.status == PurchaseStatus.reserved;
-    _db.purchases[purchaseId] = purchase.copyWith(
-      status: PurchaseStatus.released,
-    );
-    if (wasHolding) {
-      final next = nextBackup(_line(purchase.liveId, purchase.itemId));
-      if (next != null) {
-        _db.purchases[next.id] = next.copyWith(status: PurchaseStatus.reserved);
-      } else {
-        final item = _db.items[purchase.itemId];
-        if (item != null) {
-          _db.items[item.id] = item.copyWith(stock: item.stock + 1);
-        }
-      }
-    }
+    releaseFakePurchase(_db, purchaseId);
     _db.notify();
     return const Ok(null);
   }
@@ -137,4 +120,28 @@ class FakePurchaseRepository implements PurchaseRepository {
         .where((p) => p.buyerId == buyerId && p.liveId == liveId)
         .toList(),
   );
+}
+
+/// Releases a purchase like `pass_to_next`: a reserved unit goes to the next
+/// backup in line, or back to the stock. Releasing twice changes nothing.
+void releaseFakePurchase(FakeBackend db, String purchaseId) {
+  final purchase = db.purchases[purchaseId];
+  if (purchase == null || purchase.status == PurchaseStatus.released) return;
+  final wasHolding = purchase.status == PurchaseStatus.reserved;
+  db.purchases[purchaseId] = purchase.copyWith(status: PurchaseStatus.released);
+  if (!wasHolding) return;
+  final line =
+      db.purchases.values
+          .where(
+            (p) => p.liveId == purchase.liveId && p.itemId == purchase.itemId,
+          )
+          .toList()
+        ..sort((a, b) => a.position.compareTo(b.position));
+  final next = nextBackup(line);
+  if (next != null) {
+    db.purchases[next.id] = next.copyWith(status: PurchaseStatus.reserved);
+  } else {
+    final item = db.items[purchase.itemId];
+    if (item != null) db.items[item.id] = item.copyWith(stock: item.stock + 1);
+  }
 }

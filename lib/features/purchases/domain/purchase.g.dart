@@ -17,6 +17,7 @@ _Purchase _$PurchaseFromJson(Map<String, dynamic> json) => _Purchase(
   status: $enumDecode(_$PurchaseStatusEnumMap, json['status']),
   createdAt: DateTime.parse(json['createdAt'] as String),
   auctionId: json['auctionId'] as String?,
+  orderId: json['orderId'] as String?,
 );
 
 Map<String, dynamic> _$PurchaseToJson(_Purchase instance) => <String, dynamic>{
@@ -30,6 +31,7 @@ Map<String, dynamic> _$PurchaseToJson(_Purchase instance) => <String, dynamic>{
   'status': _$PurchaseStatusEnumMap[instance.status]!,
   'createdAt': instance.createdAt.toIso8601String(),
   'auctionId': instance.auctionId,
+  'orderId': instance.orderId,
 };
 
 const _$PurchaseStatusEnumMap = {

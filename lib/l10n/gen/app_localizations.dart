@@ -1848,6 +1848,132 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Cash ki tousllek'**
   String get orderCashTotal;
+
+  /// No description provided for @ruleWrongOrderStatus.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma tnajjemch ta3mel hedha fi 7alet el commande tawa'**
+  String get ruleWrongOrderStatus;
+
+  /// No description provided for @ruleInvalidReason.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekteb sbab el annulation (3 7rouf 3al a9al)'**
+  String get ruleInvalidReason;
+
+  /// No description provided for @myOrdersTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandeti'**
+  String get myOrdersTitle;
+
+  /// No description provided for @myOrdersActive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jeyin'**
+  String get myOrdersActive;
+
+  /// No description provided for @myOrdersPast.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9dom'**
+  String get myOrdersPast;
+
+  /// No description provided for @myOrdersEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma 3andek 7atta commande houni'**
+  String get myOrdersEmpty;
+
+  /// No description provided for @orderConfirmBy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Akked 9bal {time}, wela el produits yemchiw l ghirek'**
+  String orderConfirmBy(String time);
+
+  /// No description provided for @orderSeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Boutique: {name}'**
+  String orderSeller(String name);
+
+  /// No description provided for @orderBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Client: {name}'**
+  String orderBuyer(String name);
+
+  /// No description provided for @orderFromLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live: {title}'**
+  String orderFromLive(String title);
+
+  /// No description provided for @orderCancelReason.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sbab el annulation: {reason}'**
+  String orderCancelReason(String reason);
+
+  /// No description provided for @sellerConfirmOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Akked el commande'**
+  String get sellerConfirmOrder;
+
+  /// No description provided for @sellerCancelOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Annuler'**
+  String get sellerCancelOrder;
+
+  /// No description provided for @sellerCancelTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Annuler el commande?'**
+  String get sellerCancelTitle;
+
+  /// No description provided for @sellerCancelHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sbab el annulation'**
+  String get sellerCancelHint;
+
+  /// No description provided for @sellerCancelNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produits yemchiw lel client elli ba3dou fel saf, wela yarj3ou lel stock.'**
+  String get sellerCancelNote;
+
+  /// No description provided for @sellerCancelSubmit.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Annuler el commande'**
+  String get sellerCancelSubmit;
+
+  /// No description provided for @orderConfirmedDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commande t2akdet'**
+  String get orderConfirmedDone;
+
+  /// No description provided for @orderCancelledDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commande tna77at'**
+  String get orderCancelledDone;
+
+  /// No description provided for @orderCallBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kallem el client: {phone}'**
+  String orderCallBuyer(String phone);
+
+  /// No description provided for @profileMyOrders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandeti'**
+  String get profileMyOrders;
 }
 
 class _AppLocalizationsDelegate

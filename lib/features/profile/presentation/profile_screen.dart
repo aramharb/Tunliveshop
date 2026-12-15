@@ -54,6 +54,12 @@ class ProfileScreen extends ConsumerWidget {
             onTap: () => unawaited(context.push(AppRoutes.editProfile)),
           ),
           ListTile(
+            key: const Key('myOrders'),
+            leading: const Icon(Icons.receipt_long_outlined),
+            title: Text(l10n.profileMyOrders),
+            onTap: () => unawaited(context.push(AppRoutes.myOrders)),
+          ),
+          ListTile(
             key: const Key('addresses'),
             leading: const Icon(Icons.home_outlined),
             title: Text(l10n.addressesTitle),

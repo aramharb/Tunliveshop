@@ -525,5 +525,68 @@
   "orderStatusExpired": "Wfet el wa9t",
   "orderStatusCancelled": "Tna77at",
   "orderDelivery": "Livraison",
-  "orderCashTotal": "Cash ki tousllek"
+  "orderCashTotal": "Cash ki tousllek",
+  "ruleWrongOrderStatus": "Ma tnajjemch ta3mel hedha fi 7alet el commande tawa",
+  "ruleInvalidReason": "Ekteb sbab el annulation (3 7rouf 3al a9al)",
+  "myOrdersTitle": "Commandeti",
+  "myOrdersActive": "Jeyin",
+  "myOrdersPast": "9dom",
+  "myOrdersEmpty": "Ma 3andek 7atta commande houni",
+  "orderConfirmBy": "Akked 9bal {time}, wela el produits yemchiw l ghirek",
+  "@orderConfirmBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "orderSeller": "Boutique: {name}",
+  "@orderSeller": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderBuyer": "Client: {name}",
+  "@orderBuyer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderFromLive": "Live: {title}",
+  "@orderFromLive": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCancelReason": "Sbab el annulation: {reason}",
+  "@orderCancelReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerConfirmOrder": "Akked el commande",
+  "sellerCancelOrder": "Annuler",
+  "sellerCancelTitle": "Annuler el commande?",
+  "sellerCancelHint": "Sbab el annulation",
+  "sellerCancelNote": "El produits yemchiw lel client elli ba3dou fel saf, wela yarj3ou lel stock.",
+  "sellerCancelSubmit": "Annuler el commande",
+  "orderConfirmedDone": "El commande t2akdet",
+  "orderCancelledDone": "El commande tna77at",
+  "orderCallBuyer": "Kallem el client: {phone}",
+  "@orderCallBuyer": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "profileMyOrders": "Commandeti"
 }

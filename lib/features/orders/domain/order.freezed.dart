@@ -22,7 +22,10 @@ mixin _$Order {
  int? get deliveryFeeMillimes; DateTime? get checkedOutAt;/// The subtotal the buyer confirmed. When products are added or passed
 /// on afterwards, the order goes back to [OrderStatus.open] and the buyer
 /// confirms the new amount.
- int? get confirmedSubtotalMillimes;
+ int? get confirmedSubtotalMillimes;/// When the seller confirmed it (P1-12).
+ DateTime? get sellerConfirmedAt;/// When it expired or was cancelled.
+ DateTime? get closedAt;/// The seller's reason for cancelling (scope 2.15).
+ String? get cancelReason;
 /// Create a copy of Order
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -34,20 +37,20 @@ $OrderCopyWith<Order> get copyWith => _$OrderCopyWithImpl<Order>(this as Order, 
 @override
 bool operator ==(Object other) {
   final _this = this as Order;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Order&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.number, _this.number) || other.number == _this.number)&&(identical(other.liveId, _this.liveId) || other.liveId == _this.liveId)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.buyerId, _this.buyerId) || other.buyerId == _this.buyerId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.delivery, _this.delivery) || other.delivery == _this.delivery)&&(identical(other.deliveryFeeMillimes, _this.deliveryFeeMillimes) || other.deliveryFeeMillimes == _this.deliveryFeeMillimes)&&(identical(other.checkedOutAt, _this.checkedOutAt) || other.checkedOutAt == _this.checkedOutAt)&&(identical(other.confirmedSubtotalMillimes, _this.confirmedSubtotalMillimes) || other.confirmedSubtotalMillimes == _this.confirmedSubtotalMillimes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Order&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.number, _this.number) || other.number == _this.number)&&(identical(other.liveId, _this.liveId) || other.liveId == _this.liveId)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.buyerId, _this.buyerId) || other.buyerId == _this.buyerId)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.delivery, _this.delivery) || other.delivery == _this.delivery)&&(identical(other.deliveryFeeMillimes, _this.deliveryFeeMillimes) || other.deliveryFeeMillimes == _this.deliveryFeeMillimes)&&(identical(other.checkedOutAt, _this.checkedOutAt) || other.checkedOutAt == _this.checkedOutAt)&&(identical(other.confirmedSubtotalMillimes, _this.confirmedSubtotalMillimes) || other.confirmedSubtotalMillimes == _this.confirmedSubtotalMillimes)&&(identical(other.sellerConfirmedAt, _this.sellerConfirmedAt) || other.sellerConfirmedAt == _this.sellerConfirmedAt)&&(identical(other.closedAt, _this.closedAt) || other.closedAt == _this.closedAt)&&(identical(other.cancelReason, _this.cancelReason) || other.cancelReason == _this.cancelReason));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Order;
-  return Object.hash(runtimeType,_this.id,_this.number,_this.liveId,_this.sellerId,_this.buyerId,_this.createdAt,_this.status,_this.delivery,_this.deliveryFeeMillimes,_this.checkedOutAt,_this.confirmedSubtotalMillimes);
+  return Object.hash(runtimeType,_this.id,_this.number,_this.liveId,_this.sellerId,_this.buyerId,_this.createdAt,_this.status,_this.delivery,_this.deliveryFeeMillimes,_this.checkedOutAt,_this.confirmedSubtotalMillimes,_this.sellerConfirmedAt,_this.closedAt,_this.cancelReason);
 }
 
 @override
 String toString() {
   final _this = this as Order;
-  return 'Order(id: ${_this.id}, number: ${_this.number}, liveId: ${_this.liveId}, sellerId: ${_this.sellerId}, buyerId: ${_this.buyerId}, createdAt: ${_this.createdAt}, status: ${_this.status}, delivery: ${_this.delivery}, deliveryFeeMillimes: ${_this.deliveryFeeMillimes}, checkedOutAt: ${_this.checkedOutAt}, confirmedSubtotalMillimes: ${_this.confirmedSubtotalMillimes})';
+  return 'Order(id: ${_this.id}, number: ${_this.number}, liveId: ${_this.liveId}, sellerId: ${_this.sellerId}, buyerId: ${_this.buyerId}, createdAt: ${_this.createdAt}, status: ${_this.status}, delivery: ${_this.delivery}, deliveryFeeMillimes: ${_this.deliveryFeeMillimes}, checkedOutAt: ${_this.checkedOutAt}, confirmedSubtotalMillimes: ${_this.confirmedSubtotalMillimes}, sellerConfirmedAt: ${_this.sellerConfirmedAt}, closedAt: ${_this.closedAt}, cancelReason: ${_this.cancelReason})';
 }
 
 
@@ -58,7 +61,7 @@ abstract mixin class $OrderCopyWith<$Res>  {
   factory $OrderCopyWith(Order value, $Res Function(Order) _then) = _$OrderCopyWithImpl;
 @useResult
 $Res call({
- String id, int number, String liveId, String sellerId, String buyerId, DateTime createdAt, OrderStatus status, OrderDelivery? delivery, int? deliveryFeeMillimes, DateTime? checkedOutAt, int? confirmedSubtotalMillimes
+ String id, int number, String liveId, String sellerId, String buyerId, DateTime createdAt, OrderStatus status, OrderDelivery? delivery, int? deliveryFeeMillimes, DateTime? checkedOutAt, int? confirmedSubtotalMillimes, DateTime? sellerConfirmedAt, DateTime? closedAt, String? cancelReason
 });
 
 
@@ -75,7 +78,7 @@ class _$OrderCopyWithImpl<$Res>
 
 /// Create a copy of Order
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? number = null,Object? liveId = null,Object? sellerId = null,Object? buyerId = null,Object? createdAt = null,Object? status = null,Object? delivery = freezed,Object? deliveryFeeMillimes = freezed,Object? checkedOutAt = freezed,Object? confirmedSubtotalMillimes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? number = null,Object? liveId = null,Object? sellerId = null,Object? buyerId = null,Object? createdAt = null,Object? status = null,Object? delivery = freezed,Object? deliveryFeeMillimes = freezed,Object? checkedOutAt = freezed,Object? confirmedSubtotalMillimes = freezed,Object? sellerConfirmedAt = freezed,Object? closedAt = freezed,Object? cancelReason = freezed,}) {
   return _then(Order(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
@@ -88,7 +91,10 @@ as OrderStatus,delivery: freezed == delivery ? _self.delivery : delivery // igno
 as OrderDelivery?,deliveryFeeMillimes: freezed == deliveryFeeMillimes ? _self.deliveryFeeMillimes : deliveryFeeMillimes // ignore: cast_nullable_to_non_nullable
 as int?,checkedOutAt: freezed == checkedOutAt ? _self.checkedOutAt : checkedOutAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,confirmedSubtotalMillimes: freezed == confirmedSubtotalMillimes ? _self.confirmedSubtotalMillimes : confirmedSubtotalMillimes // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,sellerConfirmedAt: freezed == sellerConfirmedAt ? _self.sellerConfirmedAt : sellerConfirmedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,closedAt: freezed == closedAt ? _self.closedAt : closedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,cancelReason: freezed == cancelReason ? _self.cancelReason : cancelReason // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 /// Create a copy of Order
@@ -185,10 +191,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int number,  String liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int number,  String liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes,  DateTime? sellerConfirmedAt,  DateTime? closedAt,  String? cancelReason)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Order() when $default != null:
-return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,_that.createdAt,_that.status,_that.delivery,_that.deliveryFeeMillimes,_that.checkedOutAt,_that.confirmedSubtotalMillimes);case _:
+return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,_that.createdAt,_that.status,_that.delivery,_that.deliveryFeeMillimes,_that.checkedOutAt,_that.confirmedSubtotalMillimes,_that.sellerConfirmedAt,_that.closedAt,_that.cancelReason);case _:
   return orElse();
 
 }
@@ -206,10 +212,10 @@ return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int number,  String liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int number,  String liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes,  DateTime? sellerConfirmedAt,  DateTime? closedAt,  String? cancelReason)  $default,) {final _that = this;
 switch (_that) {
 case _Order():
-return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,_that.createdAt,_that.status,_that.delivery,_that.deliveryFeeMillimes,_that.checkedOutAt,_that.confirmedSubtotalMillimes);case _:
+return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,_that.createdAt,_that.status,_that.delivery,_that.deliveryFeeMillimes,_that.checkedOutAt,_that.confirmedSubtotalMillimes,_that.sellerConfirmedAt,_that.closedAt,_that.cancelReason);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -226,10 +232,10 @@ return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int number,  String liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int number,  String liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes,  DateTime? sellerConfirmedAt,  DateTime? closedAt,  String? cancelReason)?  $default,) {final _that = this;
 switch (_that) {
 case _Order() when $default != null:
-return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,_that.createdAt,_that.status,_that.delivery,_that.deliveryFeeMillimes,_that.checkedOutAt,_that.confirmedSubtotalMillimes);case _:
+return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,_that.createdAt,_that.status,_that.delivery,_that.deliveryFeeMillimes,_that.checkedOutAt,_that.confirmedSubtotalMillimes,_that.sellerConfirmedAt,_that.closedAt,_that.cancelReason);case _:
   return null;
 
 }
@@ -240,8 +246,8 @@ return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,
 /// @nodoc
 
 
-class _Order implements Order {
-  const _Order({required this.id, required this.number, required this.liveId, required this.sellerId, required this.buyerId, required this.createdAt, this.status = OrderStatus.open, this.delivery, this.deliveryFeeMillimes, this.checkedOutAt, this.confirmedSubtotalMillimes});
+class _Order extends Order {
+  const _Order({required this.id, required this.number, required this.liveId, required this.sellerId, required this.buyerId, required this.createdAt, this.status = OrderStatus.open, this.delivery, this.deliveryFeeMillimes, this.checkedOutAt, this.confirmedSubtotalMillimes, this.sellerConfirmedAt, this.closedAt, this.cancelReason}): super._();
   
 
 @override final  String id;
@@ -262,6 +268,12 @@ class _Order implements Order {
 /// on afterwards, the order goes back to [OrderStatus.open] and the buyer
 /// confirms the new amount.
 @override final  int? confirmedSubtotalMillimes;
+/// When the seller confirmed it (P1-12).
+@override final  DateTime? sellerConfirmedAt;
+/// When it expired or was cancelled.
+@override final  DateTime? closedAt;
+/// The seller's reason for cancelling (scope 2.15).
+@override final  String? cancelReason;
 
 /// Create a copy of Order
 /// with the given fields replaced by the non-null parameter values.
@@ -273,18 +285,18 @@ _$OrderCopyWith<_Order> get copyWith => __$OrderCopyWithImpl<_Order>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Order&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.liveId, liveId) || other.liveId == liveId)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.buyerId, buyerId) || other.buyerId == buyerId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.delivery, delivery) || other.delivery == delivery)&&(identical(other.deliveryFeeMillimes, deliveryFeeMillimes) || other.deliveryFeeMillimes == deliveryFeeMillimes)&&(identical(other.checkedOutAt, checkedOutAt) || other.checkedOutAt == checkedOutAt)&&(identical(other.confirmedSubtotalMillimes, confirmedSubtotalMillimes) || other.confirmedSubtotalMillimes == confirmedSubtotalMillimes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Order&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.liveId, liveId) || other.liveId == liveId)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.buyerId, buyerId) || other.buyerId == buyerId)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.delivery, delivery) || other.delivery == delivery)&&(identical(other.deliveryFeeMillimes, deliveryFeeMillimes) || other.deliveryFeeMillimes == deliveryFeeMillimes)&&(identical(other.checkedOutAt, checkedOutAt) || other.checkedOutAt == checkedOutAt)&&(identical(other.confirmedSubtotalMillimes, confirmedSubtotalMillimes) || other.confirmedSubtotalMillimes == confirmedSubtotalMillimes)&&(identical(other.sellerConfirmedAt, sellerConfirmedAt) || other.sellerConfirmedAt == sellerConfirmedAt)&&(identical(other.closedAt, closedAt) || other.closedAt == closedAt)&&(identical(other.cancelReason, cancelReason) || other.cancelReason == cancelReason));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,number,liveId,sellerId,buyerId,createdAt,status,delivery,deliveryFeeMillimes,checkedOutAt,confirmedSubtotalMillimes);
+    return Object.hash(runtimeType,id,number,liveId,sellerId,buyerId,createdAt,status,delivery,deliveryFeeMillimes,checkedOutAt,confirmedSubtotalMillimes,sellerConfirmedAt,closedAt,cancelReason);
 }
 
 @override
 String toString() {
-    return 'Order(id: $id, number: $number, liveId: $liveId, sellerId: $sellerId, buyerId: $buyerId, createdAt: $createdAt, status: $status, delivery: $delivery, deliveryFeeMillimes: $deliveryFeeMillimes, checkedOutAt: $checkedOutAt, confirmedSubtotalMillimes: $confirmedSubtotalMillimes)';
+    return 'Order(id: $id, number: $number, liveId: $liveId, sellerId: $sellerId, buyerId: $buyerId, createdAt: $createdAt, status: $status, delivery: $delivery, deliveryFeeMillimes: $deliveryFeeMillimes, checkedOutAt: $checkedOutAt, confirmedSubtotalMillimes: $confirmedSubtotalMillimes, sellerConfirmedAt: $sellerConfirmedAt, closedAt: $closedAt, cancelReason: $cancelReason)';
 }
 
 
@@ -295,7 +307,7 @@ abstract mixin class _$OrderCopyWith<$Res> implements $OrderCopyWith<$Res> {
   factory _$OrderCopyWith(_Order value, $Res Function(_Order) _then) = __$OrderCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int number, String liveId, String sellerId, String buyerId, DateTime createdAt, OrderStatus status, OrderDelivery? delivery, int? deliveryFeeMillimes, DateTime? checkedOutAt, int? confirmedSubtotalMillimes
+ String id, int number, String liveId, String sellerId, String buyerId, DateTime createdAt, OrderStatus status, OrderDelivery? delivery, int? deliveryFeeMillimes, DateTime? checkedOutAt, int? confirmedSubtotalMillimes, DateTime? sellerConfirmedAt, DateTime? closedAt, String? cancelReason
 });
 
 
@@ -312,7 +324,7 @@ class __$OrderCopyWithImpl<$Res>
 
 /// Create a copy of Order
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? number = null,Object? liveId = null,Object? sellerId = null,Object? buyerId = null,Object? createdAt = null,Object? status = null,Object? delivery = freezed,Object? deliveryFeeMillimes = freezed,Object? checkedOutAt = freezed,Object? confirmedSubtotalMillimes = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? number = null,Object? liveId = null,Object? sellerId = null,Object? buyerId = null,Object? createdAt = null,Object? status = null,Object? delivery = freezed,Object? deliveryFeeMillimes = freezed,Object? checkedOutAt = freezed,Object? confirmedSubtotalMillimes = freezed,Object? sellerConfirmedAt = freezed,Object? closedAt = freezed,Object? cancelReason = freezed,}) {
   return _then(_Order(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
@@ -325,7 +337,10 @@ as OrderStatus,delivery: freezed == delivery ? _self.delivery : delivery // igno
 as OrderDelivery?,deliveryFeeMillimes: freezed == deliveryFeeMillimes ? _self.deliveryFeeMillimes : deliveryFeeMillimes // ignore: cast_nullable_to_non_nullable
 as int?,checkedOutAt: freezed == checkedOutAt ? _self.checkedOutAt : checkedOutAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,confirmedSubtotalMillimes: freezed == confirmedSubtotalMillimes ? _self.confirmedSubtotalMillimes : confirmedSubtotalMillimes // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,sellerConfirmedAt: freezed == sellerConfirmedAt ? _self.sellerConfirmedAt : sellerConfirmedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,closedAt: freezed == closedAt ? _self.closedAt : closedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,cancelReason: freezed == cancelReason ? _self.cancelReason : cancelReason // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -908,7 +923,8 @@ as int,
 /// @nodoc
 mixin _$OrderSummary {
 
- Order get order; List<OrderLine> get lines; String get buyerName; String get liveTitle;
+ Order get order; List<OrderLine> get lines; String get buyerName; String get liveTitle; String get sellerName;/// Open orders only: when it expires unless the buyer confirms.
+ DateTime? get confirmBy;
 /// Create a copy of OrderSummary
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -920,20 +936,20 @@ $OrderSummaryCopyWith<OrderSummary> get copyWith => _$OrderSummaryCopyWithImpl<O
 @override
 bool operator ==(Object other) {
   final _this = this as OrderSummary;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderSummary&&(identical(other.order, _this.order) || other.order == _this.order)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&(identical(other.buyerName, _this.buyerName) || other.buyerName == _this.buyerName)&&(identical(other.liveTitle, _this.liveTitle) || other.liveTitle == _this.liveTitle));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderSummary&&(identical(other.order, _this.order) || other.order == _this.order)&&const DeepCollectionEquality().equals(other.lines, _this.lines)&&(identical(other.buyerName, _this.buyerName) || other.buyerName == _this.buyerName)&&(identical(other.liveTitle, _this.liveTitle) || other.liveTitle == _this.liveTitle)&&(identical(other.sellerName, _this.sellerName) || other.sellerName == _this.sellerName)&&(identical(other.confirmBy, _this.confirmBy) || other.confirmBy == _this.confirmBy));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OrderSummary;
-  return Object.hash(runtimeType,_this.order,const DeepCollectionEquality().hash(_this.lines),_this.buyerName,_this.liveTitle);
+  return Object.hash(runtimeType,_this.order,const DeepCollectionEquality().hash(_this.lines),_this.buyerName,_this.liveTitle,_this.sellerName,_this.confirmBy);
 }
 
 @override
 String toString() {
   final _this = this as OrderSummary;
-  return 'OrderSummary(order: ${_this.order}, lines: ${_this.lines}, buyerName: ${_this.buyerName}, liveTitle: ${_this.liveTitle})';
+  return 'OrderSummary(order: ${_this.order}, lines: ${_this.lines}, buyerName: ${_this.buyerName}, liveTitle: ${_this.liveTitle}, sellerName: ${_this.sellerName}, confirmBy: ${_this.confirmBy})';
 }
 
 
@@ -944,7 +960,7 @@ abstract mixin class $OrderSummaryCopyWith<$Res>  {
   factory $OrderSummaryCopyWith(OrderSummary value, $Res Function(OrderSummary) _then) = _$OrderSummaryCopyWithImpl;
 @useResult
 $Res call({
- Order order, List<OrderLine> lines, String buyerName, String liveTitle
+ Order order, List<OrderLine> lines, String buyerName, String liveTitle, String sellerName, DateTime? confirmBy
 });
 
 
@@ -961,13 +977,15 @@ class _$OrderSummaryCopyWithImpl<$Res>
 
 /// Create a copy of OrderSummary
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? order = null,Object? lines = null,Object? buyerName = null,Object? liveTitle = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? order = null,Object? lines = null,Object? buyerName = null,Object? liveTitle = null,Object? sellerName = null,Object? confirmBy = freezed,}) {
   return _then(OrderSummary(
 order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
 as Order,lines: null == lines ? _self.lines : lines // ignore: cast_nullable_to_non_nullable
 as List<OrderLine>,buyerName: null == buyerName ? _self.buyerName : buyerName // ignore: cast_nullable_to_non_nullable
 as String,liveTitle: null == liveTitle ? _self.liveTitle : liveTitle // ignore: cast_nullable_to_non_nullable
-as String,
+as String,sellerName: null == sellerName ? _self.sellerName : sellerName // ignore: cast_nullable_to_non_nullable
+as String,confirmBy: freezed == confirmBy ? _self.confirmBy : confirmBy // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 /// Create a copy of OrderSummary
@@ -1061,10 +1079,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle,  String sellerName,  DateTime? confirmBy)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderSummary() when $default != null:
-return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle);case _:
+return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.sellerName,_that.confirmBy);case _:
   return orElse();
 
 }
@@ -1082,10 +1100,10 @@ return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle,  String sellerName,  DateTime? confirmBy)  $default,) {final _that = this;
 switch (_that) {
 case _OrderSummary():
-return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle);case _:
+return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.sellerName,_that.confirmBy);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1102,10 +1120,10 @@ return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Order order,  List<OrderLine> lines,  String buyerName,  String liveTitle,  String sellerName,  DateTime? confirmBy)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderSummary() when $default != null:
-return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle);case _:
+return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle,_that.sellerName,_that.confirmBy);case _:
   return null;
 
 }
@@ -1117,7 +1135,7 @@ return $default(_that.order,_that.lines,_that.buyerName,_that.liveTitle);case _:
 
 
 class _OrderSummary extends OrderSummary {
-  const _OrderSummary({required this.order, required  List<OrderLine> lines, required this.buyerName, required this.liveTitle}): _lines = lines,super._();
+  const _OrderSummary({required this.order, required  List<OrderLine> lines, required this.buyerName, required this.liveTitle, this.sellerName = '', this.confirmBy}): _lines = lines,super._();
   
 
 @override final  Order order;
@@ -1130,6 +1148,9 @@ class _OrderSummary extends OrderSummary {
 
 @override final  String buyerName;
 @override final  String liveTitle;
+@override@JsonKey() final  String sellerName;
+/// Open orders only: when it expires unless the buyer confirms.
+@override final  DateTime? confirmBy;
 
 /// Create a copy of OrderSummary
 /// with the given fields replaced by the non-null parameter values.
@@ -1141,18 +1162,18 @@ _$OrderSummaryCopyWith<_OrderSummary> get copyWith => __$OrderSummaryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderSummary&&(identical(other.order, order) || other.order == order)&&const DeepCollectionEquality().equals(other.lines, _lines)&&(identical(other.buyerName, buyerName) || other.buyerName == buyerName)&&(identical(other.liveTitle, liveTitle) || other.liveTitle == liveTitle));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderSummary&&(identical(other.order, order) || other.order == order)&&const DeepCollectionEquality().equals(other.lines, _lines)&&(identical(other.buyerName, buyerName) || other.buyerName == buyerName)&&(identical(other.liveTitle, liveTitle) || other.liveTitle == liveTitle)&&(identical(other.sellerName, sellerName) || other.sellerName == sellerName)&&(identical(other.confirmBy, confirmBy) || other.confirmBy == confirmBy));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,order,const DeepCollectionEquality().hash(_lines),buyerName,liveTitle);
+    return Object.hash(runtimeType,order,const DeepCollectionEquality().hash(_lines),buyerName,liveTitle,sellerName,confirmBy);
 }
 
 @override
 String toString() {
-    return 'OrderSummary(order: $order, lines: $lines, buyerName: $buyerName, liveTitle: $liveTitle)';
+    return 'OrderSummary(order: $order, lines: $lines, buyerName: $buyerName, liveTitle: $liveTitle, sellerName: $sellerName, confirmBy: $confirmBy)';
 }
 
 
@@ -1163,7 +1184,7 @@ abstract mixin class _$OrderSummaryCopyWith<$Res> implements $OrderSummaryCopyWi
   factory _$OrderSummaryCopyWith(_OrderSummary value, $Res Function(_OrderSummary) _then) = __$OrderSummaryCopyWithImpl;
 @override @useResult
 $Res call({
- Order order, List<OrderLine> lines, String buyerName, String liveTitle
+ Order order, List<OrderLine> lines, String buyerName, String liveTitle, String sellerName, DateTime? confirmBy
 });
 
 
@@ -1180,13 +1201,15 @@ class __$OrderSummaryCopyWithImpl<$Res>
 
 /// Create a copy of OrderSummary
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? order = null,Object? lines = null,Object? buyerName = null,Object? liveTitle = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? order = null,Object? lines = null,Object? buyerName = null,Object? liveTitle = null,Object? sellerName = null,Object? confirmBy = freezed,}) {
   return _then(_OrderSummary(
 order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
 as Order,lines: null == lines ? _self._lines : lines // ignore: cast_nullable_to_non_nullable
 as List<OrderLine>,buyerName: null == buyerName ? _self.buyerName : buyerName // ignore: cast_nullable_to_non_nullable
 as String,liveTitle: null == liveTitle ? _self.liveTitle : liveTitle // ignore: cast_nullable_to_non_nullable
-as String,
+as String,sellerName: null == sellerName ? _self.sellerName : sellerName // ignore: cast_nullable_to_non_nullable
+as String,confirmBy: freezed == confirmBy ? _self.confirmBy : confirmBy // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 

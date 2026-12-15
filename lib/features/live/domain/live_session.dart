@@ -21,6 +21,9 @@ abstract class LiveSession with _$LiveSession {
 
     /// When the live went on air; drives the elapsed time (scope 2.6).
     DateTime? startedAt,
+
+    /// When the seller ended it; starts the buyers' confirmation window.
+    DateTime? endedAt,
     String? description,
     @Default(<String>[]) List<String> tags,
 

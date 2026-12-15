@@ -973,4 +973,81 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get orderCashTotal => 'Cash ki tousllek';
+
+  @override
+  String get ruleWrongOrderStatus =>
+      'Ma tnajjemch ta3mel hedha fi 7alet el commande tawa';
+
+  @override
+  String get ruleInvalidReason => 'Ekteb sbab el annulation (3 7rouf 3al a9al)';
+
+  @override
+  String get myOrdersTitle => 'Commandeti';
+
+  @override
+  String get myOrdersActive => 'Jeyin';
+
+  @override
+  String get myOrdersPast => '9dom';
+
+  @override
+  String get myOrdersEmpty => 'Ma 3andek 7atta commande houni';
+
+  @override
+  String orderConfirmBy(String time) {
+    return 'Akked 9bal $time, wela el produits yemchiw l ghirek';
+  }
+
+  @override
+  String orderSeller(String name) {
+    return 'Boutique: $name';
+  }
+
+  @override
+  String orderBuyer(String name) {
+    return 'Client: $name';
+  }
+
+  @override
+  String orderFromLive(String title) {
+    return 'Live: $title';
+  }
+
+  @override
+  String orderCancelReason(String reason) {
+    return 'Sbab el annulation: $reason';
+  }
+
+  @override
+  String get sellerConfirmOrder => 'Akked el commande';
+
+  @override
+  String get sellerCancelOrder => 'Annuler';
+
+  @override
+  String get sellerCancelTitle => 'Annuler el commande?';
+
+  @override
+  String get sellerCancelHint => 'Sbab el annulation';
+
+  @override
+  String get sellerCancelNote =>
+      'El produits yemchiw lel client elli ba3dou fel saf, wela yarj3ou lel stock.';
+
+  @override
+  String get sellerCancelSubmit => 'Annuler el commande';
+
+  @override
+  String get orderConfirmedDone => 'El commande t2akdet';
+
+  @override
+  String get orderCancelledDone => 'El commande tna77at';
+
+  @override
+  String orderCallBuyer(String phone) {
+    return 'Kallem el client: $phone';
+  }
+
+  @override
+  String get profileMyOrders => 'Commandeti';
 }

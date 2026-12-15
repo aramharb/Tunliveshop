@@ -41,7 +41,9 @@ export type RuleCode =
   | "invalidComment"
   | "notPinnableMessage"
   | "orderNotOpen"
-  | "emptyOrder";
+  | "emptyOrder"
+  | "wrongOrderStatus"
+  | "invalidReason";
 
 /** Every code, kept in step with `RuleCode` in lib/core/result.dart. */
 export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
@@ -72,6 +74,8 @@ export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
   "notPinnableMessage",
   "orderNotOpen",
   "emptyOrder",
+  "wrongOrderStatus",
+  "invalidReason",
 ]);
 
 export function rule(code: RuleCode, status = 409): Response {

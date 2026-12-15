@@ -221,3 +221,49 @@ final class OrderFamily extends $Family
   @override
   String toString() => r'orderProvider';
 }
+
+/// The signed-in buyer's orders, newest first.
+
+@ProviderFor(buyerOrders)
+final buyerOrdersProvider = BuyerOrdersProvider._();
+
+/// The signed-in buyer's orders, newest first.
+
+final class BuyerOrdersProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<OrderSummary>>,
+          List<OrderSummary>,
+          Stream<List<OrderSummary>>
+        >
+    with
+        $FutureModifier<List<OrderSummary>>,
+        $StreamProvider<List<OrderSummary>> {
+  /// The signed-in buyer's orders, newest first.
+  BuyerOrdersProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'buyerOrdersProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$buyerOrdersHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<OrderSummary>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<OrderSummary>> create(Ref ref) {
+    return buyerOrders(ref);
+  }
+}
+
+String _$buyerOrdersHash() => r'0991731ab4dc16d8582c7c63d457b4a440733f45';
