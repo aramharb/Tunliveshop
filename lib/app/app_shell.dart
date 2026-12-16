@@ -76,7 +76,11 @@ class AppShell extends ConsumerWidget {
         ? [
             _dest(Icons.dashboard_outlined, Icons.dashboard, l10n.navHub),
             _dest(Icons.inventory_2_outlined, Icons.inventory_2, l10n.navStock),
-            _dest(Icons.videocam_outlined, Icons.videocam, l10n.navGoLive),
+            NavigationDestination(
+              icon: const _CreateIcon(),
+              selectedIcon: const _CreateIcon(),
+              label: l10n.navGoLive,
+            ),
             ordersDest,
             _dest(Icons.person_outline, Icons.person, l10n.navProfile),
           ]
@@ -143,5 +147,21 @@ class AppShell extends ConsumerWidget {
     icon: Icon(icon),
     selectedIcon: Icon(selected),
     label: label,
+  );
+}
+
+/// The middle "+" of the seller bar (Go Live), white like a short-video app.
+class _CreateIcon extends StatelessWidget {
+  const _CreateIcon();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 44,
+    height: 28,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(9),
+    ),
+    child: const Icon(Icons.add, color: Colors.black, size: 22),
   );
 }

@@ -26,7 +26,13 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
-    // A category chip opens Discover with that category picked.
+    // A category tile (top of the home) opens Discover with it picked.
+    await tester.fling(
+      find.byType(Scrollable).first,
+      const Offset(0, 3000),
+      3000,
+    );
+    await tester.pumpAndSettle();
     final shoes = find.byKey(const Key('homeCategory-sbabet'));
     await scrollTo(tester, shoes);
     await tester.tap(shoes);

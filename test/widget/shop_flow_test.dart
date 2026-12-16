@@ -37,11 +37,7 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     await tester.enterText(find.byKey(const Key('shopFee-tunis')), '5.5');
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('saveShop')),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await scrollTo(tester, find.byKey(const Key('saveShop')));
     await tester.tap(find.byKey(const Key('saveShop')));
     await tester.pumpAndSettle();
 

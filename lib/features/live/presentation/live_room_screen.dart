@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
@@ -72,7 +73,7 @@ class LiveRoomScreen extends ConsumerWidget {
                       children: [
                         Flexible(child: CurrentOrderChip(liveId: liveId)),
                         const Spacer(),
-                        FilledButton.tonalIcon(
+                        FilledButton.icon(
                           key: const Key('openLiveShop'),
                           icon: const Icon(Icons.storefront),
                           label: Text(AppLocalizations.of(context).liveShop),
@@ -217,6 +218,7 @@ class _PinnedItemPanelState extends ConsumerState<_PinnedItemPanel> {
     final item = ref.watch(pinnedItemProvider(widget.liveId)).value;
     return Card(
       margin: const EdgeInsets.all(12),
+      color: Colors.black.withValues(alpha: 0.6),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: item == null
@@ -251,6 +253,10 @@ class _PinnedItemPanelState extends ConsumerState<_PinnedItemPanel> {
                   if (item.sellingMethod == SellingMethod.fixedPrice)
                     FilledButton(
                       key: const Key('buyNow'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppTheme.live,
+                        foregroundColor: Colors.white,
+                      ),
                       onPressed: _sending ? null : () => _buyNow(item),
                       child: Text(l10n.buyNow),
                     ),
@@ -309,9 +315,23 @@ class LiveStateBanner extends StatelessWidget {
       LiveFailed() => l10n.liveFailed,
     };
     if (text == null) return const SizedBox.shrink();
+    final onAir = state is LiveOnAir;
     return Padding(
       padding: const EdgeInsets.all(8),
-      child: Chip(label: Text(text, overflow: TextOverflow.ellipsis)),
+      child: Chip(
+        backgroundColor: onAir ? AppTheme.live : null,
+        side: onAir ? BorderSide.none : null,
+        label: Text(
+          text,
+          overflow: TextOverflow.ellipsis,
+          style: onAir
+              ? const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                )
+              : null,
+        ),
+      ),
     );
   }
 }

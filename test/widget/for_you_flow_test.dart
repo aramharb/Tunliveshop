@@ -15,9 +15,10 @@ void main() {
     db.follows['b1'] = {'s3'};
     await pumpApp(tester, db, signInAsSeller: false);
 
-    final l1 = tester.getTopLeft(find.byKey(const Key('live-l1'))).dy;
-    final l2 = tester.getTopLeft(find.byKey(const Key('live-l2'))).dy;
-    expect(l2, lessThan(l1));
+    // The home grid reads row by row, left to right: l2 comes first.
+    final l1 = tester.getTopLeft(find.byKey(const Key('live-l1')));
+    final l2 = tester.getTopLeft(find.byKey(const Key('live-l2')));
+    expect(l2.dy < l1.dy || (l2.dy == l1.dy && l2.dx < l1.dx), isTrue);
     expect(find.byKey(const Key('forYouReason-l2')), findsOneWidget);
     expect(find.text('Bayya3 tetba3ou'), findsOneWidget);
   });

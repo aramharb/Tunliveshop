@@ -17,8 +17,10 @@ class SoukLiveApp extends ConsumerWidget {
     final web = ref.watch(webDashboardProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      theme: AppTheme.light(),
+      // Always black (owner, 16 Dec 2026), whatever the phone's setting.
+      theme: AppTheme.dark(),
       darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.dark,
       routerConfig: router,
       locale: const Locale('aeb'),
       supportedLocales: AppLocalizations.supportedLocales,
