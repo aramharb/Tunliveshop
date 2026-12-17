@@ -40,6 +40,10 @@ abstract class Shop with _$Shop {
     /// (P2-06); 0 = no returns.
     @Default(7) int returnWindowDays,
 
+    /// Usual days from the order to the buyer's door (scope 2.2), shown in
+    /// the shop and the live room; null when the seller has not said.
+    int? deliveryDays,
+
     /// When the shop was made; set by the server. Shops made in the last
     /// [newShopDays] days show as new sellers on the home page (P3-02).
     DateTime? createdAt,
@@ -67,3 +71,6 @@ const int maxFreeDeliveryFromMillimes = 10000000;
 
 /// Highest fee a delivery may cost (a sanity limit, 100 DT).
 const int maxDeliveryFeeMillimes = 100000;
+
+/// Most days a shop can give as its usual delivery time.
+const int maxDeliveryDays = 15;

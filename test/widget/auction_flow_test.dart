@@ -52,6 +52,8 @@ void main() {
     );
     db.notify();
     await tester.pump();
+    await tester.tap(find.byKey(const Key('liveMaxBid')));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('bidCustom')), '25');
     await tester.tap(find.byKey(const Key('bidSend')));
     await tester.pumpAndSettle();

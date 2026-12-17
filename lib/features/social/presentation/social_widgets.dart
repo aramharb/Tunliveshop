@@ -78,12 +78,20 @@ class FollowButton extends ConsumerWidget {
 
 /// Keep or drop a product or an upcoming live (exactly one id is given).
 class BookmarkButton extends ConsumerWidget {
-  const BookmarkButton({this.itemId, this.liveId, this.color, super.key})
-    : assert((itemId == null) != (liveId == null), 'one id');
+  const BookmarkButton({
+    this.itemId,
+    this.liveId,
+    this.color,
+    this.heart = false,
+    super.key,
+  }) : assert((itemId == null) != (liveId == null), 'one id');
 
   final String? itemId;
   final String? liveId;
   final Color? color;
+
+  /// A heart instead of a bookmark (the product card in a live).
+  final bool heart;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -98,8 +106,11 @@ class BookmarkButton extends ConsumerWidget {
       color: color,
       tooltip: on ? l10n.unbookmark : l10n.bookmark,
       isSelected: on,
-      icon: const Icon(Icons.bookmark_border),
-      selectedIcon: const Icon(Icons.bookmark),
+      icon: Icon(heart ? Icons.favorite_border : Icons.bookmark_border),
+      selectedIcon: Icon(
+        heart ? Icons.favorite : Icons.bookmark,
+        color: heart ? const Color(0xFFFF4D6A) : null,
+      ),
       onPressed: () => unawaited(() async {
         final r = await ref
             .read(socialRepositoryProvider)
@@ -145,17 +156,71 @@ class ShareLinkButton extends ConsumerWidget {
       tooltip: sellerId != null ? l10n.shareShop : l10n.shareLive,
       icon: const Icon(Icons.share_outlined),
       onPressed: () {
-        unawaited(ref.read(shareServiceProvider).shareText(text));
-        // A live's seller sees how many people shared it (P3-11).
-        final user = ref.read(currentUserProvider).value;
-        if (liveId case final id? when user != null) {
-          unawaited(
-            ref
-                .read(socialRepositoryProvider)
-                .countLiveShare(liveId: id, userId: user.id),
-          );
+        if (liveId case final id?) {
+          shareLiveLink(ref, l10n, liveId: id, name: name);
+        } else {
+          unawaited(ref.read(shareServiceProvider).shareText(text));
         }
       },
+    );
+  }
+}
+
+/// Sends a live's link through the share sheet and counts the share for the
+/// live's seller (P3-11).
+void shareLiveLink(
+  WidgetRef ref,
+  AppLocalizations l10n, {
+  required String liveId,
+  required String name,
+}) {
+  final base = ref.read(appEnvProvider).shareBaseUrl;
+  unawaited(
+    ref
+        .read(shareServiceProvider)
+        .shareText(l10n.shareLiveText(name, liveLink(base, liveId))),
+  );
+  final user = ref.read(currentUserProvider).value;
+  if (user != null) {
+    unawaited(
+      ref
+          .read(socialRepositoryProvider)
+          .countLiveShare(liveId: liveId, userId: user.id),
+    );
+  }
+}
+
+/// A small Follow pill for the live room header, white until followed.
+class FollowPill extends ConsumerWidget {
+  const FollowPill({required this.sellerId, super.key});
+
+  final String sellerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final me = ref.watch(currentUserProvider).value?.id;
+    if (me == null || me == sellerId) return const SizedBox.shrink();
+    final following =
+        ref.watch(followedSellersProvider).value?.contains(sellerId) ?? false;
+    final style = FilledButton.styleFrom(
+      backgroundColor: following ? Colors.white24 : Colors.white,
+      foregroundColor: following ? Colors.white : Colors.black,
+      minimumSize: const Size(0, 34),
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      visualDensity: VisualDensity.compact,
+      shape: const StadiumBorder(),
+    );
+    return FilledButton(
+      key: Key(following ? 'unfollow' : 'follow'),
+      style: style,
+      onPressed: () => unawaited(() async {
+        final r = await ref
+            .read(socialRepositoryProvider)
+            .setFollow(userId: me, sellerId: sellerId, follow: !following);
+        if (context.mounted) _showFailure(context, r);
+      }()),
+      child: Text(following ? l10n.unfollow : l10n.follow),
     );
   }
 }

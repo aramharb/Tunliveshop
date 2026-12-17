@@ -17,14 +17,61 @@ import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
+/// Opens the conversation with [otherId] over the current screen, so a
+/// buyer who just pressed Buy in a live can ask the shop about the product
+/// while the live goes on behind (2026-12-17). The next message carries
+/// [itemId] and [orderId]; the buyer can take them off.
+Future<void> showThreadSheet(
+  BuildContext context, {
+  required String otherId,
+  String? itemId,
+  String? orderId,
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: Colors.transparent,
+  builder: (context) => FractionallySizedBox(
+    heightFactor: 0.72,
+    child: DecoratedBox(
+      // A thin edge so the black sheet stands apart from the live behind.
+      position: DecorationPosition.foreground,
+      decoration: const BoxDecoration(
+        border: Border.fromBorderSide(BorderSide(color: Colors.white24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      child: ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+        child: ThreadScreen(
+          key: const Key('buyChat'),
+          otherId: otherId,
+          itemId: itemId,
+          orderId: orderId,
+          inSheet: true,
+        ),
+      ),
+    ),
+  ),
+);
+
 /// The conversation with [otherId] (P3-04): messages, a product or order
-/// reference, block and report. [orderId] starts the next message about
-/// that order.
+/// reference, block and report. [orderId] and [itemId] start the next
+/// message about that order or product.
 class ThreadScreen extends ConsumerStatefulWidget {
-  const ThreadScreen({required this.otherId, this.orderId, super.key});
+  const ThreadScreen({
+    required this.otherId,
+    this.orderId,
+    this.itemId,
+    this.inSheet = false,
+    super.key,
+  });
 
   final String otherId;
   final String? orderId;
+  final String? itemId;
+
+  /// Shown over a live: a close button and a hint about the product.
+  final bool inSheet;
 
   @override
   ConsumerState<ThreadScreen> createState() => _ThreadScreenState();
@@ -33,7 +80,7 @@ class ThreadScreen extends ConsumerStatefulWidget {
 class _ThreadScreenState extends ConsumerState<ThreadScreen> {
   final _text = TextEditingController();
   late String? _orderId = widget.orderId;
-  String? _itemId;
+  late String? _itemId = widget.itemId;
   bool _sending = false;
 
   @override
@@ -135,8 +182,16 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: !widget.inSheet,
         title: Text(name),
         actions: [
+          if (widget.inSheet)
+            IconButton(
+              key: const Key('closeBuyChat'),
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+              icon: const Icon(Icons.keyboard_arrow_down),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
           if (me != null)
             PopupMenuButton<String>(
               key: const Key('threadMenu'),
@@ -223,7 +278,9 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                       maxLines: 4,
                       maxLength: maxMessageLength,
                       decoration: InputDecoration(
-                        hintText: l10n.messageHint,
+                        hintText: widget.inSheet && _itemId != null
+                            ? l10n.buyChatHint
+                            : l10n.messageHint,
                         counterText: '',
                       ),
                     ),

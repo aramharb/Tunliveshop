@@ -3195,4 +3195,125 @@ class AppLocalizationsAeb extends AppLocalizations {
   @override
   String get webGoLiveFromPhone =>
       'Ebda el live mel telifoun. Hna tnajjem tetsarref fih ki yabda.';
+
+  @override
+  String get shopDeliveryDays => 'Wa9t el livraison';
+
+  @override
+  String get shopDeliveryDaysHelp =>
+      '9addech men nhar tousel el commande l dar el client 3adatan. Yban fil boutique w fil live.';
+
+  @override
+  String get shopDeliveryDaysUnset => 'Ma 7addedtech';
+
+  @override
+  String deliveryDaysShort(int count) {
+    return '${count}j';
+  }
+
+  @override
+  String shopDeliveryTime(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count iyem',
+      one: 'nhar',
+    );
+    return 'Tousel 3adatan fi $_temp0';
+  }
+
+  @override
+  String get buyChatHint => 'Es2el el boutique 3al produit…';
+
+  @override
+  String liveWinnerBought(String code) {
+    return 'chra $code!';
+  }
+
+  @override
+  String get liveWinnerAuction => 'rba7 el enchère!';
+
+  @override
+  String liveLeading(String name) {
+    return '$name howa el a3la!';
+  }
+
+  @override
+  String get liveSoundOn => 'Sout';
+
+  @override
+  String get liveSoundOff => 'Sakket el sout';
+
+  @override
+  String get liveSettings => 'Réglages';
+
+  @override
+  String get liveShareLabel => 'Partagi';
+
+  @override
+  String get liveWalletLabel => 'Commandti';
+
+  @override
+  String get liveShopLabel => 'Boutique';
+
+  @override
+  String get liveWalletTitle => 'Commandti f el live hedha';
+
+  @override
+  String get liveWalletEmpty =>
+      'Mazelt ma chrit chay f el live hedha. Kol produit tchrih yetzed lel commande.';
+
+  @override
+  String get liveWalletCash =>
+      'El khlas cash ki tousel el commande, mafamech flous fil application.';
+
+  @override
+  String get liveMyOrders => 'Commandeti el kol';
+
+  @override
+  String get liveHideChat => 'Khabbi el commentairat';
+
+  @override
+  String get liveShowChat => 'Warri el commentairat';
+
+  @override
+  String get liveLeave => 'Okhrej mel live';
+
+  @override
+  String get liveMaxBid => 'Maximum';
+
+  @override
+  String liveBuyAction(String price) {
+    return 'Echri taw · $price';
+  }
+
+  @override
+  String liveStockLeft(int count) {
+    return 'Ba9i $count';
+  }
+
+  @override
+  String get liveDeliveryExtra => '+ livraison';
+
+  @override
+  String get liveLike => 'N7ebbou';
+
+  @override
+  String get liveMyBidTitle => 'Mise mta3ek';
+
+  @override
+  String get liveWatchToWin => 'Etfarej w erba7';
+
+  @override
+  String get liveGiveaway => 'Giveaway';
+
+  @override
+  String liveGiveawayEntries(int count) {
+    return '$count msharkin';
+  }
+
+  @override
+  String liveViewers(int count) {
+    return '$count ytfarjou';
+  }
 }

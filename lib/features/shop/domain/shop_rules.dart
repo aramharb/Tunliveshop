@@ -27,6 +27,9 @@ Result<Shop> validateShop(Shop shop) {
   if (shop.returnWindowDays < 0 || shop.returnWindowDays > 30) {
     return const Err(RuleFailure(RuleCode.invalidRequest));
   }
+  if (shop.deliveryDays case final d? when d < 1 || d > maxDeliveryDays) {
+    return const Err(RuleFailure(RuleCode.invalidRequest));
+  }
   String? clean(String? v) => (v == null || v.trim().isEmpty) ? null : v.trim();
   return Ok(
     shop.copyWith(

@@ -96,6 +96,7 @@ class FakeSeed {
       defaultDeliveryFeeMillimes: 8000,
       deliveryFees: {Governorate.sfax: 5000},
       returnPolicy: 'Rajja3 fi 3 iyem ken el 9yes mayjich.',
+      deliveryDays: 2,
     ),
     Shop(
       sellerId: 's3',

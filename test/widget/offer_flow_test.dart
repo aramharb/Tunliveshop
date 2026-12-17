@@ -52,6 +52,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('El bayya3 y9ollek 48.000 DT'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(Key('offerAccept-${offer.id}')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key('offerAccept-${offer.id}')));
     await tester.pumpAndSettle();
     final held = db.purchases.values.single;

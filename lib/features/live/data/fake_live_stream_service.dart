@@ -122,6 +122,12 @@ class FakeLiveStreamService implements LiveStreamService {
   @override
   Future<void> setMicMuted({required bool muted}) async => micMuted = muted;
 
+  /// Last sound call from a buyer's phone.
+  bool soundMuted = false;
+
+  @override
+  Future<void> setSoundMuted({required bool muted}) async => soundMuted = muted;
+
   @override
   Future<void> switchCamera({required bool toFront}) async {
     frontCamera = toFront;

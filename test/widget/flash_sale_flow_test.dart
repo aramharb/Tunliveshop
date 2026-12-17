@@ -99,6 +99,7 @@ void main() {
     await scrollTo(tester, find.byKey(const Key('buyNow')));
     await tester.tap(find.byKey(const Key('buyNow')));
     await tester.pumpAndSettle();
+    await closeBuyChat(tester);
     final bought = db.purchases.values.single;
     expect(bought.priceMillimes, 44000);
     expect(bought.flashSaleId, 'f1');

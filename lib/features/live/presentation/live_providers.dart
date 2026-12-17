@@ -10,6 +10,7 @@ import 'package:souk_live/features/live/data/live_sync_engine.dart';
 import 'package:souk_live/features/live/data/live_stream_service.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
+import 'package:souk_live/features/live/domain/live_giveaway.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/domain/live_sync.dart';
 import 'package:souk_live/features/live/domain/pre_live_check.dart';
@@ -219,3 +220,9 @@ Stream<int?> interestedCount(Ref ref, String liveId) {
       .watch(liveRepositoryProvider)
       .watchInterestedCount(callerId: user.id, liveId: liveId);
 }
+
+/// The giveaway on show in a live, for its two slots in the live room.
+/// Always none for now: giveaways wait on the owner's legal check (P3-08).
+@riverpod
+Stream<GiveawayTeaser?> liveGiveaway(Ref ref, String liveId) =>
+    Stream.value(null);

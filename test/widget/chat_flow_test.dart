@@ -52,6 +52,7 @@ void main() {
     // Buying the product on show adds a sale line.
     await tester.tap(find.byKey(const Key('buyNow')));
     await tester.pumpAndSettle();
+    await closeBuyChat(tester);
     expect(find.textContaining('Echri taw #001'), findsOneWidget);
   });
 

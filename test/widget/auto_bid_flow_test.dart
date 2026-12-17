@@ -35,6 +35,9 @@ void main() {
     await pumpApp(tester, db, signInAsSeller: false);
     await tester.tap(find.byKey(const Key('live-l1')));
     await tester.pumpAndSettle();
+    // "Maximum" opens my own bid and the automatic bid.
+    await tester.tap(find.byKey(const Key('liveMaxBid')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('autoBidOpen')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('autoBidMax')), '30');
@@ -55,6 +58,8 @@ void main() {
     expect(db.auctions['a1']!.highestBidderId, 'b1');
     expect(db.auctions['a1']!.highestBidMillimes, 25000);
 
+    await tester.tap(find.byKey(const Key('liveMaxBid')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('autoBidCancel')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('autoBidMine')), findsNothing);

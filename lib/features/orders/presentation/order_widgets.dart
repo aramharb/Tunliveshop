@@ -38,15 +38,16 @@ class CurrentOrderChip extends ConsumerWidget {
         showModalBottomSheet<void>(
           context: context,
           showDragHandle: true,
-          builder: (_) => _OrderSheet(liveId: liveId),
+          builder: (_) => LiveOrderSheet(liveId: liveId),
         ),
       ),
     );
   }
 }
 
-class _OrderSheet extends ConsumerWidget {
-  const _OrderSheet({required this.liveId});
+/// The buyer's order in one live: lines, status and the way to checkout.
+class LiveOrderSheet extends ConsumerWidget {
+  const LiveOrderSheet({required this.liveId, super.key});
 
   final String liveId;
 

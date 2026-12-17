@@ -33,7 +33,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('buyNow')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('currentOrder')));
+    await closeBuyChat(tester);
+    await tester.tap(find.byKey(const Key('liveWallet')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('goCheckout')));
     await tester.pumpAndSettle();

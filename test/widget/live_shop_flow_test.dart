@@ -101,6 +101,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('buy-s2-3')));
     await tester.pumpAndSettle();
+    await closeBuyChat(tester);
 
     final bought = db.purchases.values.single;
     expect(bought.itemId, 's2-3');

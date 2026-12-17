@@ -24,11 +24,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('shopCategory-hwayej')));
     await tester.pump();
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('shopFeesPerGovernorate')),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
+    // The usual delivery time, shown in the shop and in its lives.
+    await scrollTo(tester, find.byKey(const Key('shopDeliveryDays')));
+    await tester.tap(find.byKey(const Key('shopDeliveryDays')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('3j').last);
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('shopFeesPerGovernorate')));
     await tester.tap(find.byKey(const Key('shopFeesPerGovernorate')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
@@ -43,6 +45,7 @@ void main() {
 
     final shop = db.shops['s1']!;
     expect(shop.name, 'Lina Fripe');
+    expect(shop.deliveryDays, 3);
     expect(shop.defaultDeliveryFeeMillimes, 8000);
     expect(shop.deliveryFees, {Governorate.tunis: 5500});
     expect(shop.categories, ['hwayej']);
@@ -61,6 +64,7 @@ void main() {
     expect(find.byKey(const Key('shopPage')), findsOneWidget);
     expect(find.text('Sabbat Sami'), findsWidgets);
     expect(find.text('Livraison men 5.000 DT'), findsOneWidget);
+    expect(find.text('Tousel 3adatan fi 2 iyem'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const Key('shopItem-s2-2')),
       200,

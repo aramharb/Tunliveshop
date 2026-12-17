@@ -1,0 +1,236 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/features/chat/presentation/live_chat_view.dart';
+import 'package:souk_live/features/live/data/fake_live_stream_service.dart';
+import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/live/presentation/live_room_screen.dart';
+import 'package:souk_live/features/live/presentation/live_winner_overlay.dart';
+import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
+
+import '../support/pump_app.dart';
+
+Finder _keyStartsWith(String prefix) => find.byWidgetPredicate(
+  (w) =>
+      w.key is ValueKey<String> &&
+      (w.key! as ValueKey<String>).value.startsWith(prefix),
+);
+
+Future<void> _openLive(
+  WidgetTester tester,
+  FakeBackend db, {
+  List<Override> overrides = const [],
+}) async {
+  await pumpApp(tester, db, signInAsSeller: false, overrides: overrides);
+  await tester.tap(find.byKey(const Key('live-l1')));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('Buy Now adds the order and opens a chat with the seller', (
+    tester,
+  ) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await _openLive(tester, db);
+
+    await tester.tap(find.byKey(const Key('buyNow')));
+    await tester.pumpAndSettle();
+
+    // The chat sheet opens with the product and the order attached.
+    expect(find.byKey(const Key('buyChat')), findsOneWidget);
+    expect(find.byKey(const Key('pendingItem')), findsOneWidget);
+    expect(find.byKey(const Key('pendingOrder')), findsOneWidget);
+    expect(find.text('Es2el el boutique 3al produit…'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('messageInput')),
+      'Mazelt jdida?',
+    );
+    await tester.tap(find.byKey(const Key('messageSend')));
+    await tester.pumpAndSettle();
+    final sent = db.directMessages.single;
+    expect(sent.body, 'Mazelt jdida?');
+    expect(sent.itemId, 's2-1');
+    expect(sent.orderId, db.orders.values.single.id);
+
+    await closeBuyChat(tester);
+    expect(find.byType(LiveRoomScreen), findsOneWidget);
+
+    // The order is in the buyer's orders.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('liveLeave')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('navOrders')));
+    await tester.pumpAndSettle();
+    expect(_keyStartsWith('myOrder-'), findsOneWidget);
+  });
+
+  testWidgets('live room controls sit where the layout puts them', (
+    tester,
+  ) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await _openLive(tester, db);
+
+    // Top: seller, delivery time, follow, viewers, leave.
+    expect(
+      tester.widget<Text>(find.byKey(const Key('liveSellerName'))).data,
+      'Sabbat Sami',
+    );
+    expect(
+      tester.widget<Text>(find.byKey(const Key('liveDeliveryDays'))).data,
+      '2j',
+    );
+    for (final key in [
+      'liveSellerName',
+      'follow',
+      'syncedViewers',
+      'liveLeave',
+    ]) {
+      expect(
+        tester.getCenter(find.byKey(Key(key))).dy,
+        lessThan(120),
+        reason: key,
+      );
+    }
+    expect(
+      tester.getCenter(find.byKey(const Key('liveLeave'))).dx,
+      greaterThan(300),
+    );
+    expect(
+      tester.getCenter(find.byKey(const Key('liveSellerName'))).dx,
+      lessThan(160),
+    );
+
+    // Right column, top to bottom.
+    final rail = [
+      'liveSound',
+      'liveSettings',
+      'shareLive',
+      'liveWallet',
+      'openLiveShop',
+    ];
+    var lastY = 0.0;
+    for (final key in rail) {
+      final c = tester.getCenter(find.byKey(Key(key)));
+      expect(c.dx, greaterThan(280), reason: key);
+      expect(c.dy, greaterThan(lastY), reason: key);
+      lastY = c.dy;
+    }
+
+    // Bottom left: comments input, then item card and buttons at the bottom.
+    final input = tester.getCenter(find.byKey(const Key('chatInput')));
+    expect(input.dx, lessThan(200));
+    expect(find.byKey(const Key('react-heart')), findsOneWidget);
+    final buy = tester.getCenter(find.byKey(const Key('buyNow')));
+    final offer = tester.getCenter(find.byKey(const Key('pinnedOffer')));
+    expect(buy.dy, greaterThan(input.dy));
+    expect(buy.dy, greaterThan(650));
+    expect(buy.dx, greaterThan(offer.dx));
+    expect(
+      tester.getCenter(find.byKey(const Key('liveItemTitle'))).dy,
+      lessThan(buy.dy),
+    );
+
+    // Sound: the rail button mutes the stream.
+    final service = ProviderScope.containerOf(
+      tester.element(find.byType(LiveRoomScreen)),
+    ).read(liveStreamServiceProvider('l1')) as FakeLiveStreamService;
+    expect(service.soundMuted, isFalse);
+    await tester.tap(find.byKey(const Key('liveSound')));
+    await tester.pumpAndSettle();
+    expect(service.soundMuted, isTrue);
+
+    // Settings: hide the comments.
+    expect(find.byType(LiveChatList), findsOneWidget);
+    await tester.tap(find.byKey(const Key('liveSettings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('liveHideChat')));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(180, 40));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('liveHideChat')), findsNothing);
+    expect(find.byType(LiveChatList), findsNothing);
+
+    // Wallet with nothing bought yet: cash on delivery note.
+    await tester.tap(find.byKey(const Key('liveWallet')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('walletEmpty')), findsOneWidget);
+    expect(find.textContaining('El khlas cash'), findsOneWidget);
+    expect(find.byKey(const Key('walletMyOrders')), findsOneWidget);
+  });
+
+  testWidgets('another buyer\'s purchase shows the winner overlay', (
+    tester,
+  ) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await _openLive(tester, db);
+    expect(find.byKey(const Key('liveWinner')), findsNothing);
+
+    await FakePurchaseRepository(db).buyNow(
+      purchaseId: 'p-mariem',
+      liveId: 'l1',
+      itemId: 's2-1',
+      buyerId: 'b2',
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('liveWinner')), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('liveWinnerName'))).data,
+      'Mariem',
+    );
+
+    await tester.pump(winnerShowTime);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('liveWinner')), findsNothing);
+  });
+
+  testWidgets('giveaway slots show only when a giveaway exists', (
+    tester,
+  ) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await _openLive(tester, db);
+    expect(find.byKey(const Key('watchToWin')), findsNothing);
+    expect(find.byKey(const Key('giveawayCard')), findsNothing);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('giveaway slots sit under the top bar', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await _openLive(
+      tester,
+      db,
+      overrides: [
+        liveGiveawayProvider('l1').overrideWith(
+          (ref) => Stream.value((
+            title: 'Giveaway',
+            entries: 103,
+            endsAt: DateTime.now().add(const Duration(minutes: 2)),
+            watchToWin: true,
+          )),
+        ),
+      ],
+    );
+    final watch = tester.getCenter(find.byKey(const Key('watchToWin')));
+    final giveaway = tester.getCenter(find.byKey(const Key('giveawayCard')));
+    expect(watch.dx, lessThan(180));
+    expect(giveaway.dx, greaterThan(180));
+    expect(
+      watch.dy,
+      greaterThan(tester.getCenter(find.byKey(const Key('liveSellerName'))).dy),
+    );
+    expect(find.text('103 msharkin'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pump();
+  });
+}

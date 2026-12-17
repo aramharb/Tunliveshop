@@ -216,6 +216,12 @@ class _Details extends StatelessWidget {
             title: Text(
               l10n.shopDeliveryFrom(formatMillimes(_lowestFee(shop))),
             ),
+            subtitle: shop.deliveryDays == null
+                ? null
+                : Text(
+                    l10n.shopDeliveryTime(shop.deliveryDays!),
+                    key: const Key('shopDeliveryTime'),
+                  ),
           ),
           for (final (title, text) in [
             (l10n.shopDeliveryPolicy, shop.deliveryPolicy),

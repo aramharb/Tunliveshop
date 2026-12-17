@@ -9,6 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/auctions/data/fake_auction_repository.dart';
+import 'package:souk_live/features/auctions/domain/auction.dart';
+import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 
 import '../../test/support/pump_app.dart';
 
@@ -63,10 +69,85 @@ void main() {
     await _shot(tester, '1-home');
     await tester.tap(find.byKey(const Key('live-l1')));
     await _shot(tester, '2-live-room');
-    await tester.tap(find.byIcon(Icons.close).first);
+    await tester.tap(find.byKey(const Key('liveLeave')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('homeSearch')));
     await _shot(tester, '3-discover');
+  });
+
+  testWidgets('live room moments', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    // An auction running, with a giveaway slot filled (the slot is layout
+    // only: giveaways themselves are not built).
+    db.items['s2-4'] = db.items['s2-4']!.copyWith(
+      sellingMethod: SellingMethod.auction,
+      priceMillimes: 20000,
+    );
+    final auctions = FakeAuctionRepository(db);
+    final started = await auctions.startAuction(
+      callerId: 's2',
+      liveId: 'l1',
+      itemId: 's2-4',
+      startPriceMillimes: 20000,
+      minIncrementMillimes: 1000,
+      duration: const Duration(seconds: 120),
+      mode: AuctionMode.standard,
+    );
+    final auction = (started as Ok<Auction>).value;
+    await auctions.placeBid(
+      bidId: 'shot-bid',
+      auctionId: auction.id,
+      bidderId: 'b2',
+      amountMillimes: 21000,
+    );
+    await pumpApp(
+      tester,
+      db,
+      signInAsSeller: false,
+      overrides: [
+        liveGiveawayProvider('l1').overrideWith(
+          (ref) => Stream.value((
+            title: 'Giveaway',
+            entries: 103,
+            endsAt: DateTime.now().add(const Duration(minutes: 2, seconds: 10)),
+            watchToWin: true,
+          )),
+        ),
+      ],
+    );
+    await tester.tap(find.byKey(const Key('live-l1')));
+    await _shot(tester, '6-live-auction');
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('buy now and the winner overlay', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await pumpApp(tester, db, signInAsSeller: false);
+    await tester.tap(find.byKey(const Key('live-l1')));
+    await tester.pumpAndSettle();
+    await FakePurchaseRepository(db).buyNow(
+      purchaseId: 'shot-buy',
+      liveId: 'l1',
+      itemId: 's2-1',
+      buyerId: 'b2',
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await _shot(tester, '7-live-winner');
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    db
+      ..pinned['l1'] = 's2-2'
+      ..notify();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('buyNow')));
+    await _shot(tester, '8-buy-now-chat');
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('seller screens', (tester) async {

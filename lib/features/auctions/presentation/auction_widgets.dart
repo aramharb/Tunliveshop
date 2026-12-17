@@ -337,9 +337,16 @@ class _AuctionResult extends ConsumerWidget {
 /// Seconds left, from the server's deadline. At zero it asks the server to
 /// close the auction; the server refuses if its own clock says not yet.
 class AuctionCountdown extends ConsumerStatefulWidget {
-  const AuctionCountdown({required this.auction, super.key});
+  const AuctionCountdown({
+    required this.auction,
+    this.compact = false,
+    super.key,
+  });
 
   final Auction auction;
+
+  /// Red "00:07" over the video (live room), instead of a chip.
+  final bool compact;
 
   @override
   ConsumerState<AuctionCountdown> createState() => _AuctionCountdownState();
@@ -388,6 +395,20 @@ class _AuctionCountdownState extends ConsumerState<AuctionCountdown> {
     _lastEnd ??= widget.auction.endsAt;
     final left = widget.auction.endsAt.difference(ref.read(appClockProvider)());
     final seconds = left.isNegative ? 0 : (left.inMilliseconds / 1000).ceil();
+    if (widget.compact) {
+      final mm = (seconds ~/ 60).toString().padLeft(2, '0');
+      final ss = (seconds % 60).toString().padLeft(2, '0');
+      return Text(
+        '$mm:$ss',
+        key: const Key('auctionCountdown'),
+        style: const TextStyle(
+          color: Color(0xFFFF4D6A),
+          fontWeight: FontWeight.w700,
+          fontSize: 18,
+          fontFeatures: [FontFeature.tabularFigures()],
+        ),
+      );
+    }
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -430,29 +451,17 @@ class _BidControlsState extends ConsumerState<_BidControls> {
   }
 
   Future<void> _bid(int amount) async {
-    final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     setState(() => _sending = true);
-    // One id per tap: a retry is stored once (FE-15).
-    final result = await ref
-        .read(auctionRepositoryProvider)
-        .placeBid(
-          bidId: const Uuid().v4(),
-          auctionId: widget.auction.id,
-          bidderId: widget.bidderId,
-          amountMillimes: amount,
-        );
+    final ok = await placeBidFlow(
+      context,
+      ref,
+      auction: widget.auction,
+      bidderId: widget.bidderId,
+      amountMillimes: amount,
+    );
     if (!mounted) return;
     setState(() => _sending = false);
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(switch (result) {
-          Ok() => l10n.auctionBidPlaced,
-          Err(:final failure) => failureText(l10n, failure),
-        }),
-      ),
-    );
-    if (result is Ok) _custom.clear();
+    if (ok) _custom.clear();
   }
 
   @override
@@ -539,35 +548,77 @@ class _BidControlsState extends ConsumerState<_BidControls> {
   }
 
   Future<void> _openAuto(AutoBid? current) async {
-    final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final max = await showDialog<int>(
-      context: context,
-      builder: (_) => MaxBidDialog(
-        floor: minNextBid(widget.auction),
-        current: current?.maxMillimes,
-      ),
-    );
-    if (max == null || !mounted) return;
     setState(() => _sending = true);
-    final result = await ref
-        .read(auctionRepositoryProvider)
-        .setAutoBid(
-          auctionId: widget.auction.id,
-          bidderId: widget.bidderId,
-          maxMillimes: max,
-        );
-    if (!mounted) return;
-    setState(() => _sending = false);
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(switch (result) {
-          Ok() => l10n.autoBidSaved,
-          Err(:final failure) => failureText(l10n, failure),
-        }),
-      ),
+    await autoBidFlow(
+      context,
+      ref,
+      auction: widget.auction,
+      bidderId: widget.bidderId,
+      current: current,
     );
+    if (mounted) setState(() => _sending = false);
   }
+}
+
+/// Places one bid and tells the bidder how it went; true when it was taken.
+/// One id per tap: a retry is stored once (FE-15).
+Future<bool> placeBidFlow(
+  BuildContext context,
+  WidgetRef ref, {
+  required Auction auction,
+  required String bidderId,
+  required int amountMillimes,
+}) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final result = await ref
+      .read(auctionRepositoryProvider)
+      .placeBid(
+        bidId: const Uuid().v4(),
+        auctionId: auction.id,
+        bidderId: bidderId,
+        amountMillimes: amountMillimes,
+      );
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text(switch (result) {
+        Ok() => l10n.auctionBidPlaced,
+        Err(:final failure) => failureText(l10n, failure),
+      }),
+    ),
+  );
+  return result is Ok;
+}
+
+/// Asks for the most the bidder will pay, then sets their automatic bid;
+/// true when it was saved.
+Future<bool> autoBidFlow(
+  BuildContext context,
+  WidgetRef ref, {
+  required Auction auction,
+  required String bidderId,
+  AutoBid? current,
+}) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final max = await showDialog<int>(
+    context: context,
+    builder: (_) =>
+        MaxBidDialog(floor: minNextBid(auction), current: current?.maxMillimes),
+  );
+  if (max == null) return false;
+  final result = await ref
+      .read(auctionRepositoryProvider)
+      .setAutoBid(auctionId: auction.id, bidderId: bidderId, maxMillimes: max);
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text(switch (result) {
+        Ok() => l10n.autoBidSaved,
+        Err(:final failure) => failureText(l10n, failure),
+      }),
+    ),
+  );
+  return result is Ok;
 }
 
 /// Asks for the most the bidder will pay; returns it in millimes. Used for

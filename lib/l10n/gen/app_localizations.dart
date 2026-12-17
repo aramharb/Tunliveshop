@@ -5700,6 +5700,198 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Ebda el live mel telifoun. Hna tnajjem tetsarref fih ki yabda.'**
   String get webGoLiveFromPhone;
+
+  /// No description provided for @shopDeliveryDays.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wa9t el livraison'**
+  String get shopDeliveryDays;
+
+  /// No description provided for @shopDeliveryDaysHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addech men nhar tousel el commande l dar el client 3adatan. Yban fil boutique w fil live.'**
+  String get shopDeliveryDaysHelp;
+
+  /// No description provided for @shopDeliveryDaysUnset.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma 7addedtech'**
+  String get shopDeliveryDaysUnset;
+
+  /// No description provided for @deliveryDaysShort.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count}j'**
+  String deliveryDaysShort(int count);
+
+  /// No description provided for @shopDeliveryTime.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tousel 3adatan fi {count, plural, =1{nhar} other{{count} iyem}}'**
+  String shopDeliveryTime(int count);
+
+  /// No description provided for @buyChatHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Es2el el boutique 3al produit…'**
+  String get buyChatHint;
+
+  /// No description provided for @liveWinnerBought.
+  ///
+  /// In aeb, this message translates to:
+  /// **'chra {code}!'**
+  String liveWinnerBought(String code);
+
+  /// No description provided for @liveWinnerAuction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'rba7 el enchère!'**
+  String get liveWinnerAuction;
+
+  /// No description provided for @liveLeading.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{name} howa el a3la!'**
+  String liveLeading(String name);
+
+  /// No description provided for @liveSoundOn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sout'**
+  String get liveSoundOn;
+
+  /// No description provided for @liveSoundOff.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sakket el sout'**
+  String get liveSoundOff;
+
+  /// No description provided for @liveSettings.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Réglages'**
+  String get liveSettings;
+
+  /// No description provided for @liveShareLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Partagi'**
+  String get liveShareLabel;
+
+  /// No description provided for @liveWalletLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandti'**
+  String get liveWalletLabel;
+
+  /// No description provided for @liveShopLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Boutique'**
+  String get liveShopLabel;
+
+  /// No description provided for @liveWalletTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandti f el live hedha'**
+  String get liveWalletTitle;
+
+  /// No description provided for @liveWalletEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma chrit chay f el live hedha. Kol produit tchrih yetzed lel commande.'**
+  String get liveWalletEmpty;
+
+  /// No description provided for @liveWalletCash.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El khlas cash ki tousel el commande, mafamech flous fil application.'**
+  String get liveWalletCash;
+
+  /// No description provided for @liveMyOrders.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandeti el kol'**
+  String get liveMyOrders;
+
+  /// No description provided for @liveHideChat.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Khabbi el commentairat'**
+  String get liveHideChat;
+
+  /// No description provided for @liveShowChat.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Warri el commentairat'**
+  String get liveShowChat;
+
+  /// No description provided for @liveLeave.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Okhrej mel live'**
+  String get liveLeave;
+
+  /// No description provided for @liveMaxBid.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Maximum'**
+  String get liveMaxBid;
+
+  /// No description provided for @liveBuyAction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Echri taw · {price}'**
+  String liveBuyAction(String price);
+
+  /// No description provided for @liveStockLeft.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ba9i {count}'**
+  String liveStockLeft(int count);
+
+  /// No description provided for @liveDeliveryExtra.
+  ///
+  /// In aeb, this message translates to:
+  /// **'+ livraison'**
+  String get liveDeliveryExtra;
+
+  /// No description provided for @liveLike.
+  ///
+  /// In aeb, this message translates to:
+  /// **'N7ebbou'**
+  String get liveLike;
+
+  /// No description provided for @liveMyBidTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mise mta3ek'**
+  String get liveMyBidTitle;
+
+  /// No description provided for @liveWatchToWin.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Etfarej w erba7'**
+  String get liveWatchToWin;
+
+  /// No description provided for @liveGiveaway.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Giveaway'**
+  String get liveGiveaway;
+
+  /// No description provided for @liveGiveawayEntries.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} msharkin'**
+  String liveGiveawayEntries(int count);
+
+  /// No description provided for @liveViewers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count} ytfarjou'**
+  String liveViewers(int count);
 }
 
 class _AppLocalizationsDelegate

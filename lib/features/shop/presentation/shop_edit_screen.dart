@@ -34,6 +34,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
   final _defaultFee = TextEditingController();
   final _freeFrom = TextEditingController();
   int _returnDays = defaultReturnWindowDays;
+  int? _deliveryDays;
   final _deliveryPolicy = TextEditingController();
   final _returnPolicy = TextEditingController();
   final _exchangePolicy = TextEditingController();
@@ -74,6 +75,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       _deliveryPolicy.text = shop.deliveryPolicy ?? '';
       _returnPolicy.text = shop.returnPolicy ?? '';
       _returnDays = shop.returnWindowDays;
+      _deliveryDays = shop.deliveryDays;
       _exchangePolicy.text = shop.exchangePolicy ?? '';
       for (final MapEntry(:key, :value) in shop.deliveryFees.entries) {
         _fees[key]!.text = millimesToInput(value);
@@ -140,6 +142,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       deliveryPolicy: _deliveryPolicy.text,
       returnPolicy: _returnPolicy.text,
       returnWindowDays: _returnDays,
+      deliveryDays: _deliveryDays,
       exchangePolicy: _exchangePolicy.text,
     );
     final result = await ref
@@ -314,6 +317,25 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                   DropdownMenuItem(value: d, child: Text('$d')),
               ],
               onChanged: (v) => setState(() => _returnDays = v ?? _returnDays),
+            ),
+            DropdownButtonFormField<int?>(
+              key: const Key('shopDeliveryDays'),
+              initialValue: _deliveryDays,
+              decoration: InputDecoration(
+                labelText: l10n.shopDeliveryDays,
+                helperText: l10n.shopDeliveryDaysHelp,
+                helperMaxLines: 2,
+              ),
+              items: [
+                DropdownMenuItem(child: Text(l10n.shopDeliveryDaysUnset)),
+                for (var d = 1; d <= maxDeliveryDays; d++)
+                  DropdownMenuItem(
+                    key: Key('shopDeliveryDays-$d'),
+                    value: d,
+                    child: Text(l10n.deliveryDaysShort(d)),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _deliveryDays = v),
             ),
             ExpansionTile(
               key: const Key('shopFeesPerGovernorate'),

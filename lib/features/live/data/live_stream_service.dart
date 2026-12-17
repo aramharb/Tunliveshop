@@ -35,6 +35,9 @@ abstract interface class LiveStreamService {
   /// Mute (not unpublish) the seller microphone.
   Future<void> setMicMuted({required bool muted});
 
+  /// A buyer turns the live's sound off or on, on their own phone only.
+  Future<void> setSoundMuted({required bool muted});
+
   /// Switches between the front and the back camera.
   Future<void> switchCamera({required bool toFront});
 
@@ -63,6 +66,9 @@ class LiveKitStreamService implements LiveStreamService {
       ..on<TrackSubscribedEvent>((event) {
         final track = event.track;
         if (track is VideoTrack) _video.value = track;
+        if (track is RemoteAudioTrack && _soundMuted) {
+          unawaited(track.disable());
+        }
       })
       ..on<TrackUnsubscribedEvent>((event) {
         if (identical(event.track, _video.value)) _video.value = null;
@@ -166,6 +172,20 @@ class LiveKitStreamService implements LiveStreamService {
   @override
   Future<void> setMicMuted({required bool muted}) async {
     await room.localParticipant?.setMicrophoneEnabled(!muted);
+  }
+
+  bool _soundMuted = false;
+
+  @override
+  Future<void> setSoundMuted({required bool muted}) async {
+    _soundMuted = muted;
+    for (final p in room.remoteParticipants.values) {
+      for (final pub in p.audioTrackPublications) {
+        final track = pub.track;
+        if (track == null) continue;
+        await (muted ? track.disable() : track.enable());
+      }
+    }
   }
 
   @override

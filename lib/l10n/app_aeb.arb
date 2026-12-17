@@ -1996,5 +1996,93 @@
     }
   },
   "webSellersOnly": "El site hedha lel bayya3in barka. Bech techri, 7el l'application FripiLive 3al telifoun.",
-  "webGoLiveFromPhone": "Ebda el live mel telifoun. Hna tnajjem tetsarref fih ki yabda."
+  "webGoLiveFromPhone": "Ebda el live mel telifoun. Hna tnajjem tetsarref fih ki yabda.",
+  "shopDeliveryDays": "Wa9t el livraison",
+  "shopDeliveryDaysHelp": "9addech men nhar tousel el commande l dar el client 3adatan. Yban fil boutique w fil live.",
+  "shopDeliveryDaysUnset": "Ma 7addedtech",
+  "deliveryDaysShort": "{count}j",
+  "@deliveryDaysShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopDeliveryTime": "Tousel 3adatan fi {count, plural, =1{nhar} other{{count} iyem}}",
+  "@shopDeliveryTime": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "buyChatHint": "Es2el el boutique 3al produit…",
+  "liveWinnerBought": "chra {code}!",
+  "@liveWinnerBought": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "liveWinnerAuction": "rba7 el enchère!",
+  "liveLeading": "{name} howa el a3la!",
+  "@liveLeading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "liveSoundOn": "Sout",
+  "liveSoundOff": "Sakket el sout",
+  "liveSettings": "Réglages",
+  "liveShareLabel": "Partagi",
+  "liveWalletLabel": "Commandti",
+  "liveShopLabel": "Boutique",
+  "liveWalletTitle": "Commandti f el live hedha",
+  "liveWalletEmpty": "Mazelt ma chrit chay f el live hedha. Kol produit tchrih yetzed lel commande.",
+  "liveWalletCash": "El khlas cash ki tousel el commande, mafamech flous fil application.",
+  "liveMyOrders": "Commandeti el kol",
+  "liveHideChat": "Khabbi el commentairat",
+  "liveShowChat": "Warri el commentairat",
+  "liveLeave": "Okhrej mel live",
+  "liveMaxBid": "Maximum",
+  "liveBuyAction": "Echri taw · {price}",
+  "@liveBuyAction": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "liveStockLeft": "Ba9i {count}",
+  "@liveStockLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveDeliveryExtra": "+ livraison",
+  "liveLike": "N7ebbou",
+  "liveMyBidTitle": "Mise mta3ek",
+  "liveWatchToWin": "Etfarej w erba7",
+  "liveGiveaway": "Giveaway",
+  "liveGiveawayEntries": "{count} msharkin",
+  "@liveGiveawayEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveViewers": "{count} ytfarjou",
+  "@liveViewers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

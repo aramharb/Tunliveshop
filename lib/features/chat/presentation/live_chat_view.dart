@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -254,6 +255,11 @@ class _ChatLine extends StatelessWidget {
         ? ''
         : formatMillimes(message.amountMillimes!);
     final Widget text = switch (message.kind) {
+      // Over the video: a round initial, the name above the comment.
+      ChatKind.comment || ChatKind.seller when onVideo => _VideoComment(
+        message: message,
+        base: base,
+      ),
       ChatKind.comment || ChatKind.seller => Text.rich(
         TextSpan(
           children: [
@@ -324,6 +330,76 @@ class _ChatLine extends StatelessWidget {
   }
 }
 
+/// A comment over the video, like the live-selling apps: a round initial
+/// and the name in grey above the text in white.
+class _VideoComment extends StatelessWidget {
+  const _VideoComment({required this.message, required this.base});
+
+  final ChatMessage message;
+  final TextStyle base;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final name = message.authorName;
+    final seller = message.kind == ChatKind.seller;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CircleAvatar(
+          radius: 15,
+          backgroundColor: seller ? AppTheme.live : Colors.white24,
+          foregroundColor: Colors.white,
+          child: Text(
+            name.isEmpty ? '?' : name.characters.first.toUpperCase(),
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      name,
+                      overflow: TextOverflow.ellipsis,
+                      style: base.copyWith(color: Colors.white70, fontSize: 13),
+                    ),
+                  ),
+                  if (seller)
+                    Container(
+                      key: const Key('sellerBadge'),
+                      margin: const EdgeInsetsDirectional.only(start: 4),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      decoration: BoxDecoration(
+                        color: AppTheme.live,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        l10n.chatSellerBadge,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              Text(
+                message.body,
+                style: base.copyWith(fontWeight: FontWeight.w600),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// The comment box and the reaction buttons.
 class ChatInput extends ConsumerStatefulWidget {
   const ChatInput({required this.liveId, this.onVideo = false, super.key});
@@ -389,10 +465,94 @@ class _ChatInputState extends ConsumerState<ChatInput> {
     if (result case Err(:final failure) when mounted) _tell(failure);
   }
 
+  /// Over the video: a clear pill with the send arrow inside, then one
+  /// round quick reaction (a long press opens the other reactions).
+  Widget _videoInput(AppLocalizations l10n) {
+    const pill = OutlineInputBorder(
+      borderRadius: BorderRadius.all(Radius.circular(24)),
+      borderSide: BorderSide(color: Colors.white54),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 0, 6),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              key: const Key('chatInput'),
+              controller: _text,
+              maxLength: maxCommentLength,
+              textInputAction: TextInputAction.send,
+              onSubmitted: (_) => unawaited(_send()),
+              style: const TextStyle(color: Colors.white),
+              decoration: InputDecoration(
+                hintText: l10n.chatHint,
+                hintStyle: const TextStyle(color: Colors.white70),
+                counterText: '',
+                isDense: true,
+                filled: true,
+                fillColor: Colors.black26,
+                contentPadding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+                border: pill,
+                enabledBorder: pill,
+                focusedBorder: pill.copyWith(
+                  borderSide: const BorderSide(color: Colors.white),
+                ),
+                suffixIcon: IconButton(
+                  key: const Key('chatSend'),
+                  tooltip: l10n.chatSend,
+                  color: Colors.white,
+                  icon: const Icon(Icons.send, size: 20),
+                  onPressed: _sending ? null : () => unawaited(_send()),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Container(
+            width: 46,
+            height: 46,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.black26,
+              border: Border.fromBorderSide(BorderSide(color: Colors.white54)),
+            ),
+            child: IconButton(
+              key: const Key('react-heart'),
+              tooltip: l10n.react,
+              padding: EdgeInsets.zero,
+              icon: Text(
+                reactionEmoji(Reaction.heart),
+                style: const TextStyle(fontSize: 20),
+              ),
+              onPressed: () => unawaited(_react(Reaction.heart)),
+            ),
+          ),
+          PopupMenuButton<Reaction>(
+            key: const Key('moreReactions'),
+            tooltip: l10n.moreReactions,
+            iconColor: Colors.white,
+            padding: EdgeInsets.zero,
+            icon: const Icon(Icons.add_reaction_outlined, size: 20),
+            onSelected: (r) => unawaited(_react(r)),
+            itemBuilder: (context) => [
+              for (final r in Reaction.values.skip(1))
+                PopupMenuItem(
+                  key: Key('react-${r.name}'),
+                  value: r,
+                  child: Text(reactionEmoji(r)),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final iconColor = widget.onVideo ? Colors.white : null;
+    if (widget.onVideo) return _videoInput(l10n);
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 4, 8),
       child: Row(

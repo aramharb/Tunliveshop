@@ -63,3 +63,11 @@ Future<void> scrollTo(
   await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
   await tester.pumpAndSettle();
 }
+
+/// After Buy Now the chat with the shop opens over the live; this checks it
+/// is about the product and closes it.
+Future<void> closeBuyChat(WidgetTester tester) async {
+  expect(find.byKey(const Key('buyChat')), findsOneWidget);
+  await tester.tap(find.byKey(const Key('closeBuyChat')));
+  await tester.pumpAndSettle();
+}

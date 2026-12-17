@@ -18,13 +18,14 @@ void main() {
     await pumpApp(tester, db, signInAsSeller: false);
     await tester.tap(find.byKey(const Key('live-l1')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('currentOrder')), findsNothing);
+    expect(find.byTooltip('1 produit · 120.000 DT'), findsNothing);
 
     await tester.tap(find.byKey(const Key('buyNow')));
     await tester.pumpAndSettle();
-    expect(find.text('1 produit · 120.000 DT'), findsOneWidget);
+    await closeBuyChat(tester);
+    expect(find.byTooltip('1 produit · 120.000 DT'), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('currentOrder')));
+    await tester.tap(find.byKey(const Key('liveWallet')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('orderSheet')), findsOneWidget);
     expect(find.text('Commande FRP-10001'), findsOneWidget);
@@ -56,7 +57,7 @@ void main() {
     // Back in the live, the order shows its status and the cash total.
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('currentOrder')));
+    await tester.tap(find.byKey(const Key('liveWallet')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Testanna ta2kid el boutique'), findsOneWidget);
     expect(
@@ -192,7 +193,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('buyNow')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.close));
+    await closeBuyChat(tester);
+    await tester.tap(find.byKey(const Key('liveLeave')));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();

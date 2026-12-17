@@ -1412,3 +1412,92 @@ final class InterestedCountFamily extends $Family
   @override
   String toString() => r'interestedCountProvider';
 }
+
+/// The giveaway on show in a live, for its two slots in the live room.
+/// Always none for now: giveaways wait on the owner's legal check (P3-08).
+
+@ProviderFor(liveGiveaway)
+final liveGiveawayProvider = LiveGiveawayFamily._();
+
+/// The giveaway on show in a live, for its two slots in the live room.
+/// Always none for now: giveaways wait on the owner's legal check (P3-08).
+
+final class LiveGiveawayProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<GiveawayTeaser?>,
+          GiveawayTeaser?,
+          Stream<GiveawayTeaser?>
+        >
+    with $FutureModifier<GiveawayTeaser?>, $StreamProvider<GiveawayTeaser?> {
+  /// The giveaway on show in a live, for its two slots in the live room.
+  /// Always none for now: giveaways wait on the owner's legal check (P3-08).
+  LiveGiveawayProvider._({
+    required LiveGiveawayFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'liveGiveawayProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$liveGiveawayHash();
+
+  @override
+  String toString() {
+    return r'liveGiveawayProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<GiveawayTeaser?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<GiveawayTeaser?> create(Ref ref) {
+    final argument = this.argument as String;
+    return liveGiveaway(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is LiveGiveawayProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$liveGiveawayHash() => r'15f57dfc8fdfef0170ba240c28dcbe0ea3e8b24d';
+
+/// The giveaway on show in a live, for its two slots in the live room.
+/// Always none for now: giveaways wait on the owner's legal check (P3-08).
+
+final class LiveGiveawayFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<GiveawayTeaser?>, String> {
+  LiveGiveawayFamily._()
+    : super(
+        retry: null,
+        name: r'liveGiveawayProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The giveaway on show in a live, for its two slots in the live room.
+  /// Always none for now: giveaways wait on the owner's legal check (P3-08).
+
+  LiveGiveawayProvider call(String liveId) =>
+      LiveGiveawayProvider._(argument: liveId, from: this);
+
+  @override
+  String toString() => r'liveGiveawayProvider';
+}
