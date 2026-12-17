@@ -80,3 +80,12 @@ the buyer did not confirm within 7 days. On the Supabase project, enable the fre
 ```sql
 select cron.schedule('order-housekeeping', '*/5 * * * *', 'select public.order_housekeeping()');
 ```
+
+## Scheduled job: live reminders (owner, 17 Dec 2026)
+
+`live_reminders()` sends the "starts in one hour" alert for planned lives to the
+seller's followers and the people who saved the live. Schedule it the same way:
+
+```sql
+select cron.schedule('live-reminders', '*/5 * * * *', 'select public.live_reminders()');
+```

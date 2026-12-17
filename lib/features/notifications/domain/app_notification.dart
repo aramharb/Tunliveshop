@@ -6,6 +6,12 @@ part 'app_notification.freezed.dart';
 /// the app writes the text from the kind and [AppNotification.data].
 enum NotificationKind {
   followedLive,
+
+  /// A followed seller planned a live (owner, 17 Dec 2026).
+  liveScheduled,
+
+  /// A live you follow or saved starts in an hour.
+  liveReminder,
   purchaseConfirmed,
   outbid,
   auctionWon,
@@ -24,7 +30,9 @@ enum NotificationKind {
 enum NotificationGroup { lives, auctions, orders, selling, messages }
 
 NotificationGroup groupOf(NotificationKind kind) => switch (kind) {
-  NotificationKind.followedLive => NotificationGroup.lives,
+  NotificationKind.followedLive ||
+  NotificationKind.liveScheduled ||
+  NotificationKind.liveReminder => NotificationGroup.lives,
   NotificationKind.messageReceived => NotificationGroup.messages,
   NotificationKind.outbid ||
   NotificationKind.auctionWon => NotificationGroup.auctions,

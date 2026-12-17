@@ -102,3 +102,23 @@ LiveSession? nextWeeklyLive(
     ],
   );
 }
+
+/// How long before a planned live its followers and the people who saved it
+/// get a reminder (owner, 17 Dec 2026). Same as `live_reminders()` in SQL.
+const Duration liveReminderLead = Duration(hours: 1);
+
+/// True when a live planned for [scheduledAt] starts within the reminder
+/// lead of [now]: the announcement already says it is soon, so no separate
+/// reminder goes out.
+bool startsWithinReminderLead(DateTime? scheduledAt, DateTime now) =>
+    scheduledAt != null && !scheduledAt.isAfter(now.add(liveReminderLead));
+
+/// True when [live]'s one-hour reminder is due at [now]: still planned and
+/// starting within the next hour.
+bool liveReminderDue(LiveSession live, DateTime now) {
+  final at = live.scheduledAt;
+  return live.status == LiveStatus.scheduled &&
+      at != null &&
+      at.isAfter(now) &&
+      startsWithinReminderLead(at, now);
+}

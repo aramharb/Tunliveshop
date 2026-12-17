@@ -2002,6 +2002,16 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
+  String notifLiveScheduled(String title, String when) {
+    return 'Live jdid mbarmej: $title ($when)';
+  }
+
+  @override
+  String notifLiveReminder(String title) {
+    return 'Ba3d sa3a yebda el live: $title';
+  }
+
+  @override
   String notifPurchaseConfirmed(String amount) {
     return 'Mabrouk! El produit mte3ek b $amount';
   }

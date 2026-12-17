@@ -134,6 +134,9 @@ class FakeBackend {
 
   /// Notifications, oldest first, and preferences by user (P2-10).
   final List<AppNotification> notifications = [];
+
+  /// Lives whose one-hour reminder went out (`lives.reminder_sent_at`).
+  final Set<String> liveRemindersSent = {};
   final Map<String, NotificationPrefs> notificationPrefs = {};
 
   /// Writes a notification like the server's `notify_user`: nothing when

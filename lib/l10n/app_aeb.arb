@@ -1113,6 +1113,25 @@
       }
     }
   },
+  "notifLiveScheduled": "Live jdid mbarmej: {title} ({when})",
+  "@notifLiveScheduled": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "notifLiveReminder": "Ba3d sa3a yebda el live: {title}",
+  "@notifLiveReminder": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "notifPurchaseConfirmed": "Mabrouk! El produit mte3ek b {amount}",
   "@notifPurchaseConfirmed": {
     "placeholders": {

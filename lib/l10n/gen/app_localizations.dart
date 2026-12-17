@@ -3655,6 +3655,18 @@ abstract class AppLocalizations {
   /// **'Live bda tawa: {title}'**
   String notifFollowedLive(String title);
 
+  /// No description provided for @notifLiveScheduled.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live jdid mbarmej: {title} ({when})'**
+  String notifLiveScheduled(String title, String when);
+
+  /// No description provided for @notifLiveReminder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ba3d sa3a yebda el live: {title}'**
+  String notifLiveReminder(String title);
+
   /// No description provided for @notifPurchaseConfirmed.
   ///
   /// In aeb, this message translates to:

@@ -114,6 +114,8 @@ class _NotificationTile extends StatelessWidget {
 
 IconData _icon(NotificationKind kind) => switch (kind) {
   NotificationKind.followedLive => Icons.live_tv,
+  NotificationKind.liveScheduled => Icons.event_outlined,
+  NotificationKind.liveReminder => Icons.alarm,
   NotificationKind.purchaseConfirmed => Icons.shopping_bag_outlined,
   NotificationKind.outbid => Icons.trending_up,
   NotificationKind.auctionWon => Icons.emoji_events_outlined,
@@ -130,6 +132,14 @@ IconData _icon(NotificationKind kind) => switch (kind) {
 
 String _str(AppNotification n, String key) => '${n.data[key] ?? ''}';
 
+/// The planned start, in the phone's time.
+String _when(AppNotification n) => switch (n.data['scheduled_at']) {
+  final String v when DateTime.tryParse(v) != null => DateFormat(
+    'd/M HH:mm',
+  ).format(DateTime.parse(v).toLocal()),
+  _ => '',
+};
+
 String _amount(AppNotification n) => switch (n.data['amount_millimes']) {
   final num v => formatMillimes(v.toInt()),
   _ => '',
@@ -139,6 +149,11 @@ String _amount(AppNotification n) => switch (n.data['amount_millimes']) {
 String notificationText(AppLocalizations l10n, AppNotification n) =>
     switch (n.kind) {
       NotificationKind.followedLive => l10n.notifFollowedLive(_str(n, 'title')),
+      NotificationKind.liveScheduled => l10n.notifLiveScheduled(
+        _str(n, 'title'),
+        _when(n),
+      ),
+      NotificationKind.liveReminder => l10n.notifLiveReminder(_str(n, 'title')),
       NotificationKind.purchaseConfirmed => l10n.notifPurchaseConfirmed(
         _amount(n),
       ),
@@ -204,6 +219,9 @@ String? notificationTarget(AppNotification n) {
     NotificationKind.applicationReviewed => AppRoutes.sellerApplication,
     NotificationKind.messageReceived when n.data['from_id'] is String =>
       AppRoutes.threadWith(n.data['from_id']! as String),
+    NotificationKind.liveScheduled || NotificationKind.liveReminder
+        when n.data['seller_id'] is String =>
+      AppRoutes.shopFor(n.data['seller_id']! as String),
     NotificationKind.reviewReceived when n.data['seller_id'] is String =>
       AppRoutes.shopFor(n.data['seller_id']! as String),
     _ => null,

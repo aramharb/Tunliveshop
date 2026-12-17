@@ -1,4 +1,5 @@
 import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
 import 'package:souk_live/features/notifications/data/notification_repository.dart';
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
 
@@ -8,11 +9,13 @@ class FakeNotificationRepository implements NotificationRepository {
   final FakeBackend _db;
 
   @override
-  Stream<List<AppNotification>> watchNotifications(String userId) => _db.watch(
-    () =>
-        _db.notifications.where((n) => n.userId == userId).toList()
-          ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
-  );
+  Stream<List<AppNotification>> watchNotifications(String userId) =>
+      _db.watch(() {
+        // The server's reminder job, run on read in mock mode.
+        sendFakeLiveReminders(_db);
+        return _db.notifications.where((n) => n.userId == userId).toList()
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      });
 
   @override
   Future<void> markAllRead(String userId) async {

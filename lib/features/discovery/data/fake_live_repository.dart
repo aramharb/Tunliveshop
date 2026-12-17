@@ -165,7 +165,11 @@ class FakeLiveRepository implements LiveRepository {
       now: _db.clock(),
       items: _db.items,
     );
-    if (checked is Ok<LiveSession>) _db.addLive(checked.value);
+    if (checked is Ok<LiveSession>) {
+      _db.addLive(checked.value, notifyListeners: false);
+      announceFakeLive(_db, checked.value);
+      _db.notify();
+    }
     return checked;
   }
 
@@ -192,7 +196,16 @@ class FakeLiveRepository implements LiveRepository {
       now: _db.clock(),
       items: _db.items,
     );
-    if (checked is Ok<LiveSession>) _db.addLive(checked.value);
+    if (checked is Ok<LiveSession>) {
+      // A new time gets a new reminder (`lives_reminder_reset`).
+      if (checked.value.scheduledAt != existing.scheduledAt) {
+        _db.liveRemindersSent.remove(live.id);
+        if (startsWithinReminderLead(checked.value.scheduledAt, _db.clock())) {
+          _db.liveRemindersSent.add(live.id);
+        }
+      }
+      _db.addLive(checked.value);
+    }
     return checked;
   }
 
@@ -226,15 +239,14 @@ class FakeLiveRepository implements LiveRepository {
       live.copyWith(status: LiveStatus.live, startedAt: _db.clock()),
       notifyListeners: false,
     );
-    // Like `notify_live_started`: every follower hears about it (P2-10).
-    for (final MapEntry(key: follower, value: sellers) in _db.follows.entries) {
-      if (sellers.contains(live.sellerId)) {
-        _db.notifyUser(follower, NotificationKind.followedLive, {
-          'live_id': live.id,
-          'seller_id': live.sellerId,
-          'title': live.title,
-        });
-      }
+    // Like `notify_live_started`: followers and the people who saved the
+    // live hear about it (P2-10, owner 17 Dec 2026).
+    for (final person in fakeLiveAudience(_db, live)) {
+      _db.notifyUser(person, NotificationKind.followedLive, {
+        'live_id': live.id,
+        'seller_id': live.sellerId,
+        'title': live.title,
+      });
     }
     _db.notify();
     return const Ok(null);
@@ -262,7 +274,9 @@ class FakeLiveRepository implements LiveRepository {
             items: _db.items,
           );
     if (next != null && !_db.lives.values.any((l) => l.repeatOf == live.id)) {
-      _db.addLive(next);
+      _db.addLive(next, notifyListeners: false);
+      announceFakeLive(_db, next);
+      _db.notify();
     }
     return const Ok(null);
   }
@@ -355,5 +369,52 @@ class FakeLiveRepository implements LiveRepository {
   }) async {
     await _db.delay();
     return Ok(fakeRecommendations(_db, userId, limit: limit));
+  }
+}
+
+/// Who hears about a live (`live_audience()` in SQL): the seller's followers
+/// and the people who saved the live, never the seller.
+Set<String> fakeLiveAudience(FakeBackend db, LiveSession live) => {
+  for (final MapEntry(key: follower, value: sellers) in db.follows.entries)
+    if (sellers.contains(live.sellerId)) follower,
+  for (final b in db.bookmarks)
+    if (b.liveId == live.id) b.userId,
+}..remove(live.sellerId);
+
+/// A newly planned live (`notify_live_scheduled`): its seller's followers
+/// hear about it. One starting within the hour gets no separate reminder.
+void announceFakeLive(FakeBackend db, LiveSession live) {
+  final at = live.scheduledAt;
+  if (live.status != LiveStatus.scheduled || at == null) return;
+  final now = db.clock();
+  if (startsWithinReminderLead(at, now)) db.liveRemindersSent.add(live.id);
+  if (!at.isAfter(now)) return;
+  for (final person in fakeLiveAudience(db, live)) {
+    db.notifyUser(person, NotificationKind.liveScheduled, {
+      'live_id': live.id,
+      'seller_id': live.sellerId,
+      'title': live.title,
+      'scheduled_at': at.toUtc().toIso8601String(),
+    });
+  }
+}
+
+/// What `live_reminders()` does every few minutes on the server, on read
+/// here: one reminder per live, an hour before it starts. Idempotent.
+void sendFakeLiveReminders(FakeBackend db) {
+  final now = db.clock();
+  for (final live in db.lives.values.toList()) {
+    if (db.liveRemindersSent.contains(live.id) || !liveReminderDue(live, now)) {
+      continue;
+    }
+    db.liveRemindersSent.add(live.id);
+    for (final person in fakeLiveAudience(db, live)) {
+      db.notifyUser(person, NotificationKind.liveReminder, {
+        'live_id': live.id,
+        'seller_id': live.sellerId,
+        'title': live.title,
+        'scheduled_at': live.scheduledAt!.toUtc().toIso8601String(),
+      });
+    }
   }
 }
