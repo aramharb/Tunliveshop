@@ -10,6 +10,7 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
+import 'package:souk_live/features/discovery/presentation/live_grid_card.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -475,6 +476,7 @@ class _LiveList extends ConsumerWidget {
       );
     }
 
+    final rows = (state.lives.length + 1) ~/ 2;
     return RefreshIndicator(
       onRefresh: vm.refresh,
       child: NotificationListener<ScrollNotification>(
@@ -482,16 +484,31 @@ class _LiveList extends ConsumerWidget {
           if (n.metrics.extentAfter < 400) unawaited(vm.loadMore());
           return false;
         },
+        // Two tall cards per row, like the home grid.
         child: ListView.builder(
-          itemCount: state.lives.length + (state.nextPage == null ? 0 : 1),
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
+          itemCount: rows + (state.nextPage == null ? 0 : 1),
           itemBuilder: (context, index) {
-            if (index == state.lives.length) {
+            if (index == rows) {
               return const Padding(
                 padding: EdgeInsets.all(16),
                 child: Center(child: CircularProgressIndicator()),
               );
             }
-            return LiveTile(live: state.lives[index]);
+            final lives = state.lives;
+            final i = index * 2;
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: LiveGridCard(live: lives[i])),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: i + 1 < lives.length
+                      ? LiveGridCard(live: lives[i + 1])
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            );
           },
         ),
       ),
