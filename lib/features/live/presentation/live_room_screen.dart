@@ -42,11 +42,11 @@ const List<Shadow> _shadow = [Shadow(blurRadius: 4, color: Colors.black54)];
 /// The see-through dark fill of the round buttons over the video.
 const Color _glass = Color(0x66000000);
 
-/// The right-side buttons: width, icon size, and how far above the bottom of
-/// the comment box they end.
+/// The right-side buttons: width, icon size, and how far from the top of the
+/// screen they start (under the seller header, with a short gap).
 const double _railWidth = 64;
 const double _railIcon = 22;
-const double _railLift = 28;
+const double _railTop = 64;
 
 /// Buyer view of a live (2026-12-17 layout, after the owner's reference
 /// picture): the seller and Follow top left, viewers and leave top right,
@@ -157,14 +157,6 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
                                         ],
                                       ),
                                     ),
-                                    _SideRail(
-                                      live: live,
-                                      muted: _muted,
-                                      onMuted: _setMuted,
-                                      chatHidden: _chatHidden,
-                                      onChatHidden: (v) =>
-                                          setState(() => _chatHidden = v),
-                                    ),
                                   ],
                                 ),
                                 // While typing a comment, the product
@@ -177,6 +169,25 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
                 ],
               ),
             ),
+            // The right-side buttons sit near the top, a short gap under the
+            // seller header (owner, 18 Dec). Hidden while typing so they never
+            // cover the comment box.
+            if (!ended && !typing)
+              SafeArea(
+                child: Align(
+                  alignment: AlignmentDirectional.topEnd,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: _railTop),
+                    child: _SideRail(
+                      live: live,
+                      muted: _muted,
+                      onMuted: _setMuted,
+                      chatHidden: _chatHidden,
+                      onChatHidden: (v) => setState(() => _chatHidden = v),
+                    ),
+                  ),
+                ),
+              ),
             // The winner shows big in the middle, over everything, and lets
             // taps through.
             if (!ended)
@@ -441,8 +452,9 @@ class _GiveawayRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final teaser = ref.watch(liveGiveawayProvider(liveId)).value;
     if (teaser == null) return const SizedBox.shrink();
+    // Leaves room on the right for the side buttons.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 8, 0),
+      padding: const EdgeInsets.fromLTRB(12, 4, 8 + _railWidth, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -605,120 +617,113 @@ class _SideRail extends ConsumerWidget {
     final logo = photoImage(
       ref.watch(shopProvider(current.sellerId)).value?.logoUrl,
     );
-    // Raised a little above the comment box, and kept small (owner, 18 Dec).
-    return Padding(
-      padding: const EdgeInsets.only(bottom: _railLift),
-      child: SizedBox(
-        width: _railWidth,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40,
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              decoration: BoxDecoration(
-                color: _glass,
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: Column(
-                children: [
-                  IconButton(
-                    key: const Key('liveSound'),
-                    tooltip: muted ? l10n.liveSoundOn : l10n.liveSoundOff,
-                    color: Colors.white,
-                    iconSize: _railIcon,
-                    visualDensity: VisualDensity.compact,
-                    isSelected: muted,
-                    icon: const Icon(Icons.volume_up),
-                    selectedIcon: const Icon(Icons.volume_off),
-                    onPressed: () => onMuted(!muted),
-                  ),
-                  const SizedBox(
-                    width: 20,
-                    child: Divider(color: Colors.white24, height: 8),
-                  ),
-                  IconButton(
-                    key: const Key('liveSettings'),
-                    tooltip: l10n.liveSettings,
-                    color: Colors.white,
-                    iconSize: _railIcon,
-                    visualDensity: VisualDensity.compact,
-                    icon: const Icon(Icons.settings),
-                    onPressed: () => unawaited(
-                      _openSettings(context, chatHidden, onChatHidden),
-                    ),
-                  ),
-                ],
-              ),
+    // Kept small (owner, 18 Dec).
+    return SizedBox(
+      width: _railWidth,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40,
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            decoration: BoxDecoration(
+              color: _glass,
+              borderRadius: BorderRadius.circular(24),
             ),
-            const SizedBox(height: 6),
-            _RailButton(
-              key: const Key('shareLive'),
-              icon: const Icon(
-                Icons.ios_share,
-                color: Colors.white,
-                size: _railIcon,
-              ),
-              label: l10n.liveShareLabel,
-              badge: shares > 0 ? '$shares' : null,
-              onTap: () => shareLiveLink(
-                ref,
-                l10n,
-                liveId: current.id,
-                name: current.title,
-              ),
-            ),
-            _RailButton(
-              key: const Key('liveWallet'),
-              icon: const Icon(
-                Icons.account_balance_wallet_outlined,
-                color: Colors.white,
-                size: _railIcon,
-              ),
-              label: l10n.liveWalletLabel,
-              badge: order == null ? null : '${order.itemCount}',
-              tooltip: order == null
-                  ? l10n.liveWalletTitle
-                  : l10n.orderRunning(
-                      order.itemCount,
-                      formatMillimes(order.subtotalMillimes),
-                    ),
-              onTap: () => unawaited(
-                showModalBottomSheet<void>(
-                  context: context,
-                  showDragHandle: true,
-                  builder: (_) => _WalletSheet(liveId: current.id),
-                ),
-              ),
-            ),
-            _RailButton(
-              key: const Key('openLiveShop'),
-              icon: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
+            child: Column(
+              children: [
+                IconButton(
+                  key: const Key('liveSound'),
+                  tooltip: muted ? l10n.liveSoundOn : l10n.liveSoundOff,
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                  image: logo == null
-                      ? null
-                      : DecorationImage(image: logo, fit: BoxFit.cover),
+                  iconSize: _railIcon,
+                  visualDensity: VisualDensity.compact,
+                  isSelected: muted,
+                  icon: const Icon(Icons.volume_up),
+                  selectedIcon: const Icon(Icons.volume_off),
+                  onPressed: () => onMuted(!muted),
                 ),
-                child: logo == null
-                    ? const Icon(
-                        Icons.storefront,
-                        color: Colors.black,
-                        size: 22,
-                      )
-                    : null,
-              ),
-              label: l10n.liveShopLabel,
-              badge: '$products',
-              onTap: () => unawaited(
-                showLiveShop(context, liveId: current.id, asSeller: false),
+                const SizedBox(
+                  width: 20,
+                  child: Divider(color: Colors.white24, height: 8),
+                ),
+                IconButton(
+                  key: const Key('liveSettings'),
+                  tooltip: l10n.liveSettings,
+                  color: Colors.white,
+                  iconSize: _railIcon,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.settings),
+                  onPressed: () => unawaited(
+                    _openSettings(context, chatHidden, onChatHidden),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 6),
+          _RailButton(
+            key: const Key('shareLive'),
+            icon: const Icon(
+              Icons.ios_share,
+              color: Colors.white,
+              size: _railIcon,
+            ),
+            label: l10n.liveShareLabel,
+            badge: shares > 0 ? '$shares' : null,
+            onTap: () => shareLiveLink(
+              ref,
+              l10n,
+              liveId: current.id,
+              name: current.title,
+            ),
+          ),
+          _RailButton(
+            key: const Key('liveWallet'),
+            icon: const Icon(
+              Icons.account_balance_wallet_outlined,
+              color: Colors.white,
+              size: _railIcon,
+            ),
+            label: l10n.liveWalletLabel,
+            badge: order == null ? null : '${order.itemCount}',
+            tooltip: order == null
+                ? l10n.liveWalletTitle
+                : l10n.orderRunning(
+                    order.itemCount,
+                    formatMillimes(order.subtotalMillimes),
+                  ),
+            onTap: () => unawaited(
+              showModalBottomSheet<void>(
+                context: context,
+                showDragHandle: true,
+                builder: (_) => _WalletSheet(liveId: current.id),
               ),
             ),
-          ],
-        ),
+          ),
+          _RailButton(
+            key: const Key('openLiveShop'),
+            icon: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                image: logo == null
+                    ? null
+                    : DecorationImage(image: logo, fit: BoxFit.cover),
+              ),
+              child: logo == null
+                  ? const Icon(Icons.storefront, color: Colors.black, size: 22)
+                  : null,
+            ),
+            label: l10n.liveShopLabel,
+            badge: '$products',
+            onTap: () => unawaited(
+              showLiveShop(context, liveId: current.id, asSeller: false),
+            ),
+          ),
+        ],
       ),
     );
   }
