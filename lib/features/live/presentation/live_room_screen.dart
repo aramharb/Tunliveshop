@@ -1432,6 +1432,23 @@ class _BuyButtonsState extends ConsumerState<_BuyButtons> {
     final item = widget.item;
     final me = ref.watch(currentUserProvider).value?.id;
     if (me == null || me == item.sellerId) return const SizedBox.shrink();
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buttons(context, l10n, item),
+        const SizedBox(height: 4),
+        // Pressing Buy shares the buyer's name and phone with the seller.
+        const BuyNowPrivacyNote(),
+      ],
+    );
+  }
+
+  Widget _buttons(
+    BuildContext context,
+    AppLocalizations l10n,
+    SellerItem item,
+  ) {
     return Row(
       children: [
         Expanded(

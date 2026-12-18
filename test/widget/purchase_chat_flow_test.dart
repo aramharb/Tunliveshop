@@ -98,4 +98,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('confirmOrder')), findsNothing);
   });
+
+  testWidgets(
+    'buyer is told under Buy Now that the seller sees name and phone',
+    (tester) async {
+      final db = FakeBackend(latency: Duration.zero);
+      addTearDown(db.dispose);
+      await pumpApp(tester, db, signInAsSeller: false);
+      await tester.tap(find.byKey(const Key('live-l1')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('buyNow')), findsOneWidget);
+      expect(
+        find.text(
+          'Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.',
+        ),
+        findsOneWidget,
+      );
+      await tester.pump(const Duration(seconds: 5));
+    },
+  );
 }

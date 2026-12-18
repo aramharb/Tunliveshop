@@ -3470,4 +3470,8 @@ class AppLocalizationsAeb extends AppLocalizations {
   String orderMessageTotal(String total) {
     return 'Total: $total m3a el livraison';
   }
+
+  @override
+  String get buyNowPrivacyNote =>
+      'Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.';
 }

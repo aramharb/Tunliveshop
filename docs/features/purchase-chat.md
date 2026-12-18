@@ -40,6 +40,9 @@ and which pieces (code and price) they want.
 
 ## Privacy
 
+- Under Buy Now (live room and the Boutique list), buyers read: "Ki tenzel
+  3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek." (owner, 18 Dec).
+
 - The phone shows to the seller at Buy Now (the owner's rule: the seller
   calls the next buyer when the first does not confirm). It sits only in
   the seller's own notification; buyers cannot read it.

@@ -6126,6 +6126,12 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Total: {total} m3a el livraison'**
   String orderMessageTotal(String total);
+
+  /// Under Buy Now: the seller sees the buyer name and phone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.'**
+  String get buyNowPrivacyNote;
 }
 
 class _AppLocalizationsDelegate

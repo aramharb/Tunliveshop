@@ -236,10 +236,20 @@ class _ShopList extends ConsumerWidget {
     final myPreBids = asSeller
         ? const <String, PreBid>{}
         : ref.watch(myPreBidsProvider(liveId)).value ?? const {};
+    // Buyers see once, above the Buy Now list, that the seller gets their
+    // name and phone.
+    final note = !asSeller && tab == LiveShopTab.buyNow ? 1 : 0;
     return ListView.builder(
       key: Key('shopList-${tab.name}'),
-      itemCount: items.length,
-      itemBuilder: (context, i) {
+      itemCount: items.length + note,
+      itemBuilder: (context, index) {
+        if (index < note) {
+          return const Padding(
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: BuyNowPrivacyNote(),
+          );
+        }
+        final i = index - note;
         final item = items[i];
         final pinned = item.id == pinnedId;
         return ListTile(
@@ -561,4 +571,20 @@ class _PreBidActionState extends ConsumerState<_PreBidAction> {
       ],
     );
   }
+}
+
+/// One small line under Buy Now: the seller will see the buyer's name and
+/// phone (owner, 18 Dec 2026).
+class BuyNowPrivacyNote extends StatelessWidget {
+  const BuyNowPrivacyNote({super.key});
+
+  @override
+  Widget build(BuildContext context) => Text(
+    AppLocalizations.of(context).buyNowPrivacyNote,
+    key: const Key('buyNowPrivacyNote'),
+    textAlign: TextAlign.center,
+    maxLines: 2,
+    style: Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: Colors.white70),
+  );
 }

@@ -2229,5 +2229,9 @@
         "type": "String"
       }
     }
+  },
+  "buyNowPrivacyNote": "Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.",
+  "@buyNowPrivacyNote": {
+    "description": "Under Buy Now: the seller sees the buyer name and phone."
   }
 }
