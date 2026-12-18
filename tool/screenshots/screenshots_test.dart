@@ -150,6 +150,23 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('account safety', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await pumpApp(tester, db, signInAsSeller: false);
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('accountSecurity')));
+    await tester.tap(find.byKey(const Key('accountSecurity')));
+    await _shot(tester, '9-account-security');
+    await tester.tap(find.byKey(const Key('reportHacked')));
+    await _shot(tester, '10-report-hacked');
+    await tester.tap(find.byKey(const Key('reportHackedSend')));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 5));
+    await _shot(tester, '11-account-frozen');
+  });
+
   testWidgets('seller screens', (tester) async {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);

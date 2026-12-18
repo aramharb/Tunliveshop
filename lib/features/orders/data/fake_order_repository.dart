@@ -11,6 +11,7 @@ import 'package:souk_live/features/orders/domain/order_request.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
+import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
 
 /// Mock-mode orders, grouped like the SQL trigger groups them.
 class FakeOrderRepository implements OrderRepository {
@@ -69,6 +70,10 @@ class FakeOrderRepository implements OrderRepository {
     final order = _db.orders[orderId];
     if (order == null || order.buyerId != buyerId) {
       return const Err(RuleFailure(RuleCode.notFound));
+    }
+    if (fakeFrozenRefusal(_db, [order.buyerId, order.sellerId])
+        case final code?) {
+      return Err(RuleFailure(code));
     }
     if (order.status != OrderStatus.open) {
       return const Err(RuleFailure(RuleCode.orderNotOpen));
@@ -138,6 +143,10 @@ class FakeOrderRepository implements OrderRepository {
     if (order.sellerId != sellerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
     }
+    if (fakeFrozenRefusal(_db, [order.buyerId, order.sellerId])
+        case final code?) {
+      return Err(RuleFailure(code));
+    }
     if (order.status != OrderStatus.awaitingSeller) {
       return const Err(RuleFailure(RuleCode.wrongOrderStatus));
     }
@@ -165,6 +174,10 @@ class FakeOrderRepository implements OrderRepository {
     if (order == null) return const Err(RuleFailure(RuleCode.notFound));
     if (order.sellerId != sellerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (fakeFrozenRefusal(_db, [order.buyerId, order.sellerId])
+        case final code?) {
+      return Err(RuleFailure(code));
     }
     if (!order.canCancel) {
       return const Err(RuleFailure(RuleCode.wrongOrderStatus));
@@ -196,6 +209,10 @@ class FakeOrderRepository implements OrderRepository {
     if (order == null) return const Err(RuleFailure(RuleCode.notFound));
     if (order.sellerId != sellerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (fakeFrozenRefusal(_db, [order.buyerId, order.sellerId])
+        case final code?) {
+      return Err(RuleFailure(code));
     }
     if (!orderNextSteps(order.status).contains(to)) {
       return const Err(RuleFailure(RuleCode.wrongOrderStatus));
@@ -361,6 +378,10 @@ class FakeOrderRepository implements OrderRepository {
     if (order == null) return const Err(RuleFailure(RuleCode.notFound));
     if (order.sellerId != sellerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (fakeFrozenRefusal(_db, [order.buyerId, order.sellerId])
+        case final code?) {
+      return Err(RuleFailure(code));
     }
     if (!canSetShipment(order.status)) {
       return const Err(RuleFailure(RuleCode.wrongOrderStatus));

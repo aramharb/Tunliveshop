@@ -36,6 +36,7 @@ import 'package:souk_live/features/analytics/presentation/analytics_screen.dart'
 import 'package:souk_live/features/analytics/presentation/live_summary_screen.dart';
 import 'package:souk_live/features/coupons/presentation/coupons_screen.dart';
 import 'package:souk_live/features/loyalty/presentation/loyalty_screen.dart';
+import 'package:souk_live/features/trust/presentation/account_security_screen.dart';
 import 'package:souk_live/features/loyalty/presentation/seller_loyalty_screen.dart';
 import 'package:souk_live/features/finance/presentation/finance_screen.dart';
 import 'package:souk_live/features/orders/presentation/cash_screen.dart';
@@ -79,6 +80,7 @@ abstract final class AppRoutes {
   static const String sellerApplication = '/profile/seller';
   static const String notifications = '/profile/notifications';
   static const String loyalty = '/profile/loyalty';
+  static const String accountSecurity = '/profile/security';
   static const String messages = '/messages';
   static const String thread = '/messages/:otherId';
   static const String newAddress = '/profile/addresses/new';
@@ -238,6 +240,11 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'loyalty',
                     builder: (context, state) => const LoyaltyScreen(),
+                  ),
+                  // Account safety: sign out other phones, report a hack.
+                  GoRoute(
+                    path: 'security',
+                    builder: (context, state) => const AccountSecurityScreen(),
                   ),
                   // Apply to sell (P2-08).
                   GoRoute(

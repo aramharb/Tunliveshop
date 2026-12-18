@@ -12,4 +12,8 @@ abstract interface class AuthRepository {
   Future<Result<AppUser>> signInDev({required bool asSeller});
 
   Future<void> signOut();
+
+  /// Ends FripiLive on every other phone or browser signed in to this
+  /// account, and keeps this one (Supabase `signOut(scope: others)`).
+  Future<Result<void>> signOutOtherDevices();
 }

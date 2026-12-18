@@ -2084,5 +2084,32 @@
         "type": "int"
       }
     }
-  }
+  },
+  "ruleAccountFrozen": "Hesabek mjammed 7atta nchoufouh: el boutique, el lives, el commandet w el messaget yestannew",
+  "accountSecurityTile": "Amen el hesab",
+  "accountSecurityFrozenShort": "Mjammed 7atta nchoufouh",
+  "accountSecurityTitle": "Amen el hesab",
+  "accountSecurityGoogle": "Hesabek mrbout b Google, ma 3andekch mot de passe fi FripiLive. Ken nsit, wala tsarq, wala tbaddel el telephone: rajja3 hesab Google mta3ek w odkhol mel jdid, tal9a kol chay kima howa.",
+  "signOutOthers": "Okhrej mel telephonet lo5rin",
+  "signOutOthersHelp": "Ysakker FripiLive fi kol telephone wala navigateur e5er, w hedha yeb9a.",
+  "signOutOthersConfirm": "Nkharjouk men kol telephone e5er?",
+  "signOutOthersYes": "Ey, okhrej",
+  "signOutOthersDone": "Kharrejnek mel telephonet lo5rin.",
+  "reportHacked": "Hesabi tsarq",
+  "reportHackedHelp": "Njammdou el boutique, el lives w el commandet 7atta nchoufou hesabek b yeddina.",
+  "reportHackedTitle": "Hesabek tsarq?",
+  "reportHackedBody": "Ki tab3ath:\n• el lives elli fil hawa yetsakkrou\n• el boutique, el commandet el ma7loulin w el messaget yetjammdou\n• nkharjouk men kol telephone e5er\nBa3d nchoufou hesabek b yeddina w nraj3ouhlek.",
+  "reportHackedGoogleFirst": "9bal kol chay, amman hesab Google mta3ek (baddel el mot de passe).",
+  "reportHackedNote": "Chnowa sar? (ikhtiyari)",
+  "reportHackedSend": "Jammed hesabi",
+  "reportHackedDone": "Jammedna hesabek. Nchoufouh w nraj3ouhlek.",
+  "accountFrozenBanner": "Hesabek mjammed mel {date}. El boutique, el lives, el commandet el ma7loulin w el messaget yestannew 7atta nchoufouh b yeddina.",
+  "@accountFrozenBanner": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountReleasedNote": "Chafna hesabek w rja3 ye5dem."
 }

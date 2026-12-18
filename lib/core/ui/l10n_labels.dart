@@ -86,6 +86,7 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.appealOpen => l10n.ruleAppealOpen,
         RuleCode.invalidAutoBid => l10n.ruleInvalidAutoBid,
         RuleCode.preBiddingOff => l10n.rulePreBiddingOff,
+        RuleCode.accountFrozen => l10n.ruleAccountFrozen,
       },
     };
 

@@ -5892,6 +5892,126 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'{count} ytfarjou'**
   String liveViewers(int count);
+
+  /// No description provided for @ruleAccountFrozen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabek mjammed 7atta nchoufouh: el boutique, el lives, el commandet w el messaget yestannew'**
+  String get ruleAccountFrozen;
+
+  /// No description provided for @accountSecurityTile.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Amen el hesab'**
+  String get accountSecurityTile;
+
+  /// No description provided for @accountSecurityFrozenShort.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mjammed 7atta nchoufouh'**
+  String get accountSecurityFrozenShort;
+
+  /// No description provided for @accountSecurityTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Amen el hesab'**
+  String get accountSecurityTitle;
+
+  /// No description provided for @accountSecurityGoogle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabek mrbout b Google, ma 3andekch mot de passe fi FripiLive. Ken nsit, wala tsarq, wala tbaddel el telephone: rajja3 hesab Google mta3ek w odkhol mel jdid, tal9a kol chay kima howa.'**
+  String get accountSecurityGoogle;
+
+  /// No description provided for @signOutOthers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Okhrej mel telephonet lo5rin'**
+  String get signOutOthers;
+
+  /// No description provided for @signOutOthersHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ysakker FripiLive fi kol telephone wala navigateur e5er, w hedha yeb9a.'**
+  String get signOutOthersHelp;
+
+  /// No description provided for @signOutOthersConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nkharjouk men kol telephone e5er?'**
+  String get signOutOthersConfirm;
+
+  /// No description provided for @signOutOthersYes.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ey, okhrej'**
+  String get signOutOthersYes;
+
+  /// No description provided for @signOutOthersDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kharrejnek mel telephonet lo5rin.'**
+  String get signOutOthersDone;
+
+  /// No description provided for @reportHacked.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabi tsarq'**
+  String get reportHacked;
+
+  /// No description provided for @reportHackedHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Njammdou el boutique, el lives w el commandet 7atta nchoufou hesabek b yeddina.'**
+  String get reportHackedHelp;
+
+  /// No description provided for @reportHackedTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabek tsarq?'**
+  String get reportHackedTitle;
+
+  /// No description provided for @reportHackedBody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ki tab3ath:\n• el lives elli fil hawa yetsakkrou\n• el boutique, el commandet el ma7loulin w el messaget yetjammdou\n• nkharjouk men kol telephone e5er\nBa3d nchoufou hesabek b yeddina w nraj3ouhlek.'**
+  String get reportHackedBody;
+
+  /// No description provided for @reportHackedGoogleFirst.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9bal kol chay, amman hesab Google mta3ek (baddel el mot de passe).'**
+  String get reportHackedGoogleFirst;
+
+  /// No description provided for @reportHackedNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chnowa sar? (ikhtiyari)'**
+  String get reportHackedNote;
+
+  /// No description provided for @reportHackedSend.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jammed hesabi'**
+  String get reportHackedSend;
+
+  /// No description provided for @reportHackedDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jammedna hesabek. Nchoufouh w nraj3ouhlek.'**
+  String get reportHackedDone;
+
+  /// No description provided for @accountFrozenBanner.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hesabek mjammed mel {date}. El boutique, el lives, el commandet el ma7loulin w el messaget yestannew 7atta nchoufouh b yeddina.'**
+  String accountFrozenBanner(String date);
+
+  /// No description provided for @accountReleasedNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chafna hesabek w rja3 ye5dem.'**
+  String get accountReleasedNote;
 }
 
 class _AppLocalizationsDelegate

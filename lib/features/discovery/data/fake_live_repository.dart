@@ -14,6 +14,7 @@ import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
 
 /// Mock-mode lives. Applies the same rules the Edge Functions will enforce.
 class FakeLiveRepository implements LiveRepository {
@@ -148,6 +149,9 @@ class FakeLiveRepository implements LiveRepository {
     if (seller == null || !seller.isSeller) {
       return const Err(RuleFailure(RuleCode.notOwner));
     }
+    if (fakeFrozenRefusal(_db, [sellerId]) case final code?) {
+      return Err(RuleFailure(code));
+    }
     final checked = validateLivePlan(
       LiveSession(
         id: _uuid.v4(),
@@ -183,6 +187,9 @@ class FakeLiveRepository implements LiveRepository {
     if (existing == null) return const Err(RuleFailure(RuleCode.notFound));
     if (existing.sellerId != callerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (fakeFrozenRefusal(_db, [callerId]) case final code?) {
+      return Err(RuleFailure(code));
     }
     if (existing.status != LiveStatus.scheduled) {
       return const Err(RuleFailure(RuleCode.liveNotEditable));
@@ -232,6 +239,9 @@ class FakeLiveRepository implements LiveRepository {
     await _db.delay();
     final live = _db.lives[liveId];
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (fakeFrozenRefusal(_db, [live.sellerId]) case final code?) {
+      return Err(RuleFailure(code));
+    }
     if (live.status != LiveStatus.scheduled) {
       return const Err(RuleFailure(RuleCode.liveNotEditable));
     }
@@ -288,6 +298,9 @@ class FakeLiveRepository implements LiveRepository {
   }) async {
     final live = _db.lives[liveId];
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (fakeFrozenRefusal(_db, [live.sellerId]) case final code?) {
+      return Err(RuleFailure(code));
+    }
     if (live.status != LiveStatus.live) {
       return const Err(RuleFailure(RuleCode.liveNotOn));
     }
@@ -324,6 +337,9 @@ class FakeLiveRepository implements LiveRepository {
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
     if (live.sellerId != callerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (fakeFrozenRefusal(_db, [callerId]) case final code?) {
+      return Err(RuleFailure(code));
     }
     if (live.status != LiveStatus.scheduled && live.status != LiveStatus.live) {
       return const Err(RuleFailure(RuleCode.liveNotEditable));

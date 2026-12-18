@@ -22,7 +22,9 @@ begin
                           -- P3-10: checks the caller owns the live.
                           'live_viewer_list', 'my_trust', 'pre_bid_counts',
                           -- P4-07: counts only for the live's seller.
-                          'interested_count');
+                          'interested_count',
+                          -- Account safety: freezes auth.uid() only.
+                          'report_hacked_account');
   if bad is not null then raise exception 'callable by authenticated: %', bad; end if;
 
   select string_agg(p.proname, ', ' order by p.proname) into bad

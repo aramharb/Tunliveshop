@@ -84,7 +84,8 @@ export type RuleCode =
   | "invalidAppeal"
   | "appealOpen"
   | "invalidAutoBid"
-  | "preBiddingOff";
+  | "preBiddingOff"
+  | "accountFrozen";
 
 /** Every code, kept in step with `RuleCode` in lib/core/result.dart. */
 export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
@@ -158,6 +159,7 @@ export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
   "appealOpen",
   "invalidAutoBid",
   "preBiddingOff",
+  "accountFrozen",
 ]);
 
 export function rule(code: RuleCode, status = 409): Response {

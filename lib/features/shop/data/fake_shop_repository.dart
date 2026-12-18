@@ -6,6 +6,7 @@ import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/shop/data/shop_repository.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/shop/domain/shop_rules.dart';
+import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
 
 class FakeShopRepository implements ShopRepository {
   FakeShopRepository(this._db);
@@ -25,6 +26,9 @@ class FakeShopRepository implements ShopRepository {
     final caller = _db.users[callerId];
     if (caller == null || !caller.isSeller || shop.sellerId != callerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (fakeFrozenRefusal(_db, [callerId]) case final code?) {
+      return Err(RuleFailure(code));
     }
     final checked = validateShop(
       shop.copyWith(createdAt: _db.shops[callerId]?.createdAt ?? _db.clock()),

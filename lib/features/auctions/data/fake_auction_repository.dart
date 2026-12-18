@@ -34,6 +34,9 @@ class FakeAuctionRepository implements AuctionRepository {
     if (live.sellerId != callerId) {
       return const Err(RuleFailure(RuleCode.notOwner));
     }
+    if (fakeFrozenRefusal(_db, [callerId]) case final code?) {
+      return Err(RuleFailure(code));
+    }
     if (live.status != LiveStatus.live) {
       return const Err(RuleFailure(RuleCode.liveNotOn));
     }

@@ -22,6 +22,7 @@ import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/social/domain/social.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
+import 'package:souk_live/features/trust/domain/account_freeze.dart';
 import 'package:souk_live/features/trust/domain/trust.dart';
 
 /// In-memory stand-in for Supabase in mock mode. All fake repositories share
@@ -85,6 +86,11 @@ class FakeBackend {
   TrustSettings trustSettings = const TrustSettings();
   final Map<String, AccountRestriction> restrictions = {};
   final List<RestrictionAppeal> appeals = [];
+
+  /// Account safety: hacked-account reports by user, and when each person
+  /// last signed out their other phones.
+  final Map<String, AccountFreeze> accountFreezes = {};
+  final Map<String, DateTime> otherDevicesSignedOutAt = {};
   final Map<String, Bid> bids = {};
 
   /// Automatic bids by (auction, bidder) (P4-01).

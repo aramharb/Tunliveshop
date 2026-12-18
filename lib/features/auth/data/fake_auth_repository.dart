@@ -29,6 +29,17 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<Result<void>> signOutOtherDevices() async {
+    await _db.delay();
+    final id = _db.currentUserId;
+    if (id == null) return const Err(RuleFailure(RuleCode.notFound));
+    _db
+      ..otherDevicesSignedOutAt[id] = _db.clock()
+      ..notify();
+    return const Ok(null);
+  }
+
+  @override
   Future<void> signOut() async {
     _db
       ..currentUserId = null

@@ -15,6 +15,7 @@ import 'package:souk_live/features/notifications/presentation/notification_provi
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_application/domain/seller_application.dart';
 import 'package:souk_live/features/seller_application/presentation/seller_application_providers.dart';
+import 'package:souk_live/features/trust/presentation/trust_providers.dart';
 import 'package:souk_live/features/trust/presentation/trust_sheet.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -32,6 +33,7 @@ class ProfileScreen extends ConsumerWidget {
     final application = ref.watch(mySellerApplicationProvider).value;
     final unread = ref.watch(unreadNotificationCountProvider);
     final unreadMessages = ref.watch(unreadConversationCountProvider);
+    final frozen = ref.watch(myFreezeProvider).value?.isFrozen ?? false;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navProfile)),
       body: ListView(
@@ -128,6 +130,16 @@ class ProfileScreen extends ConsumerWidget {
               }),
               onTap: () => unawaited(context.push(AppRoutes.sellerApplication)),
             ),
+          ListTile(
+            key: const Key('accountSecurity'),
+            leading: Icon(
+              frozen ? Icons.lock_outline : Icons.shield_outlined,
+              color: frozen ? Theme.of(context).colorScheme.error : null,
+            ),
+            title: Text(l10n.accountSecurityTile),
+            subtitle: frozen ? Text(l10n.accountSecurityFrozenShort) : null,
+            onTap: () => unawaited(context.push(AppRoutes.accountSecurity)),
+          ),
           ListTile(
             key: const Key('addresses'),
             leading: const Icon(Icons.home_outlined),

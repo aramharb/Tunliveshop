@@ -225,6 +225,10 @@ enum RuleCode {
 
   /// Pre-bids (P4-02): the seller did not open pre-bidding on this product.
   preBiddingOff,
+
+  /// Account safety: the account was reported as hacked, so its shop, lives,
+  /// orders and messages wait for the owner's check.
+  accountFrozen,
 }
 
 final class UnknownFailure extends AppFailure {

@@ -7,6 +7,7 @@ import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/data/item_repository.dart';
 import 'package:souk_live/features/seller_items/domain/inventory.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
 
 class FakeItemRepository implements ItemRepository {
   FakeItemRepository(this._db, {this._uuid = const Uuid()});
@@ -34,6 +35,9 @@ class FakeItemRepository implements ItemRepository {
     final seller = _db.users[item.sellerId];
     if (seller == null || !seller.isSeller) {
       return const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (fakeFrozenRefusal(_db, [item.sellerId]) case final code?) {
+      return Err(RuleFailure(code));
     }
     final existing = _db.items[item.id];
     if (existing != null && existing.sellerId != item.sellerId) {

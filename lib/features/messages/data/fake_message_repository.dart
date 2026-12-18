@@ -3,6 +3,7 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/messages/data/message_repository.dart';
 import 'package:souk_live/features/messages/domain/direct_message.dart';
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
+import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
 
 /// Mock-mode messages, with the rules of `send_message`.
 class FakeMessageRepository implements MessageRepository {
@@ -55,6 +56,9 @@ class FakeMessageRepository implements MessageRepository {
       return existing.senderId == senderId
           ? Ok(existing)
           : const Err(RuleFailure(RuleCode.notOwner));
+    }
+    if (fakeFrozenRefusal(_db, [senderId]) case final code?) {
+      return Err(RuleFailure(code));
     }
     if (senderId == to || _db.users[to] == null) {
       return const Err(RuleFailure(RuleCode.notFound));

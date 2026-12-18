@@ -3316,4 +3316,72 @@ class AppLocalizationsAeb extends AppLocalizations {
   String liveViewers(int count) {
     return '$count ytfarjou';
   }
+
+  @override
+  String get ruleAccountFrozen =>
+      'Hesabek mjammed 7atta nchoufouh: el boutique, el lives, el commandet w el messaget yestannew';
+
+  @override
+  String get accountSecurityTile => 'Amen el hesab';
+
+  @override
+  String get accountSecurityFrozenShort => 'Mjammed 7atta nchoufouh';
+
+  @override
+  String get accountSecurityTitle => 'Amen el hesab';
+
+  @override
+  String get accountSecurityGoogle =>
+      'Hesabek mrbout b Google, ma 3andekch mot de passe fi FripiLive. Ken nsit, wala tsarq, wala tbaddel el telephone: rajja3 hesab Google mta3ek w odkhol mel jdid, tal9a kol chay kima howa.';
+
+  @override
+  String get signOutOthers => 'Okhrej mel telephonet lo5rin';
+
+  @override
+  String get signOutOthersHelp =>
+      'Ysakker FripiLive fi kol telephone wala navigateur e5er, w hedha yeb9a.';
+
+  @override
+  String get signOutOthersConfirm => 'Nkharjouk men kol telephone e5er?';
+
+  @override
+  String get signOutOthersYes => 'Ey, okhrej';
+
+  @override
+  String get signOutOthersDone => 'Kharrejnek mel telephonet lo5rin.';
+
+  @override
+  String get reportHacked => 'Hesabi tsarq';
+
+  @override
+  String get reportHackedHelp =>
+      'Njammdou el boutique, el lives w el commandet 7atta nchoufou hesabek b yeddina.';
+
+  @override
+  String get reportHackedTitle => 'Hesabek tsarq?';
+
+  @override
+  String get reportHackedBody =>
+      'Ki tab3ath:\n• el lives elli fil hawa yetsakkrou\n• el boutique, el commandet el ma7loulin w el messaget yetjammdou\n• nkharjouk men kol telephone e5er\nBa3d nchoufou hesabek b yeddina w nraj3ouhlek.';
+
+  @override
+  String get reportHackedGoogleFirst =>
+      '9bal kol chay, amman hesab Google mta3ek (baddel el mot de passe).';
+
+  @override
+  String get reportHackedNote => 'Chnowa sar? (ikhtiyari)';
+
+  @override
+  String get reportHackedSend => 'Jammed hesabi';
+
+  @override
+  String get reportHackedDone => 'Jammedna hesabek. Nchoufouh w nraj3ouhlek.';
+
+  @override
+  String accountFrozenBanner(String date) {
+    return 'Hesabek mjammed mel $date. El boutique, el lives, el commandet el ma7loulin w el messaget yestannew 7atta nchoufouh b yeddina.';
+  }
+
+  @override
+  String get accountReleasedNote => 'Chafna hesabek w rja3 ye5dem.';
 }
