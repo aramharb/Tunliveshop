@@ -15,6 +15,8 @@ import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
+import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/shop/domain/shop.dart';
 
 import '../../test/support/pump_app.dart';
 
@@ -165,6 +167,56 @@ void main() {
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 5));
     await _shot(tester, '11-account-frozen');
+  });
+
+  testWidgets('purchase chat', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await pumpApp(tester, db, signInAsSeller: true);
+    db.shops['s1'] = const Shop(sellerId: 's1', name: 'Dev Fripe');
+    for (final (i, buyer) in ['b1', 'b2'].indexed) {
+      final p = Purchase(
+        id: 'p-shot-$i',
+        liveId: 'l1',
+        itemId: 's1-1',
+        buyerId: buyer,
+        sellerId: 's1',
+        priceMillimes: 45000,
+        position: i + 1,
+        status: i == 0 ? PurchaseStatus.reserved : PurchaseStatus.backup,
+        createdAt: db.clock(),
+      );
+      db.purchases[p.id] = p;
+      notifyFakeBuyRequest(db, p);
+    }
+    db.notify();
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('notifications')));
+    await _shot(tester, '12-buy-request');
+  });
+
+  testWidgets('buyer confirms and talks to the seller', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await pumpApp(tester, db, signInAsSeller: false);
+    await tester.tap(find.byKey(const Key('live-l1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('buyNow')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('closeBuyChat')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('liveWallet')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('goCheckout')));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('confirmOrder')));
+    await tester.tap(find.byKey(const Key('confirmOrder')));
+    await _shot(tester, '13-order-sent');
+    await tester.tap(find.byKey(const Key('talkToSeller')));
+    await _shot(tester, '14-first-message');
   });
 
   testWidgets('seller screens', (tester) async {

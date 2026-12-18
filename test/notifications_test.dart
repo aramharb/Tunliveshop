@@ -59,8 +59,13 @@ void main() {
     expect(r, isA<Ok<Object?>>());
     expect(of('b1').single.kind, NotificationKind.purchaseConfirmed);
     expect(of('b1').single.data['amount_millimes'], item.priceMillimes);
-    final low = of('s1').single;
-    expect(low.kind, NotificationKind.lowStock);
+    // The seller hears who pressed Buy, and that the stock runs low.
+    expect(of('s1').map((n) => n.kind), {
+      NotificationKind.lowStock,
+      NotificationKind.buyRequest,
+    });
+    final low = of('s1')
+        .singleWhere((n) => n.kind == NotificationKind.lowStock);
     expect(low.data['stock'], lowStockThreshold);
   });
 

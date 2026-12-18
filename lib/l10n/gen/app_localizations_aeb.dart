@@ -3384,4 +3384,90 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get accountReleasedNote => 'Chafna hesabek w rja3 ye5dem.';
+
+  @override
+  String notifBuyRequest(
+    String name,
+    String code,
+    String title,
+    String amount,
+  ) {
+    return '$name theb techri $code $title b $amount';
+  }
+
+  @override
+  String notifBuyRequestBackup(
+    String name,
+    String code,
+    String title,
+    String amount,
+    String position,
+  ) {
+    return '$name theb techri $code $title b $amount (fil saf, ra9m $position)';
+  }
+
+  @override
+  String notifBuyerPhone(String phone) {
+    return 'Tel: $phone';
+  }
+
+  @override
+  String get notifBuyerNoPhone => 'Ma 7attech noumrou';
+
+  @override
+  String get openChat => 'Ftah chat';
+
+  @override
+  String get chatWithBuyer => 'A7ki m3a el client';
+
+  @override
+  String get talkToSeller => 'A7ki m3a el bayya3';
+
+  @override
+  String get orderSentTitle => 'Commandtek tba3thet';
+
+  @override
+  String get orderSentBody =>
+      'B3athna lel bayya3 esmek, adrestek, noumrou w chnouwa theb techri. Tnajjem t7ki m3ah tawa.';
+
+  @override
+  String get orderSentLater => 'Ba3d';
+
+  @override
+  String orderMessageIntro(String number) {
+    return 'Salam, confirmit el commande $number.';
+  }
+
+  @override
+  String orderMessageName(String name) {
+    return 'Esmi: $name';
+  }
+
+  @override
+  String orderMessageAddress(String address) {
+    return 'Adresse: $address';
+  }
+
+  @override
+  String orderMessagePhone(String phone) {
+    return 'Tel: $phone';
+  }
+
+  @override
+  String get orderMessageWants => 'Nheb nechri:';
+
+  @override
+  String orderMessageLine(String code, String title, String price) {
+    return '- 9at3a code $code ($title) b $price';
+  }
+
+  @override
+  String orderMessageMore(String count) {
+    return '- w $count 9ta3 okhrin';
+  }
+
+  @override
+  String orderMessageTotal(String total) {
+    return 'Total: $total m3a el livraison';
+  }
 }

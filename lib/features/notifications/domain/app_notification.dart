@@ -24,6 +24,10 @@ enum NotificationKind {
   offerReceived,
   offerAnswered,
   loyaltyReward,
+
+  /// Seller: a buyer pressed Buy Now on one of their products, with the
+  /// buyer's name and phone so the seller can call or write to them.
+  buyRequest,
 }
 
 /// The switches on the preferences screen.
@@ -39,7 +43,8 @@ NotificationGroup groupOf(NotificationKind kind) => switch (kind) {
   NotificationKind.lowStock ||
   NotificationKind.applicationReviewed ||
   NotificationKind.reviewReceived ||
-  NotificationKind.offerReceived => NotificationGroup.selling,
+  NotificationKind.offerReceived ||
+  NotificationKind.buyRequest => NotificationGroup.selling,
   NotificationKind.purchaseConfirmed ||
   NotificationKind.orderUpdate ||
   NotificationKind.requestUpdate ||

@@ -93,7 +93,11 @@ class FakeMessageRepository implements MessageRepository {
       final shareOrder = _db.orders.values.any(
         (o) => o.buyerId == buyerId && o.sellerId == sellerId,
       );
-      if (!buyerWrote && !shareOrder) {
+      // The buyer pressed Buy on one of the seller's products.
+      final pressedBuy = _db.purchases.values.any(
+        (p) => p.buyerId == buyerId && p.sellerId == sellerId,
+      );
+      if (!buyerWrote && !shareOrder && !pressedBuy) {
         return const Err(RuleFailure(RuleCode.notOwner));
       }
     } else {

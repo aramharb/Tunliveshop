@@ -8,6 +8,7 @@ import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/messages/presentation/thread_screen.dart';
 import 'package:souk_live/features/purchases/domain/buy_now.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -88,16 +89,33 @@ class _BuyerRow extends ConsumerWidget {
       dense: true,
       title: Text(l10n.buyerPosition(purchase.position, name)),
       subtitle: Text(purchaseStatusLabel(l10n, purchase.status)),
-      trailing: reserved
-          ? TextButton(
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Write to this buyer about the product, held or in line.
+          IconButton(
+            key: Key('chatBuyer-${purchase.id}'),
+            tooltip: l10n.chatWithBuyer,
+            icon: const Icon(Icons.chat_bubble_outline),
+            onPressed: () => unawaited(
+              showThreadSheet(
+                context,
+                otherId: purchase.buyerId,
+                itemId: purchase.itemId,
+              ),
+            ),
+          ),
+          if (reserved)
+            TextButton(
               key: Key('pass-${purchase.id}'),
               onPressed: () => unawaited(_pass(context, ref)),
               child: Tooltip(
                 message: l10n.passToNextTooltip,
                 child: Text(l10n.passToNext),
               ),
-            )
-          : null,
+            ),
+        ],
+      ),
     );
   }
 }

@@ -6012,6 +6012,120 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Chafna hesabek w rja3 ye5dem.'**
   String get accountReleasedNote;
+
+  /// Seller notification: a buyer pressed Buy Now and holds the piece.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{name} theb techri {code} {title} b {amount}'**
+  String notifBuyRequest(String name, String code, String title, String amount);
+
+  /// Seller notification: a buyer pressed Buy Now after the stock ran out and waits in line.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{name} theb techri {code} {title} b {amount} (fil saf, ra9m {position})'**
+  String notifBuyRequestBackup(
+    String name,
+    String code,
+    String title,
+    String amount,
+    String position,
+  );
+
+  /// No description provided for @notifBuyerPhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tel: {phone}'**
+  String notifBuyerPhone(String phone);
+
+  /// No description provided for @notifBuyerNoPhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma 7attech noumrou'**
+  String get notifBuyerNoPhone;
+
+  /// No description provided for @openChat.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ftah chat'**
+  String get openChat;
+
+  /// No description provided for @chatWithBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A7ki m3a el client'**
+  String get chatWithBuyer;
+
+  /// No description provided for @talkToSeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'A7ki m3a el bayya3'**
+  String get talkToSeller;
+
+  /// No description provided for @orderSentTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandtek tba3thet'**
+  String get orderSentTitle;
+
+  /// No description provided for @orderSentBody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'B3athna lel bayya3 esmek, adrestek, noumrou w chnouwa theb techri. Tnajjem t7ki m3ah tawa.'**
+  String get orderSentBody;
+
+  /// No description provided for @orderSentLater.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ba3d'**
+  String get orderSentLater;
+
+  /// First message a buyer sends to the seller with their order confirmation.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Salam, confirmit el commande {number}.'**
+  String orderMessageIntro(String number);
+
+  /// No description provided for @orderMessageName.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esmi: {name}'**
+  String orderMessageName(String name);
+
+  /// No description provided for @orderMessageAddress.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Adresse: {address}'**
+  String orderMessageAddress(String address);
+
+  /// No description provided for @orderMessagePhone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tel: {phone}'**
+  String orderMessagePhone(String phone);
+
+  /// No description provided for @orderMessageWants.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nheb nechri:'**
+  String get orderMessageWants;
+
+  /// No description provided for @orderMessageLine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'- 9at3a code {code} ({title}) b {price}'**
+  String orderMessageLine(String code, String title, String price);
+
+  /// No description provided for @orderMessageMore.
+  ///
+  /// In aeb, this message translates to:
+  /// **'- w {count} 9ta3 okhrin'**
+  String orderMessageMore(String count);
+
+  /// No description provided for @orderMessageTotal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Total: {total} m3a el livraison'**
+  String orderMessageTotal(String total);
 }
 
 class _AppLocalizationsDelegate

@@ -8,8 +8,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
+import 'package:souk_live/features/messages/presentation/thread_screen.dart';
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
 import 'package:souk_live/features/notifications/presentation/notification_providers.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// The notification list and the switches for what to hear about (P2-10).
@@ -102,11 +105,37 @@ class _NotificationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final target = notificationTarget(n);
+    final time = DateFormat('d/M HH:mm').format(n.createdAt);
+    final buyer = n.data['buyer_id'];
+    final isBuyRequest =
+        n.kind == NotificationKind.buyRequest && buyer is String;
     return ListTile(
       key: Key('notification-${n.id}'),
       leading: Icon(_icon(n.kind)),
       title: Text(notificationText(l10n, n)),
-      subtitle: Text(DateFormat('d/M HH:mm').format(n.createdAt)),
+      subtitle: Text(
+        isBuyRequest ? '${buyerPhoneText(l10n, n)}\n$time' : time,
+        key: isBuyRequest ? Key('buyerPhone-${n.id}') : null,
+      ),
+      isThreeLine: isBuyRequest,
+      // The seller writes to the buyer about the product, right away.
+      trailing: isBuyRequest
+          ? TextButton.icon(
+              key: Key('openChat-${n.id}'),
+              icon: const Icon(Icons.chat_bubble_outline, size: 18),
+              label: Text(l10n.openChat),
+              onPressed: () => unawaited(
+                showThreadSheet(
+                  context,
+                  otherId: buyer,
+                  itemId: switch (n.data['item_id']) {
+                    final String id => id,
+                    _ => null,
+                  },
+                ),
+              ),
+            )
+          : null,
       onTap: target == null ? null : () => unawaited(context.push(target)),
     );
   }
@@ -128,6 +157,21 @@ IconData _icon(NotificationKind kind) => switch (kind) {
   NotificationKind.offerReceived ||
   NotificationKind.offerAnswered => Icons.local_offer_outlined,
   NotificationKind.loyaltyReward => Icons.card_giftcard,
+  NotificationKind.buyRequest => Icons.shopping_cart_outlined,
+};
+
+/// The buyer's phone on a Buy Now alert, or that they gave none.
+String buyerPhoneText(AppLocalizations l10n, AppNotification n) =>
+    switch (n.data['buyer_phone']) {
+      final String phone when phone.isNotEmpty => l10n.notifBuyerPhone(
+        formatTunisianPhone(phone),
+      ),
+      _ => l10n.notifBuyerNoPhone,
+    };
+
+String _code(AppNotification n) => switch (n.data['code']) {
+  final num code => formatProductCode(code.toInt()),
+  _ => '',
 };
 
 String _str(AppNotification n, String key) => '${n.data[key] ?? ''}';
@@ -186,6 +230,21 @@ String notificationText(AppLocalizations l10n, AppNotification n) =>
         _str(n, 'shop'),
         _str(n, 'code'),
       ),
+      NotificationKind.buyRequest => switch (n.data['position']) {
+        final num p when p > 1 => l10n.notifBuyRequestBackup(
+          _str(n, 'buyer_name'),
+          _code(n),
+          _str(n, 'title'),
+          _amount(n),
+          '${p.toInt()}',
+        ),
+        _ => l10n.notifBuyRequest(
+          _str(n, 'buyer_name'),
+          _code(n),
+          _str(n, 'title'),
+          _amount(n),
+        ),
+      },
       NotificationKind.applicationReviewed =>
         _str(n, 'status') == 'approved'
             ? l10n.notifApplicationApproved
@@ -214,7 +273,8 @@ String? notificationTarget(AppNotification n) {
       AppRoutes.orderFor(order),
     NotificationKind.lowStock => AppRoutes.inventory,
     NotificationKind.loyaltyReward => AppRoutes.loyalty,
-    NotificationKind.offerReceived when live is String =>
+    NotificationKind.offerReceived || NotificationKind.buyRequest
+        when live is String =>
       AppRoutes.sellerLiveFor(live),
     NotificationKind.applicationReviewed => AppRoutes.sellerApplication,
     NotificationKind.messageReceived when n.data['from_id'] is String =>

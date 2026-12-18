@@ -9,6 +9,8 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/messages/presentation/order_confirmation_message.dart';
+import 'package:souk_live/features/messages/presentation/thread_screen.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/domain/order_package.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
@@ -277,13 +279,90 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     switch (result) {
-      case Ok():
-        messenger.showSnackBar(SnackBar(content: Text(l10n.checkoutSent)));
+      case Ok(:final value):
+        // The first message goes with the confirmation: who, where, which
+        // phone, which pieces at which price.
+        final sent = await sendOrderConfirmationMessage(ref, l10n, value);
+        if (!mounted) return;
+        final talk = await showOrderSentSheet(context, toldSeller: sent is Ok);
+        if (!mounted) return;
+        if (talk) {
+          await showThreadSheet(
+            context,
+            otherId: value.order.sellerId,
+            orderId: value.order.id,
+          );
+          if (!mounted) return;
+        } else if (sent is! Ok) {
+          messenger.showSnackBar(SnackBar(content: Text(l10n.checkoutSent)));
+        }
         context.pop();
       case Err(:final failure):
         messenger.showSnackBar(
           SnackBar(content: Text(failureText(l10n, failure))),
         );
     }
+  }
+}
+
+/// Shown once the order is sent: it went to the seller with the buyer's
+/// details, and the buyer can talk to the seller now. True when the buyer
+/// chose to talk.
+Future<bool> showOrderSentSheet(
+  BuildContext context, {
+  required bool toldSeller,
+}) async {
+  final talk = await showModalBottomSheet<bool>(
+    context: context,
+    useSafeArea: true,
+    builder: (context) => _OrderSentSheet(toldSeller: toldSeller),
+  );
+  return talk ?? false;
+}
+
+class _OrderSentSheet extends StatelessWidget {
+  const _OrderSentSheet({required this.toldSeller});
+
+  final bool toldSeller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      key: const Key('orderSentSheet'),
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Icon(Icons.check_circle_outline, size: 48),
+          const SizedBox(height: 12),
+          Text(
+            l10n.orderSentTitle,
+            style: text.titleLarge,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            toldSeller ? l10n.orderSentBody : l10n.checkoutSent,
+            style: text.bodyMedium,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            key: const Key('talkToSeller'),
+            icon: const Icon(Icons.chat_bubble_outline),
+            label: Text(l10n.talkToSeller),
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+          TextButton(
+            key: const Key('orderSentDone'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.orderSentLater),
+          ),
+        ],
+      ),
+    );
   }
 }

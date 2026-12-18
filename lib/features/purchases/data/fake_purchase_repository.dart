@@ -85,6 +85,7 @@ class FakePurchaseRepository implements PurchaseRepository {
           _db.takeOneFromStock(item);
           notifyFakeHeld(_db, purchase);
         }
+        notifyFakeBuyRequest(_db, purchase);
         _db.notify();
         return Ok(purchase);
     }
@@ -184,3 +185,32 @@ void notifyFakeHeld(FakeBackend db, Purchase p) =>
       'item_id': p.itemId,
       'amount_millimes': p.priceMillimes,
     });
+
+/// The phone a seller sees for a buyer, like `buyer_contact_phone`: the one
+/// on their profile, or the one on their default delivery address.
+String? fakeBuyerPhone(FakeBackend db, String buyerId) {
+  final own = db.users[buyerId]?.phone;
+  if (own != null) return own;
+  final addresses = db.addresses.values.where((a) => a.userId == buyerId);
+  return (addresses.where((a) => a.isDefault).firstOrNull ??
+          addresses.firstOrNull)
+      ?.phone;
+}
+
+/// Tells the seller who pressed Buy Now, with their phone, like
+/// `notify_purchase`. Sent for every press, held or in line.
+void notifyFakeBuyRequest(FakeBackend db, Purchase p) {
+  final item = db.items[p.itemId];
+  db.notifyUser(p.sellerId, NotificationKind.buyRequest, {
+    'live_id': p.liveId,
+    'item_id': p.itemId,
+    'purchase_id': p.id,
+    'buyer_id': p.buyerId,
+    'buyer_name': db.users[p.buyerId]?.displayName ?? '',
+    'buyer_phone': fakeBuyerPhone(db, p.buyerId),
+    'title': item?.title ?? '',
+    'code': item?.code,
+    'amount_millimes': p.priceMillimes,
+    'position': p.position,
+  });
+}

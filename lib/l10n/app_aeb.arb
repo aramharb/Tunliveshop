@@ -2111,5 +2111,123 @@
       }
     }
   },
-  "accountReleasedNote": "Chafna hesabek w rja3 ye5dem."
+  "accountReleasedNote": "Chafna hesabek w rja3 ye5dem.",
+  "notifBuyRequest": "{name} theb techri {code} {title} b {amount}",
+  "@notifBuyRequest": {
+    "description": "Seller notification: a buyer pressed Buy Now and holds the piece.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBuyRequestBackup": "{name} theb techri {code} {title} b {amount} (fil saf, ra9m {position})",
+  "@notifBuyRequestBackup": {
+    "description": "Seller notification: a buyer pressed Buy Now after the stock ran out and waits in line.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBuyerPhone": "Tel: {phone}",
+  "@notifBuyerPhone": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBuyerNoPhone": "Ma 7attech noumrou",
+  "openChat": "Ftah chat",
+  "chatWithBuyer": "A7ki m3a el client",
+  "talkToSeller": "A7ki m3a el bayya3",
+  "orderSentTitle": "Commandtek tba3thet",
+  "orderSentBody": "B3athna lel bayya3 esmek, adrestek, noumrou w chnouwa theb techri. Tnajjem t7ki m3ah tawa.",
+  "orderSentLater": "Ba3d",
+  "orderMessageIntro": "Salam, confirmit el commande {number}.",
+  "@orderMessageIntro": {
+    "description": "First message a buyer sends to the seller with their order confirmation.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMessageName": "Esmi: {name}",
+  "@orderMessageName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMessageAddress": "Adresse: {address}",
+  "@orderMessageAddress": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMessagePhone": "Tel: {phone}",
+  "@orderMessagePhone": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMessageWants": "Nheb nechri:",
+  "orderMessageLine": "- 9at3a code {code} ({title}) b {price}",
+  "@orderMessageLine": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMessageMore": "- w {count} 9ta3 okhrin",
+  "@orderMessageMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "orderMessageTotal": "Total: {total} m3a el livraison",
+  "@orderMessageTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -52,6 +52,8 @@ void main() {
     await tester.tap(find.byKey(const Key('confirmOrder')));
     await tester.pumpAndSettle();
     expect(db.orders.values.single.status, OrderStatus.awaitingSeller);
+    await tester.tap(find.byKey(const Key('orderSentDone')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('confirmOrder')), findsNothing);
 
     // Back in the live, the order shows its status and the cash total.
