@@ -42,6 +42,12 @@ const List<Shadow> _shadow = [Shadow(blurRadius: 4, color: Colors.black54)];
 /// The see-through dark fill of the round buttons over the video.
 const Color _glass = Color(0x66000000);
 
+/// The right-side buttons: width, icon size, and how far above the bottom of
+/// the comment box they end.
+const double _railWidth = 64;
+const double _railIcon = 22;
+const double _railLift = 28;
+
 /// Buyer view of a live (2026-12-17 layout, after the owner's reference
 /// picture): the seller and Follow top left, viewers and leave top right,
 /// the giveaway slots under them, the buttons down the right side, the
@@ -589,7 +595,7 @@ class _SideRail extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final current = live;
-    if (current == null) return const SizedBox(width: 76);
+    if (current == null) return const SizedBox(width: _railWidth);
     final shares = ref.watch(liveShareCountProvider(current.id)).value ?? 0;
     final order = ref.watch(myOrderInLiveProvider(current.id)).value;
     final items = ref.watch(sellerItemsProvider(current.sellerId)).value;
@@ -599,104 +605,120 @@ class _SideRail extends ConsumerWidget {
     final logo = photoImage(
       ref.watch(shopProvider(current.sellerId)).value?.logoUrl,
     );
-    return SizedBox(
-      width: 76,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 48,
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            decoration: BoxDecoration(
-              color: _glass,
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Column(
-              children: [
-                IconButton(
-                  key: const Key('liveSound'),
-                  tooltip: muted ? l10n.liveSoundOn : l10n.liveSoundOff,
-                  color: Colors.white,
-                  isSelected: muted,
-                  icon: const Icon(Icons.volume_up),
-                  selectedIcon: const Icon(Icons.volume_off),
-                  onPressed: () => onMuted(!muted),
-                ),
-                const SizedBox(
-                  width: 24,
-                  child: Divider(color: Colors.white24),
-                ),
-                IconButton(
-                  key: const Key('liveSettings'),
-                  tooltip: l10n.liveSettings,
-                  color: Colors.white,
-                  icon: const Icon(Icons.settings),
-                  onPressed: () => unawaited(
-                    _openSettings(context, chatHidden, onChatHidden),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          _RailButton(
-            key: const Key('shareLive'),
-            icon: const Icon(Icons.ios_share, color: Colors.white, size: 28),
-            label: l10n.liveShareLabel,
-            badge: shares > 0 ? '$shares' : null,
-            onTap: () => shareLiveLink(
-              ref,
-              l10n,
-              liveId: current.id,
-              name: current.title,
-            ),
-          ),
-          _RailButton(
-            key: const Key('liveWallet'),
-            icon: const Icon(
-              Icons.account_balance_wallet_outlined,
-              color: Colors.white,
-              size: 28,
-            ),
-            label: l10n.liveWalletLabel,
-            badge: order == null ? null : '${order.itemCount}',
-            tooltip: order == null
-                ? l10n.liveWalletTitle
-                : l10n.orderRunning(
-                    order.itemCount,
-                    formatMillimes(order.subtotalMillimes),
-                  ),
-            onTap: () => unawaited(
-              showModalBottomSheet<void>(
-                context: context,
-                showDragHandle: true,
-                builder: (_) => _WalletSheet(liveId: current.id),
-              ),
-            ),
-          ),
-          _RailButton(
-            key: const Key('openLiveShop'),
-            icon: Container(
-              width: 52,
-              height: 52,
+    // Raised a little above the comment box, and kept small (owner, 18 Dec).
+    return Padding(
+      padding: const EdgeInsets.only(bottom: _railLift),
+      child: SizedBox(
+        width: _railWidth,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40,
+              padding: const EdgeInsets.symmetric(vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                image: logo == null
-                    ? null
-                    : DecorationImage(image: logo, fit: BoxFit.cover),
+                color: _glass,
+                borderRadius: BorderRadius.circular(24),
               ),
-              child: logo == null
-                  ? const Icon(Icons.storefront, color: Colors.black, size: 30)
-                  : null,
+              child: Column(
+                children: [
+                  IconButton(
+                    key: const Key('liveSound'),
+                    tooltip: muted ? l10n.liveSoundOn : l10n.liveSoundOff,
+                    color: Colors.white,
+                    iconSize: _railIcon,
+                    visualDensity: VisualDensity.compact,
+                    isSelected: muted,
+                    icon: const Icon(Icons.volume_up),
+                    selectedIcon: const Icon(Icons.volume_off),
+                    onPressed: () => onMuted(!muted),
+                  ),
+                  const SizedBox(
+                    width: 20,
+                    child: Divider(color: Colors.white24, height: 8),
+                  ),
+                  IconButton(
+                    key: const Key('liveSettings'),
+                    tooltip: l10n.liveSettings,
+                    color: Colors.white,
+                    iconSize: _railIcon,
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.settings),
+                    onPressed: () => unawaited(
+                      _openSettings(context, chatHidden, onChatHidden),
+                    ),
+                  ),
+                ],
+              ),
             ),
-            label: l10n.liveShopLabel,
-            badge: '$products',
-            onTap: () => unawaited(
-              showLiveShop(context, liveId: current.id, asSeller: false),
+            const SizedBox(height: 6),
+            _RailButton(
+              key: const Key('shareLive'),
+              icon: const Icon(
+                Icons.ios_share,
+                color: Colors.white,
+                size: _railIcon,
+              ),
+              label: l10n.liveShareLabel,
+              badge: shares > 0 ? '$shares' : null,
+              onTap: () => shareLiveLink(
+                ref,
+                l10n,
+                liveId: current.id,
+                name: current.title,
+              ),
             ),
-          ),
-        ],
+            _RailButton(
+              key: const Key('liveWallet'),
+              icon: const Icon(
+                Icons.account_balance_wallet_outlined,
+                color: Colors.white,
+                size: _railIcon,
+              ),
+              label: l10n.liveWalletLabel,
+              badge: order == null ? null : '${order.itemCount}',
+              tooltip: order == null
+                  ? l10n.liveWalletTitle
+                  : l10n.orderRunning(
+                      order.itemCount,
+                      formatMillimes(order.subtotalMillimes),
+                    ),
+              onTap: () => unawaited(
+                showModalBottomSheet<void>(
+                  context: context,
+                  showDragHandle: true,
+                  builder: (_) => _WalletSheet(liveId: current.id),
+                ),
+              ),
+            ),
+            _RailButton(
+              key: const Key('openLiveShop'),
+              icon: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                  image: logo == null
+                      ? null
+                      : DecorationImage(image: logo, fit: BoxFit.cover),
+                ),
+                child: logo == null
+                    ? const Icon(
+                        Icons.storefront,
+                        color: Colors.black,
+                        size: 22,
+                      )
+                    : null,
+              ),
+              label: l10n.liveShopLabel,
+              badge: '$products',
+              onTap: () => unawaited(
+                showLiveShop(context, liveId: current.id, asSeller: false),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -763,7 +785,7 @@ class _RailButton extends StatelessWidget {
       onTap: onTap,
       customBorder: const StadiumBorder(),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(
           children: [
             Stack(
@@ -773,9 +795,9 @@ class _RailButton extends StatelessWidget {
                 if (badge case final b?)
                   Positioned(
                     top: -6,
-                    right: -12,
+                    right: -10,
                     child: Container(
-                      constraints: const BoxConstraints(minWidth: 22),
+                      constraints: const BoxConstraints(minWidth: 18),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 5,
                         vertical: 1,
@@ -789,7 +811,7 @@ class _RailButton extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           color: Colors.black,
-                          fontSize: 12,
+                          fontSize: 10,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -805,7 +827,7 @@ class _RailButton extends StatelessWidget {
               softWrap: false,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 12,
+                fontSize: 10,
                 fontWeight: FontWeight.w600,
                 shadows: _shadow,
               ),
@@ -1041,15 +1063,16 @@ class _ItemCard extends StatelessWidget {
       ),
       _ => l10n.auctionBidders(a.bidderCount),
     };
-    const muted = TextStyle(color: Colors.white70, fontSize: 13);
+    // Smaller than before so the video shows more (owner, 18 Dec).
+    const muted = TextStyle(color: Colors.white70, fontSize: 11.5);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: Container(
-            width: 72,
-            height: 72,
+            width: 56,
+            height: 56,
             color: Colors.white,
             alignment: Alignment.center,
             child: photo == null
@@ -1058,10 +1081,10 @@ class _ItemCard extends StatelessWidget {
                     style: const TextStyle(
                       color: Colors.black,
                       fontWeight: FontWeight.w800,
-                      fontSize: 18,
+                      fontSize: 14,
                     ),
                   )
-                : Image(image: photo, fit: BoxFit.cover, width: 72, height: 72),
+                : Image(image: photo, fit: BoxFit.cover, width: 56, height: 56),
           ),
         ),
         const SizedBox(width: 10),
@@ -1077,7 +1100,7 @@ class _ItemCard extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
-                  fontSize: 17,
+                  fontSize: 14,
                   height: 1.2,
                 ),
               ),
@@ -1108,7 +1131,7 @@ class _ItemCard extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w800,
-                  fontSize: 18,
+                  fontSize: 15,
                 ),
               ),
               Text(
