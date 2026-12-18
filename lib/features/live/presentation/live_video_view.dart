@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/theme/live_room_style.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -32,18 +33,16 @@ class _NoVideo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final st = LiveRoomStyle.of(context);
     return ColoredBox(
-      color: Colors.black,
+      color: st.backdrop,
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.videocam_off, color: Colors.white54, size: 48),
+            Icon(Icons.videocam_off, color: st.textMuted, size: 48),
             const SizedBox(height: 8),
-            Text(
-              l10n.simulatedLive,
-              style: const TextStyle(color: Colors.white70),
-            ),
+            Text(l10n.simulatedLive, style: TextStyle(color: st.textMuted)),
           ],
         ),
       ),

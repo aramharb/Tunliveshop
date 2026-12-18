@@ -3474,4 +3474,45 @@ class AppLocalizationsAeb extends AppLocalizations {
   @override
   String get buyNowPrivacyNote =>
       'Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.';
+
+  @override
+  String buyerJoinLine(String price) {
+    return 'Dkhol fel saf · $price';
+  }
+
+  @override
+  String get buyerJoinLineHint =>
+      'El 9ta3 el kol mahjouzin. Ken wa7ed ma confirmach, tji 3lik.';
+
+  @override
+  String get buyerHolding => 'Kammel commandtek';
+
+  @override
+  String get buyerWaiting => 'Rak fel saf, tsanna dourek';
+
+  @override
+  String get buyerSoldOut => 'Tba3et';
+
+  @override
+  String buyerPreBid(String price) {
+    return 'Mzeyda 9bal · men $price';
+  }
+
+  @override
+  String buyerPreBidMine(String price) {
+    return 'Mzeydtek: $price · badel';
+  }
+
+  @override
+  String get buyerAuctionSoon => 'El mzed mazel ma bdech';
+
+  @override
+  String get buyerAuctionOver => 'Kmel el mzed, tsanna el 9at3a el jeya';
+
+  @override
+  String get buyerGiveaway => 'Giveaway: etfarej w tnajjem terba7';
+
+  @override
+  String get buyerVerifiedOnly =>
+      'El chra houni lel clients elli wosletlhom commande 9bal';
 }

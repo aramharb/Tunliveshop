@@ -3,13 +3,14 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/theme/live_room_style.dart';
 import 'package:souk_live/features/chat/domain/chat_message.dart';
 import 'package:souk_live/features/chat/presentation/chat_providers.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// How long a winner stays in the middle of the live.
-const Duration winnerShowTime = Duration(seconds: 3);
+const Duration winnerShowTime = LiveRoomStyle.winnerHold;
 
 /// The big confirmation in the middle of a live when someone gets a
 /// product: a round initial, their name and "rba7 el enchère!" or "chra
@@ -79,7 +80,10 @@ class _LiveWinnerOverlayState extends ConsumerState<LiveWinnerOverlay> {
     final shown = _shown;
     return IgnorePointer(
       child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 250),
+        duration: LiveRoomStyle.motion(
+          context,
+          LiveRoomStyle.of(context).overlayIn,
+        ),
         transitionBuilder: (child, animation) => FadeTransition(
           opacity: animation,
           child: ScaleTransition(
@@ -109,7 +113,8 @@ class _Winner extends StatelessWidget {
         : l10n.liveWinnerBought(
             event.itemCode == null ? '' : formatProductCode(event.itemCode!),
           );
-    const shadow = [Shadow(blurRadius: 8, color: Colors.black87)];
+    final st = LiveRoomStyle.of(context);
+    final shadow = st.strongTextShadow;
     return Column(
       key: const Key('liveWinner'),
       mainAxisSize: MainAxisSize.min,
@@ -118,18 +123,14 @@ class _Winner extends StatelessWidget {
           width: 132,
           height: 132,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white,
-            boxShadow: [BoxShadow(blurRadius: 24, color: Colors.black45)],
+            color: st.actionFill,
+            boxShadow: st.raisedShadow,
           ),
           child: Text(
             name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-            style: const TextStyle(
-              color: Colors.black,
-              fontSize: 64,
-              fontWeight: FontWeight.w700,
-            ),
+            style: st.winnerBadge.copyWith(color: st.onActionFill),
           ),
         ),
         const SizedBox(height: 14),
@@ -141,12 +142,7 @@ class _Winner extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 30,
-              fontWeight: FontWeight.w800,
-              shadows: shadow,
-            ),
+            style: st.winnerName.copyWith(color: st.text, shadows: shadow),
           ),
         ),
         const SizedBox(height: 6),
@@ -154,12 +150,7 @@ class _Winner extends StatelessWidget {
           line,
           key: const Key('liveWinnerLine'),
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            shadows: shadow,
-          ),
+          style: st.winnerPrice.copyWith(color: st.text, shadows: shadow),
         ),
       ],
     );

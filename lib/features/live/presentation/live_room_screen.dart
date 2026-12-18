@@ -6,16 +6,18 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
-import 'package:souk_live/app/theme.dart';
+import 'package:souk_live/app/theme/live_room_style.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/audience/domain/audience.dart';
 import 'package:souk_live/features/audience/presentation/audience_widgets.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/auctions/presentation/auction_providers.dart';
 import 'package:souk_live/features/auctions/presentation/auction_widgets.dart';
 import 'package:souk_live/features/chat/presentation/live_chat_view.dart';
 import 'package:souk_live/features/flash_sales/presentation/flash_sale_widgets.dart';
+import 'package:souk_live/features/live/domain/buyer_panel.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_giveaway.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -35,12 +37,6 @@ import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/features/social/presentation/social_providers.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
-
-/// White text that stays readable over any video.
-const List<Shadow> _shadow = [Shadow(blurRadius: 4, color: Colors.black54)];
-
-/// The see-through dark fill of the round buttons over the video.
-const Color _glass = Color(0x66000000);
 
 /// The right-side buttons: width, icon size, and how far from the top of the
 /// screen they start (under the seller header, with a short gap).
@@ -96,7 +92,7 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
         ),
       ),
       child: Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: LiveRoomStyle.of(context).backdrop,
         body: Stack(
           fit: StackFit.expand,
           children: [
@@ -212,23 +208,21 @@ class _Shade extends StatelessWidget {
   const _Shade();
 
   @override
-  Widget build(BuildContext context) => const IgnorePointer(
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          stops: [0, 0.18, 0.5, 1],
-          colors: [
-            Color(0x8C000000),
-            Color(0x00000000),
-            Color(0x00000000),
-            Color(0xD9000000),
-          ],
+  Widget build(BuildContext context) {
+    final st = LiveRoomStyle.of(context);
+    return IgnorePointer(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: const [0, 0.18, 0.5, 1],
+            colors: [...st.scrimTop, ...st.scrimBottom],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 // ---------------------------------------------------------------- top bar --
@@ -282,11 +276,10 @@ class _SellerHeader extends ConsumerWidget {
     final days = shop?.deliveryDays;
     final l10n = AppLocalizations.of(context);
     final logo = photoImage(shop?.logoUrl);
-    const meta = TextStyle(
-      color: Colors.white70,
-      fontSize: 13,
-      fontWeight: FontWeight.w600,
-      shadows: _shadow,
+    final st = LiveRoomStyle.of(context);
+    final meta = st.sellerMeta.copyWith(
+      color: st.textMuted,
+      shadows: st.textShadow,
     );
     return Row(
       children: [
@@ -299,16 +292,13 @@ class _SellerHeader extends ConsumerWidget {
               children: [
                 CircleAvatar(
                   radius: 21,
-                  backgroundColor: Colors.white,
-                  foregroundColor: Colors.black,
+                  backgroundColor: st.actionFill,
+                  foregroundColor: st.onActionFill,
                   backgroundImage: logo,
                   child: logo == null
                       ? Text(
                           name.isEmpty ? '?' : name.characters.first,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 18,
-                          ),
+                          style: st.avatarLetter,
                         )
                       : null,
                 ),
@@ -323,11 +313,9 @@ class _SellerHeader extends ConsumerWidget {
                         key: const Key('liveSellerName'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 15,
-                          shadows: _shadow,
+                        style: st.sellerName.copyWith(
+                          color: st.text,
+                          shadows: st.textShadow,
                         ),
                       ),
                       FittedBox(
@@ -338,11 +326,7 @@ class _SellerHeader extends ConsumerWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (rating != null) ...[
-                              const Icon(
-                                Icons.star,
-                                size: 14,
-                                color: Colors.white,
-                              ),
+                              Icon(Icons.star, size: 14, color: st.text),
                               const SizedBox(width: 2),
                               Text(
                                 rating.toStringAsFixed(1),
@@ -351,12 +335,12 @@ class _SellerHeader extends ConsumerWidget {
                               ),
                             ],
                             if (rating != null && days != null)
-                              const Text(' · ', style: meta),
+                              Text(' · ', style: meta),
                             if (days != null) ...[
-                              const Icon(
+                              Icon(
                                 Icons.local_shipping,
                                 size: 14,
-                                color: Colors.white70,
+                                color: st.textMuted,
                               ),
                               const SizedBox(width: 3),
                               Text(
@@ -394,6 +378,7 @@ class _ViewerPill extends ConsumerWidget {
     final state = ref.watch(liveSyncProvider(liveId)).value;
     if (state == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
+    final st = LiveRoomStyle.of(context);
     return Semantics(
       label: l10n.liveViewers(state.viewerCount),
       child: Opacity(
@@ -402,9 +387,9 @@ class _ViewerPill extends ConsumerWidget {
         child: Container(
           height: 40,
           padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
-          decoration: const ShapeDecoration(
-            color: _glass,
-            shape: StadiumBorder(),
+          decoration: ShapeDecoration(
+            color: st.glass,
+            shape: const StadiumBorder(),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -412,24 +397,16 @@ class _ViewerPill extends ConsumerWidget {
               Container(
                 width: 32,
                 height: 32,
-                decoration: const BoxDecoration(
-                  color: AppTheme.live,
+                decoration: BoxDecoration(
+                  color: st.accent,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.bar_chart,
-                  size: 20,
-                  color: Colors.white,
-                ),
+                child: Icon(Icons.bar_chart, size: 20, color: st.text),
               ),
               const SizedBox(width: 6),
               Text(
                 '${state.viewerCount}',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                ),
+                style: st.count.copyWith(color: st.text),
               ),
             ],
           ),
@@ -496,7 +473,7 @@ class _WatchToWinCardState extends ConsumerState<_WatchToWinCard> {
   @override
   void initState() {
     super.initState();
-    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+    _tick = Timer.periodic(LiveRoomStyle.dark.tick, (_) {
       if (mounted) setState(() {});
     });
   }
@@ -514,25 +491,23 @@ class _WatchToWinCardState extends ConsumerState<_WatchToWinCard> {
     final s = left.isNegative ? 0 : left.inSeconds;
     final mm = (s ~/ 60).toString().padLeft(2, '0');
     final ss = (s % 60).toString().padLeft(2, '0');
+    final st = LiveRoomStyle.of(context);
     return Container(
       key: const Key('watchToWin'),
       width: 150,
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
       decoration: BoxDecoration(
-        color: _glass,
-        borderRadius: BorderRadius.circular(12),
+        color: st.glass,
+        borderRadius: BorderRadius.circular(st.panelRadius),
       ),
       child: Column(
         children: [
-          const Icon(Icons.card_giftcard, color: Colors.white, size: 22),
+          Icon(Icons.card_giftcard, color: st.text, size: 22),
           Text(
             l10n.liveWatchToWin,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w700,
-            ),
+            style: TextStyle(color: st.text, fontWeight: FontWeight.w700),
           ),
-          Text('$mm:$ss', style: const TextStyle(color: Colors.white70)),
+          Text('$mm:$ss', style: TextStyle(color: st.textMuted)),
         ],
       ),
     );
@@ -547,12 +522,13 @@ class _GiveawayCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final st = LiveRoomStyle.of(context);
     return Container(
       key: const Key('giveawayCard'),
       padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
       decoration: BoxDecoration(
-        color: _glass,
-        borderRadius: BorderRadius.circular(12),
+        color: st.glass,
+        borderRadius: BorderRadius.circular(st.panelRadius),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -560,20 +536,16 @@ class _GiveawayCard extends StatelessWidget {
         children: [
           Text(
             l10n.liveGiveaway,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w800,
-              fontSize: 17,
-            ),
+            style: st.giveawayTitle.copyWith(color: st.text),
           ),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.redeem, color: Colors.white, size: 20),
+              Icon(Icons.redeem, color: st.text, size: 20),
               const SizedBox(width: 6),
               Text(
                 l10n.liveGiveawayEntries(teaser.entries),
-                style: const TextStyle(color: Colors.white70),
+                style: TextStyle(color: st.textMuted),
               ),
             ],
           ),
@@ -617,6 +589,7 @@ class _SideRail extends ConsumerWidget {
     final logo = photoImage(
       ref.watch(shopProvider(current.sellerId)).value?.logoUrl,
     );
+    final st = LiveRoomStyle.of(context);
     // Kept small (owner, 18 Dec).
     return SizedBox(
       width: _railWidth,
@@ -627,15 +600,15 @@ class _SideRail extends ConsumerWidget {
             width: 40,
             padding: const EdgeInsets.symmetric(vertical: 4),
             decoration: BoxDecoration(
-              color: _glass,
-              borderRadius: BorderRadius.circular(24),
+              color: st.glass,
+              borderRadius: BorderRadius.circular(st.railRadius),
             ),
             child: Column(
               children: [
                 IconButton(
                   key: const Key('liveSound'),
                   tooltip: muted ? l10n.liveSoundOn : l10n.liveSoundOff,
-                  color: Colors.white,
+                  color: st.text,
                   iconSize: _railIcon,
                   visualDensity: VisualDensity.compact,
                   isSelected: muted,
@@ -643,14 +616,14 @@ class _SideRail extends ConsumerWidget {
                   selectedIcon: const Icon(Icons.volume_off),
                   onPressed: () => onMuted(!muted),
                 ),
-                const SizedBox(
+                SizedBox(
                   width: 20,
-                  child: Divider(color: Colors.white24, height: 8),
+                  child: Divider(color: st.hairline, height: 8),
                 ),
                 IconButton(
                   key: const Key('liveSettings'),
                   tooltip: l10n.liveSettings,
-                  color: Colors.white,
+                  color: st.text,
                   iconSize: _railIcon,
                   visualDensity: VisualDensity.compact,
                   icon: const Icon(Icons.settings),
@@ -664,11 +637,7 @@ class _SideRail extends ConsumerWidget {
           const SizedBox(height: 6),
           _RailButton(
             key: const Key('shareLive'),
-            icon: const Icon(
-              Icons.ios_share,
-              color: Colors.white,
-              size: _railIcon,
-            ),
+            icon: Icon(Icons.ios_share, color: st.text, size: _railIcon),
             label: l10n.liveShareLabel,
             badge: shares > 0 ? '$shares' : null,
             onTap: () => shareLiveLink(
@@ -680,9 +649,9 @@ class _SideRail extends ConsumerWidget {
           ),
           _RailButton(
             key: const Key('liveWallet'),
-            icon: const Icon(
+            icon: Icon(
               Icons.account_balance_wallet_outlined,
-              color: Colors.white,
+              color: st.text,
               size: _railIcon,
             ),
             label: l10n.liveWalletLabel,
@@ -707,14 +676,18 @@ class _SideRail extends ConsumerWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                color: st.actionFill,
+                borderRadius: BorderRadius.circular(st.cardRadius),
                 image: logo == null
                     ? null
                     : DecorationImage(image: logo, fit: BoxFit.cover),
               ),
               child: logo == null
-                  ? const Icon(Icons.storefront, color: Colors.black, size: 22)
+                  ? Icon(
+                      Icons.storefront,
+                      color: st.onActionFill,
+                      size: _railIcon,
+                    )
                   : null,
             ),
             label: l10n.liveShopLabel,
@@ -786,6 +759,7 @@ class _RailButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final st = LiveRoomStyle.of(context);
     final child = InkWell(
       onTap: onTap,
       customBorder: const StadiumBorder(),
@@ -807,18 +781,14 @@ class _RailButton extends StatelessWidget {
                         horizontal: 5,
                         vertical: 1,
                       ),
-                      decoration: const ShapeDecoration(
-                        color: Colors.white,
-                        shape: StadiumBorder(),
+                      decoration: ShapeDecoration(
+                        color: st.actionFill,
+                        shape: const StadiumBorder(),
                       ),
                       child: Text(
                         b,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: st.tiny.copyWith(color: st.onActionFill),
                       ),
                     ),
                   ),
@@ -830,11 +800,9 @@ class _RailButton extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.visible,
               softWrap: false,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-                shadows: _shadow,
+              style: st.railLabel.copyWith(
+                color: st.text,
+                shadows: st.textShadow,
               ),
             ),
           ],
@@ -919,8 +887,8 @@ class _RoundButton extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     tooltip: tooltip,
     style: IconButton.styleFrom(
-      backgroundColor: _glass,
-      foregroundColor: Colors.white,
+      backgroundColor: LiveRoomStyle.of(context).glass,
+      foregroundColor: LiveRoomStyle.of(context).text,
       fixedSize: const Size(40, 40),
     ),
     icon: Icon(icon, size: 26),
@@ -930,8 +898,9 @@ class _RoundButton extends StatelessWidget {
 
 // ----------------------------------------------------- the product on show --
 
-/// Who leads, the product on show and the two big buttons: Maximum and Mise
-/// for an auction, A3ti soumek and Echri taw for a fixed price.
+/// Who leads, the product on show and the buyer's buttons. Which buttons
+/// show depends on how the seller set the product up (owner, 18 Dec 2026):
+/// see [buyerPanelFor].
 class _ItemOnShow extends ConsumerWidget {
   const _ItemOnShow({required this.liveId});
 
@@ -940,21 +909,51 @@ class _ItemOnShow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final st = LiveRoomStyle.of(context);
     final item = ref.watch(pinnedItemProvider(liveId)).value;
     final latest = ref.watch(latestAuctionProvider(liveId)).value;
     final me = ref.watch(currentUserProvider).value?.id;
+    final auction = item != null && latest?.itemId == item.id ? latest : null;
+    final mine = me == null
+        ? null
+        : ref
+              .watch(myPurchasesInLiveProvider(buyerId: me, liveId: liveId))
+              .value;
+    final myPreBid = item == null
+        ? null
+        : ref.watch(myPreBidsProvider(liveId)).value?[item.id];
+    final orders = ref.watch(buyerOrdersProvider).value ?? const [];
+    final panel = buyerPanelFor(
+      me: me,
+      item: item,
+      auction: auction,
+      giveawayOn: ref.watch(liveGiveawayProvider(liveId)).value != null,
+      verifiedOnly:
+          ref.watch(liveProvider(liveId)).value?.verifiedBuyersOnly ?? false,
+      iAmVerified: isVerifiedBuyer(orders.map((o) => o.order)),
+      myPlace: mine?.where((p) => p.itemId == item?.id).lastOrNull?.status,
+      preBiddingOpen:
+          item != null &&
+          (ref.watch(preBiddingItemsProvider(liveId)).value ?? const {})
+              .contains(item.id),
+      hasPreBid: myPreBid != null,
+    );
     if (item == null) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        child: Text(
-          l10n.requestNoPinned,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: Colors.white70, shadows: _shadow),
-        ),
+        child: panel == BuyerPanel.giveaway
+            ? _StatePill(
+                key: const Key('buyerGiveaway'),
+                icon: Icons.redeem,
+                text: l10n.buyerGiveaway,
+              )
+            : Text(
+                l10n.requestNoPinned,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: st.textMuted, shadows: st.textShadow),
+              ),
       );
     }
-    final auction = latest != null && latest.itemId == item.id ? latest : null;
-    final running = auction?.status == AuctionStatus.running;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
       child: Column(
@@ -969,13 +968,284 @@ class _ItemOnShow extends ConsumerWidget {
           const SizedBox(height: 6),
           _ItemCard(item: item, auction: auction),
           const SizedBox(height: 10),
-          if (auction != null && running && me != null && me != item.sellerId)
-            _AuctionButtons(auction: auction, bidderId: me)
-          else if (auction == null &&
-              item.sellingMethod == SellingMethod.fixedPrice)
-            _BuyButtons(liveId: liveId, item: item),
+          _BuyerActions(
+            panel: panel,
+            liveId: liveId,
+            item: item,
+            auction: auction,
+            me: me,
+            myPreBidMillimes: myPreBid?.maxMillimes,
+          ),
         ],
       ),
+    );
+  }
+}
+
+/// The buttons for one [BuyerPanel]. Every state takes the same height, so
+/// nothing jumps when the seller moves on.
+class _BuyerActions extends ConsumerStatefulWidget {
+  const _BuyerActions({
+    required this.panel,
+    required this.liveId,
+    required this.item,
+    required this.auction,
+    required this.me,
+    required this.myPreBidMillimes,
+  });
+
+  final BuyerPanel panel;
+  final String liveId;
+  final SellerItem item;
+  final Auction? auction;
+  final String? me;
+  final int? myPreBidMillimes;
+
+  @override
+  ConsumerState<_BuyerActions> createState() => _BuyerActionsState();
+}
+
+class _BuyerActionsState extends ConsumerState<_BuyerActions> {
+  bool _sending = false;
+
+  Future<void> _busy(Future<void> Function() action) async {
+    setState(() => _sending = true);
+    await action();
+    if (mounted) setState(() => _sending = false);
+  }
+
+  Future<void> _buy() => _busy(
+    () => buyNowAndTell(
+      context,
+      ref,
+      liveId: widget.liveId,
+      itemId: widget.item.id,
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final st = LiveRoomStyle.of(context);
+    final item = widget.item;
+    final price = formatMillimes(item.priceMillimes);
+    return switch (widget.panel) {
+      BuyerPanel.hidden ||
+      BuyerPanel.nothingOnShow ||
+      BuyerPanel.giveaway => const SizedBox.shrink(),
+      BuyerPanel.buyNow => _WithPrivacyNote(
+        child: _ActionRow(
+          side: OutlinedButton(
+            key: const Key('pinnedOffer'),
+            style: st.sideButton(Theme.of(context).textTheme.labelLarge),
+            onPressed: _sending
+                ? null
+                : () => unawaited(
+                    makeOfferFlow(
+                      context,
+                      ref,
+                      liveId: widget.liveId,
+                      item: item,
+                    ),
+                  ),
+            child: _SideLabel(l10n.offerMake),
+          ),
+          main: FilledButton(
+            key: const Key('buyNow'),
+            style: st.mainButton(Theme.of(context).textTheme.labelLarge),
+            onPressed: _sending ? null : () => unawaited(_buy()),
+            child: _MainLabel(l10n.liveBuyAction(price)),
+          ),
+        ),
+      ),
+      BuyerPanel.joinLine => _WithPrivacyNote(
+        hint: l10n.buyerJoinLineHint,
+        child: _ActionRow(
+          main: FilledButton(
+            key: const Key('buyNow'),
+            style: st.mainButton(Theme.of(context).textTheme.labelLarge),
+            onPressed: _sending ? null : () => unawaited(_buy()),
+            child: _MainLabel(l10n.buyerJoinLine(price)),
+          ),
+        ),
+      ),
+      BuyerPanel.holding => _ActionRow(
+        main: FilledButton(
+          key: const Key('finishOrder'),
+          style: st.mainButton(Theme.of(context).textTheme.labelLarge),
+          onPressed: () => unawaited(
+            showModalBottomSheet<void>(
+              context: context,
+              showDragHandle: true,
+              builder: (_) => _WalletSheet(liveId: widget.liveId),
+            ),
+          ),
+          child: _MainLabel(l10n.buyerHolding),
+        ),
+      ),
+      BuyerPanel.preBid => _ActionRow(
+        main: FilledButton(
+          key: const Key('pinnedPreBid'),
+          style: st.mainButton(Theme.of(context).textTheme.labelLarge),
+          onPressed: _sending
+              ? null
+              : () => unawaited(
+                  _busy(
+                    () => preBidFlow(
+                      context,
+                      ref,
+                      liveId: widget.liveId,
+                      item: item,
+                      current: widget.myPreBidMillimes,
+                    ),
+                  ),
+                ),
+          child: _MainLabel(switch (widget.myPreBidMillimes) {
+            final max? => l10n.buyerPreBidMine(formatMillimes(max)),
+            null => l10n.buyerPreBid(price),
+          }),
+        ),
+      ),
+      BuyerPanel.bidding => _AuctionButtons(
+        auction: widget.auction!,
+        bidderId: widget.me!,
+      ),
+      BuyerPanel.waitingInLine => _StatePill(
+        key: const Key('buyerWaiting'),
+        icon: Icons.hourglass_top,
+        text: l10n.buyerWaiting,
+      ),
+      BuyerPanel.soldOut => _StatePill(
+        key: const Key('buyerSoldOut'),
+        icon: Icons.block,
+        text: l10n.buyerSoldOut,
+      ),
+      BuyerPanel.auctionSoon => _StatePill(
+        key: const Key('buyerAuctionSoon'),
+        icon: Icons.gavel,
+        text: l10n.buyerAuctionSoon,
+      ),
+      BuyerPanel.auctionOver => _StatePill(
+        key: const Key('buyerAuctionOver'),
+        icon: Icons.flag_outlined,
+        text: l10n.buyerAuctionOver,
+      ),
+      BuyerPanel.verifiedOnly => _StatePill(
+        key: const Key('buyerVerifiedOnly'),
+        icon: Icons.verified_user_outlined,
+        text: l10n.buyerVerifiedOnly,
+      ),
+    };
+  }
+}
+
+/// The second action on the left (two parts of the width), the main one on
+/// the right (three parts) under the thumb, with a soft shadow so it stands
+/// out over any video. Without a second action the main one takes the row.
+class _ActionRow extends StatelessWidget {
+  const _ActionRow({required this.main, this.side});
+
+  final Widget main;
+  final Widget? side;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = LiveRoomStyle.of(context);
+    final raised = DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: const StadiumBorder(),
+        shadows: st.buttonShadow,
+      ),
+      child: main,
+    );
+    final second = side;
+    if (second == null) return raised;
+    return Row(
+      children: [
+        Expanded(flex: 2, child: second),
+        SizedBox(width: st.actionGap),
+        Expanded(flex: 3, child: raised),
+      ],
+    );
+  }
+}
+
+/// A state where nothing can be pressed: an icon and a word, never colour
+/// alone, at the height of the buttons.
+class _StatePill extends StatelessWidget {
+  const _StatePill({required this.icon, required this.text, super.key});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = LiveRoomStyle.of(context);
+    return Semantics(
+      container: true,
+      label: text,
+      child: ExcludeSemantics(
+        child: Container(
+          height: st.actionHeight,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: ShapeDecoration(
+            color: st.stateFill,
+            shape: StadiumBorder(side: BorderSide(color: st.hairline)),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 20, color: st.onStateFill),
+              const SizedBox(width: 8),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    text,
+                    maxLines: 1,
+                    style: st.stateLabel.copyWith(color: st.onStateFill),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Buy buttons with the line that the seller sees the buyer's name and
+/// phone (owner, 18 Dec 2026), and an optional hint above them.
+class _WithPrivacyNote extends StatelessWidget {
+  const _WithPrivacyNote({required this.child, this.hint});
+
+  final Widget child;
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = LiveRoomStyle.of(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (hint case final h?) ...[
+          Text(
+            h,
+            key: const Key('joinLineHint'),
+            textAlign: TextAlign.center,
+            style: st.meta.copyWith(
+              color: st.textMuted,
+              shadows: st.textShadow,
+            ),
+          ),
+          const SizedBox(height: 6),
+        ],
+        child,
+        const SizedBox(height: 6),
+        const BuyNowPrivacyNote(),
+      ],
     );
   }
 }
@@ -992,12 +1262,8 @@ class _AuctionLine extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final leader = auction.highestBidderId;
     final name = leader == null ? '' : ref.watch(userNameProvider(leader));
-    const style = TextStyle(
-      color: Colors.white,
-      fontWeight: FontWeight.w700,
-      fontSize: 16,
-      shadows: _shadow,
-    );
+    final st = LiveRoomStyle.of(context);
+    final style = st.headline.copyWith(color: st.text, shadows: st.textShadow);
     if (auction.status != AuctionStatus.running) {
       final price = formatMillimes(auction.highestBidMillimes ?? 0);
       return Text(
@@ -1014,7 +1280,7 @@ class _AuctionLine extends ConsumerWidget {
       return Text(
         l10n.auctionBidders(auction.bidderCount),
         key: const Key('auctionLeader'),
-        style: style.copyWith(color: Colors.white70),
+        style: style.copyWith(color: st.textMuted),
       );
     }
     return Row(
@@ -1022,11 +1288,11 @@ class _AuctionLine extends ConsumerWidget {
       children: [
         CircleAvatar(
           radius: 11,
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
+          backgroundColor: st.actionFill,
+          foregroundColor: st.onActionFill,
           child: Text(
             name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+            style: st.initial,
           ),
         ),
         const SizedBox(width: 6),
@@ -1069,25 +1335,22 @@ class _ItemCard extends StatelessWidget {
       _ => l10n.auctionBidders(a.bidderCount),
     };
     // Smaller than before so the video shows more (owner, 18 Dec).
-    const muted = TextStyle(color: Colors.white70, fontSize: 11.5);
+    final st = LiveRoomStyle.of(context);
+    final muted = st.meta.copyWith(color: st.textMuted);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(st.cardRadius),
           child: Container(
             width: 56,
             height: 56,
-            color: Colors.white,
+            color: st.actionFill,
             alignment: Alignment.center,
             child: photo == null
                 ? Text(
                     formatProductCode(item.code),
-                    style: const TextStyle(
-                      color: Colors.black,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 14,
-                    ),
+                    style: st.itemCode.copyWith(color: st.onActionFill),
                   )
                 : Image(image: photo, fit: BoxFit.cover, width: 56, height: 56),
           ),
@@ -1102,11 +1365,10 @@ class _ItemCard extends StatelessWidget {
                 key: const Key('liveItemTitle'),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14,
+                style: st.itemTitle.copyWith(
+                  color: st.text,
                   height: 1.2,
+                  shadows: st.textShadow,
                 ),
               ),
               const SizedBox(height: 2),
@@ -1133,10 +1395,9 @@ class _ItemCard extends StatelessWidget {
               Text(
                 formatMillimes(price),
                 key: Key(a == null ? 'livePrice' : 'auctionPrice'),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 15,
+                style: st.itemPrice.copyWith(
+                  color: st.text,
+                  shadows: st.textShadow,
                 ),
               ),
               Text(
@@ -1150,11 +1411,7 @@ class _ItemCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (running) AuctionCountdown(auction: a!, compact: true),
-                  BookmarkButton(
-                    itemId: item.id,
-                    heart: true,
-                    color: Colors.white,
-                  ),
+                  BookmarkButton(itemId: item.id, heart: true, color: st.text),
                 ],
               ),
             ],
@@ -1165,26 +1422,16 @@ class _ItemCard extends StatelessWidget {
   }
 }
 
-ButtonStyle _sideButtonStyle(BuildContext context) => OutlinedButton.styleFrom(
-  foregroundColor: Colors.white,
-  backgroundColor: const Color(0x55FFFFFF),
-  side: BorderSide.none,
-  minimumSize: const Size(0, 56),
-  shape: const StadiumBorder(),
-  textStyle: Theme.of(context).textTheme.labelLarge
-      ?.copyWith(fontSize: 18, fontWeight: FontWeight.w700),
-);
+/// The second action's label: one line, shrunk to fit.
+class _SideLabel extends StatelessWidget {
+  const _SideLabel(this.text);
 
-ButtonStyle _mainButtonStyle(BuildContext context) => FilledButton.styleFrom(
-  backgroundColor: Colors.white,
-  foregroundColor: Colors.black,
-  disabledBackgroundColor: Colors.white38,
-  disabledForegroundColor: Colors.black54,
-  minimumSize: const Size(0, 56),
-  shape: const StadiumBorder(),
-  textStyle: Theme.of(context).textTheme.labelLarge
-      ?.copyWith(fontSize: 18, fontWeight: FontWeight.w800),
-);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) =>
+      FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
+}
 
 class _MainLabel extends StatelessWidget {
   const _MainLabel(this.text);
@@ -1236,6 +1483,7 @@ class _AuctionButtonsState extends ConsumerState<_AuctionButtons> {
     final next = minNextBid(widget.auction);
     final leading = widget.auction.highestBidderId == widget.bidderId;
     final auto = ref.watch(myAutoBidProvider(widget.auction.id)).value;
+    final st = LiveRoomStyle.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1244,45 +1492,33 @@ class _AuctionButtonsState extends ConsumerState<_AuctionButtons> {
           Text(
             l10n.autoBidMine(formatMillimes(auto.maxMillimes)),
             key: const Key('autoBidMine'),
-            style: const TextStyle(color: Colors.white70, shadows: _shadow),
+            style: TextStyle(color: st.textMuted, shadows: st.textShadow),
           ),
-        Row(
-          children: [
-            Expanded(
-              flex: 2,
-              child: OutlinedButton(
-                key: const Key('liveMaxBid'),
-                style: _sideButtonStyle(context),
-                onPressed: _sending
-                    ? null
-                    : () => unawaited(
-                        showModalBottomSheet<void>(
-                          context: context,
-                          isScrollControlled: true,
-                          showDragHandle: true,
-                          builder: (_) => _BidSheet(
-                            auction: widget.auction,
-                            bidderId: widget.bidderId,
-                          ),
-                        ),
+        _ActionRow(
+          side: OutlinedButton(
+            key: const Key('liveMaxBid'),
+            style: st.sideButton(Theme.of(context).textTheme.labelLarge),
+            onPressed: _sending
+                ? null
+                : () => unawaited(
+                    showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      showDragHandle: true,
+                      builder: (_) => _BidSheet(
+                        auction: widget.auction,
+                        bidderId: widget.bidderId,
                       ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(l10n.liveMaxBid, maxLines: 1),
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              flex: 3,
-              child: FilledButton(
-                key: const Key('bidMin'),
-                style: _mainButtonStyle(context),
-                onPressed: _sending || leading ? null : () => _bid(next),
-                child: _MainLabel(l10n.auctionBidButton(formatMillimes(next))),
-              ),
-            ),
-          ],
+                    ),
+                  ),
+            child: _SideLabel(l10n.liveMaxBid),
+          ),
+          main: FilledButton(
+            key: const Key('bidMin'),
+            style: st.mainButton(Theme.of(context).textTheme.labelLarge),
+            onPressed: _sending || leading ? null : () => _bid(next),
+            child: _MainLabel(l10n.auctionBidButton(formatMillimes(next))),
+          ),
         ),
       ],
     );
@@ -1440,97 +1676,6 @@ class _BidSheetState extends ConsumerState<_BidSheet> {
   }
 }
 
-/// "A3ti soumek" and "Echri taw · 120.000 DT".
-class _BuyButtons extends ConsumerStatefulWidget {
-  const _BuyButtons({required this.liveId, required this.item});
-
-  final String liveId;
-  final SellerItem item;
-
-  @override
-  ConsumerState<_BuyButtons> createState() => _BuyButtonsState();
-}
-
-class _BuyButtonsState extends ConsumerState<_BuyButtons> {
-  bool _sending = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final item = widget.item;
-    final me = ref.watch(currentUserProvider).value?.id;
-    if (me == null || me == item.sellerId) return const SizedBox.shrink();
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _buttons(context, l10n, item),
-        const SizedBox(height: 4),
-        // Pressing Buy shares the buyer's name and phone with the seller.
-        const BuyNowPrivacyNote(),
-      ],
-    );
-  }
-
-  Widget _buttons(
-    BuildContext context,
-    AppLocalizations l10n,
-    SellerItem item,
-  ) {
-    return Row(
-      children: [
-        Expanded(
-          flex: 2,
-          child: OutlinedButton(
-            key: const Key('pinnedOffer'),
-            style: _sideButtonStyle(context),
-            onPressed: item.stock <= 0
-                ? null
-                : () => unawaited(
-                    makeOfferFlow(
-                      context,
-                      ref,
-                      liveId: widget.liveId,
-                      item: item,
-                    ),
-                  ),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(l10n.offerMake, maxLines: 1),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          flex: 3,
-          child: FilledButton(
-            key: const Key('buyNow'),
-            style: _mainButtonStyle(context),
-            onPressed: _sending
-                ? null
-                : () async {
-                    setState(() => _sending = true);
-                    await buyNowAndTell(
-                      context,
-                      ref,
-                      liveId: widget.liveId,
-                      itemId: item.id,
-                    );
-                    if (mounted) setState(() => _sending = false);
-                  },
-            child: _MainLabel(
-              l10n.liveBuyAction(formatMillimes(item.priceMillimes)),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 /// The buyer's own place for the product on show, once they pressed Buy.
 class _MyStatus extends ConsumerWidget {
   const _MyStatus({required this.liveId, required this.itemId});
@@ -1553,14 +1698,11 @@ class _MyStatus extends ConsumerWidget {
       PurchaseStatus.backup => l10n.buyStatusBackup(purchase!.position),
     };
     if (text == null) return const SizedBox.shrink();
+    final st = LiveRoomStyle.of(context);
     return Text(
       text,
       key: const Key('myBuyStatus'),
-      style: const TextStyle(
-        color: Colors.white,
-        fontWeight: FontWeight.w700,
-        shadows: _shadow,
-      ),
+      style: st.headline.copyWith(color: st.text, shadows: st.textShadow),
     );
   }
 }
@@ -1584,19 +1726,17 @@ class LiveStateBanner extends StatelessWidget {
     };
     if (text == null) return const SizedBox.shrink();
     final onAir = state is LiveOnAir;
+    final st = LiveRoomStyle.of(context);
     return Padding(
       padding: const EdgeInsets.all(8),
       child: Chip(
-        backgroundColor: onAir ? AppTheme.live : null,
+        backgroundColor: onAir ? st.accent : null,
         side: onAir ? BorderSide.none : null,
         label: Text(
           text,
           overflow: TextOverflow.ellipsis,
           style: onAir
-              ? const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                )
+              ? TextStyle(color: st.text, fontWeight: FontWeight.w700)
               : null,
         ),
       ),

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/theme/live_room_style.dart';
+
 /// App-wide look (owner, 16 Dec 2026): black like TikTok, with white for text
 /// and the main buttons; simple and easy to read. Colours live here only.
 abstract final class AppTheme {
@@ -65,6 +67,7 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: black,
       canvasColor: black,
       splashFactory: InkRipple.splashFactory,
+      extensions: const [LiveRoomStyle.dark],
     );
     final text = base.textTheme.apply(bodyColor: white, displayColor: white);
     return base.copyWith(

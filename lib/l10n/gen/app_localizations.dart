@@ -6132,6 +6132,72 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.'**
   String get buyNowPrivacyNote;
+
+  /// Fixed price, every unit held: join the backup line.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Dkhol fel saf · {price}'**
+  String buyerJoinLine(String price);
+
+  /// No description provided for @buyerJoinLineHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 9ta3 el kol mahjouzin. Ken wa7ed ma confirmach, tji 3lik.'**
+  String get buyerJoinLineHint;
+
+  /// The buyer holds a unit: open their order in this live.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kammel commandtek'**
+  String get buyerHolding;
+
+  /// No description provided for @buyerWaiting.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Rak fel saf, tsanna dourek'**
+  String get buyerWaiting;
+
+  /// No description provided for @buyerSoldOut.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tba3et'**
+  String get buyerSoldOut;
+
+  /// Auction not started, pre-bidding open.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeyda 9bal · men {price}'**
+  String buyerPreBid(String price);
+
+  /// No description provided for @buyerPreBidMine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzeydtek: {price} · badel'**
+  String buyerPreBidMine(String price);
+
+  /// No description provided for @buyerAuctionSoon.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El mzed mazel ma bdech'**
+  String get buyerAuctionSoon;
+
+  /// No description provided for @buyerAuctionOver.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kmel el mzed, tsanna el 9at3a el jeya'**
+  String get buyerAuctionOver;
+
+  /// Layout only until the owner legal check (P3-08).
+  ///
+  /// In aeb, this message translates to:
+  /// **'Giveaway: etfarej w tnajjem terba7'**
+  String get buyerGiveaway;
+
+  /// No description provided for @buyerVerifiedOnly.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El chra houni lel clients elli wosletlhom commande 9bal'**
+  String get buyerVerifiedOnly;
 }
 
 class _AppLocalizationsDelegate

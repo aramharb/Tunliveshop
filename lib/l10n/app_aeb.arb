@@ -2233,5 +2233,45 @@
   "buyNowPrivacyNote": "Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.",
   "@buyNowPrivacyNote": {
     "description": "Under Buy Now: the seller sees the buyer name and phone."
-  }
+  },
+  "buyerJoinLine": "Dkhol fel saf · {price}",
+  "@buyerJoinLine": {
+    "description": "Fixed price, every unit held: join the backup line.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "buyerJoinLineHint": "El 9ta3 el kol mahjouzin. Ken wa7ed ma confirmach, tji 3lik.",
+  "buyerHolding": "Kammel commandtek",
+  "@buyerHolding": {
+    "description": "The buyer holds a unit: open their order in this live."
+  },
+  "buyerWaiting": "Rak fel saf, tsanna dourek",
+  "buyerSoldOut": "Tba3et",
+  "buyerPreBid": "Mzeyda 9bal · men {price}",
+  "@buyerPreBid": {
+    "description": "Auction not started, pre-bidding open.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "buyerPreBidMine": "Mzeydtek: {price} · badel",
+  "@buyerPreBidMine": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "buyerAuctionSoon": "El mzed mazel ma bdech",
+  "buyerAuctionOver": "Kmel el mzed, tsanna el 9at3a el jeya",
+  "buyerGiveaway": "Giveaway: etfarej w tnajjem terba7",
+  "@buyerGiveaway": {
+    "description": "Layout only until the owner legal check (P3-08)."
+  },
+  "buyerVerifiedOnly": "El chra houni lel clients elli wosletlhom commande 9bal"
 }

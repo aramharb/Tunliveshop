@@ -152,6 +152,54 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('buyer buttons per selling type', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    db.items['s2-1'] = db.items['s2-1']!.copyWith(stock: 0);
+    for (final id in ['s2-3', 's2-4']) {
+      db.items[id] = db.items[id]!.copyWith(
+        sellingMethod: SellingMethod.auction,
+        priceMillimes: 20000,
+      );
+    }
+    db.preBidding.add(('l1', 's2-3'));
+    await pumpApp(tester, db, signInAsSeller: false);
+    await tester.tap(find.byKey(const Key('live-l1')));
+    await tester.pumpAndSettle();
+
+    Future<void> pin(String itemId, String name) async {
+      db
+        ..pinned['l1'] = itemId
+        ..notify();
+      await tester.pump(const Duration(seconds: 1));
+      await _shot(tester, name);
+    }
+
+    await pin('s2-2', '18-btn-buy-now');
+    await pin('s2-1', '19-btn-join-line');
+    await pin('s2-3', '20-btn-pre-bid');
+    await pin('s2-4', '21-btn-auction-soon');
+    final auctions = FakeAuctionRepository(db);
+    await auctions.startAuction(
+      callerId: 's2',
+      liveId: 'l1',
+      itemId: 's2-4',
+      startPriceMillimes: 20000,
+      minIncrementMillimes: 1000,
+      duration: const Duration(seconds: 120),
+      mode: AuctionMode.standard,
+    );
+    await pin('s2-4', '22-btn-bidding');
+    await pin('s2-2', '23-btn-buy-again');
+    await tester.tap(find.byKey(const Key('buyNow')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('closeBuyChat')));
+    await tester.pump(const Duration(seconds: 1));
+    await _shot(tester, '23-btn-holding');
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('account safety', (tester) async {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);

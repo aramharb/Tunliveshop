@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/live_room_style.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -493,29 +494,15 @@ class _PreBidActionState extends ConsumerState<_PreBidAction> {
   }
 
   Future<void> _open(int? current) async {
-    final l10n = AppLocalizations.of(context);
-    final user = ref.read(authRepositoryProvider).currentUser;
-    if (user == null) return;
-    final max = await showDialog<int>(
-      context: context,
-      builder: (_) => MaxBidDialog(
-        floor: widget.item.priceMillimes,
-        current: current,
-        preBid: true,
-      ),
+    setState(() => _sending = true);
+    await preBidFlow(
+      context,
+      ref,
+      liveId: widget.liveId,
+      item: widget.item,
+      current: current,
     );
-    if (max == null || !mounted) return;
-    await _run(
-      ref
-          .read(auctionRepositoryProvider)
-          .placePreBid(
-            liveId: widget.liveId,
-            itemId: widget.item.id,
-            bidderId: user.id,
-            maxMillimes: max,
-          ),
-      l10n.preBidSaved,
-    );
+    if (mounted) setState(() => _sending = false);
   }
 
   @override
@@ -573,6 +560,43 @@ class _PreBidActionState extends ConsumerState<_PreBidAction> {
   }
 }
 
+/// Asks the buyer's maximum for [item] before its auction and saves it as a
+/// pre-bid (P4-02). [current] is their pre-bid so far.
+Future<void> preBidFlow(
+  BuildContext context,
+  WidgetRef ref, {
+  required String liveId,
+  required SellerItem item,
+  int? current,
+}) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final user = ref.read(authRepositoryProvider).currentUser;
+  if (user == null) return;
+  final max = await showDialog<int>(
+    context: context,
+    builder: (_) =>
+        MaxBidDialog(floor: item.priceMillimes, current: current, preBid: true),
+  );
+  if (max == null || !context.mounted) return;
+  final result = await ref
+      .read(auctionRepositoryProvider)
+      .placePreBid(
+        liveId: liveId,
+        itemId: item.id,
+        bidderId: user.id,
+        maxMillimes: max,
+      );
+  messenger.showSnackBar(
+    SnackBar(
+      content: Text(switch (result) {
+        Ok() => l10n.preBidSaved,
+        Err(:final failure) => failureText(l10n, failure),
+      }),
+    ),
+  );
+}
+
 /// One small line under Buy Now: the seller will see the buyer's name and
 /// phone (owner, 18 Dec 2026).
 class BuyNowPrivacyNote extends StatelessWidget {
@@ -585,6 +609,6 @@ class BuyNowPrivacyNote extends StatelessWidget {
     textAlign: TextAlign.center,
     maxLines: 2,
     style: Theme.of(context).textTheme.bodySmall
-        ?.copyWith(color: Colors.white70),
+        ?.copyWith(color: LiveRoomStyle.of(context).textMuted),
   );
 }
