@@ -3515,4 +3515,16 @@ class AppLocalizationsAeb extends AppLocalizations {
   @override
   String get buyerVerifiedOnly =>
       'El chra houni lel clients elli wosletlhom commande 9bal';
+
+  @override
+  String get chipFixedPrice => 'Soum fix';
+
+  @override
+  String get chipAuction => 'Mzed';
+
+  @override
+  String get chipAuctionNow => 'Mzed taw';
+
+  @override
+  String get chipAuctionOver => 'Mzed kmel';
 }

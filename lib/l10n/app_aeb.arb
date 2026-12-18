@@ -2273,5 +2273,12 @@
   "@buyerGiveaway": {
     "description": "Layout only until the owner legal check (P3-08)."
   },
-  "buyerVerifiedOnly": "El chra houni lel clients elli wosletlhom commande 9bal"
+  "buyerVerifiedOnly": "El chra houni lel clients elli wosletlhom commande 9bal",
+  "chipFixedPrice": "Soum fix",
+  "chipAuction": "Mzed",
+  "chipAuctionNow": "Mzed taw",
+  "chipAuctionOver": "Mzed kmel",
+  "@chipFixedPrice": {
+    "description": "Selling-type tag on the product on show in the live room."
+  }
 }

@@ -600,15 +600,42 @@ Future<void> preBidFlow(
 /// One small line under Buy Now: the seller will see the buyer's name and
 /// phone (owner, 18 Dec 2026).
 class BuyNowPrivacyNote extends StatelessWidget {
-  const BuyNowPrivacyNote({super.key});
+  const BuyNowPrivacyNote({this.compact = false, super.key});
+
+  /// Smaller, with a lock, inside the live room's product card.
+  final bool compact;
 
   @override
-  Widget build(BuildContext context) => Text(
-    AppLocalizations.of(context).buyNowPrivacyNote,
-    key: const Key('buyNowPrivacyNote'),
-    textAlign: TextAlign.center,
-    maxLines: 2,
-    style: Theme.of(context).textTheme.bodySmall
-        ?.copyWith(color: LiveRoomStyle.of(context).textMuted),
-  );
+  Widget build(BuildContext context) {
+    final st = LiveRoomStyle.of(context);
+    final text = AppLocalizations.of(context).buyNowPrivacyNote;
+    if (!compact) {
+      return Text(
+        text,
+        key: const Key('buyNowPrivacyNote'),
+        textAlign: TextAlign.center,
+        maxLines: 2,
+        style: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(color: st.textMuted),
+      );
+    }
+    return Row(
+      key: const Key('buyNowPrivacyNote'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(Icons.lock_outline, size: 12, color: st.textMuted),
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            maxLines: 2,
+            style: st.meta.copyWith(color: st.textMuted),
+          ),
+        ),
+      ],
+    );
+  }
 }

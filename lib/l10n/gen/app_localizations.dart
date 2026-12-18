@@ -6198,6 +6198,30 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'El chra houni lel clients elli wosletlhom commande 9bal'**
   String get buyerVerifiedOnly;
+
+  /// Selling-type tag on the product on show in the live room.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Soum fix'**
+  String get chipFixedPrice;
+
+  /// No description provided for @chipAuction.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzed'**
+  String get chipAuction;
+
+  /// No description provided for @chipAuctionNow.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzed taw'**
+  String get chipAuctionNow;
+
+  /// No description provided for @chipAuctionOver.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mzed kmel'**
+  String get chipAuctionOver;
 }
 
 class _AppLocalizationsDelegate

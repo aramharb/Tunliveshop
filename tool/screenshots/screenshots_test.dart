@@ -194,7 +194,7 @@ void main() {
     await tester.tap(find.byKey(const Key('buyNow')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('closeBuyChat')));
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 6));
     await _shot(tester, '23-btn-holding');
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();

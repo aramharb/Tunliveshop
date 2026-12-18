@@ -15,10 +15,11 @@ abstract final class _Raw {
   static const white24 = Color(0x3DFFFFFF);
   static const white20 = Color(0x33FFFFFF);
 
-  /// Black at 85 %, 55 %, 40 %, 33 % and 0 % opacity.
+  /// Black at 85 %, 62 %, 55 %, 40 %, 33 % and 0 % opacity.
   static const black85 = Color(0xD9000000);
   static const black55 = Color(0x8C000000);
   static const black40 = Color(0x66000000);
+  static const black62 = Color(0x9E000000);
   static const black33 = Color(0x55000000);
   static const black00 = Color(0x00000000);
 }
@@ -43,6 +44,8 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     required this.stateFill,
     required this.onStateFill,
     required this.accent,
+    required this.dock,
+    required this.chip,
     required this.backdrop,
     required this.scrimTop,
     required this.scrimBottom,
@@ -53,6 +56,8 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     required this.cardRadius,
     required this.panelRadius,
     required this.railRadius,
+    required this.dockRadius,
+    required this.buttonRadius,
     required this.actionHeight,
     required this.actionGap,
     required this.actionLabel,
@@ -74,6 +79,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     required this.count,
     required this.railLabel,
     required this.initial,
+    required this.chipLabel,
     required this.overlayIn,
     required this.tick,
   });
@@ -88,11 +94,13 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     onActionFill: _Raw.black,
     actionDisabledFill: _Raw.white38,
     onActionDisabledFill: _Raw.black55,
-    sideFill: _Raw.black33,
+    sideFill: _Raw.white20,
     onSideFill: _Raw.white,
-    stateFill: _Raw.white20,
+    stateFill: _Raw.black33,
     onStateFill: _Raw.white,
     accent: _Raw.live,
+    dock: _Raw.black62,
+    chip: _Raw.white20,
     backdrop: _Raw.black,
     scrimTop: [_Raw.black55, _Raw.black00],
     scrimBottom: [_Raw.black00, _Raw.black85],
@@ -105,15 +113,17 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     cardRadius: 12,
     panelRadius: 14,
     railRadius: 24,
-    actionHeight: 52,
+    dockRadius: 20,
+    buttonRadius: 14,
+    actionHeight: 48,
     actionGap: 10,
-    actionLabel: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-    sideLabel: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-    stateLabel: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+    actionLabel: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+    sideLabel: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+    stateLabel: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
     headline: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-    itemCode: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
-    itemTitle: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-    itemPrice: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+    itemCode: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+    itemTitle: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+    itemPrice: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
     meta: TextStyle(fontSize: 11.5),
     tiny: TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
     giveawayTitle: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
@@ -126,6 +136,11 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     count: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
     railLabel: TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
     initial: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+    chipLabel: TextStyle(
+      fontSize: 11,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.2,
+    ),
     overlayIn: Duration(milliseconds: 250),
     tick: Duration(seconds: 1),
   );
@@ -152,6 +167,10 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
   /// The live red: "live" and alerts only.
   final Color accent;
 
+  /// The dark glass card that holds the product on show and its buttons,
+  /// and the small tags inside it.
+  final Color dock, chip;
+
   /// Behind the video.
   final Color backdrop;
 
@@ -161,7 +180,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
   final List<Shadow> textShadow, strongTextShadow;
   final List<BoxShadow> buttonShadow, raisedShadow;
 
-  final double cardRadius, panelRadius, railRadius;
+  final double cardRadius, panelRadius, railRadius, dockRadius, buttonRadius;
 
   /// Every button state in the action area has this height, so the layout
   /// never jumps when the seller changes the product or its selling type.
@@ -174,6 +193,9 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
 
   /// The first letter in a small round avatar.
   final TextStyle initial;
+
+  /// The selling-type tag on the product.
+  final TextStyle chipLabel;
 
   /// How long the winner takes to come in; one timer tick.
   final Duration overlayIn, tick;
@@ -203,7 +225,10 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     disabledForegroundColor: onActionDisabledFill,
     minimumSize: Size.fromHeight(actionHeight),
     padding: const EdgeInsets.symmetric(horizontal: 12),
-    shape: const StadiumBorder(),
+    elevation: 0,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(buttonRadius),
+    ),
     textStyle: base?.merge(actionLabel) ?? actionLabel,
   );
 
@@ -215,7 +240,9 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     minimumSize: Size.fromHeight(actionHeight),
     padding: const EdgeInsets.symmetric(horizontal: 12),
     side: BorderSide(color: hairline),
-    shape: const StadiumBorder(),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(buttonRadius),
+    ),
     textStyle: base?.merge(sideLabel) ?? sideLabel,
   );
 
@@ -234,6 +261,8 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     Color? stateFill,
     Color? onStateFill,
     Color? accent,
+    Color? dock,
+    Color? chip,
     Color? backdrop,
     List<Color>? scrimTop,
     List<Color>? scrimBottom,
@@ -244,6 +273,8 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     double? cardRadius,
     double? panelRadius,
     double? railRadius,
+    double? dockRadius,
+    double? buttonRadius,
     double? actionHeight,
     double? actionGap,
     TextStyle? actionLabel,
@@ -265,6 +296,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     TextStyle? count,
     TextStyle? railLabel,
     TextStyle? initial,
+    TextStyle? chipLabel,
     Duration? overlayIn,
     Duration? tick,
   }) => LiveRoomStyle(
@@ -281,6 +313,8 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     stateFill: stateFill ?? this.stateFill,
     onStateFill: onStateFill ?? this.onStateFill,
     accent: accent ?? this.accent,
+    dock: dock ?? this.dock,
+    chip: chip ?? this.chip,
     backdrop: backdrop ?? this.backdrop,
     scrimTop: scrimTop ?? this.scrimTop,
     scrimBottom: scrimBottom ?? this.scrimBottom,
@@ -291,6 +325,8 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     cardRadius: cardRadius ?? this.cardRadius,
     panelRadius: panelRadius ?? this.panelRadius,
     railRadius: railRadius ?? this.railRadius,
+    dockRadius: dockRadius ?? this.dockRadius,
+    buttonRadius: buttonRadius ?? this.buttonRadius,
     actionHeight: actionHeight ?? this.actionHeight,
     actionGap: actionGap ?? this.actionGap,
     actionLabel: actionLabel ?? this.actionLabel,
@@ -312,6 +348,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     count: count ?? this.count,
     railLabel: railLabel ?? this.railLabel,
     initial: initial ?? this.initial,
+    chipLabel: chipLabel ?? this.chipLabel,
     overlayIn: overlayIn ?? this.overlayIn,
     tick: tick ?? this.tick,
   );
@@ -339,6 +376,8 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
       stateFill: c(stateFill, other.stateFill),
       onStateFill: c(onStateFill, other.onStateFill),
       accent: c(accent, other.accent),
+      dock: c(dock, other.dock),
+      chip: c(chip, other.chip),
       backdrop: c(backdrop, other.backdrop),
       scrimTop: cs(scrimTop, other.scrimTop),
       scrimBottom: cs(scrimBottom, other.scrimBottom),
@@ -353,6 +392,8 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
       cardRadius: d(cardRadius, other.cardRadius),
       panelRadius: d(panelRadius, other.panelRadius),
       railRadius: d(railRadius, other.railRadius),
+      dockRadius: d(dockRadius, other.dockRadius),
+      buttonRadius: d(buttonRadius, other.buttonRadius),
       actionHeight: d(actionHeight, other.actionHeight),
       actionGap: d(actionGap, other.actionGap),
       actionLabel: s(actionLabel, other.actionLabel),
@@ -374,6 +415,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
       count: s(count, other.count),
       railLabel: s(railLabel, other.railLabel),
       initial: s(initial, other.initial),
+      chipLabel: s(chipLabel, other.chipLabel),
       // Durations do not blend: snap halfway.
       overlayIn: t < 0.5 ? overlayIn : other.overlayIn,
       tick: t < 0.5 ? tick : other.tick,
