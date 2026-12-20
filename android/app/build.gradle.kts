@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "tn.souklive.souk_live"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android needs Android API 37 or later to compile against.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
