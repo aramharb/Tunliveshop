@@ -1,6 +1,6 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.0, validated by the owner on 14 Dec 2026.** Written from the owner's
+> **Status: v1.1, 22 Dec 2026 (v1.0 validated by the owner on 14 Dec 2026).** Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -1097,8 +1097,28 @@ Anything not written in sections 1 to 18 is out of scope, in addition to section
 For example: online payment of any kind, an admin, moderator or courier app,
 desktop apps, a smart TV or web buyer app, and sales outside Tunisia.
 
+## 18.4. Seller voice commands (added 22 Dec 2026, v1.1)
+
+Asked for and approved by the owner on 22 Dec 2026.
+
+- During a live, the seller says a product code, its price and its quantity in French
+  (for example "code 25, prix 15 dinars, quantité 3"). The app writes them by itself
+  and pins that product.
+- "Suivant" moves to the next product, like the existing "Elli ba3dou" button.
+- The code belongs to a product that already exists: codes stay automatic (18.1).
+  Creating a product by voice is not included.
+- What was heard is shown to the seller first, who can cancel it before buyers see it.
+- Speech recognition runs on the phone with a local model: no subscription and no
+  per-minute cost. The seller downloads the model once.
+- A small recognition test (Tunisian speakers of French, live background noise) and a
+  check of the model's licence come before the rest is built.
+
 # 19. Changing this file
 
 1. The owner asks for the change.
 2. It goes through the prompt-engineer loop (`CLAUDE.md`) and the owner says OK.
 3. This file is updated first, with the date and version, then the work starts.
+
+**Change log**
+
+- v1.1, 22 Dec 2026: seller voice commands in French added (18.4).

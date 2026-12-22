@@ -1,6 +1,7 @@
 # FripiLive backlog
 
-Written by the `planner` agent from `docs/scope.md` v1.0 on 14 Dec 2026.
+Written by the `planner` agent from `docs/scope.md` v1.0 on 14 Dec 2026;
+updated for v1.1 on 22 Dec 2026 (18.4, seller voice commands: P4-09 to P4-11).
 Statuses: todo, in progress, done, blocked, not planned.
 Everything is built on the fake backend (mock mode) plus backend as code in `supabase/`
 until the owner gives real keys (P1-15).
@@ -76,6 +77,9 @@ until the owner gives real keys (P1-15).
 | P4-06 | Pre-live tech test and private rehearsal mode | 2.5 | P1-05 | Rehearsal purchases never create orders | done |
 | P4-07 | Recurring lives and interested-buyer count | 2.4 | P3-01 | Weekly live repeats | done |
 | P4-08 | Web seller dashboard | 1, 18.2 | Phase 2 | After the phone apps | done (hosting waits on the owner) |
+| P4-09 | Voice commands, architecture decision (ADR): on-device speech engine, French model, licence, one-time model download, audio path from the LiveKit microphone track | 18.4, 18.1 (cost) | P1-05 | ADR accepted and covers all five points for Android and iOS; the licence of the engine and the model allows free commercial use, with the source linked; the ADR sets the pass mark for P4-10 (share of commands fully right, share of wrong commands accepted, delay) | todo |
+| P4-10 | Voice commands, small recognition test: Tunisian speakers saying codes, prices, quantities and "suivant" in French, with live background noise (gate for P4-11) | 18.4 | P4-09 | The chosen model has run on a phone on recordings of several Tunisian speakers, with and without live noise; results are written in the ADR against its pass mark; `done` only if the pass mark is met, otherwise `blocked` and back to the owner | todo |
+| P4-11 | Voice commands in the seller live screen: one-time model download, "code 25, prix 15 dinars, quantité 3" fills in and pins an existing product, "suivant" does the same as "Elli ba3dou", what was heard is shown first and can be cancelled | 18.4, 2.7 | P4-10, P1-06 | Tests: the example phrase sets the price and quantity of the existing product #025 and pins it, and "suivant" moves to the next product; an unknown code creates and pins nothing; a cancelled command changes nothing and is never sent to buyers | todo |
 
 ## Not planned (owner decisions)
 
