@@ -3527,4 +3527,327 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get chipAuctionOver => 'Mzed kmel';
+
+  @override
+  String get voiceTestTitle => 'Test mta3 el sout';
+
+  @override
+  String get voiceFakeEngine =>
+      'Hedha test b sout mzayef: el natijet ma yes7ou chay';
+
+  @override
+  String get voiceModelTitle => 'El model mta3 el francais';
+
+  @override
+  String voiceModelAbout(String size, String free) {
+    return 'Yetnazel marra bark ($size MB) w yo93od fi telifounek. Lazem $free MB fer8in.';
+  }
+
+  @override
+  String voiceModelDownload(String size) {
+    return 'Nazzel ($size MB)';
+  }
+
+  @override
+  String voiceModelResume(String done, String size) {
+    return 'Kammel el tanzil ($done men $size MB)';
+  }
+
+  @override
+  String voiceModelConfirmTitle(String size) {
+    return 'Tnazzel $size MB?';
+  }
+
+  @override
+  String get voiceModelConfirmBody =>
+      'El model yetnazel marra bark, w el sout ma yo5rejch men telifounek.';
+
+  @override
+  String voiceModelMobileData(String size) {
+    return 'Rak 3al data mta3 el telifoun, mouch wifi: $size MB bech yetna7aw mel forfait.';
+  }
+
+  @override
+  String voiceModelDownloading(String done, String size) {
+    return '9a3ed yetnazel: $done men $size MB';
+  }
+
+  @override
+  String get voiceModelInstalling => '9a3ed nthabtou w n7adhrou fih...';
+
+  @override
+  String get voiceModelReady => 'El model 7adher';
+
+  @override
+  String get voiceModelDelete => 'Fassakh el model';
+
+  @override
+  String get voiceModelNetwork =>
+      'El connexion t9asset. 3awed, w ykammel men win w9ef.';
+
+  @override
+  String get voiceModelBadFile =>
+      'El fichier mouch s7i7, fassa5neh. 3awed nazzlou.';
+
+  @override
+  String get voiceModelStorage =>
+      'Ma najjamnech nsajlouh. Farra8 blasa fel telifoun w 3awed.';
+
+  @override
+  String get voiceMicDenied =>
+      'Lazem tkhalli el app testa3mel el micro. 7ellou mel paramètres mta3 el telifoun.';
+
+  @override
+  String get voiceNoSound =>
+      'El micro t7al ama ma ja 7atta sout. 3awed, w kan tet3awed 9olna.';
+
+  @override
+  String get voiceEngineFailed => 'El model wa9ef. 3awed jarreb.';
+
+  @override
+  String get voiceLiveTitle => 'Jarreb el sout';
+
+  @override
+  String get voiceLiveStart => 'Esma3ni';
+
+  @override
+  String get voiceTalkStart => 'Klem 3adi (10 d9aye9)';
+
+  @override
+  String get voiceTalkHelp =>
+      'E7ki kima fi live 3adi, men 8ir 7atta commande: kol carte tetla3 hia 8alta.';
+
+  @override
+  String get voiceStop => 'Wa9ef';
+
+  @override
+  String get voiceLoading => '9a3ed n7adhrou...';
+
+  @override
+  String voiceHeardLabel(String text) {
+    return 'Sma3na: $text';
+  }
+
+  @override
+  String get voiceHeardNothing => 'Mazelna ma sma3na chay';
+
+  @override
+  String voiceUnderstoodLabel(String command) {
+    return 'Fhemna: $command';
+  }
+
+  @override
+  String get voiceUnclear => 'Mouch wadh7a, ma badalna chay';
+
+  @override
+  String get voiceNoCommand => 'Mahich commande';
+
+  @override
+  String voiceDelayLabel(String seconds) {
+    return 'El wa9t: $seconds s';
+  }
+
+  @override
+  String voiceLiveCount(String time, String cards) {
+    return '$time, $cards cartes';
+  }
+
+  @override
+  String get voiceCameraOn => '7ell el camera m3aha';
+
+  @override
+  String get voicePhraseTitle => 'El jomal';
+
+  @override
+  String voiceSpeaker(String number) {
+    return 'Sahb el sout: $number';
+  }
+
+  @override
+  String get voiceSpeakerPractice => 'Tajriba (ma tet7sebch)';
+
+  @override
+  String get voiceSpeakerHelp => 'Numro bark, 7atta esm ma yetkteb.';
+
+  @override
+  String get voiceRoundQuiet => 'Blasa sekta';
+
+  @override
+  String get voiceRoundNoisy => 'Fi wost el 7ess';
+
+  @override
+  String voicePhraseCount(String number, String total) {
+    return 'Jomla $number men $total';
+  }
+
+  @override
+  String get voiceCardShowing => '(kaeno famma carte tetla3 taw)';
+
+  @override
+  String get voiceRecord => 'Sajjel';
+
+  @override
+  String get voiceDone => 'Kammalt';
+
+  @override
+  String get voiceFinishing => 'Os8ot chwaya...';
+
+  @override
+  String get voiceRecognizing => '9a3ed na9ra...';
+
+  @override
+  String get voicePrevious => 'Elli 9balha';
+
+  @override
+  String get voiceNext => 'Elli ba3dha';
+
+  @override
+  String get voiceScoreCorrect => 'S7i7a';
+
+  @override
+  String get voiceScoreWrong => '8alta';
+
+  @override
+  String get voiceScoreMissed => 'Ma tfehmetch';
+
+  @override
+  String voiceConsentTitle(String number) {
+    return 'Sahb el sout $number 9bel?';
+  }
+
+  @override
+  String get voiceConsentBody =>
+      'Es2lou 9bal: sout yetsajjel fel telifoun hedha bark, ma yetb3ath l 7ad, w yetfassakh wa9t el test youfa.';
+
+  @override
+  String get voiceConsentYes => 'Ey, 9bel';
+
+  @override
+  String get voiceResultsTitle => 'El natija';
+
+  @override
+  String get voiceResultsEmpty => 'Mazel ma famma 7atta natija';
+
+  @override
+  String voiceRoundResult(
+    String round,
+    String correct,
+    String wrong,
+    String missed,
+    String total,
+  ) {
+    return '$round: $correct s7a7, $wrong 8altin, $missed ma tfehmouch, men $total';
+  }
+
+  @override
+  String voiceRoundPercent(
+    String correct,
+    String minCorrect,
+    String wrong,
+    String maxWrong,
+  ) {
+    return 'S7a7 $correct% (lazem $minCorrect%), 8altin $wrong% (max $maxWrong%)';
+  }
+
+  @override
+  String voiceRoundSpeed(
+    String delay,
+    String maxDelay,
+    String load,
+    String maxLoad,
+    String memory,
+    String maxMemory,
+  ) {
+    return '9 men 10 fi $delay s (max $maxDelay s), charge $load (max $maxLoad), memoire $memory MB (max $maxMemory)';
+  }
+
+  @override
+  String voiceSpeakersDone(String count, String needed) {
+    return 'Nes kamlou el lista: $count men $needed';
+  }
+
+  @override
+  String voiceSpeakerResult(String speaker, String quiet, String noisy) {
+    return '$speaker: sekta $quiet, 7ess $noisy';
+  }
+
+  @override
+  String voiceFalseCards(String cards, String time) {
+    return 'Klem 3adi: $cards cartes 8altin fi $time';
+  }
+
+  @override
+  String voiceVerdictNotEnough(String speakers, String phrases) {
+    return 'Mazel: lazem $speakers men nes, kol we7ed ykammel $phrases jomla fel zouz blays';
+  }
+
+  @override
+  String get voiceVerdictPassed =>
+      'Ne7jet el test fel 7ajet elli yetkessou houni';
+
+  @override
+  String get voiceVerdictFailed => 'Ma ne7jetch el test';
+
+  @override
+  String get voiceShareText => 'Eb3ath el molakhas';
+
+  @override
+  String get voiceShareCsv => 'Eb3ath CSV';
+
+  @override
+  String get voiceReplayAll => '3awed a9ra el tasjilet';
+
+  @override
+  String voiceReplaying(String done, String total) {
+    return '9a3ed n3awdou: $done men $total';
+  }
+
+  @override
+  String get voiceDeleteRecordings => 'Fassakh el tasjilet el kol';
+
+  @override
+  String get voiceDeleteRecordingsBody =>
+      'El aswat yetfas5ou w ma yerj3ouch. El natijet yo93dou.';
+
+  @override
+  String voiceDeleteSpeaker(String number) {
+    return 'Fassakh kol chay mta3 $number';
+  }
+
+  @override
+  String get voiceDeleteSpeakerBody =>
+      'El aswat w el natijet mta3ou yetfas5ou w ma yerj3ouch.';
+
+  @override
+  String get voiceCredits =>
+      'sherpa-onnx w vosk-model-small-fr-0.22 (Alpha Cephei), Apache 2.0';
+
+  @override
+  String get voiceLicences => 'El licences';
+
+  @override
+  String voiceSayCode(String code) {
+    return 'code $code';
+  }
+
+  @override
+  String voiceSayPrice(String dinars) {
+    return 'prix $dinars dinars';
+  }
+
+  @override
+  String voiceSayPriceMillimes(String dinars, String millimes) {
+    return 'prix $dinars dinars $millimes';
+  }
+
+  @override
+  String voiceSayQuantity(String quantity) {
+    return 'quantité $quantity';
+  }
+
+  @override
+  String get voiceSayNext => 'suivant';
+
+  @override
+  String get voiceSayCancel => 'annuler';
 }

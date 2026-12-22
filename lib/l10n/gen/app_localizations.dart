@@ -6222,6 +6222,504 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Mzed kmel'**
   String get chipAuctionOver;
+
+  /// No description provided for @voiceTestTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Test mta3 el sout'**
+  String get voiceTestTitle;
+
+  /// No description provided for @voiceFakeEngine.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Hedha test b sout mzayef: el natijet ma yes7ou chay'**
+  String get voiceFakeEngine;
+
+  /// No description provided for @voiceModelTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El model mta3 el francais'**
+  String get voiceModelTitle;
+
+  /// No description provided for @voiceModelAbout.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Yetnazel marra bark ({size} MB) w yo93od fi telifounek. Lazem {free} MB fer8in.'**
+  String voiceModelAbout(String size, String free);
+
+  /// No description provided for @voiceModelDownload.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nazzel ({size} MB)'**
+  String voiceModelDownload(String size);
+
+  /// No description provided for @voiceModelResume.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kammel el tanzil ({done} men {size} MB)'**
+  String voiceModelResume(String done, String size);
+
+  /// No description provided for @voiceModelConfirmTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tnazzel {size} MB?'**
+  String voiceModelConfirmTitle(String size);
+
+  /// No description provided for @voiceModelConfirmBody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El model yetnazel marra bark, w el sout ma yo5rejch men telifounek.'**
+  String get voiceModelConfirmBody;
+
+  /// No description provided for @voiceModelMobileData.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Rak 3al data mta3 el telifoun, mouch wifi: {size} MB bech yetna7aw mel forfait.'**
+  String voiceModelMobileData(String size);
+
+  /// No description provided for @voiceModelDownloading.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9a3ed yetnazel: {done} men {size} MB'**
+  String voiceModelDownloading(String done, String size);
+
+  /// No description provided for @voiceModelInstalling.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9a3ed nthabtou w n7adhrou fih...'**
+  String get voiceModelInstalling;
+
+  /// No description provided for @voiceModelReady.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El model 7adher'**
+  String get voiceModelReady;
+
+  /// No description provided for @voiceModelDelete.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fassakh el model'**
+  String get voiceModelDelete;
+
+  /// No description provided for @voiceModelNetwork.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El connexion t9asset. 3awed, w ykammel men win w9ef.'**
+  String get voiceModelNetwork;
+
+  /// No description provided for @voiceModelBadFile.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El fichier mouch s7i7, fassa5neh. 3awed nazzlou.'**
+  String get voiceModelBadFile;
+
+  /// No description provided for @voiceModelStorage.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma najjamnech nsajlouh. Farra8 blasa fel telifoun w 3awed.'**
+  String get voiceModelStorage;
+
+  /// No description provided for @voiceMicDenied.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lazem tkhalli el app testa3mel el micro. 7ellou mel paramètres mta3 el telifoun.'**
+  String get voiceMicDenied;
+
+  /// No description provided for @voiceNoSound.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El micro t7al ama ma ja 7atta sout. 3awed, w kan tet3awed 9olna.'**
+  String get voiceNoSound;
+
+  /// No description provided for @voiceEngineFailed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El model wa9ef. 3awed jarreb.'**
+  String get voiceEngineFailed;
+
+  /// No description provided for @voiceLiveTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jarreb el sout'**
+  String get voiceLiveTitle;
+
+  /// No description provided for @voiceLiveStart.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Esma3ni'**
+  String get voiceLiveStart;
+
+  /// No description provided for @voiceTalkStart.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Klem 3adi (10 d9aye9)'**
+  String get voiceTalkStart;
+
+  /// No description provided for @voiceTalkHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'E7ki kima fi live 3adi, men 8ir 7atta commande: kol carte tetla3 hia 8alta.'**
+  String get voiceTalkHelp;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wa9ef'**
+  String get voiceStop;
+
+  /// No description provided for @voiceLoading.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9a3ed n7adhrou...'**
+  String get voiceLoading;
+
+  /// No description provided for @voiceHeardLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sma3na: {text}'**
+  String voiceHeardLabel(String text);
+
+  /// No description provided for @voiceHeardNothing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelna ma sma3na chay'**
+  String get voiceHeardNothing;
+
+  /// No description provided for @voiceUnderstoodLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fhemna: {command}'**
+  String voiceUnderstoodLabel(String command);
+
+  /// No description provided for @voiceUnclear.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mouch wadh7a, ma badalna chay'**
+  String get voiceUnclear;
+
+  /// No description provided for @voiceNoCommand.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mahich commande'**
+  String get voiceNoCommand;
+
+  /// No description provided for @voiceDelayLabel.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El wa9t: {seconds} s'**
+  String voiceDelayLabel(String seconds);
+
+  /// No description provided for @voiceLiveCount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{time}, {cards} cartes'**
+  String voiceLiveCount(String time, String cards);
+
+  /// No description provided for @voiceCameraOn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7ell el camera m3aha'**
+  String get voiceCameraOn;
+
+  /// No description provided for @voicePhraseTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El jomal'**
+  String get voicePhraseTitle;
+
+  /// No description provided for @voiceSpeaker.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sahb el sout: {number}'**
+  String voiceSpeaker(String number);
+
+  /// No description provided for @voiceSpeakerPractice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tajriba (ma tet7sebch)'**
+  String get voiceSpeakerPractice;
+
+  /// No description provided for @voiceSpeakerHelp.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Numro bark, 7atta esm ma yetkteb.'**
+  String get voiceSpeakerHelp;
+
+  /// No description provided for @voiceRoundQuiet.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Blasa sekta'**
+  String get voiceRoundQuiet;
+
+  /// No description provided for @voiceRoundNoisy.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fi wost el 7ess'**
+  String get voiceRoundNoisy;
+
+  /// No description provided for @voicePhraseCount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jomla {number} men {total}'**
+  String voicePhraseCount(String number, String total);
+
+  /// No description provided for @voiceCardShowing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'(kaeno famma carte tetla3 taw)'**
+  String get voiceCardShowing;
+
+  /// No description provided for @voiceRecord.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sajjel'**
+  String get voiceRecord;
+
+  /// No description provided for @voiceDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kammalt'**
+  String get voiceDone;
+
+  /// No description provided for @voiceFinishing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Os8ot chwaya...'**
+  String get voiceFinishing;
+
+  /// No description provided for @voiceRecognizing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9a3ed na9ra...'**
+  String get voiceRecognizing;
+
+  /// No description provided for @voicePrevious.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Elli 9balha'**
+  String get voicePrevious;
+
+  /// No description provided for @voiceNext.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Elli ba3dha'**
+  String get voiceNext;
+
+  /// No description provided for @voiceScoreCorrect.
+  ///
+  /// In aeb, this message translates to:
+  /// **'S7i7a'**
+  String get voiceScoreCorrect;
+
+  /// No description provided for @voiceScoreWrong.
+  ///
+  /// In aeb, this message translates to:
+  /// **'8alta'**
+  String get voiceScoreWrong;
+
+  /// No description provided for @voiceScoreMissed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma tfehmetch'**
+  String get voiceScoreMissed;
+
+  /// No description provided for @voiceConsentTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sahb el sout {number} 9bel?'**
+  String voiceConsentTitle(String number);
+
+  /// No description provided for @voiceConsentBody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Es2lou 9bal: sout yetsajjel fel telifoun hedha bark, ma yetb3ath l 7ad, w yetfassakh wa9t el test youfa.'**
+  String get voiceConsentBody;
+
+  /// No description provided for @voiceConsentYes.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ey, 9bel'**
+  String get voiceConsentYes;
+
+  /// No description provided for @voiceResultsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El natija'**
+  String get voiceResultsTitle;
+
+  /// No description provided for @voiceResultsEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazel ma famma 7atta natija'**
+  String get voiceResultsEmpty;
+
+  /// No description provided for @voiceRoundResult.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{round}: {correct} s7a7, {wrong} 8altin, {missed} ma tfehmouch, men {total}'**
+  String voiceRoundResult(
+    String round,
+    String correct,
+    String wrong,
+    String missed,
+    String total,
+  );
+
+  /// No description provided for @voiceRoundPercent.
+  ///
+  /// In aeb, this message translates to:
+  /// **'S7a7 {correct}% (lazem {minCorrect}%), 8altin {wrong}% (max {maxWrong}%)'**
+  String voiceRoundPercent(
+    String correct,
+    String minCorrect,
+    String wrong,
+    String maxWrong,
+  );
+
+  /// No description provided for @voiceRoundSpeed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9 men 10 fi {delay} s (max {maxDelay} s), charge {load} (max {maxLoad}), memoire {memory} MB (max {maxMemory})'**
+  String voiceRoundSpeed(
+    String delay,
+    String maxDelay,
+    String load,
+    String maxLoad,
+    String memory,
+    String maxMemory,
+  );
+
+  /// No description provided for @voiceSpeakersDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nes kamlou el lista: {count} men {needed}'**
+  String voiceSpeakersDone(String count, String needed);
+
+  /// No description provided for @voiceSpeakerResult.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{speaker}: sekta {quiet}, 7ess {noisy}'**
+  String voiceSpeakerResult(String speaker, String quiet, String noisy);
+
+  /// No description provided for @voiceFalseCards.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Klem 3adi: {cards} cartes 8altin fi {time}'**
+  String voiceFalseCards(String cards, String time);
+
+  /// No description provided for @voiceVerdictNotEnough.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazel: lazem {speakers} men nes, kol we7ed ykammel {phrases} jomla fel zouz blays'**
+  String voiceVerdictNotEnough(String speakers, String phrases);
+
+  /// No description provided for @voiceVerdictPassed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ne7jet el test fel 7ajet elli yetkessou houni'**
+  String get voiceVerdictPassed;
+
+  /// No description provided for @voiceVerdictFailed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma ne7jetch el test'**
+  String get voiceVerdictFailed;
+
+  /// No description provided for @voiceShareText.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Eb3ath el molakhas'**
+  String get voiceShareText;
+
+  /// No description provided for @voiceShareCsv.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Eb3ath CSV'**
+  String get voiceShareCsv;
+
+  /// No description provided for @voiceReplayAll.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3awed a9ra el tasjilet'**
+  String get voiceReplayAll;
+
+  /// No description provided for @voiceReplaying.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9a3ed n3awdou: {done} men {total}'**
+  String voiceReplaying(String done, String total);
+
+  /// No description provided for @voiceDeleteRecordings.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fassakh el tasjilet el kol'**
+  String get voiceDeleteRecordings;
+
+  /// No description provided for @voiceDeleteRecordingsBody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El aswat yetfas5ou w ma yerj3ouch. El natijet yo93dou.'**
+  String get voiceDeleteRecordingsBody;
+
+  /// No description provided for @voiceDeleteSpeaker.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fassakh kol chay mta3 {number}'**
+  String voiceDeleteSpeaker(String number);
+
+  /// No description provided for @voiceDeleteSpeakerBody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El aswat w el natijet mta3ou yetfas5ou w ma yerj3ouch.'**
+  String get voiceDeleteSpeakerBody;
+
+  /// No description provided for @voiceCredits.
+  ///
+  /// In aeb, this message translates to:
+  /// **'sherpa-onnx w vosk-model-small-fr-0.22 (Alpha Cephei), Apache 2.0'**
+  String get voiceCredits;
+
+  /// No description provided for @voiceLicences.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El licences'**
+  String get voiceLicences;
+
+  /// What the seller says, in French (scope 18.4): do not translate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'code {code}'**
+  String voiceSayCode(String code);
+
+  /// What the seller says, in French (scope 18.4): do not translate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'prix {dinars} dinars'**
+  String voiceSayPrice(String dinars);
+
+  /// What the seller says, in French (scope 18.4): do not translate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'prix {dinars} dinars {millimes}'**
+  String voiceSayPriceMillimes(String dinars, String millimes);
+
+  /// What the seller says, in French (scope 18.4): do not translate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'quantité {quantity}'**
+  String voiceSayQuantity(String quantity);
+
+  /// What the seller says, in French (scope 18.4): do not translate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'suivant'**
+  String get voiceSayNext;
+
+  /// What the seller says, in French (scope 18.4): do not translate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'annuler'**
+  String get voiceSayCancel;
 }
 
 class _AppLocalizationsDelegate

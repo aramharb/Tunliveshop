@@ -2280,5 +2280,349 @@
   "chipAuctionOver": "Mzed kmel",
   "@chipFixedPrice": {
     "description": "Selling-type tag on the product on show in the live room."
+  },
+  "voiceTestTitle": "Test mta3 el sout",
+  "voiceFakeEngine": "Hedha test b sout mzayef: el natijet ma yes7ou chay",
+  "voiceModelTitle": "El model mta3 el francais",
+  "voiceModelAbout": "Yetnazel marra bark ({size} MB) w yo93od fi telifounek. Lazem {free} MB fer8in.",
+  "@voiceModelAbout": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "free": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelDownload": "Nazzel ({size} MB)",
+  "@voiceModelDownload": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelResume": "Kammel el tanzil ({done} men {size} MB)",
+  "@voiceModelResume": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelConfirmTitle": "Tnazzel {size} MB?",
+  "@voiceModelConfirmTitle": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelConfirmBody": "El model yetnazel marra bark, w el sout ma yo5rejch men telifounek.",
+  "voiceModelMobileData": "Rak 3al data mta3 el telifoun, mouch wifi: {size} MB bech yetna7aw mel forfait.",
+  "@voiceModelMobileData": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelDownloading": "9a3ed yetnazel: {done} men {size} MB",
+  "@voiceModelDownloading": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceModelInstalling": "9a3ed nthabtou w n7adhrou fih...",
+  "voiceModelReady": "El model 7adher",
+  "voiceModelDelete": "Fassakh el model",
+  "voiceModelNetwork": "El connexion t9asset. 3awed, w ykammel men win w9ef.",
+  "voiceModelBadFile": "El fichier mouch s7i7, fassa5neh. 3awed nazzlou.",
+  "voiceModelStorage": "Ma najjamnech nsajlouh. Farra8 blasa fel telifoun w 3awed.",
+  "voiceMicDenied": "Lazem tkhalli el app testa3mel el micro. 7ellou mel paramètres mta3 el telifoun.",
+  "voiceNoSound": "El micro t7al ama ma ja 7atta sout. 3awed, w kan tet3awed 9olna.",
+  "voiceEngineFailed": "El model wa9ef. 3awed jarreb.",
+  "voiceLiveTitle": "Jarreb el sout",
+  "voiceLiveStart": "Esma3ni",
+  "voiceTalkStart": "Klem 3adi (10 d9aye9)",
+  "voiceTalkHelp": "E7ki kima fi live 3adi, men 8ir 7atta commande: kol carte tetla3 hia 8alta.",
+  "voiceStop": "Wa9ef",
+  "voiceLoading": "9a3ed n7adhrou...",
+  "voiceHeardLabel": "Sma3na: {text}",
+  "@voiceHeardLabel": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHeardNothing": "Mazelna ma sma3na chay",
+  "voiceUnderstoodLabel": "Fhemna: {command}",
+  "@voiceUnderstoodLabel": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceUnclear": "Mouch wadh7a, ma badalna chay",
+  "voiceNoCommand": "Mahich commande",
+  "voiceDelayLabel": "El wa9t: {seconds} s",
+  "@voiceDelayLabel": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceLiveCount": "{time}, {cards} cartes",
+  "@voiceLiveCount": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "cards": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceCameraOn": "7ell el camera m3aha",
+  "voicePhraseTitle": "El jomal",
+  "voiceSpeaker": "Sahb el sout: {number}",
+  "@voiceSpeaker": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSpeakerPractice": "Tajriba (ma tet7sebch)",
+  "voiceSpeakerHelp": "Numro bark, 7atta esm ma yetkteb.",
+  "voiceRoundQuiet": "Blasa sekta",
+  "voiceRoundNoisy": "Fi wost el 7ess",
+  "voicePhraseCount": "Jomla {number} men {total}",
+  "@voicePhraseCount": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceCardShowing": "(kaeno famma carte tetla3 taw)",
+  "voiceRecord": "Sajjel",
+  "voiceDone": "Kammalt",
+  "voiceFinishing": "Os8ot chwaya...",
+  "voiceRecognizing": "9a3ed na9ra...",
+  "voicePrevious": "Elli 9balha",
+  "voiceNext": "Elli ba3dha",
+  "voiceScoreCorrect": "S7i7a",
+  "voiceScoreWrong": "8alta",
+  "voiceScoreMissed": "Ma tfehmetch",
+  "voiceConsentTitle": "Sahb el sout {number} 9bel?",
+  "@voiceConsentTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceConsentBody": "Es2lou 9bal: sout yetsajjel fel telifoun hedha bark, ma yetb3ath l 7ad, w yetfassakh wa9t el test youfa.",
+  "voiceConsentYes": "Ey, 9bel",
+  "voiceResultsTitle": "El natija",
+  "voiceResultsEmpty": "Mazel ma famma 7atta natija",
+  "voiceRoundResult": "{round}: {correct} s7a7, {wrong} 8altin, {missed} ma tfehmouch, men {total}",
+  "@voiceRoundResult": {
+    "placeholders": {
+      "round": {
+        "type": "String"
+      },
+      "correct": {
+        "type": "String"
+      },
+      "wrong": {
+        "type": "String"
+      },
+      "missed": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceRoundPercent": "S7a7 {correct}% (lazem {minCorrect}%), 8altin {wrong}% (max {maxWrong}%)",
+  "@voiceRoundPercent": {
+    "placeholders": {
+      "correct": {
+        "type": "String"
+      },
+      "minCorrect": {
+        "type": "String"
+      },
+      "wrong": {
+        "type": "String"
+      },
+      "maxWrong": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceRoundSpeed": "9 men 10 fi {delay} s (max {maxDelay} s), charge {load} (max {maxLoad}), memoire {memory} MB (max {maxMemory})",
+  "@voiceRoundSpeed": {
+    "placeholders": {
+      "delay": {
+        "type": "String"
+      },
+      "maxDelay": {
+        "type": "String"
+      },
+      "load": {
+        "type": "String"
+      },
+      "maxLoad": {
+        "type": "String"
+      },
+      "memory": {
+        "type": "String"
+      },
+      "maxMemory": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSpeakersDone": "Nes kamlou el lista: {count} men {needed}",
+  "@voiceSpeakersDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSpeakerResult": "{speaker}: sekta {quiet}, 7ess {noisy}",
+  "@voiceSpeakerResult": {
+    "placeholders": {
+      "speaker": {
+        "type": "String"
+      },
+      "quiet": {
+        "type": "String"
+      },
+      "noisy": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceFalseCards": "Klem 3adi: {cards} cartes 8altin fi {time}",
+  "@voiceFalseCards": {
+    "placeholders": {
+      "cards": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceVerdictNotEnough": "Mazel: lazem {speakers} men nes, kol we7ed ykammel {phrases} jomla fel zouz blays",
+  "@voiceVerdictNotEnough": {
+    "placeholders": {
+      "speakers": {
+        "type": "String"
+      },
+      "phrases": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceVerdictPassed": "Ne7jet el test fel 7ajet elli yetkessou houni",
+  "voiceVerdictFailed": "Ma ne7jetch el test",
+  "voiceShareText": "Eb3ath el molakhas",
+  "voiceShareCsv": "Eb3ath CSV",
+  "voiceReplayAll": "3awed a9ra el tasjilet",
+  "voiceReplaying": "9a3ed n3awdou: {done} men {total}",
+  "@voiceReplaying": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceDeleteRecordings": "Fassakh el tasjilet el kol",
+  "voiceDeleteRecordingsBody": "El aswat yetfas5ou w ma yerj3ouch. El natijet yo93dou.",
+  "voiceDeleteSpeaker": "Fassakh kol chay mta3 {number}",
+  "@voiceDeleteSpeaker": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceDeleteSpeakerBody": "El aswat w el natijet mta3ou yetfas5ou w ma yerj3ouch.",
+  "voiceCredits": "sherpa-onnx w vosk-model-small-fr-0.22 (Alpha Cephei), Apache 2.0",
+  "voiceLicences": "El licences",
+  "voiceSayCode": "code {code}",
+  "@voiceSayCode": {
+    "description": "What the seller says, in French (scope 18.4): do not translate.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSayPrice": "prix {dinars} dinars",
+  "@voiceSayPrice": {
+    "description": "What the seller says, in French (scope 18.4): do not translate.",
+    "placeholders": {
+      "dinars": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSayPriceMillimes": "prix {dinars} dinars {millimes}",
+  "@voiceSayPriceMillimes": {
+    "description": "What the seller says, in French (scope 18.4): do not translate.",
+    "placeholders": {
+      "dinars": {
+        "type": "String"
+      },
+      "millimes": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSayQuantity": "quantité {quantity}",
+  "@voiceSayQuantity": {
+    "description": "What the seller says, in French (scope 18.4): do not translate.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceSayNext": "suivant",
+  "@voiceSayNext": {
+    "description": "What the seller says, in French (scope 18.4): do not translate."
+  },
+  "voiceSayCancel": "annuler",
+  "@voiceSayCancel": {
+    "description": "What the seller says, in French (scope 18.4): do not translate."
   }
 }

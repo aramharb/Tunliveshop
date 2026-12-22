@@ -8,6 +8,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      voice_test:
+        description: Also build the APK of the voice recognition test (P4-10)
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -145,6 +150,54 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fripilive-test-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+
+  # APK for the voice recognition test (P4-10), only when asked for in a manual
+  # run. Mock data like the APK above, but with the test screen and the real
+  # speech engine. The speech model is not inside: the app downloads it.
+  voice-test-apk:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.voice_test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build
+
+      - name: Generate translations
+        run: flutter gen-l10n
+
+      - name: Test that the screen is reachable in this build
+        run: flutter test --dart-define=VOICE_TEST=true test/widget/voice_test_build_test.dart
+
+      - name: Build APK
+        run: >-
+          flutter build apk --release
+          --target-platform android-arm,android-arm64
+          --dart-define=APP_MODE=mock
+          --dart-define=VOICE_TEST=true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: fripilive-voice-test-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 

@@ -1,0 +1,10 @@
+<!-- Only in builds made with VOICE_TEST=true (P4-10): voices never leave the
+     phone, not even in a Google backup or a move to a new phone. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:dataExtractionRules="@xml/voice_data_extraction_rules"
+        android:fullBackupContent="@xml/voice_backup_rules"
+        tools:targetApi="31" />
+</manifest>

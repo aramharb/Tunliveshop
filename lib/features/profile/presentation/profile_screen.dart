@@ -8,6 +8,7 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/web_dashboard.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/core/env/app_env.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/features/messages/presentation/message_providers.dart';
@@ -150,6 +151,13 @@ class ProfileScreen extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.science_outlined),
               title: Text(l10n.mockModeNote),
+            ),
+          if (voiceTestBuild)
+            ListTile(
+              key: const Key('voiceTest'),
+              leading: const Icon(Icons.record_voice_over_outlined),
+              title: Text(l10n.voiceTestTitle),
+              onTap: () => unawaited(context.push(AppRoutes.voiceTest)),
             ),
           const Divider(),
           ListTile(
