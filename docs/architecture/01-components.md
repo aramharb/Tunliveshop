@@ -10,6 +10,7 @@
 | **Cloudflare R2** | Item photos and thumbnails | App (presigned PUT/GET), Edge Function (signs URLs) | S3-compatible API |
 | **Firebase** | Push notifications (FCM); crash reports (Crashlytics) | App, Edge Function (FCM HTTP v1) | Firebase SDKs |
 | **GitHub + Actions** | Source, CI (analyze, test, Android build) | Repo | Workflows |
+| **Voice commands** (inside the app, seller only, Android and iOS; opens after the P4-10 test, ADR 0019) | Turns "code, prix, quantité", "suivant" and "annuler" in French into seller actions, on the phone | LiveKit microphone track (audio in), model host (one download), the existing seller actions | `sherpa_onnx`; HTTPS download |
 | **Admin** | Moderation and support through the Supabase dashboard | Postgres | Supabase dashboard (no admin app at launch) |
 
 ## Main flows

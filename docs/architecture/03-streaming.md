@@ -112,3 +112,18 @@ added, bids are accepted only by an Edge Function, never by the app.
   stream still adapt the quality during the live.
 - Rehearsal is client-only state (`Rehearsal` notifier over the pure functions
   in `live/domain/rehearsal.dart`): no repository, no data channel, no server.
+
+## Seller voice commands (P4-09 to P4-11, ADR 0019)
+
+Not built yet: P4-11 opens only if the recognition test (P4-10) passes.
+
+- Audio comes from the seller's LiveKit microphone track (`addAudioRenderer`, 16 kHz
+  mono), never from a second recorder. Recognition runs in its own isolate.
+- The renderer must be added again after unmute, after a change of input device and
+  after a reconnect that replaces the track. Frames are dropped while the microphone is
+  muted: on Android they keep coming even when the track is only disabled.
+- Video comes first. Voice stops itself when it falls more than 2 s behind, when the
+  encoder reports `cpu` as its limit for 10 s, on memory pressure, or if it crashes.
+- What was heard shows on the seller's phone only for 3 seconds. Nothing goes on the
+  data channel before that; afterwards the usual `item.updated` and `item.pinned`
+  events are sent, so there is no new topic.

@@ -18,6 +18,9 @@
 Test every live change with one phone as seller and another device as buyer, and once
 with mobile data instead of Wi-Fi.
 
+The voice command test (P4-10, ADR 0019) uses the low-end Android as the **seller**
+phone, with the camera on, and needs at least 5 Tunisian speakers.
+
 ## Seller streaming kit (recommended to sellers, not bought by you)
 
 - Their own phone, charged or on a charger.

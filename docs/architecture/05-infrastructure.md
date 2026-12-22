@@ -66,6 +66,14 @@ upload stays manual at launch.
 5. iOS → Apple Developer account + macOS builds.
 6. Payments → Konnect.
 
+## Voice model file (ADR 0019)
+
+- `vosk-model-small-fr-0.22-onnx-int8.zip`, 31.2 MB, downloaded once by sellers who
+  turn voice on. The app checks its SHA-256, which is written in ADR 0019.
+- Address set by the build setting `VOICE_MODEL_URL` (public, not a secret). Now: the
+  sherpa-onnx GitHub release. From P1-15: our own copy in R2 behind a custom domain,
+  because `r2.dev` addresses are for development only.
+
 ## Seller web dashboard (P4-08)
 
 - Built from the same Flutter code with `flutter build web --release` and the

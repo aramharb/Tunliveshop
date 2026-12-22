@@ -19,6 +19,7 @@ flowchart LR
   subgraph Phone["Flutter app (Android)"]
     UI[Screens + Riverpod]
     LKC[livekit_client]
+    VOICE[Seller voice commands, on-device, after the P4-10 test]
     SBC[supabase_flutter]
     FCMc[firebase_messaging / crashlytics]
   end
@@ -41,6 +42,7 @@ flowchart LR
   SBC --> EF
   EF -- token --> LKC
   LKC <--> SFU
+  LKC -- microphone audio --> VOICE -- text commands --> UI
   SFU -- webhooks --> EF
   EF -- presigned URL --> UI
   UI -- upload / download --> R2
