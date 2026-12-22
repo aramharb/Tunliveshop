@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -27,6 +27,11 @@ abstract interface class VoiceMic {
 /// The LiveKit microphone track with no room (ADR 0019): the same sound path
 /// as in a live, and nothing is sent anywhere.
 class LiveKitVoiceMic implements VoiceMic {
+  /// The LiveKit plugin's own channel. With no room, stopping the track leaves
+  /// the phone's recorder open (seen on Android with livekit_client 2.15.0),
+  /// and the package keeps the call that closes it private.
+  static const MethodChannel _liveKit = MethodChannel('livekit_client');
+
   LocalAudioTrack? _track;
   CancelListenFunc? _removeRenderer;
 
@@ -78,6 +83,12 @@ class LiveKitVoiceMic implements VoiceMic {
       await WakelockPlus.disable();
     } on Object catch (error) {
       appLogger.w('Voice microphone did not stop cleanly', error: error);
+    }
+    // On its own, so the microphone closes even when a step above failed.
+    try {
+      await _liveKit.invokeMethod<void>('stopLocalRecording');
+    } on Object catch (error) {
+      appLogger.w('Voice microphone may still be open', error: error);
     }
   }
 }
