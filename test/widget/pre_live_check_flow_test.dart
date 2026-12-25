@@ -55,7 +55,7 @@ void main() {
                 w is Text &&
                 const [
                   'Behi',
-                  'Ratte7',
+                  'rod belek',
                   'Mouch 5adem',
                   '9a3ed ntesti',
                 ].contains(w.data),
@@ -64,8 +64,8 @@ void main() {
       );
       expect(stateOf('ready-camera').data, 'Behi');
       expect(stateOf('ready-mic').data, 'Behi');
-      expect(stateOf('ready-network').data, 'Ratte7');
-      expect(stateOf('ready-products').data, 'Ratte7');
+      expect(stateOf('ready-network').data, 'rod belek');
+      expect(stateOf('ready-products').data, 'rod belek');
       expect(find.byKey(const Key('weakNetworkWarning')), findsOneWidget);
       expect(find.text('Qualité: 360p'), findsOneWidget);
       FilledButton goLive() =>
@@ -117,7 +117,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Tba3 l Client test 3'), findsOneWidget);
       await scrollTo(tester, find.byKey(const Key('rehearsalSales')));
-      expect(find.text('3 bi3a test'), findsOneWidget);
+      expect(find.text('3 test byou3'), findsOneWidget);
 
       expect(db.orders.length, orders);
       expect(db.purchases.length, purchases);

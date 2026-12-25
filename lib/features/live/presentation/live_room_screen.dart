@@ -815,7 +815,7 @@ class _RailButton extends StatelessWidget {
   }
 }
 
-/// "Commandti": the buyer's running order in this live, or what buying
+/// "Commandeti": the buyer's running order in this live, or what buying
 /// here does. There is no money in the app (cash on delivery), so it shows
 /// the order and its total, never a balance.
 class _WalletSheet extends ConsumerWidget {

@@ -42,7 +42,7 @@ void main() {
     await tester.tap(find.byKey(const Key('bidMin')));
     await tester.pumpAndSettle();
     expect(db.auctions['a1']!.highestBidderId, 'b1');
-    expect(find.textContaining('Enti el a3la'), findsOneWidget);
+    expect(find.textContaining('Enti akther wahed!'), findsOneWidget);
 
     // Someone else outbids with a custom amount... from another phone.
     db.auctions['a1'] = db.auctions['a1']!.copyWith(
@@ -96,7 +96,7 @@ void main() {
     await tester.tap(find.byKey(const Key('startAuction-s1-4')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('auctionDuration-60')));
-    await tester.tap(find.text('Sudden Death'));
+    await tester.tap(find.text('wa9t fixe'));
     await tester.pump();
     await tester.tap(find.byKey(const Key('auctionGo')));
     await tester.pumpAndSettle();

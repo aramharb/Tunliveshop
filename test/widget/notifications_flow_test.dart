@@ -28,7 +28,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('notifications')));
     await tester.pumpAndSettle();
-    expect(find.text('7ad 3adda 3lik: 21.000 DT'), findsOneWidget);
+    expect(find.text('7ad fetek : 21.000 DT'), findsOneWidget);
     expect(db.notifications.every((n) => n.isRead), isTrue);
     // A buyer has no selling switch.
     expect(find.byKey(const Key('pref-selling')), findsNothing);

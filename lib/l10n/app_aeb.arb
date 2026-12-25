@@ -10,7 +10,7 @@
   "prepareLiveTitle": "7adher el produits 9bal el live",
   "goLiveButton": "Ebda el live",
   "liveConnecting": "9a3ed yconnecti...",
-  "liveReconnecting": "El connexion ta7et, 9a3ed nraj3ouha...",
+  "liveReconnecting": "El connexion ta7et, 9a3din nraj3ou faha...",
   "liveEnded": "El live wfa",
   "liveFailed": "Famma mochkla, 3awed jarreb",
   "viewerCount": "{count} ytfarrjou",
@@ -22,9 +22,9 @@
     }
   },
   "loginTitle": "Marhbe bik fi FripiLive",
-  "loginSubtitle": "Chri w bi3 fel live, b soum mezyen",
+  "loginSubtitle": "echhri w bi3 fel live, b soum sem7",
   "loginGoogle": "Odkhol b Google",
-  "loginGoogleSoon": "Google yemchi ki nzidou el mfeti7",
+  "loginGoogleSoon": "Google yemchi ki nzidouh el key",
   "loginDevBuyer": "Odkhol ka chari (test)",
   "loginDevSeller": "Odkhol ka bayya3 (test)",
   "navProfile": "Profil",
@@ -35,7 +35,7 @@
   "categoryTech": "Electronique",
   "categoryHome": "Dar",
   "retry": "3awed",
-  "cancel": "Batel",
+  "cancel": "cancel",
   "pinnedItemTitle": "El 7aja elli tetbe3 taw",
   "requestNoPinned": "Estanna el bayya3 ywarri produit",
   "simulatedLive": "Live test (mafamech video 7a9i9i)",
@@ -52,10 +52,10 @@
   "pinButton": "Warri",
   "pinnedLabel": "9a3da tetwarra",
   "ruleNotOwner": "Ma3andekch el 7a9 ta3mel hedhi",
-  "ruleNotFound": "Ma l9inech",
+  "ruleNotFound": "mch mawjoud",
   "ruleLiveNotOn": "El live mouch ye5dem taw",
   "networkError": "Famma mochkla fel internet",
-  "profileRoleSeller": "Bayya3",
+  "profileRoleSeller": "baya3",
   "profileRoleBuyer": "Chari",
   "signOut": "O5rej",
   "mockModeNote": "Mode test: data mta3 test, mafamech flous wala video 7a9i9i",
@@ -68,8 +68,8 @@
     }
   },
   "buyNow": "Echri taw",
-  "buyReserved": "Mabrouk! El produit mahjouzlek, el bayya3 bech ykallmek bech t2akked",
-  "buyBackup": "Sbe9ek 7ad. Enti n°{position} fil liste: ken el lowel ma akkedch, el bayya3 ykallmek",
+  "buyReserved": "Mabrouk! El produit mahjouzlek, el bayya3 bech ykallmek bech yconfirmi",
+  "buyBackup": "seb9ouk fel offre. Enti n°{position} fil liste: ken el lowel ma akkedch, el bayya3 ykallmek",
   "@buyBackup": {
     "placeholders": {
       "position": {
@@ -86,15 +86,15 @@
       }
     }
   },
-  "ruleSoldOut": "Tbe3 kol chay, sbe9ek 7ad",
-  "ruleNotForSale": "El produit hedha ma yetbe3ch b Echri taw",
+  "ruleSoldOut": "Tbe3 kol chay, sbe9ouk elli jaw bekry",
+  "ruleNotForSale": "El produit hedha ma yetbe3ch b boutton Echri taw",
   "ruleNotPinnable": "Lazem code, soum w quantité 9bal ma twarri el produit",
   "buyersPanelTitle": "Chkoun chra",
-  "buyersPanelEmpty": "Mazelt 7atta 7ad ma chra",
+  "buyersPanelEmpty": "mazel machra had ",
   "purchaseStatusReserved": "Mahjouz",
-  "purchaseStatusBackup": "Yestanna",
-  "passToNext": "Fet lel e5er",
-  "passToNextTooltip": "Ma akkedch: a3ti el produit lel li ba3dou",
+  "purchaseStatusBackup": "asbar",
+  "passToNext": "t3ada leli ba3dou",
+  "passToNextTooltip": "ma confirmach : a3ti lproduit leli ba3dou fel lista ",
   "passedToNext": "T3adda lel li ba3dou",
   "buyerPosition": "{position}. {name}",
   "@buyerPosition": {
@@ -108,8 +108,8 @@
     }
   },
   "studioOpenPurchasesTitle": "Chkoun chra w mazel yestanna",
-  "studioOpenPurchasesEmpty": "Mafamma 7atta chra yestanna",
-  "productReady": "Jahez",
+  "studioOpenPurchasesEmpty": "Mafamma 7atta chy mechry",
+  "productReady": "7adher",
   "productMissing": "Ynaqsou: {missing}",
   "@productMissing": {
     "placeholders": {
@@ -129,10 +129,10 @@
       }
     }
   },
-  "sellingMethodFixed": "Soum thabet",
-  "sellingMethodAuction": "Enchère",
+  "sellingMethodFixed": "soum fixe",
+  "sellingMethodAuction": "chkoun zad",
   "save": "Sajjel",
-  "saved": "Tsajjel",
+  "saved": "tsajalt mabrouk",
   "delete": "Fasakh",
   "deleted": "Tfasakh",
   "fieldRequired": "Lazem t3abbi hedhi",
@@ -149,18 +149,18 @@
   "addressAdd": "Zid adresse",
   "addressEdit": "Badel el adresse",
   "addressLabel": "Esm el adresse (dar, khedma...)",
-  "addressRecipient": "Chkoun bech yestlem",
+  "addressRecipient": "chkoun chya5ou commande",
   "addressPhone": "Noumrou el telifoun",
   "addressSecondPhone": "Noumrou e5er (ki t7eb)",
   "addressGovernorate": "El wilaya",
   "addressDelegation": "El mo3tamdiya",
   "addressStreet": "El adresse (nahj, noumrou, 3imara...)",
   "addressInstructions": "Kelma lel livreur (ki t7eb)",
-  "addressDefault": "El adresse el asesiya",
-  "addressMakeDefault": "Ja3elha el asesiya",
+  "addressDefault": "adresse principale",
+  "addressMakeDefault": "rodha principale",
   "ruleInvalidPhone": "Noumrou tounsi ghalet: lazem 8 ar9am",
   "ruleInvalidUsername": "Username ghalet: men 3 l 20 7arf, a-z 0-9 _ .",
-  "ruleUsernameTaken": "El username hedha 5dhih 7ad e5er",
+  "ruleUsernameTaken": "El ism hedha 5dhah 7ad e5er",
   "ruleInvalidName": "Ekteb esm s7i7",
   "ruleMissingAddressField": "Kammel el adresse: chkoun yestlem, el mo3tamdiya w el adresse",
   "shopEditTitle": "El boutique mte3i",
@@ -169,15 +169,15 @@
   "shopName": "Esm el boutique",
   "shopDescription": "3la el boutique",
   "shopCategories": "Chnowa tbi3",
-  "shopPhone": "Noumrou el contact",
+  "shopPhone": "Noumrouk",
   "shopCity": "El blasa (mdina)",
   "shopDefaultFee": "Soum el livraison el 3adi",
   "shopFeesPerGovernorate": "Soum el livraison 7asb el wilaya",
   "shopFeesPerGovernorateHelp": "Fergha = el soum el 3adi",
   "shopPickLogo": "Logo",
-  "shopPickCover": "Taswira el foug",
+  "shopPickCover": "taswiret l'ambalage",
   "shopDeliveryPolicy": "El livraison",
-  "shopReturnPolicy": "El rajja3",
+  "shopReturnPolicy": "El retour",
   "shopExchangePolicy": "El tabdil",
   "shopLives": "El lives",
   "shopNoLives": "Mafamma 7atta live taw",
@@ -223,12 +223,12 @@
   "itemEdit": "Badel",
   "itemTitle": "Esm el produit",
   "itemPrice": "El soum",
-  "itemStartPrice": "Soum el bidaya",
-  "itemQuantity": "9addech mawjoud",
+  "itemStartPrice": "Soum el loul",
+  "itemQuantity": "9addech fama",
   "itemCategory": "El categorie",
   "itemSize": "El 9yes",
   "itemColor": "El lon",
-  "itemDescription": "Chwaya kalam 3al produit",
+  "itemDescription": "a3tini rayek",
   "itemLiveOnly": "Ken fel live",
   "itemLiveOnlyHelp": "Ma yetba3ch men el boutique, ken fel live",
   "itemLiveOnlyBadge": "Ken fel live",
@@ -274,25 +274,25 @@
     }
   },
   "liveCancel": "Batel el live",
-  "liveCancelled": "Live mbattel",
+  "liveCancelled": "live tlgha",
   "liveCancelConfirm": "Tbatel el live hedha?",
-  "prepareNoProducts": "Ma 5tartech produits lel live. Tnajjem tpinni ay produit ma7loul.",
+  "prepareNoProducts": "Ma 5tartech produits lel live. Tnajjem twarinni ay produit ma7loul.",
   "ruleInvalidLive": "Kammel el live: 3onwen w categorie, w ma t5tarech brouillon",
   "ruleScheduleInPast": "El wa9t fet, a5tar wa9t jey",
   "ruleLiveNotEditable": "El live bda wala wfa, ma tnajjemch tbadlou",
   "endLiveConfirm": "Twa99ef el live tawa?",
   "endLiveConfirmBody": "El viewers ykhorjou w ma tnajjemch tkammel nafs el live.",
   "endLiveYes": "Ey, wa99ef",
-  "micOff": "Sakket el micro",
-  "micOn": "Khalli el micro",
+  "micOff": "Sakker el micro",
+  "micOn": "Khadem el micro",
   "cameraOff": "Tafi el camera",
-  "cameraOn": "Chaal el camera",
+  "cameraOn": "khadem el camera",
   "switchCamera": "Baddel el camera",
-  "cameraOffNotice": "El camera mtafya",
+  "cameraOffNotice": "El camera tafya",
   "linkExcellent": "Connexion behya barcha",
   "linkGood": "Connexion behya",
   "linkPoor": "Connexion dh3ifa",
-  "linkLost": "Connexion ma9tou3a",
+  "linkLost": "Connexion ma9sousa",
   "linkUnknown": "Connexion: 9a3ed nchoufou",
   "elapsedLabel": "Wa9t el live {time}",
   "@elapsedLabel": {
@@ -304,8 +304,8 @@
   },
   "liveShop": "El boutique",
   "liveShopBuyNow": "Echri taw",
-  "liveShopAuction": "Enchères",
-  "liveShopSold": "Wfew",
+  "liveShopAuction": "el mazadet",
+  "liveShopSold": "tba3o",
   "liveShopEmpty": "Ma famma 7atta produit houni",
   "liveShopAvailable": "{count} mawjoudin",
   "@liveShopAvailable": {
@@ -315,21 +315,21 @@
       }
     }
   },
-  "liveShopAuctionSoon": "El enchère tebda ki ywarrih el bayya3",
+  "liveShopAuctionSoon": "El mazed yebda ki baya3 ywarri el produit",
   "liveShopImport": "Zid men el stock",
   "liveShopNewProduct": "Produit jdid",
   "liveShopAdded": "Tzed lel live",
   "unpinButton": "Na77i",
-  "nextProduct": "Elli ba3dou",
+  "nextProduct": "produit Elli ba3dou",
   "noNextProduct": "Ma famma 7atta produit akher yetwarra",
   "editProduct": "Baddel",
-  "ruleInvalidAuction": "Soum el bidaya, el zyeda w el wa9t lazem ykounou s7a7",
-  "ruleAuctionRunning": "Famma enchère dayra deja fel live hedha",
-  "ruleAuctionOver": "El enchère wfet",
-  "ruleAuctionNotOver": "El enchère mazelet ma wfetch",
-  "ruleBidTooLow": "El mise sghira barcha",
-  "ruleAlreadyHighest": "Enti deja el a3la",
-  "auctionStart": "Ebda enchère",
+  "ruleInvalidAuction": "lezem ykoun soum loul w zyade w el w9t kol shah",
+  "ruleAuctionRunning": "Famma mazed deja fel live hedha",
+  "ruleAuctionOver": "El mazad wfe",
+  "ruleAuctionNotOver": "El mazad mazele ma wfech",
+  "ruleBidTooLow": "El soum tayah barcha",
+  "ruleAlreadyHighest": "soumk déjà a3la soum",
+  "auctionStart": "Ebda lmazad",
   "auctionStartPrice": "Soum el bidaya (DT)",
   "auctionIncrement": "A9al zyeda (DT)",
   "auctionDuration": "El wa9t",
@@ -342,8 +342,8 @@
     }
   },
   "auctionStandard": "3adi",
-  "auctionSuddenDeath": "Sudden Death",
-  "auctionModeHelp": "3adi: mise fel 10 sec lekhrin tzid 10 sec. Sudden Death: ma tzidch.",
+  "auctionSuddenDeath": "wa9t fixe",
+  "auctionModeHelp": "3adi: mise fel 10 sec lekhrin tzid 10 sec. Wa9t fixe: ma tzidch.",
   "auctionCurrentBid": "A3la mise: {price}",
   "@auctionCurrentBid": {
     "placeholders": {
@@ -352,7 +352,7 @@
       }
     }
   },
-  "auctionNoBid": "Mazel 7atta mise, el bidaya b {price}",
+  "auctionNoBid": "Mazel thamach hata mise, el bidaya b {price}",
   "@auctionNoBid": {
     "placeholders": {
       "price": {
@@ -376,7 +376,7 @@
       }
     }
   },
-  "auctionYouLead": "Enti el a3la!",
+  "auctionYouLead": "Enti akther wahed!",
   "auctionBidButton": "Mise {price}",
   "@auctionBidButton": {
     "placeholders": {
@@ -408,9 +408,9 @@
     }
   },
   "auctionUnsold": "Ma tba3ech, rja3 lel stock",
-  "auctionRestart": "3awed el enchère",
-  "auctionExtended": "Zedna fel wa9t!",
-  "auctionStartButton": "Enchère",
+  "auctionRestart": "3awed el mozayda",
+  "auctionExtended": "zedna fel wa9t !",
+  "auctionStartButton": "mazad",
   "ruleInvalidComment": "El commentaire lazem ykoun men 1 l 200 7arf",
   "ruleNotPinnableMessage": "Tnajjem tthabbet ken commentaire",
   "chatHint": "Ekteb commentaire…",
@@ -420,9 +420,9 @@
   "chatEventPurchase": "🛒 {name} · Echri taw {code}",
   "chatEventBid": "🔨 {name} · mise {price}",
   "chatEventWon": "🏆 {code} mcha l {name} b {price}",
-  "chatPinned": "Message mthabbet",
-  "pinMessage": "Thabbet el message",
-  "unpinMessage": "Na7i el tathbit",
+  "chatPinned": "commentaire fixe",
+  "pinMessage": "rod el commentaire fixe",
+  "unpinMessage": "na7i el commentaire",
   "reactionTotal": "{count} réaction",
   "moreReactions": "Réactions o5rin",
   "react": "Réagi",
@@ -488,7 +488,7 @@
   },
   "orderOneParcel": "Kol chay fi colis wa7ed",
   "orderLineBuyNow": "Echri taw",
-  "orderLineAuction": "Rba7tou fel enchère",
+  "orderLineAuction": "rbe7tou fel mazad",
   "orderSubtotal": "Sous-total",
   "ordersTitle": "El commandes",
   "ordersByLive": "7asb el live",
@@ -519,11 +519,11 @@
   "orderGoCheckout": "Akked el commande",
   "orderStatusOpen": "Mazelt ma akkedtech",
   "orderStatusAwaitingSeller": "Testanna ta2kid el boutique",
-  "orderStatusConfirmed": "Mta2kda",
-  "orderStatusExpired": "Wfet el wa9t",
+  "orderStatusConfirmed": "commande mrgla confirmé",
+  "orderStatusExpired": "wfe lwa9t",
   "orderStatusCancelled": "Tna77at",
   "orderDelivery": "Livraison",
-  "orderCashTotal": "Cash ki tousllek",
+  "orderCashTotal": "paiment ki youselk lcolis",
   "ruleWrongOrderStatus": "Ma tnajjemch ta3mel hedha fi 7alet el commande tawa",
   "ruleInvalidReason": "Ekteb el sbab (3 7rouf 3al a9al)",
   "myOrdersTitle": "Commandeti",
@@ -589,7 +589,7 @@
   "profileMyOrders": "Commandeti",
   "navHome": "Accueil",
   "navDiscover": "Lawwej",
-  "navFollowing": "Nitba3",
+  "navFollowing": "suivis",
   "navOrders": "Commandes",
   "navHub": "Hub",
   "navStock": "Stock",
@@ -597,35 +597,35 @@
   "homeLiveNow": "Live taw",
   "homeUpcoming": "Jeyin",
   "followingEmpty": "Mazelt ma tab3t 7atta boutique. Lawwej 3la boutiquet t7ebha.",
-  "switchToBuying": "Chri",
+  "switchToBuying": "Echri",
   "switchToSelling": "Arja3 lel Seller Hub",
-  "orderStatusPreparing": "Fi west el t7adhir",
+  "orderStatusPreparing": "9a3da ta7dher",
   "orderStatusReady": "7adhra lel livreur",
   "orderStatusShipped": "Kharjet",
   "orderStatusOutForDelivery": "M3a el livreur",
   "orderStatusDelivered": "Woslet",
-  "orderStatusCompleted": "Kmlet",
+  "orderStatusCompleted": "Kemla",
   "orderStatusDeliveryFailed": "El livraison ma t3addetch",
   "orderStatusRefused": "El client rfadh el colis",
-  "orderStatusReturning": "Rej3a lel boutique",
-  "orderStatusReturned": "Rej3et lel boutique",
-  "stepPreparing": "Bda t7adher",
+  "orderStatusReturning": "Raj3a lel boutique",
+  "orderStatusReturned": "Raj3et lel boutique",
+  "stepPreparing": "Bdat ta7dher",
   "stepReady": "7adhra lel livreur",
   "stepShipped": "Kharjet m3a el livreur",
   "stepOutForDelivery": "Fi tri9ha lel client",
   "stepDelivered": "Woslet w tkhalset",
   "stepDeliveryFailed": "Ma t3addetch",
   "stepRefused": "El client rfadh",
-  "stepReturning": "Rej3a lel boutique",
+  "stepReturning": "Raj3a lel boutique",
   "stepReturned": "Woslet lel boutique",
   "stepNoteTitle": "Chnowa sar?",
   "stepNoteHint": "El sbab (mathalan: ma jawebch)",
   "stepSubmit": "Sajjel",
   "stepDone": "Tsajjel",
-  "deliverTitle": "El cash elli tkhallas",
-  "deliverAmount": "9addeh tkhallas (DT)",
-  "collectedBySeller": "Ena 9bedht el flous",
-  "collectedByCourier": "El livreur 9bedhom",
+  "deliverTitle": "El cash elli tkhalles",
+  "deliverAmount": "9addeh tkhalles (DT)",
+  "collectedBySeller": "Ena 9badht el flous",
+  "collectedByCourier": "El livreur 9badhom",
   "returnTitle": "El colis rja3 lel boutique",
   "returnRestock": "Rajja3 el produits lel stock",
   "cashExpected": "Cash yetkhallas: {amount}",
@@ -636,7 +636,7 @@
       }
     }
   },
-  "cashCollectedBySeller": "Cash: {amount}, 9bedhtou enti",
+  "cashCollectedBySeller": "Cash: {amount}, 9badhtou enti",
   "@cashCollectedBySeller": {
     "placeholders": {
       "amount": {
@@ -644,7 +644,7 @@
       }
     }
   },
-  "cashCollectedByCourier": "Cash: {amount}, 9bedhou el livreur",
+  "cashCollectedByCourier": "Cash: {amount}, 9abdhou el livreur",
   "@cashCollectedByCourier": {
     "placeholders": {
       "amount": {
@@ -652,12 +652,12 @@
       }
     }
   },
-  "cashNotCollected": "Ma tkhallas chay",
+  "cashNotCollected": "Ma tkhalles chay",
   "settlementAwaiting": "Testanna el flous mel livreur",
   "settlementSettled": "El flous wosloulek",
   "settleOrder": "Wosslouni el flous",
   "settleDone": "Tsajjel: el flous wosloulek",
-  "confirmReceipt": "Wosolni el colis",
+  "confirmReceipt": "Wsolni el colis",
   "receiptDone": "Ya3tik essa7a! El commande kmlet",
   "orderHistory": "El 7araka mta3 el commande",
   "orderStatusNote": "Mola7dha: {note}",
@@ -668,11 +668,11 @@
       }
     }
   },
-  "ruleInvalidCash": "Ekteb 9addeh tkhallas w chkoun 9bedh el flous",
+  "ruleInvalidCash": "Ekteb 9addeh tkhalles w chkoun 9bedh el flous",
   "ordersSearchHint": "Lawwej: esm, telifoun, FRP-…, #code",
   "stageAll": "Lkol",
   "stageToConfirm": "Lel ta2kid",
-  "stageToPrepare": "Lel t7adhir",
+  "stageToPrepare": "Lel ta7dhir",
   "stageOnTheWay": "Fi thnia",
   "stageDelivered": "Woslet",
   "stageClosed": "Msakra",
@@ -681,8 +681,8 @@
   "periodWeek": "7 ayyem",
   "periodMonth": "30 yom",
   "exportCsv": "Export CSV",
-  "packingList": "Liste mta3 el t7adhir",
-  "packingListTitle": "Liste t7adhir · {date} · {count, plural, =1{1 commande} other{{count} commandes}}",
+  "packingList": "Liste mta3 el ta7dhir",
+  "packingListTitle": "Liste ta7dhir · {date} · {count, plural, =1{1 commande} other{{count} commandes}}",
   "@packingListTitle": {
     "placeholders": {
       "date": {
@@ -719,9 +719,9 @@
   "cancelLineNote": "El produit yemchi lel client elli ba3dou fel saf, wela yarja3 lel stock.",
   "cancelLineDone": "El produit tna77a",
   "ruleLastLine": "Hedha e5er produit: annuler el commande kamla",
-  "shopFreeDeliveryFrom": "Livraison bilech men",
-  "shopFreeDeliveryFromHelp": "Ken el commande wosslet l hal soum, el livraison bilech. Fadhi = jamais.",
-  "shopFreeDeliveryInvalid": "Soum mech s7i7 (men 0.001 l 10000 DT)",
+  "shopFreeDeliveryFrom": "Livraison blech a partir men",
+  "shopFreeDeliveryFromHelp": "Ken el commande wosslet l hal soum, el livraison bilech. Fergha = jamais.",
+  "shopFreeDeliveryInvalid": "Soum mech s7i7 (men 1 l 10000 DT)",
   "ruleInvalidShipment": "Esm el société wela numéro el suivi twil, wela 3adad el colis mech men 1 l 10",
   "shipmentTitle": "El expédition",
   "shipmentNone": "Zid el société w numéro el suivi",
@@ -745,7 +745,7 @@
     }
   },
   "printLabel": "Étiquette PDF",
-  "labelFrom": "Men: {shop}",
+  "labelFrom": "Min: {shop}",
   "@labelFrom": {
     "placeholders": {
       "shop": {
@@ -753,7 +753,7 @@
       }
     }
   },
-  "labelTo": "Lel:",
+  "labelTo": "Ila :",
   "labelCod": "Cash ki tousel: {amount}",
   "@labelCod": {
     "placeholders": {
@@ -823,21 +823,21 @@
   },
   "orderTracking": "Win wosslet",
   "ruleRequestOpen": "Famma talab fi west el khedma 3al commande hedhi",
-  "ruleReturnWindowClosed": "Wfet el w9t bech tbalegh 3la mochkla",
+  "ruleReturnWindowClosed": "Wfa el w9t eli tnajem tbalegh fih 3la mochkla",
   "ruleInvalidRequest": "Barcha tsawer (5 akther 7aja) wela soum ghalet",
-  "requestCancelOrder": "Nheb nalghi el commande",
-  "requestCancelLine": "Nheb nna77i produit",
+  "requestCancelOrder": "Nheb nelghi el commande",
+  "requestCancelLine": "Nheb na77i produit",
   "requestReport": "Famma mochkla",
   "requestTitle": "Talab",
-  "requestKindCancelOrder": "Ilgha el commande",
-  "requestKindCancelLine": "Ilgha produit",
+  "requestKindCancelOrder": "Ilgha2 el commande",
+  "requestKindCancelLine": "Ilgha2 el produit",
   "requestKindReport": "Mochkla fel commande",
-  "reasonChangedMind": "Baddalt ra2yi",
-  "reasonMistake": "Ghlett fel chri",
-  "reasonTooSlow": "Twallet barcha",
+  "reasonChangedMind": "Baddalt rayi",
+  "reasonMistake": "Ghlot fi charyen",
+  "reasonTooSlow": "Btat barcha",
   "reasonDamaged": "Mkasser wela mfassed",
   "reasonMissing": "Na9es produit",
-  "reasonIncorrect": "Mouch el produit elli chrit",
+  "reasonIncorrect": "Mouch el produit elli chrito",
   "reasonNotAsDescribed": "Mouch kima fel live",
   "reasonOther": "7aja okhra",
   "requestReason": "3lech?",
@@ -856,7 +856,7 @@
   },
   "requestSend": "Ab3ath",
   "requestSent": "El talab wsel lel boutique",
-  "requestStatusPending": "Testanna jweb el boutique",
+  "requestStatusPending": "Testanna jaweb el boutique",
   "requestStatusAccepted": "El boutique 9blet",
   "requestStatusRefused": "El boutique rafdhet",
   "requestStatusDisputed": "3and FripiLive bech ychouf",
@@ -878,7 +878,7 @@
       }
     }
   },
-  "requestReportUntil": "Tnajem tbalegh 3la mochkla 7atta {date}",
+  "requestReportUntil": "Tnajem tbalagh 3la mochkla 7atta {date}",
   "@requestReportUntil": {
     "placeholders": {
       "date": {
@@ -888,12 +888,12 @@
   },
   "requestWithdraw": "Na77i el talab",
   "requestEscalate": "Nheb FripiLive ychouf",
-  "requestEscalated": "El talab b3ath lel FripiLive",
-  "requestAccept": "9bal",
+  "requestEscalated": "El talab teb3ath lel FripiLive",
+  "requestAccept": "E9bel",
   "requestRefuse": "Orfodh",
-  "requestRefuseHint": "3lech rafadht? (3 7rouf 3al a9al)",
+  "requestRefuseHint": "3lech rfadht? (3 7rouf 3al a9al)",
   "requestAcceptNote": "Kelma lel client (ikhtiyari)",
-  "requestAnswered": "El jweb tb3ath",
+  "requestAnswered": "El jaweb tb3ath",
   "requestResolve": "Sajjel el flous elli rajja3thom",
   "requestRefundAmount": "9addeh rajja3t (DT, 0 ken ma famma)",
   "requestResolved": "Tsajjel",
@@ -902,8 +902,8 @@
   "requestNoMessages": "Ma famma 7atta message",
   "requestBadge": "Talab",
   "stageRequests": "Talabat",
-  "shopReturnWindow": "Ayyem bech yrajja3 el client",
-  "shopReturnWindowHelp": "9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3.",
+  "shopReturnWindow": "9adeh yab9a client periode bech yrajja3 ",
+  "shopReturnWindowHelp": "9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famech tarji3.",
   "financeOpen": "El 7sebet mte3i",
   "financeTitle": "El 7sebet",
   "financeRangeToday": "El yom",
@@ -912,21 +912,21 @@
   "financeRangeYear": "El 3am hedha",
   "financeRangeAll": "Mel lowel",
   "financeAllLives": "El lives lkol",
-  "financeLiveHint": "Ki tekhtar live wa7ed, el masarif ma yetla3ouch fel 7seb.",
+  "financeLiveHint": "Ki tekhtar live wa7ed, el masarif ma yetel3ouch fel 7seb.",
   "financeOrderCount": "{count} commande",
-  "financeTotalValue": "Qimet el commandes lkol",
+  "financeTotalValue": "9imet el commandes lkol",
   "financeConfirmed": "Commandes confirmé",
-  "financeActive": "Mazel fi thniya (taqdir)",
+  "financeActive": "Mazelet fi thniya (taqdir)",
   "financeDelivered": "Cash dkhal",
-  "financeCourier": "Menhom 9bedhou el livreur",
+  "financeCourier": "Menhom eli 9abdhou el livreur",
   "financeDeliveryCost": "Masarif el livraison",
   "financeOtherCost": "Masarif okhrin",
   "financeDiscounts": "Remises",
-  "financeRefunds": "Flous rja3et lel chari",
-  "financeCancelled": "Commandes tbattlou",
-  "financeRefused": "Rfadhouhom 3and el livraison",
+  "financeRefunds": "Flous raj3et lel chari",
+  "financeCancelled": "Commandes bottlou",
+  "financeRefused": "Rafdhouhom 3and el livraison",
   "financeReturned": "Raj3in wala rj3ou",
-  "financeNet": "Er rbe7 es safi",
+  "financeNet": "Ereba7 esafi",
   "financeStatsTitle": "Statistiques",
   "financeStepDay": "B nhar",
   "financeStepWeek": "B jom3a",
@@ -941,7 +941,7 @@
   "expenseOther": "Okhrin",
   "expenseCategory": "Chnowa",
   "expenseAmount": "El mablagh (DT)",
-  "expenseNote": "Mle7dha (ken t7eb)",
+  "expenseNote": "Mole7dha (ken t7eb)",
   "expenseDate": "Nhar: {date}",
   "expenseSave": "Sajjel",
   "expenseDelete": "Fasakh el masrouf",
@@ -971,31 +971,31 @@
       }
     }
   },
-  "ruleAlreadySeller": "Enti deja bayya3",
-  "ruleApplicationOpen": "Talbek mazel yestanna fel mouraj3a",
-  "sellerApplyTile": "Walli bayya3 3al FripiLive",
-  "sellerApplyTileHint": "Ab3ath talbek w nrodou 3lik",
-  "sellerApplyTitle": "Talab bech twalli bayya3",
-  "sellerApplyIntro": "Nchoufou talbek b yedna. Ki nqablouh, tet7al el boutique mte3ek w tnajjem ta3mel lives.",
+  "ruleAlreadySeller": "Enti deja baye3",
+  "ruleApplicationOpen": "Talab mte3ek mazel yestanna fel mouraj3a",
+  "sellerApplyTile": "Walli baye3 3al FripiLive",
+  "sellerApplyTileHint": "Ab3ath talab w nrodou 3lik",
+  "sellerApplyTitle": "Talab bech twalli baye3",
+  "sellerApplyIntro": "Nchoufou talab mte3ek b yedna. Ki ne9eblouh, tet7al el boutique mte3ek w tnajjem ta3mel lives.",
   "sellerApplyShopName": "Esm el boutique",
   "sellerApplyPhone": "Noumrou el telifoun",
   "sellerApplyGovernorate": "El wilaya",
   "sellerApplyKindIndividual": "Chakhs",
   "sellerApplyKindCompany": "Charika",
-  "sellerApplyBusinessName": "Esm ech charika",
+  "sellerApplyBusinessName": "Esm echarika",
   "sellerApplyRegistration": "Noumrou et-tasjil (RNE)",
-  "sellerApplyIdFront": "Taswira l9oddem mta3 el carte d'identité",
+  "sellerApplyIdFront": "Taswira 9odameya lel carte d'identité",
   "sellerApplyIdBack": "Taswira mel lteli mta3 el carte",
   "sellerApplySelfie": "Selfie bel carte (ken t7eb)",
   "sellerApplyPrivacy": "Tsawer el carte ma yrahomch ken enti w fari9 FripiLive.",
   "sellerApplySend": "Ab3ath et-talab",
-  "sellerApplySent": "Talbek wsel",
-  "sellerStatusPending": "Talbek yestanna fel mouraj3a",
-  "sellerStatusApproved": "Mabrouk! Talbek tqabel, enti tawa bayya3",
-  "sellerStatusRefused": "Talbek ma tqabelch",
+  "sellerApplySent": "Talab mte3ek wsel",
+  "sellerStatusPending": "Talab mte3ek yestanna fel mouraj3a",
+  "sellerStatusApproved": "Mabrouk! Talab mte3ek te9bel, enti tawa bayya3",
+  "sellerStatusRefused": "Talab mte3ek ma te9belech",
   "sellerStatusReason": "Es-sabab: {reason}",
   "sellerApplyAgain": "3awed ab3ath talab",
-  "sellerVerified": "Bayya3 mwatheq",
+  "sellerVerified": "Bayya3 mwatha9",
   "@sellerStatusReason": {
     "placeholders": {
       "reason": {
@@ -1003,22 +1003,22 @@
       }
     }
   },
-  "sellerStartSelling": "Ebda tbi3",
-  "summaryTitle": "Molakhas el live",
+  "sellerStartSelling": "Abda bi3",
+  "summaryTitle": "Molakhes el live",
   "summaryDuration": "El modda",
   "summaryPeakViewers": "Akther 3dad tfarrjou m3a b3adhhom",
-  "summaryOrderValue": "Qimet el bi3",
+  "summaryOrderValue": "9imet el byou3",
   "summaryDeliveryFees": "Masarif el livraison (taqdir)",
   "summaryRequests": "Talabet Buy Now",
-  "summaryConversion": "Men el moutafarrjin chrew",
+  "summaryConversion": "Men el metfarjin chrew",
   "summaryComments": "Commentaires",
   "summaryReactions": "Reactions",
-  "summarySold": "Elli tba3 ({count})",
-  "summaryUnsold": "Elli ma tba3ch ({count})",
-  "summaryAuctions": "Natayej el enchères",
-  "summaryAuctionWon": "{amount} · {bidders} mzaydin",
+  "summarySold": "Elli tbe3 ({count})",
+  "summaryUnsold": "Elli ma tbe3ch ({count})",
+  "summaryAuctions": "Nata2ej el mazed",
+  "summaryAuctionWon": "{amount} · {bidders} mozaydin",
   "summaryAuctionNoWinner": "Ma chrahech 7ad",
-  "summaryBuyers": "El chera ({count})",
+  "summaryBuyers": "El charin ({count})",
   "summaryBuyerLine": "{count} 7weyej · {amount}",
   "summaryPrepareOrders": "7adher el commandes",
   "summaryNothing": "Ma tba3 chay fel live hedha.",
@@ -1029,14 +1029,14 @@
   "analyticsOrders": "Commandes",
   "analyticsCompleted": "Commandes wosslet",
   "analyticsProducts": "7weyej tba3ou",
-  "analyticsAverageOrder": "Mo3addel el commande",
-  "analyticsAverageAuction": "Mo3addel soum el enchère",
+  "analyticsAverageOrder": "Mo3addel les commandes",
+  "analyticsAverageAuction": "Mo3addel soum el mazed",
   "analyticsConfirmation": "Nesbet et-ta2kid",
   "analyticsDelivery": "Nesbet el livraison en-nej7a",
   "analyticsCancellation": "Nesbet el commandes elli tbattlou",
   "analyticsRefusal": "Nesbet er-rafdh 3and el bab",
   "analyticsReturn": "Nesbet el raj3in",
-  "analyticsRepeat": "Chera rja3ou chrew marra okhra",
+  "analyticsRepeat": "Des clients rja3ou chrew marra okhra",
   "analyticsTopLives": "A7sen lives",
   "analyticsTopCategories": "A7sen catégories",
   "analyticsEmpty": "Mazel ma famma 7atta commande fel modda hedhi.",
@@ -1098,13 +1098,13 @@
       }
     }
   },
-  "notificationsEmpty": "Mafamma 7atta notification lin tawa",
-  "notificationPrefsTitle": "Chnowa t7eb tousslek",
-  "notificationGroupLives": "Lives mta3 el vendeurs eli tetba3hom",
+  "notificationsEmpty": "Mafamma 7atta notification ltaw",
+  "notificationPrefsTitle": "Chnowa t7eb yousslek",
+  "notificationGroupLives": "Lives mta3 el vendeurs eli taba3 fehom",
   "notificationGroupAuctions": "Enchères (7ad 3adda 3lik, rba7t)",
-  "notificationGroupOrders": "Achats w commandes",
+  "notificationGroupOrders": "Mochtarayet w talabiyet",
   "notificationGroupSelling": "Bi3 (stock 9lil, demande vendeur)",
-  "notificationPushNote": "Les notifications 3al telephone yemchiw ki ykoun el serveur jehez. Tawa tal9ahom lehna.",
+  "notificationPushNote": "Les notifications 3al telephone yemchiw ki ykoun el serveur jehez. Tawa tal9ahom lahna.",
   "notifFollowedLive": "Live bda tawa: {title}",
   "@notifFollowedLive": {
     "placeholders": {
@@ -1124,7 +1124,7 @@
       }
     }
   },
-  "notifLiveReminder": "Ba3d sa3a yebda el live: {title}",
+  "notifLiveReminder": "Ba3d se3a yebda el live: {title}",
   "@notifLiveReminder": {
     "placeholders": {
       "title": {
@@ -1140,7 +1140,7 @@
       }
     }
   },
-  "notifOutbid": "7ad 3adda 3lik: {amount}",
+  "notifOutbid": "7ad fetek : {amount}",
   "@notifOutbid": {
     "placeholders": {
       "amount": {
@@ -1148,7 +1148,7 @@
       }
     }
   },
-  "notifAuctionWon": "Rba7t el enchère b {amount}",
+  "notifAuctionWon": "Rba7t el mazed b {amount}",
   "@notifAuctionWon": {
     "placeholders": {
       "amount": {
@@ -1176,8 +1176,8 @@
       }
     }
   },
-  "notifApplicationApproved": "Demande el vendeur t9ablet, tnajem tebda tbi3",
-  "notifApplicationRefused": "Demande el vendeur ma t9ableteech, chouf el sebba",
+  "notifApplicationApproved": "Demande el vendeur t9eblet, tnajem tebda tbi3",
+  "notifApplicationRefused": "Demande el vendeur ma t9ebletech, chouf el sbab",
   "ruleLimitReached": "Wselt lel 7add. Na77i 7aja 9bal ma tzid.",
   "follow": "Tba3",
   "unfollow": "Tba3t",
@@ -1217,18 +1217,18 @@
   "unbookmark": "Msajjel",
   "followingLiveNow": "Live tawa",
   "followingUpcoming": "Jeyin",
-  "followingSellers": "El vendeurs eli tetba3hom",
-  "followingBookmarkedItems": "Produits msajjlin",
-  "followingBookmarkedLives": "Lives msajjlin",
-  "followingSavedSearches": "Recherches msajjlin",
-  "followingNothingYet": "Tba3 vendeurs, sajjel produits w lives, w y'odhrou lehna.",
-  "saveSearch": "Sajjel el recherche",
+  "followingSellers": "El baye3a eli taba3 fehom",
+  "followingBookmarkedItems": "Produits msajlin",
+  "followingBookmarkedLives": "Lives msajlin",
+  "followingSavedSearches": "Recherches msajlin",
+  "followingNothingYet": "Taba3 vendeurs, sajel produits w lives, w yodhhrou lehna.",
+  "saveSearch": "Sajel el recherche",
   "saveSearchName": "Esm el recherche",
-  "saveSearchDone": "Tsajjlet",
-  "deleteSavedSearch": "Na77i",
+  "saveSearchDone": "Tsajlet",
+  "deleteSavedSearch": "Afsa5",
   "ruleAlreadyReviewed": "3titou ra2yek 3al commande hedhi 9bal",
   "ruleInvalidReview": "Thabbet: najmet men 1 l 5, 1000 7arf w 3 tsawer akther 7aja",
-  "notifReviewReceived": "Avis jdid {stars}★ 3la commande {number}",
+  "notifReviewReceived": "Ta9yim jdid {stars}★ 3la commande {number}",
   "@notifReviewReceived": {
     "placeholders": {
       "stars": {
@@ -1239,8 +1239,8 @@
       }
     }
   },
-  "reviewsTitle": "Avis",
-  "reviewNone": "Mazel 7atta avis",
+  "reviewsTitle": "Ta9yimet",
+  "reviewNone": "Famech ta9yimet",
   "reviewAverage": "{average} ({count} avis)",
   "@reviewAverage": {
     "placeholders": {
@@ -1269,17 +1269,17 @@
     }
   },
   "reviewReply": "Jaweb",
-  "reviewReplyDone": "Tba3ath el jweb",
+  "reviewReplyDone": "Jawebek teb3ath",
   "reviewReport": "Signali",
   "reviewReportDone": "Wsel lel equipe, ychoufouh",
   "reviewWrite": "9ayyem el commande",
   "reviewMine": "Ra2yek",
-  "reviewStars": "Najmet (lazem)",
+  "reviewStars": "Njoum (lazem)",
   "reviewQuality": "Qualité el produit",
   "reviewCommunication": "Ta3amol el vendeur",
-  "reviewPackaging": "Tghlif",
+  "reviewPackaging": "Taghlif",
   "reviewAccuracy": "Kima fel description",
-  "reviewBody": "Ktib ra2yek (ikhtiyari)",
+  "reviewBody": "Ektib rayek (ikhtiyari)",
   "reviewSend": "Ab3ath",
   "reviewDone": "Ya3tik sa77a 3la ra2yek",
   "homeCategories": "El categories",
@@ -1304,13 +1304,13 @@
       }
     }
   },
-  "reasonFollowed": "Bayya3 tetba3ou",
+  "reasonFollowed": "Baye3 taba3 fih",
   "reasonInterest": "Kif el 7wayej elli t7ebhom",
-  "reasonSimilar": "Kif el bayya3a elli tetba3hom",
-  "reasonNewSeller": "Bayya3 jdid",
+  "reasonSimilar": "Kif el bayya3a elli taba3 fehom ",
+  "reasonNewSeller": "Baye3 jdid",
   "performanceTitle": "Tartibek fel app",
   "performanceScore": "{score} / 100",
-  "performanceHint": "Mabni 3al taqyim, el livraison, el annulations, el chikayet w el followers fi 90 youm lekhrin.",
+  "performanceHint": "Mebni 3al ta9yim, el livraison, el annulations, el chikayet w el followers fi 90 youm lekhrin.",
   "performanceRating": "Taqyim",
   "performanceRatingFew": "Mazel (lazem 3 avis)",
   "performanceDelivery": "Livraison nej7a",
@@ -1324,7 +1324,7 @@
       }
     }
   },
-  "ruleBlocked": "Ma tnajjemch tab3ath: famma blocage bin kom",
+  "ruleBlocked": "Ma tnajjemch tab3ath: famma blocage binkom",
   "ruleInvalidMessage": "El message lazem bin 1 w 1000 7arf",
   "messagesTitle": "Messages",
   "messagesEmpty": "Mafamma 7atta conversation",
@@ -1369,15 +1369,15 @@
     }
   },
   "ruleInvalidFlashSale": "El ta5fidh, el kammiya w el wa9t lazem ykounou s7a7",
-  "ruleFlashSaleRunning": "Famma flash sale dayra deja fel live hedha",
-  "flashSaleStart": "Ebda flash sale",
+  "ruleFlashSaleRunning": "Famma ta5fidh sari3 deja fel live hedha",
+  "flashSaleStart": "Ebda ta5fidh sari3",
   "flashKindPercent": "Pourcentage",
   "flashKindAmount": "Montant (DT)",
   "flashValuePercent": "9addech % tna9es",
   "flashValueAmount": "9addech tna9es (DT)",
-  "flashQuantity": "9addech 9it3a bel soum hedha",
+  "flashQuantity": "9addech men 9it3a bel soum hedha",
   "flashDuration": "El wa9t",
-  "flashMinutes": "{count} d9",
+  "flashMinutes": "{count} d9i9a",
   "@flashMinutes": {
     "placeholders": {
       "count": {
@@ -1395,7 +1395,7 @@
   },
   "flashSaleGo": "Ebda",
   "flashSaleEnd": "Wa9ef",
-  "flashSaleTitle": "Flash: {title}",
+  "flashSaleTitle": "ta5fidh sari3: {title}",
   "@flashSaleTitle": {
     "placeholders": {
       "title": {
@@ -1424,14 +1424,14 @@
   "ruleCouponNotValid": "El code hedha moch s7i7 wala wfé",
   "ruleCouponMinimum": "El commande ta7t el minimum mta3 el code",
   "ruleCouponUsedUp": "El code hedha ma3adch yesta3mel",
-  "ruleCouponFollowersOnly": "El code hedha ken lel nes elli tetba3 el boutique",
+  "ruleCouponFollowersOnly": "El code hedha ken lel nes elli taba3 fel boutique",
   "couponsTitle": "Codes promo",
   "couponsEmpty": "Ma3andekch codes promo. A3mel wa7ed lel clients mte3ek.",
   "couponNew": "Code jdid",
   "couponCodeLabel": "El code (3 l 20 7arf wala ra9m)",
   "couponMinLabel": "Minimum mta3 el commande (DT, ikhtiyari)",
-  "couponMaxUsesLabel": "9addech men marra fel kol (ikhtiyari)",
-  "couponDaysLabel": "Sa7i7 9addech",
+  "couponMaxUsesLabel": "9addech men marra tosta3mel(ikhtiyari)",
+  "couponDaysLabel": "Modet sala7eya",
   "couponDays": "{count} youm",
   "@couponDays": {
     "placeholders": {
@@ -1441,7 +1441,7 @@
     }
   },
   "couponOnce": "Marra wa7da l kol client",
-  "couponFollowers": "Ken lel nes elli tetba3ni",
+  "couponFollowers": "Ken lel nes elli taba3 faya",
   "couponCreate": "A3mel el code",
   "couponUses": "Testa3mel {count} marrat",
   "@couponUses": {
@@ -1479,7 +1479,7 @@
       }
     }
   },
-  "couponFollowersShort": "Followers ken",
+  "couponFollowersShort": "Ken lel followers ",
   "checkoutCouponLabel": "Code promo",
   "checkoutCouponApply": "Tabba9",
   "checkoutCouponRemove": "Na7i el code",
@@ -1491,7 +1491,7 @@
       }
     }
   },
-  "ruleInvalidOffer": "Es-soum lazem ykoun men nos soum el 7aja w a9al menou",
+  "ruleInvalidOffer": "Essoum lazem ykoun men nos soum el 7aja w a9al menou",
   "ruleOfferClosed": "El offre hedhi wfét wala jéha jweb",
   "ruleOfferAlreadyOpen": "3andek deja offre 3al 7aja hedhi",
   "offerMake": "A3ti soumek",
@@ -1524,8 +1524,8 @@
   },
   "offerAmountLabel": "Es-soum (DT)",
   "offerSend": "Ab3ath",
-  "offerSent": "Offre tba3thet lel bayya3",
-  "offerPending": "Offre {amount} · testanna fil bayya3",
+  "offerSent": "Offre tba3thet lel baye3",
+  "offerPending": "Offre {amount} · testanna fil baye3",
   "@offerPending": {
     "placeholders": {
       "amount": {
@@ -1533,7 +1533,7 @@
       }
     }
   },
-  "offerCountered": "El bayya3 y9ollek {amount}",
+  "offerCountered": "El baye3 y9ollek {amount}",
   "@offerCountered": {
     "placeholders": {
       "amount": {
@@ -1543,7 +1543,7 @@
   },
   "offerWithdraw": "Na77i",
   "offerAccept": "9bel",
-  "offerReject": "Erfedh",
+  "offerReject": "Rfadh",
   "offerCounter": "A3ti soum e5er",
   "offerCounterTitle": "Soum e5er",
   "offerAccepted": "Tfehmtou! El 7aja m7jouza b {amount}",
@@ -1622,7 +1622,7 @@
       }
     }
   },
-  "ruleCouponReturningOnly": "El code hedha ken lel nes elli 3andhom commande wfét m3a el boutique",
+  "ruleCouponReturningOnly": "El code hedha ken lel nes elli 3andhom commande wfet m3a el boutique",
   "ruleInvalidLoyalty": "Thabbet fil 3adad, fil ta5fidh w fil modda",
   "couponReturning": "Ken lel clients elli rj3ou",
   "couponReturningShort": "Clients fidèles",
@@ -1659,13 +1659,13 @@
       }
     }
   },
-  "loyaltyReversed": "Commande trajje3et",
+  "loyaltyReversed": "Commande retour",
   "badgeFirstOrder": "Awel commande",
   "badgeBronze": "Bronze",
   "badgeSilver": "Argent",
   "badgeGold": "Or",
   "sellerLoyaltyTitle": "Fidélité",
-  "loyaltyReturningBuyers": "{returning} men {total} clients rj3ou",
+  "loyaltyReturningBuyers": "{returning} men {total} clients raj3ou",
   "@loyaltyReturningBuyers": {
     "placeholders": {
       "returning": {
@@ -1676,7 +1676,7 @@
       }
     }
   },
-  "loyaltyReturningOrders": "{returning} men {total} commandes jew men clients rj3ou",
+  "loyaltyReturningOrders": "{returning} men {total} commandes jew men clients raj3ou",
   "@loyaltyReturningOrders": {
     "placeholders": {
       "returning": {
@@ -1703,14 +1703,14 @@
       }
     }
   },
-  "ruleMuted": "Il bayya3 sakkatek chwaya, ma tnajjemch tekteb tawa",
+  "ruleMuted": "Il baye3 saktek chwaya, ma tnajjemch tekteb tawa",
   "ruleBlockedWord": "Fama kelma mamnou3a fi commentaire mte3ek",
   "ruleInvalidBlockedWord": "Kelma wa7da, men 2 l 30 7arf",
   "ruleInvalidMute": "Ekhtar 5, 15 wala 60 d9i9a",
   "ruleVerifiedBuyersOnly": "Hal live lel clients elli wosletlhom commande 9bal bark",
-  "ruleInvalidPoll": "Sou2al w men 2 l 4 ejweba (40 7arf l kol jweb)",
-  "rulePollOpen": "Fama sondage ma7loul, sakkru 9bal",
-  "rulePollClosed": "Sondage tsakkar",
+  "ruleInvalidPoll": "Sou2al w men 2 l 4 ajouba (40 7arf l kol jaweb)",
+  "rulePollOpen": "Fama istetle3 ma7loul, sakrou 9bal",
+  "rulePollClosed": "istetle3 tsakkar",
   "audienceTab": "Jomhour",
   "viewersTitle": "Elli ytfarrjou ({count})",
   "@viewersTitle": {
@@ -1720,9 +1720,9 @@
       }
     }
   },
-  "viewersEmpty": "7atta 7ad ma da5el tawa",
+  "viewersEmpty": "7atta 7ad ma da5el ltaw",
   "viewerVerified": "Mwatha9",
-  "viewerMutedUntil": "Msakket 7atta {time}",
+  "viewerMutedUntil": "Msaktinek 7atta {time}",
   "@viewerMutedUntil": {
     "placeholders": {
       "time": {
@@ -1730,7 +1730,7 @@
       }
     }
   },
-  "muteFor": "Sakket {minutes} d9aye9",
+  "muteFor": "Saket {minutes} d9aye9",
   "@muteFor": {
     "placeholders": {
       "minutes": {
@@ -1743,14 +1743,14 @@
   "viewerBlockedDone": "Tbloka: ma ynajjemch yekteb wala yechri",
   "verifiedOnlyTitle": "El chra lel clients el mwath9in bark",
   "verifiedOnlySubtitle": "Elli wosletlhom commande 9bal",
-  "blockedWordsButton": "Klem mamnou3a",
-  "blockedWordsTitle": "Klem mamnou3a fil chat",
+  "blockedWordsButton": "Klem mamnou3",
+  "blockedWordsTitle": "Klem mamnou3 fil chat",
   "blockedWordHint": "Kelma",
   "blockedWordAdd": "Zid",
   "blockedWordsEmpty": "Ma famma 7atta kelma",
-  "newPollButton": "Sondage jdid",
-  "pollQuestionLabel": "Es-sou2al",
-  "pollOptionLabel": "Jweb {n}",
+  "newPollButton": "Istetle3 jdid",
+  "pollQuestionLabel": "Esou2al",
+  "pollOptionLabel": "Jaweb {n}",
   "@pollOptionLabel": {
     "placeholders": {
       "n": {
@@ -1758,7 +1758,7 @@
       }
     }
   },
-  "pollAddOption": "Zid jweb",
+  "pollAddOption": "Zid jeweb",
   "pollStart": "Ab3ath",
   "pollClose": "Sakker",
   "pollVotes": "{count} vote",
@@ -1776,7 +1776,7 @@
   "hideMessage": "Khabbi",
   "showMessage": "Warri",
   "hiddenLabel": "makhfi",
-  "mutedNotice": "El bayya3 sakkatek 7atta {time}",
+  "mutedNotice": "El bayya3 saktek 7atta {time}",
   "@mutedNotice": {
     "placeholders": {
       "time": {
@@ -1785,14 +1785,14 @@
     }
   },
   "verifiedOnlyNotice": "El chra lel clients elli wosletlhom commande 9bal",
-  "statsTitle": "Arqam el live",
-  "openLiveStats": "Arqam",
+  "statsTitle": "Ar9am el live",
+  "openLiveStats": "Ar9am",
   "statsViewers": "Ytfarrjou tawa",
   "statsDuration": "9adech 3add",
-  "statsProducts": "Produits mabi3a",
+  "statsProducts": "Produits mobe3",
   "statsActiveOrders": "Commandes mazelou mechyin",
   "statsGross": "9imet el commandes (ta9diri)",
-  "statsAuction": "Men el enchères (ta9diri)",
+  "statsAuction": "Men el mazadet (ta9diri)",
   "statsFixed": "Men Buy now (ta9diri)",
   "statsNewFollowers": "Followers jdod",
   "statsShares": "Partages",
@@ -1811,11 +1811,11 @@
     }
   },
   "ruleReservationLimit": "3andek barcha 7ajet mazelt ma tconfirmach. Confirmi commandetek 9bal",
-  "ruleAccountRestricted": "Hesabek mamnou3 mel chri tawa",
+  "ruleAccountRestricted": "Hesabek mamnou3 mel chari tawa",
   "ruleTooManyRequests": "Barcha fard wa9t, stanna chwaya w 3awed",
   "ruleInvalidAppeal": "Ekteb mel 10 lel 500 7arf",
   "ruleAppealOpen": "3andek talab mazel ma jewbouch",
-  "trustTile": "Hesabi w chri",
+  "trustTile": "Hesabi w chari",
   "trustReservations": "{open}/{limit} 7ajet mestanyin confirmation",
   "@trustReservations": {
     "placeholders": {
@@ -1828,8 +1828,8 @@
     }
   },
   "trustGood": "Hesabek mrigel",
-  "trustRestricted": "Hesabek m7added: tnajjem t7ajez 7aja 9lila barka 9bal ma tconfirmi",
-  "trustBlocked": "Hesabek mamnou3 mel chri, el mzeyda w el offres",
+  "trustRestricted": "Hesabek m7added: tnajjem ta7jez 7aja 9lila barka 9bal ma tconfirmi",
+  "trustBlocked": "Hesabek mamnou3 mel chari, el mozeyda w el offres",
   "trustUntil": "7atta {date}",
   "@trustUntil": {
     "placeholders": {
@@ -1838,16 +1838,16 @@
       }
     }
   },
-  "trustWhy": "El 7add ytla3 ki el colis yetrafadh wala commande ma tetconfirmach. Confirmi commandetek w 9ou3d el colis bech yarja3 el 7add.",
+  "trustWhy": "El 7add ytla3 ki el colis yeterfadh wala commande ma tetconfirmach. Confirmi commandetek w 5oudh el colis bech yarja3 el limite",
   "trustAppeal": "Nchouf ghalta? Ab3ath talab",
-  "trustAppealHint": "9olna 3lech t7eb nrajj3ou el 7add",
+  "trustAppealHint": "9olna 3lech t7eb nrajj3ou el limite",
   "trustAppealSend": "Ab3ath",
   "trustAppealOpen": "Talabek wsel, nraj3ouh fi a9rab wa9t",
-  "trustAppealAnswered": "Jewbna 3la talabek",
+  "trustAppealAnswered": "Jewebna 3la talabek",
   "ruleInvalidAutoBid": "El max lazem bin 0 w 100 000 DT",
-  "autoBidOpen": "Mzeyda auto",
-  "autoBidTitle": "Mzeyda automatique",
-  "autoBidHelp": "N7otlek mzeyda wa7da 3la wa7da, 7atta l max mte3ek. 7add ma ychouf el max mte3ek.",
+  "autoBidOpen": "Mozeyda auto",
+  "autoBidTitle": "Mozeyda automatique",
+  "autoBidHelp": "N7otlek mozeyda bi taref bi taref , 7atta limite max mte3ek. 7add ma ychouf el limite max mte3ek.",
   "autoBidMax": "Akther soum (DT)",
   "autoBidSave": "Sajjel",
   "autoBidMine": "Auto 7atta {amount}",
@@ -1859,13 +1859,13 @@
     }
   },
   "autoBidCancel": "Na77i el auto",
-  "autoBidSaved": "Mzeyda auto msajla",
+  "autoBidSaved": "Mozeyda auto msajla",
   "autoBidTag": "auto",
-  "rulePreBiddingOff": "El bayya3 ma 7allech el mzeyda 9bal el live 3la el 7aja hedhi",
-  "preBidOpen": "Mzeyda 9bal",
-  "preBidTitle": "Mzeyda 9bal el live",
-  "preBidHelp": "9oul akther soum t7ebb tod5el bih. Ki tebda el mzeyda, n7otlek mzeyda wa7da 3la wa7da 7atta l max mte3ek. 7add ma ychouf el max mte3ek.",
-  "preBidMine": "Mzeyda 9bal: 7atta {amount}",
+  "rulePreBiddingOff": "El bayya3 ma 7allech el mozeyda 9bal el live 3la el 7aja hedhi",
+  "preBidOpen": "Mozeyda 9bal",
+  "preBidTitle": "Mozeyda 9bal el live",
+  "preBidHelp": "9oul akther soum t7ebb tod5el bih. Ki tebda el mozeyda, n7otlek mozeyda wa7da 3la wa7da 7atta l max mte3ek. 7add ma ychouf el max mte3ek.",
+  "preBidMine": "Mozeyda 9bal: 7atta {amount}",
   "@preBidMine": {
     "placeholders": {
       "amount": {
@@ -1873,9 +1873,9 @@
       }
     }
   },
-  "preBidSaved": "Mzeydtek msajla",
-  "preBidCancel": "Na77i el mzeyda",
-  "preBidToggle": "Mzeyda 9bal el live",
+  "preBidSaved": "Mozeydtek msajla",
+  "preBidCancel": "Na77i el mozeyda",
+  "preBidToggle": "Mozeyda 9bal el live",
   "preBidCount": "{count} mzeydin",
   "@preBidCount": {
     "placeholders": {
@@ -1885,12 +1885,12 @@
     }
   },
   "openCamera": "El camera men hna",
-  "openCameraHelp": "Telifoun hedha y-bath el live",
-  "openControls": "Télécommande",
-  "openControlsHelp": "Telifoun theni: pin, mzeydet w commandes, bla camera",
-  "controlsBanner": "Télécommande · el camera fi telifoun e5er",
+  "openCameraHelp": "Telifoun hedha ybath el live",
+  "openControls": "Ta7akom 3an bo3ed",
+  "openControlsHelp": "Telifoun theni: 3aredh montajet w el mazadet w talabiyet bla camera ",
+  "controlsBanner": "Ta7akom 3an bo3ed · el camera fi telifoun e5er",
   "liveOrdersTab": "Commandes",
-  "liveOrdersEmpty": "Mazelt 7atta commande fel live hedha",
+  "liveOrdersEmpty": "Mazelt ma t3adet 7atta commande fel live hedha",
   "checkoutJoinsPackage": "Yemchi m3a {number} fel colis wa7ed: livraison bla flous",
   "@checkoutJoinsPackage": {
     "placeholders": {
@@ -1937,16 +1937,16 @@
   "checkAgain": "3awed el test",
   "checkChecking": "9a3ed ntesti",
   "checkOk": "Behi",
-  "checkWarning": "Ratte7",
+  "checkWarning": "rod belek",
   "checkFailed": "Mouch 5adem",
   "checkNoPreview": "Ma famech apercu lel camera",
-  "rehearsalButton": "Prova",
-  "rehearsalTitle": "Prova khassa",
-  "rehearsalBanner": "Prova khassa: 7add ma ychoufek, w el bi3 test barka. 7atta commande ma tetsna3.",
-  "rehearsalBuy": "Client test yechri",
-  "rehearsalPin": "Pin",
-  "rehearsalStartAuction": "Mzeyda test",
-  "rehearsalBid": "Client test yzid",
+  "rehearsalButton": "tajerba",
+  "rehearsalTitle": "Tajerba khassa",
+  "rehearsalBanner": "Tajerba khassa: 7add ma ychoufek, w el byou3 test barka. 7atta commande ma tet3ada.",
+  "rehearsalBuy": "Client tajribi yechri",
+  "rehearsalPin": "3arehd",
+  "rehearsalStartAuction": "Tajrebet mozeyda",
+  "rehearsalBid": "faux client yjareb yzeyed",
   "rehearsalClose": "Sakker",
   "rehearsalNoBid": "7atta 7ad ma zed",
   "rehearsalLeader": "El louwel: {buyer}",
@@ -1974,7 +1974,7 @@
       }
     }
   },
-  "rehearsalSales": "{count} bi3a test",
+  "rehearsalSales": "{count} test byou3",
   "@rehearsalSales": {
     "placeholders": {
       "count": {
@@ -1982,7 +1982,7 @@
       }
     }
   },
-  "rehearsalEnd": "Kammel el prova",
+  "rehearsalEnd": "Kammel el test",
   "liveRepeatWeekly": "Kol jem3a",
   "liveRepeatWeeklyHelp": "Ki youfa el live, el live eli ba3dou yetbarmej wa7dou jem3a ba3d, b nafs el produits eli mazelou.",
   "liveWeekly": "Kol jem3a",
@@ -2025,7 +2025,7 @@
       }
     }
   },
-  "liveWinnerAuction": "rba7 el enchère!",
+  "liveWinnerAuction": "rba7 el mazed!",
   "liveLeading": "{name} howa el a3la!",
   "@liveLeading": {
     "placeholders": {
@@ -2038,14 +2038,14 @@
   "liveSoundOff": "Sakket el sout",
   "liveSettings": "Réglages",
   "liveShareLabel": "Partagi",
-  "liveWalletLabel": "Commandti",
+  "liveWalletLabel": "Commandeti",
   "liveShopLabel": "Boutique",
-  "liveWalletTitle": "Commandti f el live hedha",
+  "liveWalletTitle": "Commandeti f el live hedha",
   "liveWalletEmpty": "Mazelt ma chrit chay f el live hedha. Kol produit tchrih yetzed lel commande.",
   "liveWalletCash": "El khlas cash ki tousel el commande, mafamech flous fil application.",
   "liveMyOrders": "Commandeti el kol",
-  "liveHideChat": "Khabbi el commentairat",
-  "liveShowChat": "Warri el commentairat",
+  "liveHideChat": "Khabbi el commentairet",
+  "liveShowChat": "Warri el commentairet",
   "liveLeave": "Okhrej mel live",
   "liveMaxBid": "Maximum",
   "liveBuyAction": "Echri taw · {price}",
@@ -2065,10 +2065,10 @@
     }
   },
   "liveDeliveryExtra": "+ livraison",
-  "liveLike": "N7ebbou",
-  "liveMyBidTitle": "Mise mta3ek",
+  "liveLike": "3jebni",
+  "liveMyBidTitle": "Mozeyda mta3ek",
   "liveWatchToWin": "Etfarej w erba7",
-  "liveGiveaway": "Giveaway",
+  "liveGiveaway": "Cadeaux",
   "liveGiveawayEntries": "{count} msharkin",
   "@liveGiveawayEntries": {
     "placeholders": {
@@ -2089,17 +2089,17 @@
   "accountSecurityTile": "Amen el hesab",
   "accountSecurityFrozenShort": "Mjammed 7atta nchoufouh",
   "accountSecurityTitle": "Amen el hesab",
-  "accountSecurityGoogle": "Hesabek mrbout b Google, ma 3andekch mot de passe fi FripiLive. Ken nsit, wala tsarq, wala tbaddel el telephone: rajja3 hesab Google mta3ek w odkhol mel jdid, tal9a kol chay kima howa.",
+  "accountSecurityGoogle": "Hesabek mrbout b Google, ma 3andekch mot de passe fi FripiLive. Ken nsit, wala tesra9 , wala tbaddel el telephone: rajja3 hesab Google mta3ek w odkhol mel jdid, tal9a kol chay kima howa.",
   "signOutOthers": "Okhrej mel telephonet lo5rin",
   "signOutOthersHelp": "Ysakker FripiLive fi kol telephone wala navigateur e5er, w hedha yeb9a.",
   "signOutOthersConfirm": "Nkharjouk men kol telephone e5er?",
   "signOutOthersYes": "Ey, okhrej",
   "signOutOthersDone": "Kharrejnek mel telephonet lo5rin.",
-  "reportHacked": "Hesabi tsarq",
+  "reportHacked": "Hesabi tesra9",
   "reportHackedHelp": "Njammdou el boutique, el lives w el commandet 7atta nchoufou hesabek b yeddina.",
-  "reportHackedTitle": "Hesabek tsarq?",
-  "reportHackedBody": "Ki tab3ath:\n• el lives elli fil hawa yetsakkrou\n• el boutique, el commandet el ma7loulin w el messaget yetjammdou\n• nkharjouk men kol telephone e5er\nBa3d nchoufou hesabek b yeddina w nraj3ouhlek.",
-  "reportHackedGoogleFirst": "9bal kol chay, amman hesab Google mta3ek (baddel el mot de passe).",
+  "reportHackedTitle": "Hesabek tesra9?",
+  "reportHackedBody": "Ki tab3ath:\n• el lives elli yemchiw yetsakkrou\n• el boutique, el commandet el ma7loulin w el messaget yetjammdou\n• nkharjouk men kol telephone e5er\nBa3d nchoufou hesabek b yeddina w nraj3ouhoulek.",
+  "reportHackedGoogleFirst": "9bal kol chay, amen hesab Google mta3ek (baddel el mot de passe).",
   "reportHackedNote": "Chnowa sar? (ikhtiyari)",
   "reportHackedSend": "Jammed hesabi",
   "reportHackedDone": "Jammedna hesabek. Nchoufouh w nraj3ouhlek.",
@@ -2111,7 +2111,7 @@
       }
     }
   },
-  "accountReleasedNote": "Chafna hesabek w rja3 ye5dem.",
+  "accountReleasedNote": "Chofna hsebek w rja3 ye5dem.",
   "notifBuyRequest": "{name} theb techri {code} {title} b {amount}",
   "@notifBuyRequest": {
     "description": "Seller notification: a buyer pressed Buy Now and holds the piece.",
@@ -2160,11 +2160,11 @@
     }
   },
   "notifBuyerNoPhone": "Ma 7attech noumrou",
-  "openChat": "Ftah chat",
+  "openChat": "7al chat",
   "chatWithBuyer": "A7ki m3a el client",
-  "talkToSeller": "A7ki m3a el bayya3",
-  "orderSentTitle": "Commandtek tba3thet",
-  "orderSentBody": "B3athna lel bayya3 esmek, adrestek, noumrou w chnouwa theb techri. Tnajjem t7ki m3ah tawa.",
+  "talkToSeller": "A7ki m3a el baye3",
+  "orderSentTitle": "Commande mte3ek tba3thet",
+  "orderSentBody": "B3athna lel baye3 esmek, adrestek, noumrouk w chnouwa theb techri. Tnajjem t7ki m3ah tawa.",
   "orderSentLater": "Ba3d",
   "orderMessageIntro": "Salam, confirmit el commande {number}.",
   "@orderMessageIntro": {
@@ -2230,7 +2230,7 @@
       }
     }
   },
-  "buyNowPrivacyNote": "Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.",
+  "buyNowPrivacyNote": "Ki tenzel 3la Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.",
   "@buyNowPrivacyNote": {
     "description": "Under Buy Now: the seller sees the buyer name and phone."
   },
@@ -2243,14 +2243,14 @@
       }
     }
   },
-  "buyerJoinLineHint": "El 9ta3 el kol mahjouzin. Ken wa7ed ma confirmach, tji 3lik.",
-  "buyerHolding": "Kammel commandtek",
+  "buyerJoinLineHint": "El 9taya3 el kol mahjouzin. Ken wa7ed ma confirmach, tji 3lik.",
+  "buyerHolding": "Kammel commande mte3ek",
   "@buyerHolding": {
     "description": "The buyer holds a unit: open their order in this live."
   },
-  "buyerWaiting": "Rak fel saf, tsanna dourek",
+  "buyerWaiting": "Rak fel saf, stana dourek",
   "buyerSoldOut": "Tba3et",
-  "buyerPreBid": "Mzeyda 9bal · men {price}",
+  "buyerPreBid": "Mozeyda 9bal · men {price}",
   "@buyerPreBid": {
     "description": "Auction not started, pre-bidding open.",
     "placeholders": {
@@ -2259,7 +2259,7 @@
       }
     }
   },
-  "buyerPreBidMine": "Mzeydtek: {price} · badel",
+  "buyerPreBidMine": "Mozeydtek: {price} · badel",
   "@buyerPreBidMine": {
     "placeholders": {
       "price": {
@@ -2267,17 +2267,17 @@
       }
     }
   },
-  "buyerAuctionSoon": "El mzed mazel ma bdech",
-  "buyerAuctionOver": "Kmel el mzed, tsanna el 9at3a el jeya",
-  "buyerGiveaway": "Giveaway: etfarej w tnajjem terba7",
+  "buyerAuctionSoon": "El mazed mazel ma bdech",
+  "buyerAuctionOver": "Kmel el mazed, stanna el 9at3a el jeya",
+  "buyerGiveaway": "Cadeaux: etfarej w tnajjem terba7",
   "@buyerGiveaway": {
     "description": "Layout only until the owner legal check (P3-08)."
   },
   "buyerVerifiedOnly": "El chra houni lel clients elli wosletlhom commande 9bal",
   "chipFixedPrice": "Soum fix",
-  "chipAuction": "Mzed",
-  "chipAuctionNow": "Mzed taw",
-  "chipAuctionOver": "Mzed kmel",
+  "chipAuction": "Mazed",
+  "chipAuctionNow": "Mazed taw",
+  "chipAuctionOver": "Mazed kmel",
   "@chipFixedPrice": {
     "description": "Selling-type tag on the product on show in the live room."
   }

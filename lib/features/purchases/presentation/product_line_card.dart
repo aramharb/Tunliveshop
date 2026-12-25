@@ -106,12 +106,16 @@ class _BuyerRow extends ConsumerWidget {
             ),
           ),
           if (reserved)
-            TextButton(
-              key: Key('pass-${purchase.id}'),
-              onPressed: () => unawaited(_pass(context, ref)),
-              child: Tooltip(
-                message: l10n.passToNextTooltip,
-                child: Text(l10n.passToNext),
+            // A long label wraps instead of pushing the name off the row.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 160),
+              child: TextButton(
+                key: Key('pass-${purchase.id}'),
+                onPressed: () => unawaited(_pass(context, ref)),
+                child: Tooltip(
+                  message: l10n.passToNextTooltip,
+                  child: Text(l10n.passToNext, textAlign: TextAlign.center),
+                ),
               ),
             ),
         ],

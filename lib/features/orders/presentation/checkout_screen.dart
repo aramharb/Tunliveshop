@@ -315,6 +315,8 @@ Future<bool> showOrderSentSheet(
   final talk = await showModalBottomSheet<bool>(
     context: context,
     useSafeArea: true,
+    // As tall as its text needs, not capped at 9/16 of the screen.
+    isScrollControlled: true,
     builder: (context) => _OrderSentSheet(toldSeller: toldSeller),
   );
   return talk ?? false;

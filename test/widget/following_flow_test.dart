@@ -70,7 +70,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Following shows the seller's live, the seller, the product, the search.
-    await tester.tap(find.text('Nitba3'));
+    await tester.tap(find.text('suivis'));
     await tester.pumpAndSettle();
     expect(find.text('Live tawa'), findsOneWidget);
     expect(find.byKey(const Key('live-l1')), findsOneWidget);
