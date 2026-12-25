@@ -832,7 +832,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopPickCover.
   ///
   /// In aeb, this message translates to:
-  /// **'Taswira el ambalage'**
+  /// **'taswiret l\'ambalage'**
   String get shopPickCover;
 
   /// No description provided for @shopDeliveryPolicy.

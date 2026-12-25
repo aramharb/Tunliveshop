@@ -400,7 +400,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get shopPickLogo => 'Logo';
 
   @override
-  String get shopPickCover => 'Taswira el ambalage';
+  String get shopPickCover => 'taswiret l\'ambalage';
 
   @override
   String get shopDeliveryPolicy => 'El livraison';
