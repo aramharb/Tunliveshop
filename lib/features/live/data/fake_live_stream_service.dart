@@ -4,9 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:livekit_client/livekit_client.dart';
 
 import 'package:souk_live/core/app_logger.dart';
+import 'package:souk_live/features/live/data/face_mask_processor.dart';
 import 'package:souk_live/features/live/data/live_stream_service.dart';
 import 'package:souk_live/features/live/data/media_permissions.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
+import 'package:souk_live/features/live/domain/face_mask.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_sync.dart';
 
@@ -17,12 +19,18 @@ class FakeLiveStreamService implements LiveStreamService {
     this.connectDelay = const Duration(milliseconds: 600),
     this.useCamera = true,
     this.frontCamera = true,
-  });
+    this.faceMaskOn,
+  }) : _mask = useCamera ? FaceMaskProcessor() : FakeFaceMask();
 
   final Duration connectDelay;
 
   /// Off in widget tests, where there is no camera plugin.
   final bool useCamera;
+
+  /// The seller's saved mask choice. The camera waits for it.
+  final Future<bool>? faceMaskOn;
+
+  final FaceMask _mask;
 
   final StreamController<LiveConnectionState> _states =
       StreamController<LiveConnectionState>.broadcast();
@@ -59,8 +67,15 @@ class FakeLiveStreamService implements LiveStreamService {
     if (_onAir && !_events.isClosed) _events.add(event);
   }
 
-  /// Mock mode and tests: plays a network drop or a quality change.
-  void simulate({LiveConnectionState? state, LinkQuality? quality}) {
+  /// Mock mode and tests: plays a network drop or a quality change, and a
+  /// face mask state where there is no camera.
+  void simulate({
+    LiveConnectionState? state,
+    LinkQuality? quality,
+    FaceMaskState? faceMask,
+  }) {
+    final mask = _mask;
+    if (faceMask != null && mask is FakeFaceMask) mask.simulate(faceMask);
     if (state != null) _emit(state);
     if (quality != null && !_disposed) _quality.value = quality;
   }
@@ -77,21 +92,55 @@ class FakeLiveStreamService implements LiveStreamService {
     required bool asSeller,
   }) async {
     _emit(const LiveConnecting());
-    if (asSeller && useCamera) await _openCamera();
+    if (asSeller) {
+      await _mask.setOn(on: await faceMaskOn ?? false);
+      if (useCamera) await _onCamera(_openCamera);
+    }
     await Future<void>.delayed(connectDelay);
     if (_disposed) return;
     _quality.value = LinkQuality.excellent;
     _emit(const LiveOnAir());
   }
 
+  /// Camera changes run one after the other, so none is left open.
+  Future<void> _cameraWork = Future.value();
+
+  Future<void> _onCamera(Future<void> Function() work) =>
+      _cameraWork = _cameraWork.then((_) async {
+        try {
+          await work();
+        } on Object catch (error) {
+          appLogger.w('Camera change failed', error: error);
+        }
+      });
+
+  /// The camera is never published here, and LiveKit restarts only a
+  /// published track: every change closes this one and opens a new one.
+  Future<void> _applyCamera() async {
+    await _closeCamera();
+    if (!cameraMuted) await _openCamera();
+  }
+
+  Future<void> _closeCamera() async {
+    final camera = _camera;
+    _camera = null;
+    if (!_disposed) _video.value = null;
+    await camera?.stop();
+    await camera?.dispose();
+  }
+
   Future<void> _openCamera() async {
+    if (_disposed) return;
     try {
       if (!await ensureCameraAndMic()) return;
-      final track = await LocalVideoTrack.createCameraTrack(
-        CameraCaptureOptions(
-          cameraPosition: frontCamera
-              ? CameraPosition.front
-              : CameraPosition.back,
+      final track = await FaceMaskProcessor.openAlone(
+        () => LocalVideoTrack.createCameraTrack(
+          CameraCaptureOptions(
+            cameraPosition: frontCamera
+                ? CameraPosition.front
+                : CameraPosition.back,
+            processor: _mask.processor,
+          ),
         ),
       );
       await track.start();
@@ -109,14 +158,9 @@ class FakeLiveStreamService implements LiveStreamService {
 
   @override
   Future<void> setCameraMuted({required bool muted}) async {
+    if (muted == cameraMuted) return;
     cameraMuted = muted;
-    final camera = _camera;
-    if (camera == null) return;
-    if (muted) {
-      await camera.mute();
-    } else {
-      await camera.unmute();
-    }
+    if (useCamera) await _onCamera(_applyCamera);
   }
 
   @override
@@ -131,10 +175,21 @@ class FakeLiveStreamService implements LiveStreamService {
   @override
   Future<void> switchCamera({required bool toFront}) async {
     frontCamera = toFront;
-    await _camera?.setCameraPosition(
-      toFront ? CameraPosition.front : CameraPosition.back,
-    );
+    if (useCamera) await _onCamera(_applyCamera);
   }
+
+  @override
+  ValueListenable<FaceMaskState> get faceMask => _mask.state;
+
+  @override
+  Future<void> setFaceMask({required bool on}) async {
+    final wasBlocked = _mask.blocked;
+    await _mask.setOn(on: on);
+    if (wasBlocked) await _onCamera(_applyCamera);
+  }
+
+  @override
+  Future<void> confirmNoFace() => _mask.confirmNoFace();
 
   @override
   Future<void> sendEvent(String topic, List<int> payload) async {}
@@ -143,8 +198,7 @@ class FakeLiveStreamService implements LiveStreamService {
   Future<void> dispose() async {
     _disposed = true;
     _video.value = null;
-    await _camera?.stop();
-    await _camera?.dispose();
+    await _onCamera(_closeCamera);
     await _states.close();
     await _events.close();
     _video.dispose();

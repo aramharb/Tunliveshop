@@ -7,6 +7,7 @@ import 'package:souk_live/features/analytics/presentation/live_stats_sheet.dart'
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/live/presentation/face_mask_providers.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -102,17 +103,42 @@ class _ElapsedChipState extends State<ElapsedChip> {
   }
 }
 
-/// Mic, camera on/off and camera switch for the seller.
+/// Mic, camera on/off, camera switch and face mask for the seller.
 class BroadcastControlsBar extends ConsumerWidget {
   const BroadcastControlsBar({required this.liveId, super.key});
 
   final String liveId;
+
+  /// Showing the face again cannot be undone for who is watching, so the
+  /// seller confirms it (scope 18.4).
+  static Future<bool> _confirmMaskOff(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(l10n.faceMaskOffConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            key: const Key('confirmFaceMaskOff'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.faceMaskOff),
+          ),
+        ],
+      ),
+    );
+    return sure ?? false;
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final controls = ref.watch(broadcastProvider(liveId));
     final notifier = ref.read(broadcastProvider(liveId).notifier);
+    final maskSupported = ref.watch(faceMaskSupportedProvider).value ?? false;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -140,6 +166,21 @@ class BroadcastControlsBar extends ConsumerWidget {
               ? () => unawaited(notifier.switchCamera())
               : null,
         ),
+        if (maskSupported) ...[
+          const SizedBox(width: 12),
+          IconButton.filledTonal(
+            key: const Key('toggleFaceMask'),
+            tooltip: controls.faceMaskOn ? l10n.faceMaskOff : l10n.faceMaskOn,
+            isSelected: controls.faceMaskOn,
+            icon: const Icon(Icons.theater_comedy),
+            onPressed: () async {
+              if (controls.faceMaskOn && !await _confirmMaskOff(context)) {
+                return;
+              }
+              if (context.mounted) await notifier.toggleFaceMask();
+            },
+          ),
+        ],
       ],
     );
   }

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BroadcastControls {
 
- bool get micOn; bool get cameraOn; bool get frontCamera;
+ bool get micOn; bool get cameraOn; bool get frontCamera; bool get faceMaskOn;
 /// Create a copy of BroadcastControls
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $BroadcastControlsCopyWith<BroadcastControls> get copyWith => _$BroadcastControl
 @override
 bool operator ==(Object other) {
   final _this = this as BroadcastControls;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BroadcastControls&&(identical(other.micOn, _this.micOn) || other.micOn == _this.micOn)&&(identical(other.cameraOn, _this.cameraOn) || other.cameraOn == _this.cameraOn)&&(identical(other.frontCamera, _this.frontCamera) || other.frontCamera == _this.frontCamera));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BroadcastControls&&(identical(other.micOn, _this.micOn) || other.micOn == _this.micOn)&&(identical(other.cameraOn, _this.cameraOn) || other.cameraOn == _this.cameraOn)&&(identical(other.frontCamera, _this.frontCamera) || other.frontCamera == _this.frontCamera)&&(identical(other.faceMaskOn, _this.faceMaskOn) || other.faceMaskOn == _this.faceMaskOn));
 }
 
 
 @override
 int get hashCode {
   final _this = this as BroadcastControls;
-  return Object.hash(runtimeType,_this.micOn,_this.cameraOn,_this.frontCamera);
+  return Object.hash(runtimeType,_this.micOn,_this.cameraOn,_this.frontCamera,_this.faceMaskOn);
 }
 
 @override
 String toString() {
   final _this = this as BroadcastControls;
-  return 'BroadcastControls(micOn: ${_this.micOn}, cameraOn: ${_this.cameraOn}, frontCamera: ${_this.frontCamera})';
+  return 'BroadcastControls(micOn: ${_this.micOn}, cameraOn: ${_this.cameraOn}, frontCamera: ${_this.frontCamera}, faceMaskOn: ${_this.faceMaskOn})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $BroadcastControlsCopyWith<$Res>  {
   factory $BroadcastControlsCopyWith(BroadcastControls value, $Res Function(BroadcastControls) _then) = _$BroadcastControlsCopyWithImpl;
 @useResult
 $Res call({
- bool micOn, bool cameraOn, bool frontCamera
+ bool micOn, bool cameraOn, bool frontCamera, bool faceMaskOn
 });
 
 
@@ -68,11 +68,12 @@ class _$BroadcastControlsCopyWithImpl<$Res>
 
 /// Create a copy of BroadcastControls
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? micOn = null,Object? cameraOn = null,Object? frontCamera = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? micOn = null,Object? cameraOn = null,Object? frontCamera = null,Object? faceMaskOn = null,}) {
   return _then(BroadcastControls(
 micOn: null == micOn ? _self.micOn : micOn // ignore: cast_nullable_to_non_nullable
 as bool,cameraOn: null == cameraOn ? _self.cameraOn : cameraOn // ignore: cast_nullable_to_non_nullable
 as bool,frontCamera: null == frontCamera ? _self.frontCamera : frontCamera // ignore: cast_nullable_to_non_nullable
+as bool,faceMaskOn: null == faceMaskOn ? _self.faceMaskOn : faceMaskOn // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool micOn,  bool cameraOn,  bool frontCamera)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool micOn,  bool cameraOn,  bool frontCamera,  bool faceMaskOn)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BroadcastControls() when $default != null:
-return $default(_that.micOn,_that.cameraOn,_that.frontCamera);case _:
+return $default(_that.micOn,_that.cameraOn,_that.frontCamera,_that.faceMaskOn);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.micOn,_that.cameraOn,_that.frontCamera);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool micOn,  bool cameraOn,  bool frontCamera)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool micOn,  bool cameraOn,  bool frontCamera,  bool faceMaskOn)  $default,) {final _that = this;
 switch (_that) {
 case _BroadcastControls():
-return $default(_that.micOn,_that.cameraOn,_that.frontCamera);case _:
+return $default(_that.micOn,_that.cameraOn,_that.frontCamera,_that.faceMaskOn);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.micOn,_that.cameraOn,_that.frontCamera);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool micOn,  bool cameraOn,  bool frontCamera)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool micOn,  bool cameraOn,  bool frontCamera,  bool faceMaskOn)?  $default,) {final _that = this;
 switch (_that) {
 case _BroadcastControls() when $default != null:
-return $default(_that.micOn,_that.cameraOn,_that.frontCamera);case _:
+return $default(_that.micOn,_that.cameraOn,_that.frontCamera,_that.faceMaskOn);case _:
   return null;
 
 }
@@ -214,12 +215,13 @@ return $default(_that.micOn,_that.cameraOn,_that.frontCamera);case _:
 
 
 class _BroadcastControls implements BroadcastControls {
-  const _BroadcastControls({this.micOn = true, this.cameraOn = true, this.frontCamera = true});
+  const _BroadcastControls({this.micOn = true, this.cameraOn = true, this.frontCamera = true, this.faceMaskOn = false});
   
 
 @override@JsonKey() final  bool micOn;
 @override@JsonKey() final  bool cameraOn;
 @override@JsonKey() final  bool frontCamera;
+@override@JsonKey() final  bool faceMaskOn;
 
 /// Create a copy of BroadcastControls
 /// with the given fields replaced by the non-null parameter values.
@@ -231,18 +233,18 @@ _$BroadcastControlsCopyWith<_BroadcastControls> get copyWith => __$BroadcastCont
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BroadcastControls&&(identical(other.micOn, micOn) || other.micOn == micOn)&&(identical(other.cameraOn, cameraOn) || other.cameraOn == cameraOn)&&(identical(other.frontCamera, frontCamera) || other.frontCamera == frontCamera));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BroadcastControls&&(identical(other.micOn, micOn) || other.micOn == micOn)&&(identical(other.cameraOn, cameraOn) || other.cameraOn == cameraOn)&&(identical(other.frontCamera, frontCamera) || other.frontCamera == frontCamera)&&(identical(other.faceMaskOn, faceMaskOn) || other.faceMaskOn == faceMaskOn));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,micOn,cameraOn,frontCamera);
+    return Object.hash(runtimeType,micOn,cameraOn,frontCamera,faceMaskOn);
 }
 
 @override
 String toString() {
-    return 'BroadcastControls(micOn: $micOn, cameraOn: $cameraOn, frontCamera: $frontCamera)';
+    return 'BroadcastControls(micOn: $micOn, cameraOn: $cameraOn, frontCamera: $frontCamera, faceMaskOn: $faceMaskOn)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$BroadcastControlsCopyWith<$Res> implements $BroadcastCont
   factory _$BroadcastControlsCopyWith(_BroadcastControls value, $Res Function(_BroadcastControls) _then) = __$BroadcastControlsCopyWithImpl;
 @override @useResult
 $Res call({
- bool micOn, bool cameraOn, bool frontCamera
+ bool micOn, bool cameraOn, bool frontCamera, bool faceMaskOn
 });
 
 
@@ -270,11 +272,12 @@ class __$BroadcastControlsCopyWithImpl<$Res>
 
 /// Create a copy of BroadcastControls
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? micOn = null,Object? cameraOn = null,Object? frontCamera = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? micOn = null,Object? cameraOn = null,Object? frontCamera = null,Object? faceMaskOn = null,}) {
   return _then(_BroadcastControls(
 micOn: null == micOn ? _self.micOn : micOn // ignore: cast_nullable_to_non_nullable
 as bool,cameraOn: null == cameraOn ? _self.cameraOn : cameraOn // ignore: cast_nullable_to_non_nullable
 as bool,frontCamera: null == frontCamera ? _self.frontCamera : frontCamera // ignore: cast_nullable_to_non_nullable
+as bool,faceMaskOn: null == faceMaskOn ? _self.faceMaskOn : faceMaskOn // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

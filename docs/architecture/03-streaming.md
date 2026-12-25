@@ -101,6 +101,34 @@ added, bids are accepted only by an Edge Function, never by the app.
   cannot replace the camera), no publishing, hidden. `livekit-webhook` leaves it out
   of the viewer count.
 
+## Seller face mask
+
+Android only for now; the button is hidden on iOS. Decision, alternatives and limits:
+`adr/0020-seller-face-mask.md`.
+
+```mermaid
+flowchart LR
+    C[Camera frame] --> P[Find heads: pose, up to 2]
+    P --> F[Face points on each head crop]
+    F -->|found| D[Draw cartoon face]
+    F -->|not found| H[Fit to 11 head points] --> D
+    D --> S[Encoder and seller preview]
+```
+
+- Runs on the seller's phone, on the camera track, before encoding: LiveKit and the
+  viewers only ever receive the masked picture. Simulcast is unchanged.
+- Each frame waits for its mask. A slow phone sends fewer frames, never an unmasked one.
+
+| Case | What viewers see |
+|---|---|
+| Head lost for under 1 s | Mask held in its last place, enlarged |
+| Head lost for over 1 s | Whole picture blurred until a head is found or the seller says no face is in the picture |
+| Any error in the mask | Black picture, sound continues |
+| Camera switch, or camera off then on | Mask is back on the new track before it is sent; if that fails, no video is sent |
+
+Release needs the ADR's pass mark on a real low-end phone: at least 15 fps at 720p (or a
+smaller capture size), no visible face in 5 minutes, no thermal shutdown in 30 minutes.
+
 ## Pre-live test and rehearsal (P4-06)
 
 - `DeviceCheckService` opens a local camera preview and the microphone, and

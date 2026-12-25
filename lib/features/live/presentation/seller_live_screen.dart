@@ -20,6 +20,7 @@ import 'package:souk_live/features/chat/presentation/live_chat_view.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/broadcast_controls.dart';
+import 'package:souk_live/features/live/presentation/face_mask_status.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/live/domain/live_shop.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
@@ -122,6 +123,7 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
     final cameraOn = ref.watch(
       broadcastProvider(widget.liveId).select((c) => c.cameraOn),
     );
+    final stream = ref.watch(liveStreamServiceProvider(widget.liveId));
     // Fake buyers run only while this screen is open and the live is on.
     if (onAir) ref.watch(fakeBuyerSimulatorProvider(widget.liveId));
 
@@ -172,7 +174,17 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
                     alignment: Alignment.bottomCenter,
                     child: Padding(
                       padding: const EdgeInsets.all(8),
-                      child: BroadcastControlsBar(liveId: widget.liveId),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (cameraOn)
+                            FaceMaskStatus(
+                              state: stream.faceMask,
+                              onNoFace: stream.confirmNoFace,
+                            ),
+                          BroadcastControlsBar(liveId: widget.liveId),
+                        ],
+                      ),
                     ),
                   ),
               ],

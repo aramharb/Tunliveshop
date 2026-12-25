@@ -281,7 +281,7 @@ final class LiveStreamServiceProvider
   }
 }
 
-String _$liveStreamServiceHash() => r'f84db7c322ab3dfd1a7ed540f3b7472fcf515da3';
+String _$liveStreamServiceHash() => r'471e00c165f6bc5511a5c8f807b22f4d49523f56';
 
 /// One stream connection per live screen, closed when the screen goes.
 
@@ -1211,19 +1211,22 @@ final class FakeBuyerSimulatorFamily extends $Family
   String toString() => r'fakeBuyerSimulatorProvider';
 }
 
-/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// The seller's mic, camera, camera side and face mask for one live
+/// (scope 2.6 and 18.4). Every
 /// change goes to the stream; the app going to the background only mutes the
 /// camera for a moment and keeps the seller's own choice.
 
 @ProviderFor(Broadcast)
 final broadcastProvider = BroadcastFamily._();
 
-/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// The seller's mic, camera, camera side and face mask for one live
+/// (scope 2.6 and 18.4). Every
 /// change goes to the stream; the app going to the background only mutes the
 /// camera for a moment and keeps the seller's own choice.
 final class BroadcastProvider
     extends $NotifierProvider<Broadcast, BroadcastControls> {
-  /// The seller's mic, camera and camera side for one live (scope 2.6). Every
+  /// The seller's mic, camera, camera side and face mask for one live
+  /// (scope 2.6 and 18.4). Every
   /// change goes to the stream; the app going to the background only mutes the
   /// camera for a moment and keeps the seller's own choice.
   BroadcastProvider._({
@@ -1270,9 +1273,10 @@ final class BroadcastProvider
   }
 }
 
-String _$broadcastHash() => r'8b6c99a4bf7ab41e5688ff1e12c39173badd8409';
+String _$broadcastHash() => r'6fbb6321d187707a55c7dfc85dd83ecf3b12e13a';
 
-/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// The seller's mic, camera, camera side and face mask for one live
+/// (scope 2.6 and 18.4). Every
 /// change goes to the stream; the app going to the background only mutes the
 /// camera for a moment and keeps the seller's own choice.
 
@@ -1294,7 +1298,8 @@ final class BroadcastFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The seller's mic, camera and camera side for one live (scope 2.6). Every
+  /// The seller's mic, camera, camera side and face mask for one live
+  /// (scope 2.6 and 18.4). Every
   /// change goes to the stream; the app going to the background only mutes the
   /// camera for a moment and keeps the seller's own choice.
 
@@ -1305,7 +1310,8 @@ final class BroadcastFamily extends $Family
   String toString() => r'broadcastProvider';
 }
 
-/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// The seller's mic, camera, camera side and face mask for one live
+/// (scope 2.6 and 18.4). Every
 /// change goes to the stream; the app going to the background only mutes the
 /// camera for a moment and keeps the seller's own choice.
 
