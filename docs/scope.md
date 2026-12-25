@@ -1,6 +1,7 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.0, validated by the owner on 14 Dec 2026.** Written from the owner's
+> **Status: v1.2, 25 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.2
+> adds section 18.4). Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -1096,6 +1097,16 @@ from sections 1 to 17, the decision wins.*
 Anything not written in sections 1 to 18 is out of scope, in addition to section 5.
 For example: online payment of any kind, an admin, moderator or courier app,
 desktop apps, a smart TV or web buyer app, and sales outside Tunisia.
+
+## 18.4. Face mask for the seller (25 Dec 2026)
+
+Asked by the owner on 23 and 25 Dec 2026.
+
+- A seller can cover only their face with a cartoon face that follows the head, before
+  and during a live. Hair, clothes, hands, products and the room stay real.
+- It is free and runs on the seller's phone. While it is on, a picture that could not
+  be masked is blurred or black, never the real one.
+- Android first. On iPhone the button stays hidden until its native part is built.
 
 # 19. Changing this file
 

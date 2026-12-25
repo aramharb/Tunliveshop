@@ -12,6 +12,7 @@ abstract class BroadcastControls with _$BroadcastControls {
     @Default(true) bool micOn,
     @Default(true) bool cameraOn,
     @Default(true) bool frontCamera,
+    @Default(false) bool faceMaskOn,
   }) = _BroadcastControls;
 }
 

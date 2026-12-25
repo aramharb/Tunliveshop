@@ -14,6 +14,7 @@ import 'package:souk_live/features/live/domain/live_giveaway.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/domain/live_sync.dart';
 import 'package:souk_live/features/live/domain/pre_live_check.dart';
+import 'package:souk_live/features/live/presentation/face_mask_providers.dart';
 import 'package:souk_live/features/purchases/data/fake_buyer_simulator.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -44,12 +45,14 @@ class LiveCapture extends _$LiveCapture {
 @riverpod
 LiveStreamService liveStreamService(Ref ref, String liveId) {
   final capture = ref.read(liveCaptureProvider(liveId));
+  final faceMaskOn = ref.read(faceMaskChoiceProvider.future);
   final service = ref.watch(appEnvProvider).usesFakeData
       ? FakeLiveStreamService(
           useCamera: ref.watch(useDeviceCameraProvider),
           frontCamera: capture.front,
+          faceMaskOn: faceMaskOn,
         )
-      : LiveKitStreamService(capture: capture);
+      : LiveKitStreamService(capture: capture, faceMaskOn: faceMaskOn);
   ref.onDispose(() => unawaited(service.dispose()));
   return service;
 }
@@ -174,15 +177,22 @@ FakeBuyerSimulator? fakeBuyerSimulator(Ref ref, String liveId) {
   return simulator;
 }
 
-/// The seller's mic, camera and camera side for one live (scope 2.6). Every
+/// The seller's mic, camera, camera side and face mask for one live
+/// (scope 2.6 and 18.4). Every
 /// change goes to the stream; the app going to the background only mutes the
 /// camera for a moment and keeps the seller's own choice.
 @riverpod
 class Broadcast extends _$Broadcast {
   @override
-  BroadcastControls build(String liveId) => BroadcastControls(
-    frontCamera: ref.read(liveCaptureProvider(liveId)).front,
-  );
+  BroadcastControls build(String liveId) {
+    ref.listen(faceMaskChoiceProvider, (_, next) {
+      if (next.value case final on?) state = state.copyWith(faceMaskOn: on);
+    });
+    return BroadcastControls(
+      frontCamera: ref.read(liveCaptureProvider(liveId)).front,
+      faceMaskOn: ref.read(faceMaskChoiceProvider).value ?? false,
+    );
+  }
 
   LiveStreamService get _service => ref.read(liveStreamServiceProvider(liveId));
 
@@ -199,6 +209,19 @@ class Broadcast extends _$Broadcast {
   Future<void> switchCamera() async {
     state = state.copyWith(frontCamera: !state.frontCamera);
     await _service.switchCamera(toFront: state.frontCamera);
+  }
+
+  /// Turned on at once. The screen asks before turning it off (scope 18.4).
+  Future<void> toggleFaceMask() async {
+    // Never before the saved choice has reached the camera.
+    await ref.read(faceMaskChoiceProvider.future);
+    if (!ref.mounted) return;
+    final on = !state.faceMaskOn;
+    state = state.copyWith(faceMaskOn: on);
+    await Future.wait([
+      _service.setFaceMask(on: on),
+      ref.read(faceMaskChoiceProvider.notifier).choose(on: on),
+    ]);
   }
 
   /// App to the background: mute, never unpublish (FE-16).

@@ -143,6 +143,11 @@ jobs:
       - name: Build APK
         run: flutter build apk --release --dart-define=APP_MODE=mock
 
+      # After the APK, which sets up Gradle and the Flutter plugins.
+      - name: Test the face mask (Kotlin)
+        run: ./gradlew :app:testDebugUnitTest
+        working-directory: android
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

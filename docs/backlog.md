@@ -76,6 +76,7 @@ until the owner gives real keys (P1-15).
 | P4-06 | Pre-live tech test and private rehearsal mode | 2.5 | P1-05 | Rehearsal purchases never create orders | done |
 | P4-07 | Recurring lives and interested-buyer count | 2.4 | P3-01 | Weekly live repeats | done |
 | P4-08 | Web seller dashboard | 1, 18.2 | Phase 2 | After the phone apps | done (hosting waits on the owner) |
+| P4-12 | Seller face mask: a cartoon face over the seller's own, before and during the live (Android; iPhone later) | 18.4 | P1-05, P4-06 | No raw picture leaves the mask while it is on (test); at least 15 fps on a low-end phone (ADR 0020) | built, waiting for a test on a real phone |
 
 ## Not planned (owner decisions)
 

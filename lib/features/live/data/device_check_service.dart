@@ -3,19 +3,41 @@ import 'package:dio/dio.dart';
 import 'package:livekit_client/livekit_client.dart';
 
 import 'package:souk_live/core/app_logger.dart';
+import 'package:souk_live/features/live/data/face_mask_processor.dart';
 import 'package:souk_live/features/live/data/media_permissions.dart';
 import 'package:souk_live/features/live/domain/pre_live_check.dart';
 
 /// A camera test: whether a camera opened, and its preview when there is
-/// one to show.
-typedef CameraTest = ({bool works, LocalVideoTrack? preview});
+/// one to show, with its face mask (scope 18.4).
+typedef CameraTest = ({bool works, LocalVideoTrack? preview, FaceMask? mask});
+
+/// The preview of a check, with the face mask in place from the start.
+Future<CameraTest> _openPreview({
+  required bool front,
+  required bool faceMaskOn,
+}) async {
+  final mask = FaceMaskProcessor(on: faceMaskOn);
+  final track = await FaceMaskProcessor.openAlone(
+    () => LocalVideoTrack.createCameraTrack(
+      CameraCaptureOptions(
+        cameraPosition: front ? CameraPosition.front : CameraPosition.back,
+        processor: mask,
+      ),
+    ),
+  );
+  await track.start();
+  return (works: true, preview: track, mask: mask);
+}
 
 /// The phone checks before a live (scope 2.5): camera, microphone and
 /// network. Nothing here joins a live or sends video anywhere.
 abstract interface class DeviceCheckService {
-  /// Opens the [front] or back camera for a local preview. The caller stops
-  /// the returned preview.
-  Future<CameraTest> openCamera({required bool front});
+  /// Opens the [front] or back camera for a local preview, masked from the
+  /// first picture when [faceMaskOn]. The caller stops the returned preview.
+  Future<CameraTest> openCamera({
+    required bool front,
+    required bool faceMaskOn,
+  });
 
   /// Opens the microphone and closes it again: true when it works.
   Future<bool> testMic();
@@ -36,19 +58,18 @@ class DeviceCheckServiceImpl implements DeviceCheckService {
   final String anonKey;
 
   @override
-  Future<CameraTest> openCamera({required bool front}) async {
+  Future<CameraTest> openCamera({
+    required bool front,
+    required bool faceMaskOn,
+  }) async {
     try {
-      if (!await ensureCameraAndMic()) return (works: false, preview: null);
-      final track = await LocalVideoTrack.createCameraTrack(
-        CameraCaptureOptions(
-          cameraPosition: front ? CameraPosition.front : CameraPosition.back,
-        ),
-      );
-      await track.start();
-      return (works: true, preview: track);
+      if (!await ensureCameraAndMic()) {
+        return (works: false, preview: null, mask: null);
+      }
+      return await _openPreview(front: front, faceMaskOn: faceMaskOn);
     } on Object catch (error) {
       appLogger.w('Camera check failed', error: error);
-      return (works: false, preview: null);
+      return (works: false, preview: null, mask: null);
     }
   }
 
@@ -114,23 +135,28 @@ class FakeDeviceCheckService implements DeviceCheckService {
   /// The last camera asked for, so tests can see the switch.
   bool? lastFront;
 
+  /// Whether that camera was opened masked, and its mask.
+  bool? lastFaceMaskOn;
+  FakeFaceMask? lastMask;
+
   @override
-  Future<CameraTest> openCamera({required bool front}) async {
+  Future<CameraTest> openCamera({
+    required bool front,
+    required bool faceMaskOn,
+  }) async {
     lastFront = front;
-    if (!cameraWorks) return (works: false, preview: null);
-    if (!useCamera) return (works: true, preview: null);
+    lastFaceMaskOn = faceMaskOn;
+    if (!cameraWorks) return (works: false, preview: null, mask: null);
+    if (!useCamera) {
+      final mask = lastMask = FakeFaceMask(on: faceMaskOn);
+      return (works: true, preview: null, mask: mask);
+    }
     try {
-      final track = await LocalVideoTrack.createCameraTrack(
-        CameraCaptureOptions(
-          cameraPosition: front ? CameraPosition.front : CameraPosition.back,
-        ),
-      );
-      await track.start();
-      return (works: true, preview: track);
+      return await _openPreview(front: front, faceMaskOn: faceMaskOn);
     } on Object catch (error) {
       // No camera is fine in mock mode: the screen shows a placeholder.
       appLogger.w('Camera preview unavailable', error: error);
-      return (works: true, preview: null);
+      return (works: true, preview: null, mask: null);
     }
   }
 

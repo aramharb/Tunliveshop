@@ -4,8 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:livekit_client/livekit_client.dart';
 
 import 'package:souk_live/core/app_logger.dart';
+import 'package:souk_live/features/live/data/face_mask_processor.dart';
 import 'package:souk_live/features/live/data/media_permissions.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
+import 'package:souk_live/features/live/domain/face_mask.dart';
 import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_sync.dart';
 import 'package:souk_live/features/live/domain/pre_live_check.dart';
@@ -41,6 +43,14 @@ abstract interface class LiveStreamService {
   /// Switches between the front and the back camera.
   Future<void> switchCamera({required bool toFront});
 
+  /// What the seller's face mask does to the picture now (scope 18.4).
+  ValueListenable<FaceMaskState> get faceMask;
+
+  Future<void> setFaceMask({required bool on});
+
+  /// The seller says no face is in the picture, so it need not be blurred.
+  Future<void> confirmNoFace();
+
   Future<void> sendEvent(String topic, List<int> payload);
 
   /// Changes from the live's data channel, decoded (scope 4.2).
@@ -51,7 +61,7 @@ abstract interface class LiveStreamService {
 
 /// Real streaming over LiveKit (used once keys exist, Milestone 4).
 class LiveKitStreamService implements LiveStreamService {
-  LiveKitStreamService({this.capture = defaultCapture})
+  LiveKitStreamService({this.capture = defaultCapture, this.faceMaskOn})
     : room = Room(
         roomOptions: const RoomOptions(
           adaptiveStream: true,
@@ -89,6 +99,29 @@ class LiveKitStreamService implements LiveStreamService {
   /// The camera and starting quality the pre-live check chose (P4-06).
   /// LiveKit then adapts the quality to the network on its own.
   final CaptureChoice capture;
+
+  /// The seller's saved mask choice. The camera waits for it.
+  final Future<bool>? faceMaskOn;
+
+  final FaceMask _mask = FaceMaskProcessor();
+
+  /// The seller's camera is off, or the app is in the background.
+  bool _cameraOff = false;
+
+  /// Camera changes run one after the other: two at once could leave a
+  /// camera running that should be closed.
+  Future<void> _cameraWork = Future.value();
+
+  Future<void> _onCamera(Future<void> Function(LocalVideoTrack camera) work) =>
+      _cameraWork = _cameraWork.then((_) async {
+        final camera = _camera;
+        if (camera == null) return;
+        try {
+          await work(camera);
+        } on Object catch (error, stack) {
+          appLogger.e('Camera change failed', error: error, stackTrace: stack);
+        }
+      });
 
   late final EventsListener<RoomEvent> _listener;
   final StreamController<LiveConnectionState> _states =
@@ -129,6 +162,8 @@ class LiveKitStreamService implements LiveStreamService {
   }) async {
     _emit(const LiveConnecting());
     try {
+      // First, so a change made while connecting is not undone.
+      if (asSeller) await _mask.setOn(on: await faceMaskOn ?? false);
       if (asSeller && !await ensureCameraAndMic()) {
         _emit(const LiveFailed('camera-permission'));
         return;
@@ -136,15 +171,23 @@ class LiveKitStreamService implements LiveStreamService {
       await room.connect(url, token);
       if (asSeller) {
         final local = room.localParticipant;
-        await local?.setCameraEnabled(
-          true,
-          cameraCaptureOptions: CameraCaptureOptions(
-            cameraPosition: capture.front
-                ? CameraPosition.front
-                : CameraPosition.back,
-            params: videoParametersFor(capture.preset),
+        final camera = await FaceMaskProcessor.openAlone(
+          () => LocalVideoTrack.createCameraTrack(
+            CameraCaptureOptions(
+              cameraPosition: capture.front
+                  ? CameraPosition.front
+                  : CameraPosition.back,
+              params: videoParametersFor(capture.preset),
+              processor: _mask.processor,
+            ),
           ),
         );
+        try {
+          await local?.publishVideoTrack(camera);
+        } on Object {
+          await camera.stop();
+          rethrow;
+        }
         await local?.setMicrophoneEnabled(true);
         _video.value = local?.videoTrackPublications
             .where((p) => p.source == TrackSource.camera)
@@ -159,15 +202,15 @@ class LiveKitStreamService implements LiveStreamService {
   }
 
   @override
-  Future<void> setCameraMuted({required bool muted}) async {
-    final track = _camera;
-    if (track == null) return;
-    if (muted) {
-      await track.mute();
-    } else {
-      await track.unmute();
-    }
-  }
+  Future<void> setCameraMuted({required bool muted}) =>
+      _onCamera((camera) async {
+        _cameraOff = muted;
+        if (muted) {
+          await camera.mute();
+        } else if (camera.muted) {
+          await camera.reopenMasked(_mask);
+        }
+      });
 
   @override
   Future<void> setMicMuted({required bool muted}) async {
@@ -189,11 +232,29 @@ class LiveKitStreamService implements LiveStreamService {
   }
 
   @override
-  Future<void> switchCamera({required bool toFront}) async {
-    await _camera?.setCameraPosition(
-      toFront ? CameraPosition.front : CameraPosition.back,
-    );
+  Future<void> switchCamera({required bool toFront}) =>
+      _onCamera((camera) async {
+        await camera.setCameraPosition(
+          toFront ? CameraPosition.front : CameraPosition.back,
+        );
+        if (!_cameraOff) await camera.showMasked(_mask);
+      });
+
+  @override
+  ValueListenable<FaceMaskState> get faceMask => _mask.state;
+
+  @override
+  Future<void> setFaceMask({required bool on}) async {
+    final wasBlocked = _mask.blocked;
+    await _mask.setOn(on: on);
+    if (!wasBlocked) return;
+    await _onCamera((camera) async {
+      if (!_cameraOff) await camera.reopenMasked(_mask);
+    });
   }
+
+  @override
+  Future<void> confirmNoFace() => _mask.confirmNoFace();
 
   @override
   Future<void> sendEvent(String topic, List<int> payload) async {

@@ -635,6 +635,29 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get cameraOffNotice => 'El camera tafya';
 
   @override
+  String get faceMaskOn => 'Khabbi wejhi';
+
+  @override
+  String get faceMaskOff => 'Warri wejhi';
+
+  @override
+  String get faceMaskActive => 'Wejhek m5obbi';
+
+  @override
+  String get faceMaskOffConfirm =>
+      'El nes el kol bech ychoufou wejhek. Met2aked?';
+
+  @override
+  String get faceMaskLost => 'Ma l9inech wejhek, 5abbina el taswira el kol';
+
+  @override
+  String get faceMaskNoFace => 'Wejhi mouch fel taswira';
+
+  @override
+  String get faceMaskFailed =>
+      'El masque wa9ef, sakkarna el camera bech wejhek ma yodhherch';
+
+  @override
   String get linkExcellent => 'Connexion behya barcha';
 
   @override

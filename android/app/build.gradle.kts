@@ -30,6 +30,11 @@ android {
         versionName = flutter.versionName
     }
 
+    androidResources {
+        // The face mask models are read straight from the APK.
+        noCompress += "task"
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
@@ -47,4 +52,13 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Same WebRTC build as flutter_webrtc, which brings it into the app; only
+    // needed here to compile the face mask's video processor.
+    compileOnly("io.github.webrtc-sdk:android:150.7871.09")
+    // Newest version that still installs below Android 9 (ADR 0020).
+    implementation("com.google.mediapipe:tasks-vision:1.2.3")
+    testImplementation("junit:junit:4.13.2")
 }

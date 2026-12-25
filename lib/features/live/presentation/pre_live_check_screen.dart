@@ -9,9 +9,12 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/live/data/face_mask_processor.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/domain/pre_live_check.dart';
+import 'package:souk_live/features/live/presentation/face_mask_providers.dart';
+import 'package:souk_live/features/live/presentation/face_mask_status.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/live/presentation/pre_live_providers.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
@@ -37,6 +40,7 @@ class _PreLiveCheckState extends ConsumerState<PreLiveCheckScreen> {
   CheckState _mic = CheckState.checking;
   LinkQuality _quality = LinkQuality.unknown;
   LocalVideoTrack? _preview;
+  FaceMask? _mask;
   bool _starting = false;
 
   @override
@@ -73,15 +77,27 @@ class _PreLiveCheckState extends ConsumerState<PreLiveCheckScreen> {
     final old = _preview;
     _preview = null;
     await old?.stop();
+    if (!mounted) return;
+    // Known before the camera opens, so the first picture is masked.
+    final maskOn = await ref.read(faceMaskChoiceProvider.future);
+    if (!mounted) return;
     final test = await ref
         .read(deviceCheckServiceProvider)
-        .openCamera(front: _front);
+        .openCamera(front: _front, faceMaskOn: maskOn);
+    if (!mounted) {
+      await test.preview?.stop();
+      return;
+    }
+    // The seller may have changed it while the camera was opening.
+    final wanted = ref.read(faceMaskChoiceProvider).value ?? maskOn;
+    if (wanted != maskOn) await test.mask?.setOn(on: wanted);
     if (!mounted) {
       await test.preview?.stop();
       return;
     }
     setState(() {
       _preview = test.preview;
+      _mask = test.mask;
       _camera = test.works ? CheckState.ok : CheckState.failed;
     });
   }
@@ -89,6 +105,20 @@ class _PreLiveCheckState extends ConsumerState<PreLiveCheckScreen> {
   Future<void> _switchCamera() async {
     setState(() => _front = !_front);
     await _openCamera();
+  }
+
+  /// Nobody is watching yet, so no question is asked (scope 18.4).
+  Future<void> _toggleMask() async {
+    final on = !await ref.read(faceMaskChoiceProvider.future);
+    if (!mounted) return;
+    final saved = ref.read(faceMaskChoiceProvider.notifier).choose(on: on);
+    final mask = _mask;
+    if (mask != null && mask.blocked) {
+      await _openCamera();
+    } else {
+      await mask?.setOn(on: on);
+    }
+    await saved;
   }
 
   Future<void> _goLive() async {
@@ -136,6 +166,8 @@ class _PreLiveCheckState extends ConsumerState<PreLiveCheckScreen> {
     );
     final ready = readyToGoLive(readiness);
     final onAir = live?.status == LiveStatus.live;
+    final maskOn = ref.watch(faceMaskChoiceProvider).value ?? false;
+    final mask = _mask;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.checkTitle)),
@@ -164,6 +196,22 @@ class _PreLiveCheckState extends ConsumerState<PreLiveCheckScreen> {
               ),
             ),
           ),
+          if (ref.watch(faceMaskSupportedProvider).value ?? false)
+            Center(
+              child: TextButton.icon(
+                key: const Key('checkFaceMask'),
+                onPressed: () => unawaited(_toggleMask()),
+                icon: const Icon(Icons.theater_comedy),
+                label: Text(maskOn ? l10n.faceMaskOff : l10n.faceMaskOn),
+              ),
+            ),
+          if (mask != null)
+            Center(
+              child: FaceMaskStatus(
+                state: mask.state,
+                onNoFace: mask.confirmNoFace,
+              ),
+            ),
           if (_quality == LinkQuality.poor || _quality == LinkQuality.lost)
             Card(
               key: const Key('weakNetworkWarning'),

@@ -1267,6 +1267,48 @@ abstract class AppLocalizations {
   /// **'El camera tafya'**
   String get cameraOffNotice;
 
+  /// No description provided for @faceMaskOn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Khabbi wejhi'**
+  String get faceMaskOn;
+
+  /// No description provided for @faceMaskOff.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Warri wejhi'**
+  String get faceMaskOff;
+
+  /// No description provided for @faceMaskActive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wejhek m5obbi'**
+  String get faceMaskActive;
+
+  /// No description provided for @faceMaskOffConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El nes el kol bech ychoufou wejhek. Met2aked?'**
+  String get faceMaskOffConfirm;
+
+  /// No description provided for @faceMaskLost.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma l9inech wejhek, 5abbina el taswira el kol'**
+  String get faceMaskLost;
+
+  /// No description provided for @faceMaskNoFace.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Wejhi mouch fel taswira'**
+  String get faceMaskNoFace;
+
+  /// No description provided for @faceMaskFailed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El masque wa9ef, sakkarna el camera bech wejhek ma yodhherch'**
+  String get faceMaskFailed;
+
   /// No description provided for @linkExcellent.
   ///
   /// In aeb, this message translates to:
