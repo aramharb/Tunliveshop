@@ -21,7 +21,7 @@ void main() {
     expect(_labels(tester), [
       'Accueil',
       'Lawwej',
-      'Nitba3',
+      'suivis',
       'Commandes',
       'Profil',
     ]);
@@ -31,7 +31,7 @@ void main() {
     await tester.tap(find.text('Lawwej'));
     await tester.pumpAndSettle();
     expect(find.byType(SearchBar), findsOneWidget);
-    await tester.tap(find.text('Nitba3'));
+    await tester.tap(find.text('suivis'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('followingDiscover')), findsOneWidget);
     await tester.tap(find.text('Commandes'));

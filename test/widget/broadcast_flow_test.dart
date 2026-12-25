@@ -52,7 +52,7 @@ void main() {
     await tester.tap(find.byKey(const Key('toggleCamera')));
     await tester.pump();
     expect(service.cameraMuted, isTrue);
-    expect(find.text('El camera mtafya'), findsOneWidget);
+    expect(find.text('El camera tafya'), findsOneWidget);
     final switchButton = tester.widget<IconButton>(
       find.byKey(const Key('switchCamera')),
     );
@@ -70,10 +70,10 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('reconnectMessage')), findsNothing);
 
-    // Ending asks first; Batel keeps the live on.
+    // Ending asks first; "cancel" keeps the live on.
     await tester.tap(find.byKey(const Key('endLive')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Batel'));
+    await tester.tap(find.text('cancel'));
     await tester.pumpAndSettle();
     expect(db.lives[live.id]!.status, LiveStatus.live);
     await tester.tap(find.byKey(const Key('endLive')));

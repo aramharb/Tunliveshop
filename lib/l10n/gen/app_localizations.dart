@@ -154,7 +154,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveReconnecting.
   ///
   /// In aeb, this message translates to:
-  /// **'El connexion ta7et, 9a3ed nraj3ouha...'**
+  /// **'El connexion ta7et, 9a3din nraj3ou faha...'**
   String get liveReconnecting;
 
   /// No description provided for @liveEnded.
@@ -184,7 +184,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginSubtitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Chri w bi3 fel live, b soum mezyen'**
+  /// **'echhri w bi3 fel live, b soum sem7'**
   String get loginSubtitle;
 
   /// No description provided for @loginGoogle.
@@ -196,7 +196,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginGoogleSoon.
   ///
   /// In aeb, this message translates to:
-  /// **'Google yemchi ki nzidou el mfeti7'**
+  /// **'Google yemchi ki nzidouh el key'**
   String get loginGoogleSoon;
 
   /// No description provided for @loginDevBuyer.
@@ -262,7 +262,7 @@ abstract class AppLocalizations {
   /// No description provided for @cancel.
   ///
   /// In aeb, this message translates to:
-  /// **'Batel'**
+  /// **'cancel'**
   String get cancel;
 
   /// No description provided for @pinnedItemTitle.
@@ -364,7 +364,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleNotFound.
   ///
   /// In aeb, this message translates to:
-  /// **'Ma l9inech'**
+  /// **'mch mawjoud'**
   String get ruleNotFound;
 
   /// No description provided for @ruleLiveNotOn.
@@ -382,7 +382,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileRoleSeller.
   ///
   /// In aeb, this message translates to:
-  /// **'Bayya3'**
+  /// **'baya3'**
   String get profileRoleSeller;
 
   /// No description provided for @profileRoleBuyer.
@@ -418,13 +418,13 @@ abstract class AppLocalizations {
   /// No description provided for @buyReserved.
   ///
   /// In aeb, this message translates to:
-  /// **'Mabrouk! El produit mahjouzlek, el bayya3 bech ykallmek bech t2akked'**
+  /// **'Mabrouk! El produit mahjouzlek, el bayya3 bech ykallmek bech yconfirmi'**
   String get buyReserved;
 
   /// No description provided for @buyBackup.
   ///
   /// In aeb, this message translates to:
-  /// **'Sbe9ek 7ad. Enti n°{position} fil liste: ken el lowel ma akkedch, el bayya3 ykallmek'**
+  /// **'seb9ouk fel offre. Enti n°{position} fil liste: ken el lowel ma akkedch, el bayya3 ykallmek'**
   String buyBackup(int position);
 
   /// No description provided for @buyStatusReserved.
@@ -442,13 +442,13 @@ abstract class AppLocalizations {
   /// No description provided for @ruleSoldOut.
   ///
   /// In aeb, this message translates to:
-  /// **'Tbe3 kol chay, sbe9ek 7ad'**
+  /// **'Tbe3 kol chay, sbe9ouk elli jaw bekry'**
   String get ruleSoldOut;
 
   /// No description provided for @ruleNotForSale.
   ///
   /// In aeb, this message translates to:
-  /// **'El produit hedha ma yetbe3ch b Echri taw'**
+  /// **'El produit hedha ma yetbe3ch b boutton Echri taw'**
   String get ruleNotForSale;
 
   /// No description provided for @ruleNotPinnable.
@@ -466,7 +466,7 @@ abstract class AppLocalizations {
   /// No description provided for @buyersPanelEmpty.
   ///
   /// In aeb, this message translates to:
-  /// **'Mazelt 7atta 7ad ma chra'**
+  /// **'mazel machra had '**
   String get buyersPanelEmpty;
 
   /// No description provided for @purchaseStatusReserved.
@@ -478,19 +478,19 @@ abstract class AppLocalizations {
   /// No description provided for @purchaseStatusBackup.
   ///
   /// In aeb, this message translates to:
-  /// **'Yestanna'**
+  /// **'asbar'**
   String get purchaseStatusBackup;
 
   /// No description provided for @passToNext.
   ///
   /// In aeb, this message translates to:
-  /// **'Fet lel e5er'**
+  /// **'t3ada leli ba3dou'**
   String get passToNext;
 
   /// No description provided for @passToNextTooltip.
   ///
   /// In aeb, this message translates to:
-  /// **'Ma akkedch: a3ti el produit lel li ba3dou'**
+  /// **'ma confirmach : a3ti lproduit leli ba3dou fel lista '**
   String get passToNextTooltip;
 
   /// No description provided for @passedToNext.
@@ -514,13 +514,13 @@ abstract class AppLocalizations {
   /// No description provided for @studioOpenPurchasesEmpty.
   ///
   /// In aeb, this message translates to:
-  /// **'Mafamma 7atta chra yestanna'**
+  /// **'Mafamma 7atta chy mechry'**
   String get studioOpenPurchasesEmpty;
 
   /// No description provided for @productReady.
   ///
   /// In aeb, this message translates to:
-  /// **'Jahez'**
+  /// **'7adher'**
   String get productReady;
 
   /// No description provided for @productMissing.
@@ -556,13 +556,13 @@ abstract class AppLocalizations {
   /// No description provided for @sellingMethodFixed.
   ///
   /// In aeb, this message translates to:
-  /// **'Soum thabet'**
+  /// **'soum fixe'**
   String get sellingMethodFixed;
 
   /// No description provided for @sellingMethodAuction.
   ///
   /// In aeb, this message translates to:
-  /// **'Enchère'**
+  /// **'chkoun zad'**
   String get sellingMethodAuction;
 
   /// No description provided for @save.
@@ -574,7 +574,7 @@ abstract class AppLocalizations {
   /// No description provided for @saved.
   ///
   /// In aeb, this message translates to:
-  /// **'Tsajjel'**
+  /// **'tsajalt mabrouk'**
   String get saved;
 
   /// No description provided for @delete.
@@ -676,7 +676,7 @@ abstract class AppLocalizations {
   /// No description provided for @addressRecipient.
   ///
   /// In aeb, this message translates to:
-  /// **'Chkoun bech yestlem'**
+  /// **'chkoun chya5ou commande'**
   String get addressRecipient;
 
   /// No description provided for @addressPhone.
@@ -718,13 +718,13 @@ abstract class AppLocalizations {
   /// No description provided for @addressDefault.
   ///
   /// In aeb, this message translates to:
-  /// **'El adresse el asesiya'**
+  /// **'adresse principale'**
   String get addressDefault;
 
   /// No description provided for @addressMakeDefault.
   ///
   /// In aeb, this message translates to:
-  /// **'Ja3elha el asesiya'**
+  /// **'rodha principale'**
   String get addressMakeDefault;
 
   /// No description provided for @ruleInvalidPhone.
@@ -742,7 +742,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleUsernameTaken.
   ///
   /// In aeb, this message translates to:
-  /// **'El username hedha 5dhih 7ad e5er'**
+  /// **'El ism hedha 5dhah 7ad e5er'**
   String get ruleUsernameTaken;
 
   /// No description provided for @ruleInvalidName.
@@ -796,7 +796,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopPhone.
   ///
   /// In aeb, this message translates to:
-  /// **'Noumrou el contact'**
+  /// **'Noumrouk'**
   String get shopPhone;
 
   /// No description provided for @shopCity.
@@ -832,7 +832,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopPickCover.
   ///
   /// In aeb, this message translates to:
-  /// **'Taswira el foug'**
+  /// **'Taswira el ambalage'**
   String get shopPickCover;
 
   /// No description provided for @shopDeliveryPolicy.
@@ -844,7 +844,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopReturnPolicy.
   ///
   /// In aeb, this message translates to:
-  /// **'El rajja3'**
+  /// **'El retour'**
   String get shopReturnPolicy;
 
   /// No description provided for @shopExchangePolicy.
@@ -1000,13 +1000,13 @@ abstract class AppLocalizations {
   /// No description provided for @itemStartPrice.
   ///
   /// In aeb, this message translates to:
-  /// **'Soum el bidaya'**
+  /// **'Soum el loul'**
   String get itemStartPrice;
 
   /// No description provided for @itemQuantity.
   ///
   /// In aeb, this message translates to:
-  /// **'9addech mawjoud'**
+  /// **'9addech fama'**
   String get itemQuantity;
 
   /// No description provided for @itemCategory.
@@ -1030,7 +1030,7 @@ abstract class AppLocalizations {
   /// No description provided for @itemDescription.
   ///
   /// In aeb, this message translates to:
-  /// **'Chwaya kalam 3al produit'**
+  /// **'a3tini rayek'**
   String get itemDescription;
 
   /// No description provided for @itemLiveOnly.
@@ -1180,7 +1180,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveCancelled.
   ///
   /// In aeb, this message translates to:
-  /// **'Live mbattel'**
+  /// **'live tlgha'**
   String get liveCancelled;
 
   /// No description provided for @liveCancelConfirm.
@@ -1192,7 +1192,7 @@ abstract class AppLocalizations {
   /// No description provided for @prepareNoProducts.
   ///
   /// In aeb, this message translates to:
-  /// **'Ma 5tartech produits lel live. Tnajjem tpinni ay produit ma7loul.'**
+  /// **'Ma 5tartech produits lel live. Tnajjem twarinni ay produit ma7loul.'**
   String get prepareNoProducts;
 
   /// No description provided for @ruleInvalidLive.
@@ -1234,13 +1234,13 @@ abstract class AppLocalizations {
   /// No description provided for @micOff.
   ///
   /// In aeb, this message translates to:
-  /// **'Sakket el micro'**
+  /// **'Sakker el micro'**
   String get micOff;
 
   /// No description provided for @micOn.
   ///
   /// In aeb, this message translates to:
-  /// **'Khalli el micro'**
+  /// **'Khadem el micro'**
   String get micOn;
 
   /// No description provided for @cameraOff.
@@ -1252,7 +1252,7 @@ abstract class AppLocalizations {
   /// No description provided for @cameraOn.
   ///
   /// In aeb, this message translates to:
-  /// **'Chaal el camera'**
+  /// **'khadem el camera'**
   String get cameraOn;
 
   /// No description provided for @switchCamera.
@@ -1264,7 +1264,7 @@ abstract class AppLocalizations {
   /// No description provided for @cameraOffNotice.
   ///
   /// In aeb, this message translates to:
-  /// **'El camera mtafya'**
+  /// **'El camera tafya'**
   String get cameraOffNotice;
 
   /// No description provided for @linkExcellent.
@@ -1288,7 +1288,7 @@ abstract class AppLocalizations {
   /// No description provided for @linkLost.
   ///
   /// In aeb, this message translates to:
-  /// **'Connexion ma9tou3a'**
+  /// **'Connexion ma9sousa'**
   String get linkLost;
 
   /// No description provided for @linkUnknown.
@@ -1318,13 +1318,13 @@ abstract class AppLocalizations {
   /// No description provided for @liveShopAuction.
   ///
   /// In aeb, this message translates to:
-  /// **'Enchères'**
+  /// **'el mazadet'**
   String get liveShopAuction;
 
   /// No description provided for @liveShopSold.
   ///
   /// In aeb, this message translates to:
-  /// **'Wfew'**
+  /// **'tba3o'**
   String get liveShopSold;
 
   /// No description provided for @liveShopEmpty.
@@ -1342,7 +1342,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveShopAuctionSoon.
   ///
   /// In aeb, this message translates to:
-  /// **'El enchère tebda ki ywarrih el bayya3'**
+  /// **'El mazed yebda ki baya3 ywarri el produit'**
   String get liveShopAuctionSoon;
 
   /// No description provided for @liveShopImport.
@@ -1372,7 +1372,7 @@ abstract class AppLocalizations {
   /// No description provided for @nextProduct.
   ///
   /// In aeb, this message translates to:
-  /// **'Elli ba3dou'**
+  /// **'produit Elli ba3dou'**
   String get nextProduct;
 
   /// No description provided for @noNextProduct.
@@ -1390,43 +1390,43 @@ abstract class AppLocalizations {
   /// No description provided for @ruleInvalidAuction.
   ///
   /// In aeb, this message translates to:
-  /// **'Soum el bidaya, el zyeda w el wa9t lazem ykounou s7a7'**
+  /// **'lezem ykoun soum loul w zyade w el w9t kol shah'**
   String get ruleInvalidAuction;
 
   /// No description provided for @ruleAuctionRunning.
   ///
   /// In aeb, this message translates to:
-  /// **'Famma enchère dayra deja fel live hedha'**
+  /// **'Famma mazed deja fel live hedha'**
   String get ruleAuctionRunning;
 
   /// No description provided for @ruleAuctionOver.
   ///
   /// In aeb, this message translates to:
-  /// **'El enchère wfet'**
+  /// **'El mazad wfe'**
   String get ruleAuctionOver;
 
   /// No description provided for @ruleAuctionNotOver.
   ///
   /// In aeb, this message translates to:
-  /// **'El enchère mazelet ma wfetch'**
+  /// **'El mazad mazele ma wfech'**
   String get ruleAuctionNotOver;
 
   /// No description provided for @ruleBidTooLow.
   ///
   /// In aeb, this message translates to:
-  /// **'El mise sghira barcha'**
+  /// **'El soum tayah barcha'**
   String get ruleBidTooLow;
 
   /// No description provided for @ruleAlreadyHighest.
   ///
   /// In aeb, this message translates to:
-  /// **'Enti deja el a3la'**
+  /// **'soumk déjà a3la soum'**
   String get ruleAlreadyHighest;
 
   /// No description provided for @auctionStart.
   ///
   /// In aeb, this message translates to:
-  /// **'Ebda enchère'**
+  /// **'Ebda lmazad'**
   String get auctionStart;
 
   /// No description provided for @auctionStartPrice.
@@ -1462,13 +1462,13 @@ abstract class AppLocalizations {
   /// No description provided for @auctionSuddenDeath.
   ///
   /// In aeb, this message translates to:
-  /// **'Sudden Death'**
+  /// **'wa9t fixe'**
   String get auctionSuddenDeath;
 
   /// No description provided for @auctionModeHelp.
   ///
   /// In aeb, this message translates to:
-  /// **'3adi: mise fel 10 sec lekhrin tzid 10 sec. Sudden Death: ma tzidch.'**
+  /// **'3adi: mise fel 10 sec lekhrin tzid 10 sec. Wa9t fixe: ma tzidch.'**
   String get auctionModeHelp;
 
   /// No description provided for @auctionCurrentBid.
@@ -1480,7 +1480,7 @@ abstract class AppLocalizations {
   /// No description provided for @auctionNoBid.
   ///
   /// In aeb, this message translates to:
-  /// **'Mazel 7atta mise, el bidaya b {price}'**
+  /// **'Mazel thamach hata mise, el bidaya b {price}'**
   String auctionNoBid(String price);
 
   /// No description provided for @auctionBidders.
@@ -1498,7 +1498,7 @@ abstract class AppLocalizations {
   /// No description provided for @auctionYouLead.
   ///
   /// In aeb, this message translates to:
-  /// **'Enti el a3la!'**
+  /// **'Enti akther wahed!'**
   String get auctionYouLead;
 
   /// No description provided for @auctionBidButton.
@@ -1546,19 +1546,19 @@ abstract class AppLocalizations {
   /// No description provided for @auctionRestart.
   ///
   /// In aeb, this message translates to:
-  /// **'3awed el enchère'**
+  /// **'3awed el mozayda'**
   String get auctionRestart;
 
   /// No description provided for @auctionExtended.
   ///
   /// In aeb, this message translates to:
-  /// **'Zedna fel wa9t!'**
+  /// **'zedna fel wa9t !'**
   String get auctionExtended;
 
   /// No description provided for @auctionStartButton.
   ///
   /// In aeb, this message translates to:
-  /// **'Enchère'**
+  /// **'mazad'**
   String get auctionStartButton;
 
   /// No description provided for @ruleInvalidComment.
@@ -1618,19 +1618,19 @@ abstract class AppLocalizations {
   /// No description provided for @chatPinned.
   ///
   /// In aeb, this message translates to:
-  /// **'Message mthabbet'**
+  /// **'commentaire fixe'**
   String get chatPinned;
 
   /// No description provided for @pinMessage.
   ///
   /// In aeb, this message translates to:
-  /// **'Thabbet el message'**
+  /// **'rod el commentaire fixe'**
   String get pinMessage;
 
   /// No description provided for @unpinMessage.
   ///
   /// In aeb, this message translates to:
-  /// **'Na7i el tathbit'**
+  /// **'na7i el commentaire'**
   String get unpinMessage;
 
   /// No description provided for @reactionTotal.
@@ -1684,7 +1684,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderLineAuction.
   ///
   /// In aeb, this message translates to:
-  /// **'Rba7tou fel enchère'**
+  /// **'rbe7tou fel mazad'**
   String get orderLineAuction;
 
   /// No description provided for @orderSubtotal.
@@ -1810,13 +1810,13 @@ abstract class AppLocalizations {
   /// No description provided for @orderStatusConfirmed.
   ///
   /// In aeb, this message translates to:
-  /// **'Mta2kda'**
+  /// **'commande mrgla confirmé'**
   String get orderStatusConfirmed;
 
   /// No description provided for @orderStatusExpired.
   ///
   /// In aeb, this message translates to:
-  /// **'Wfet el wa9t'**
+  /// **'wfe lwa9t'**
   String get orderStatusExpired;
 
   /// No description provided for @orderStatusCancelled.
@@ -1834,7 +1834,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderCashTotal.
   ///
   /// In aeb, this message translates to:
-  /// **'Cash ki tousllek'**
+  /// **'paiment ki youselk lcolis'**
   String get orderCashTotal;
 
   /// No description provided for @ruleWrongOrderStatus.
@@ -1978,7 +1978,7 @@ abstract class AppLocalizations {
   /// No description provided for @navFollowing.
   ///
   /// In aeb, this message translates to:
-  /// **'Nitba3'**
+  /// **'suivis'**
   String get navFollowing;
 
   /// No description provided for @navOrders.
@@ -2026,7 +2026,7 @@ abstract class AppLocalizations {
   /// No description provided for @switchToBuying.
   ///
   /// In aeb, this message translates to:
-  /// **'Chri'**
+  /// **'Echri'**
   String get switchToBuying;
 
   /// No description provided for @switchToSelling.
@@ -2038,7 +2038,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderStatusPreparing.
   ///
   /// In aeb, this message translates to:
-  /// **'Fi west el t7adhir'**
+  /// **'9a3da ta7dher'**
   String get orderStatusPreparing;
 
   /// No description provided for @orderStatusReady.
@@ -2068,7 +2068,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderStatusCompleted.
   ///
   /// In aeb, this message translates to:
-  /// **'Kmlet'**
+  /// **'Kemla'**
   String get orderStatusCompleted;
 
   /// No description provided for @orderStatusDeliveryFailed.
@@ -2086,19 +2086,19 @@ abstract class AppLocalizations {
   /// No description provided for @orderStatusReturning.
   ///
   /// In aeb, this message translates to:
-  /// **'Rej3a lel boutique'**
+  /// **'Raj3a lel boutique'**
   String get orderStatusReturning;
 
   /// No description provided for @orderStatusReturned.
   ///
   /// In aeb, this message translates to:
-  /// **'Rej3et lel boutique'**
+  /// **'Raj3et lel boutique'**
   String get orderStatusReturned;
 
   /// No description provided for @stepPreparing.
   ///
   /// In aeb, this message translates to:
-  /// **'Bda t7adher'**
+  /// **'Bdat ta7dher'**
   String get stepPreparing;
 
   /// No description provided for @stepReady.
@@ -2140,7 +2140,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepReturning.
   ///
   /// In aeb, this message translates to:
-  /// **'Rej3a lel boutique'**
+  /// **'Raj3a lel boutique'**
   String get stepReturning;
 
   /// No description provided for @stepReturned.
@@ -2176,25 +2176,25 @@ abstract class AppLocalizations {
   /// No description provided for @deliverTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'El cash elli tkhallas'**
+  /// **'El cash elli tkhalles'**
   String get deliverTitle;
 
   /// No description provided for @deliverAmount.
   ///
   /// In aeb, this message translates to:
-  /// **'9addeh tkhallas (DT)'**
+  /// **'9addeh tkhalles (DT)'**
   String get deliverAmount;
 
   /// No description provided for @collectedBySeller.
   ///
   /// In aeb, this message translates to:
-  /// **'Ena 9bedht el flous'**
+  /// **'Ena 9badht el flous'**
   String get collectedBySeller;
 
   /// No description provided for @collectedByCourier.
   ///
   /// In aeb, this message translates to:
-  /// **'El livreur 9bedhom'**
+  /// **'El livreur 9badhom'**
   String get collectedByCourier;
 
   /// No description provided for @returnTitle.
@@ -2218,19 +2218,19 @@ abstract class AppLocalizations {
   /// No description provided for @cashCollectedBySeller.
   ///
   /// In aeb, this message translates to:
-  /// **'Cash: {amount}, 9bedhtou enti'**
+  /// **'Cash: {amount}, 9badhtou enti'**
   String cashCollectedBySeller(String amount);
 
   /// No description provided for @cashCollectedByCourier.
   ///
   /// In aeb, this message translates to:
-  /// **'Cash: {amount}, 9bedhou el livreur'**
+  /// **'Cash: {amount}, 9abdhou el livreur'**
   String cashCollectedByCourier(String amount);
 
   /// No description provided for @cashNotCollected.
   ///
   /// In aeb, this message translates to:
-  /// **'Ma tkhallas chay'**
+  /// **'Ma tkhalles chay'**
   String get cashNotCollected;
 
   /// No description provided for @settlementAwaiting.
@@ -2260,7 +2260,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmReceipt.
   ///
   /// In aeb, this message translates to:
-  /// **'Wosolni el colis'**
+  /// **'Wsolni el colis'**
   String get confirmReceipt;
 
   /// No description provided for @receiptDone.
@@ -2284,7 +2284,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleInvalidCash.
   ///
   /// In aeb, this message translates to:
-  /// **'Ekteb 9addeh tkhallas w chkoun 9bedh el flous'**
+  /// **'Ekteb 9addeh tkhalles w chkoun 9bedh el flous'**
   String get ruleInvalidCash;
 
   /// No description provided for @ordersSearchHint.
@@ -2308,7 +2308,7 @@ abstract class AppLocalizations {
   /// No description provided for @stageToPrepare.
   ///
   /// In aeb, this message translates to:
-  /// **'Lel t7adhir'**
+  /// **'Lel ta7dhir'**
   String get stageToPrepare;
 
   /// No description provided for @stageOnTheWay.
@@ -2362,13 +2362,13 @@ abstract class AppLocalizations {
   /// No description provided for @packingList.
   ///
   /// In aeb, this message translates to:
-  /// **'Liste mta3 el t7adhir'**
+  /// **'Liste mta3 el ta7dhir'**
   String get packingList;
 
   /// No description provided for @packingListTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Liste t7adhir · {date} · {count, plural, =1{1 commande} other{{count} commandes}}'**
+  /// **'Liste ta7dhir · {date} · {count, plural, =1{1 commande} other{{count} commandes}}'**
   String packingListTitle(String date, int count);
 
   /// No description provided for @packingCash.
@@ -2446,19 +2446,19 @@ abstract class AppLocalizations {
   /// No description provided for @shopFreeDeliveryFrom.
   ///
   /// In aeb, this message translates to:
-  /// **'Livraison bilech men'**
+  /// **'Livraison blech a partir men'**
   String get shopFreeDeliveryFrom;
 
   /// No description provided for @shopFreeDeliveryFromHelp.
   ///
   /// In aeb, this message translates to:
-  /// **'Ken el commande wosslet l hal soum, el livraison bilech. Fadhi = jamais.'**
+  /// **'Ken el commande wosslet l hal soum, el livraison bilech. Fergha = jamais.'**
   String get shopFreeDeliveryFromHelp;
 
   /// No description provided for @shopFreeDeliveryInvalid.
   ///
   /// In aeb, this message translates to:
-  /// **'Soum mech s7i7 (men 0.001 l 10000 DT)'**
+  /// **'Soum mech s7i7 (men 1 l 10000 DT)'**
   String get shopFreeDeliveryInvalid;
 
   /// No description provided for @ruleInvalidShipment.
@@ -2524,13 +2524,13 @@ abstract class AppLocalizations {
   /// No description provided for @labelFrom.
   ///
   /// In aeb, this message translates to:
-  /// **'Men: {shop}'**
+  /// **'Min: {shop}'**
   String labelFrom(String shop);
 
   /// No description provided for @labelTo.
   ///
   /// In aeb, this message translates to:
-  /// **'Lel:'**
+  /// **'Ila :'**
   String get labelTo;
 
   /// No description provided for @labelCod.
@@ -2644,7 +2644,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleReturnWindowClosed.
   ///
   /// In aeb, this message translates to:
-  /// **'Wfet el w9t bech tbalegh 3la mochkla'**
+  /// **'Wfa el w9t eli tnajem tbalegh fih 3la mochkla'**
   String get ruleReturnWindowClosed;
 
   /// No description provided for @ruleInvalidRequest.
@@ -2656,13 +2656,13 @@ abstract class AppLocalizations {
   /// No description provided for @requestCancelOrder.
   ///
   /// In aeb, this message translates to:
-  /// **'Nheb nalghi el commande'**
+  /// **'Nheb nelghi el commande'**
   String get requestCancelOrder;
 
   /// No description provided for @requestCancelLine.
   ///
   /// In aeb, this message translates to:
-  /// **'Nheb nna77i produit'**
+  /// **'Nheb na77i produit'**
   String get requestCancelLine;
 
   /// No description provided for @requestReport.
@@ -2680,13 +2680,13 @@ abstract class AppLocalizations {
   /// No description provided for @requestKindCancelOrder.
   ///
   /// In aeb, this message translates to:
-  /// **'Ilgha el commande'**
+  /// **'Ilgha2 el commande'**
   String get requestKindCancelOrder;
 
   /// No description provided for @requestKindCancelLine.
   ///
   /// In aeb, this message translates to:
-  /// **'Ilgha produit'**
+  /// **'Ilgha2 el produit'**
   String get requestKindCancelLine;
 
   /// No description provided for @requestKindReport.
@@ -2698,19 +2698,19 @@ abstract class AppLocalizations {
   /// No description provided for @reasonChangedMind.
   ///
   /// In aeb, this message translates to:
-  /// **'Baddalt ra2yi'**
+  /// **'Baddalt rayi'**
   String get reasonChangedMind;
 
   /// No description provided for @reasonMistake.
   ///
   /// In aeb, this message translates to:
-  /// **'Ghlett fel chri'**
+  /// **'Ghlot fi charyen'**
   String get reasonMistake;
 
   /// No description provided for @reasonTooSlow.
   ///
   /// In aeb, this message translates to:
-  /// **'Twallet barcha'**
+  /// **'Btat barcha'**
   String get reasonTooSlow;
 
   /// No description provided for @reasonDamaged.
@@ -2728,7 +2728,7 @@ abstract class AppLocalizations {
   /// No description provided for @reasonIncorrect.
   ///
   /// In aeb, this message translates to:
-  /// **'Mouch el produit elli chrit'**
+  /// **'Mouch el produit elli chrito'**
   String get reasonIncorrect;
 
   /// No description provided for @reasonNotAsDescribed.
@@ -2800,7 +2800,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestStatusPending.
   ///
   /// In aeb, this message translates to:
-  /// **'Testanna jweb el boutique'**
+  /// **'Testanna jaweb el boutique'**
   String get requestStatusPending;
 
   /// No description provided for @requestStatusAccepted.
@@ -2848,7 +2848,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestReportUntil.
   ///
   /// In aeb, this message translates to:
-  /// **'Tnajem tbalegh 3la mochkla 7atta {date}'**
+  /// **'Tnajem tbalagh 3la mochkla 7atta {date}'**
   String requestReportUntil(String date);
 
   /// No description provided for @requestWithdraw.
@@ -2866,13 +2866,13 @@ abstract class AppLocalizations {
   /// No description provided for @requestEscalated.
   ///
   /// In aeb, this message translates to:
-  /// **'El talab b3ath lel FripiLive'**
+  /// **'El talab teb3ath lel FripiLive'**
   String get requestEscalated;
 
   /// No description provided for @requestAccept.
   ///
   /// In aeb, this message translates to:
-  /// **'9bal'**
+  /// **'E9bel'**
   String get requestAccept;
 
   /// No description provided for @requestRefuse.
@@ -2884,7 +2884,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestRefuseHint.
   ///
   /// In aeb, this message translates to:
-  /// **'3lech rafadht? (3 7rouf 3al a9al)'**
+  /// **'3lech rfadht? (3 7rouf 3al a9al)'**
   String get requestRefuseHint;
 
   /// No description provided for @requestAcceptNote.
@@ -2896,7 +2896,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestAnswered.
   ///
   /// In aeb, this message translates to:
-  /// **'El jweb tb3ath'**
+  /// **'El jaweb tb3ath'**
   String get requestAnswered;
 
   /// No description provided for @requestResolve.
@@ -2950,13 +2950,13 @@ abstract class AppLocalizations {
   /// No description provided for @shopReturnWindow.
   ///
   /// In aeb, this message translates to:
-  /// **'Ayyem bech yrajja3 el client'**
+  /// **'9adeh yab9a client periode bech yrajja3 '**
   String get shopReturnWindow;
 
   /// No description provided for @shopReturnWindowHelp.
   ///
   /// In aeb, this message translates to:
-  /// **'9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3.'**
+  /// **'9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famech tarji3.'**
   String get shopReturnWindowHelp;
 
   /// No description provided for @financeOpen.
@@ -3010,7 +3010,7 @@ abstract class AppLocalizations {
   /// No description provided for @financeLiveHint.
   ///
   /// In aeb, this message translates to:
-  /// **'Ki tekhtar live wa7ed, el masarif ma yetla3ouch fel 7seb.'**
+  /// **'Ki tekhtar live wa7ed, el masarif ma yetel3ouch fel 7seb.'**
   String get financeLiveHint;
 
   /// No description provided for @financeOrderCount.
@@ -3022,7 +3022,7 @@ abstract class AppLocalizations {
   /// No description provided for @financeTotalValue.
   ///
   /// In aeb, this message translates to:
-  /// **'Qimet el commandes lkol'**
+  /// **'9imet el commandes lkol'**
   String get financeTotalValue;
 
   /// No description provided for @financeConfirmed.
@@ -3034,7 +3034,7 @@ abstract class AppLocalizations {
   /// No description provided for @financeActive.
   ///
   /// In aeb, this message translates to:
-  /// **'Mazel fi thniya (taqdir)'**
+  /// **'Mazelet fi thniya (taqdir)'**
   String get financeActive;
 
   /// No description provided for @financeDelivered.
@@ -3046,7 +3046,7 @@ abstract class AppLocalizations {
   /// No description provided for @financeCourier.
   ///
   /// In aeb, this message translates to:
-  /// **'Menhom 9bedhou el livreur'**
+  /// **'Menhom eli 9abdhou el livreur'**
   String get financeCourier;
 
   /// No description provided for @financeDeliveryCost.
@@ -3070,19 +3070,19 @@ abstract class AppLocalizations {
   /// No description provided for @financeRefunds.
   ///
   /// In aeb, this message translates to:
-  /// **'Flous rja3et lel chari'**
+  /// **'Flous raj3et lel chari'**
   String get financeRefunds;
 
   /// No description provided for @financeCancelled.
   ///
   /// In aeb, this message translates to:
-  /// **'Commandes tbattlou'**
+  /// **'Commandes bottlou'**
   String get financeCancelled;
 
   /// No description provided for @financeRefused.
   ///
   /// In aeb, this message translates to:
-  /// **'Rfadhouhom 3and el livraison'**
+  /// **'Rafdhouhom 3and el livraison'**
   String get financeRefused;
 
   /// No description provided for @financeReturned.
@@ -3094,7 +3094,7 @@ abstract class AppLocalizations {
   /// No description provided for @financeNet.
   ///
   /// In aeb, this message translates to:
-  /// **'Er rbe7 es safi'**
+  /// **'Ereba7 esafi'**
   String get financeNet;
 
   /// No description provided for @financeStatsTitle.
@@ -3184,7 +3184,7 @@ abstract class AppLocalizations {
   /// No description provided for @expenseNote.
   ///
   /// In aeb, this message translates to:
-  /// **'Mle7dha (ken t7eb)'**
+  /// **'Mole7dha (ken t7eb)'**
   String get expenseNote;
 
   /// No description provided for @expenseDate.
@@ -3220,37 +3220,37 @@ abstract class AppLocalizations {
   /// No description provided for @ruleAlreadySeller.
   ///
   /// In aeb, this message translates to:
-  /// **'Enti deja bayya3'**
+  /// **'Enti deja baye3'**
   String get ruleAlreadySeller;
 
   /// No description provided for @ruleApplicationOpen.
   ///
   /// In aeb, this message translates to:
-  /// **'Talbek mazel yestanna fel mouraj3a'**
+  /// **'Talab mte3ek mazel yestanna fel mouraj3a'**
   String get ruleApplicationOpen;
 
   /// No description provided for @sellerApplyTile.
   ///
   /// In aeb, this message translates to:
-  /// **'Walli bayya3 3al FripiLive'**
+  /// **'Walli baye3 3al FripiLive'**
   String get sellerApplyTile;
 
   /// No description provided for @sellerApplyTileHint.
   ///
   /// In aeb, this message translates to:
-  /// **'Ab3ath talbek w nrodou 3lik'**
+  /// **'Ab3ath talab w nrodou 3lik'**
   String get sellerApplyTileHint;
 
   /// No description provided for @sellerApplyTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Talab bech twalli bayya3'**
+  /// **'Talab bech twalli baye3'**
   String get sellerApplyTitle;
 
   /// No description provided for @sellerApplyIntro.
   ///
   /// In aeb, this message translates to:
-  /// **'Nchoufou talbek b yedna. Ki nqablouh, tet7al el boutique mte3ek w tnajjem ta3mel lives.'**
+  /// **'Nchoufou talab mte3ek b yedna. Ki ne9eblouh, tet7al el boutique mte3ek w tnajjem ta3mel lives.'**
   String get sellerApplyIntro;
 
   /// No description provided for @sellerApplyShopName.
@@ -3286,7 +3286,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerApplyBusinessName.
   ///
   /// In aeb, this message translates to:
-  /// **'Esm ech charika'**
+  /// **'Esm echarika'**
   String get sellerApplyBusinessName;
 
   /// No description provided for @sellerApplyRegistration.
@@ -3298,7 +3298,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerApplyIdFront.
   ///
   /// In aeb, this message translates to:
-  /// **'Taswira l9oddem mta3 el carte d\'identité'**
+  /// **'Taswira 9odameya lel carte d\'identité'**
   String get sellerApplyIdFront;
 
   /// No description provided for @sellerApplyIdBack.
@@ -3328,25 +3328,25 @@ abstract class AppLocalizations {
   /// No description provided for @sellerApplySent.
   ///
   /// In aeb, this message translates to:
-  /// **'Talbek wsel'**
+  /// **'Talab mte3ek wsel'**
   String get sellerApplySent;
 
   /// No description provided for @sellerStatusPending.
   ///
   /// In aeb, this message translates to:
-  /// **'Talbek yestanna fel mouraj3a'**
+  /// **'Talab mte3ek yestanna fel mouraj3a'**
   String get sellerStatusPending;
 
   /// No description provided for @sellerStatusApproved.
   ///
   /// In aeb, this message translates to:
-  /// **'Mabrouk! Talbek tqabel, enti tawa bayya3'**
+  /// **'Mabrouk! Talab mte3ek te9bel, enti tawa bayya3'**
   String get sellerStatusApproved;
 
   /// No description provided for @sellerStatusRefused.
   ///
   /// In aeb, this message translates to:
-  /// **'Talbek ma tqabelch'**
+  /// **'Talab mte3ek ma te9belech'**
   String get sellerStatusRefused;
 
   /// No description provided for @sellerStatusReason.
@@ -3364,19 +3364,19 @@ abstract class AppLocalizations {
   /// No description provided for @sellerVerified.
   ///
   /// In aeb, this message translates to:
-  /// **'Bayya3 mwatheq'**
+  /// **'Bayya3 mwatha9'**
   String get sellerVerified;
 
   /// No description provided for @sellerStartSelling.
   ///
   /// In aeb, this message translates to:
-  /// **'Ebda tbi3'**
+  /// **'Abda bi3'**
   String get sellerStartSelling;
 
   /// No description provided for @summaryTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Molakhas el live'**
+  /// **'Molakhes el live'**
   String get summaryTitle;
 
   /// No description provided for @summaryDuration.
@@ -3394,7 +3394,7 @@ abstract class AppLocalizations {
   /// No description provided for @summaryOrderValue.
   ///
   /// In aeb, this message translates to:
-  /// **'Qimet el bi3'**
+  /// **'9imet el byou3'**
   String get summaryOrderValue;
 
   /// No description provided for @summaryDeliveryFees.
@@ -3412,7 +3412,7 @@ abstract class AppLocalizations {
   /// No description provided for @summaryConversion.
   ///
   /// In aeb, this message translates to:
-  /// **'Men el moutafarrjin chrew'**
+  /// **'Men el metfarjin chrew'**
   String get summaryConversion;
 
   /// No description provided for @summaryComments.
@@ -3430,25 +3430,25 @@ abstract class AppLocalizations {
   /// No description provided for @summarySold.
   ///
   /// In aeb, this message translates to:
-  /// **'Elli tba3 ({count})'**
+  /// **'Elli tbe3 ({count})'**
   String summarySold(int count);
 
   /// No description provided for @summaryUnsold.
   ///
   /// In aeb, this message translates to:
-  /// **'Elli ma tba3ch ({count})'**
+  /// **'Elli ma tbe3ch ({count})'**
   String summaryUnsold(int count);
 
   /// No description provided for @summaryAuctions.
   ///
   /// In aeb, this message translates to:
-  /// **'Natayej el enchères'**
+  /// **'Nata2ej el mazed'**
   String get summaryAuctions;
 
   /// No description provided for @summaryAuctionWon.
   ///
   /// In aeb, this message translates to:
-  /// **'{amount} · {bidders} mzaydin'**
+  /// **'{amount} · {bidders} mozaydin'**
   String summaryAuctionWon(String amount, int bidders);
 
   /// No description provided for @summaryAuctionNoWinner.
@@ -3460,7 +3460,7 @@ abstract class AppLocalizations {
   /// No description provided for @summaryBuyers.
   ///
   /// In aeb, this message translates to:
-  /// **'El chera ({count})'**
+  /// **'El charin ({count})'**
   String summaryBuyers(int count);
 
   /// No description provided for @summaryBuyerLine.
@@ -3526,13 +3526,13 @@ abstract class AppLocalizations {
   /// No description provided for @analyticsAverageOrder.
   ///
   /// In aeb, this message translates to:
-  /// **'Mo3addel el commande'**
+  /// **'Mo3addel les commandes'**
   String get analyticsAverageOrder;
 
   /// No description provided for @analyticsAverageAuction.
   ///
   /// In aeb, this message translates to:
-  /// **'Mo3addel soum el enchère'**
+  /// **'Mo3addel soum el mazed'**
   String get analyticsAverageAuction;
 
   /// No description provided for @analyticsConfirmation.
@@ -3568,7 +3568,7 @@ abstract class AppLocalizations {
   /// No description provided for @analyticsRepeat.
   ///
   /// In aeb, this message translates to:
-  /// **'Chera rja3ou chrew marra okhra'**
+  /// **'Des clients rja3ou chrew marra okhra'**
   String get analyticsRepeat;
 
   /// No description provided for @analyticsTopLives.
@@ -3610,19 +3610,19 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsEmpty.
   ///
   /// In aeb, this message translates to:
-  /// **'Mafamma 7atta notification lin tawa'**
+  /// **'Mafamma 7atta notification ltaw'**
   String get notificationsEmpty;
 
   /// No description provided for @notificationPrefsTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Chnowa t7eb tousslek'**
+  /// **'Chnowa t7eb yousslek'**
   String get notificationPrefsTitle;
 
   /// No description provided for @notificationGroupLives.
   ///
   /// In aeb, this message translates to:
-  /// **'Lives mta3 el vendeurs eli tetba3hom'**
+  /// **'Lives mta3 el vendeurs eli taba3 fehom'**
   String get notificationGroupLives;
 
   /// No description provided for @notificationGroupAuctions.
@@ -3634,7 +3634,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationGroupOrders.
   ///
   /// In aeb, this message translates to:
-  /// **'Achats w commandes'**
+  /// **'Mochtarayet w talabiyet'**
   String get notificationGroupOrders;
 
   /// No description provided for @notificationGroupSelling.
@@ -3646,7 +3646,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationPushNote.
   ///
   /// In aeb, this message translates to:
-  /// **'Les notifications 3al telephone yemchiw ki ykoun el serveur jehez. Tawa tal9ahom lehna.'**
+  /// **'Les notifications 3al telephone yemchiw ki ykoun el serveur jehez. Tawa tal9ahom lahna.'**
   String get notificationPushNote;
 
   /// No description provided for @notifFollowedLive.
@@ -3664,7 +3664,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifLiveReminder.
   ///
   /// In aeb, this message translates to:
-  /// **'Ba3d sa3a yebda el live: {title}'**
+  /// **'Ba3d se3a yebda el live: {title}'**
   String notifLiveReminder(String title);
 
   /// No description provided for @notifPurchaseConfirmed.
@@ -3676,13 +3676,13 @@ abstract class AppLocalizations {
   /// No description provided for @notifOutbid.
   ///
   /// In aeb, this message translates to:
-  /// **'7ad 3adda 3lik: {amount}'**
+  /// **'7ad fetek : {amount}'**
   String notifOutbid(String amount);
 
   /// No description provided for @notifAuctionWon.
   ///
   /// In aeb, this message translates to:
-  /// **'Rba7t el enchère b {amount}'**
+  /// **'Rba7t el mazed b {amount}'**
   String notifAuctionWon(String amount);
 
   /// No description provided for @notifOrderUpdate.
@@ -3706,13 +3706,13 @@ abstract class AppLocalizations {
   /// No description provided for @notifApplicationApproved.
   ///
   /// In aeb, this message translates to:
-  /// **'Demande el vendeur t9ablet, tnajem tebda tbi3'**
+  /// **'Demande el vendeur t9eblet, tnajem tebda tbi3'**
   String get notifApplicationApproved;
 
   /// No description provided for @notifApplicationRefused.
   ///
   /// In aeb, this message translates to:
-  /// **'Demande el vendeur ma t9ableteech, chouf el sebba'**
+  /// **'Demande el vendeur ma t9ebletech, chouf el sbab'**
   String get notifApplicationRefused;
 
   /// No description provided for @ruleLimitReached.
@@ -3790,37 +3790,37 @@ abstract class AppLocalizations {
   /// No description provided for @followingSellers.
   ///
   /// In aeb, this message translates to:
-  /// **'El vendeurs eli tetba3hom'**
+  /// **'El baye3a eli taba3 fehom'**
   String get followingSellers;
 
   /// No description provided for @followingBookmarkedItems.
   ///
   /// In aeb, this message translates to:
-  /// **'Produits msajjlin'**
+  /// **'Produits msajlin'**
   String get followingBookmarkedItems;
 
   /// No description provided for @followingBookmarkedLives.
   ///
   /// In aeb, this message translates to:
-  /// **'Lives msajjlin'**
+  /// **'Lives msajlin'**
   String get followingBookmarkedLives;
 
   /// No description provided for @followingSavedSearches.
   ///
   /// In aeb, this message translates to:
-  /// **'Recherches msajjlin'**
+  /// **'Recherches msajlin'**
   String get followingSavedSearches;
 
   /// No description provided for @followingNothingYet.
   ///
   /// In aeb, this message translates to:
-  /// **'Tba3 vendeurs, sajjel produits w lives, w y\'odhrou lehna.'**
+  /// **'Taba3 vendeurs, sajel produits w lives, w yodhhrou lehna.'**
   String get followingNothingYet;
 
   /// No description provided for @saveSearch.
   ///
   /// In aeb, this message translates to:
-  /// **'Sajjel el recherche'**
+  /// **'Sajel el recherche'**
   String get saveSearch;
 
   /// No description provided for @saveSearchName.
@@ -3832,13 +3832,13 @@ abstract class AppLocalizations {
   /// No description provided for @saveSearchDone.
   ///
   /// In aeb, this message translates to:
-  /// **'Tsajjlet'**
+  /// **'Tsajlet'**
   String get saveSearchDone;
 
   /// No description provided for @deleteSavedSearch.
   ///
   /// In aeb, this message translates to:
-  /// **'Na77i'**
+  /// **'Afsa5'**
   String get deleteSavedSearch;
 
   /// No description provided for @ruleAlreadyReviewed.
@@ -3856,19 +3856,19 @@ abstract class AppLocalizations {
   /// No description provided for @notifReviewReceived.
   ///
   /// In aeb, this message translates to:
-  /// **'Avis jdid {stars}★ 3la commande {number}'**
+  /// **'Ta9yim jdid {stars}★ 3la commande {number}'**
   String notifReviewReceived(String stars, String number);
 
   /// No description provided for @reviewsTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Avis'**
+  /// **'Ta9yimet'**
   String get reviewsTitle;
 
   /// No description provided for @reviewNone.
   ///
   /// In aeb, this message translates to:
-  /// **'Mazel 7atta avis'**
+  /// **'Famech ta9yimet'**
   String get reviewNone;
 
   /// No description provided for @reviewAverage.
@@ -3898,7 +3898,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewReplyDone.
   ///
   /// In aeb, this message translates to:
-  /// **'Tba3ath el jweb'**
+  /// **'Jawebek teb3ath'**
   String get reviewReplyDone;
 
   /// No description provided for @reviewReport.
@@ -3928,7 +3928,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewStars.
   ///
   /// In aeb, this message translates to:
-  /// **'Najmet (lazem)'**
+  /// **'Njoum (lazem)'**
   String get reviewStars;
 
   /// No description provided for @reviewQuality.
@@ -3946,7 +3946,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewPackaging.
   ///
   /// In aeb, this message translates to:
-  /// **'Tghlif'**
+  /// **'Taghlif'**
   String get reviewPackaging;
 
   /// No description provided for @reviewAccuracy.
@@ -3958,7 +3958,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewBody.
   ///
   /// In aeb, this message translates to:
-  /// **'Ktib ra2yek (ikhtiyari)'**
+  /// **'Ektib rayek (ikhtiyari)'**
   String get reviewBody;
 
   /// No description provided for @reviewSend.
@@ -4066,7 +4066,7 @@ abstract class AppLocalizations {
   /// No description provided for @reasonFollowed.
   ///
   /// In aeb, this message translates to:
-  /// **'Bayya3 tetba3ou'**
+  /// **'Baye3 taba3 fih'**
   String get reasonFollowed;
 
   /// No description provided for @reasonInterest.
@@ -4078,13 +4078,13 @@ abstract class AppLocalizations {
   /// No description provided for @reasonSimilar.
   ///
   /// In aeb, this message translates to:
-  /// **'Kif el bayya3a elli tetba3hom'**
+  /// **'Kif el bayya3a elli taba3 fehom '**
   String get reasonSimilar;
 
   /// No description provided for @reasonNewSeller.
   ///
   /// In aeb, this message translates to:
-  /// **'Bayya3 jdid'**
+  /// **'Baye3 jdid'**
   String get reasonNewSeller;
 
   /// No description provided for @performanceTitle.
@@ -4102,7 +4102,7 @@ abstract class AppLocalizations {
   /// No description provided for @performanceHint.
   ///
   /// In aeb, this message translates to:
-  /// **'Mabni 3al taqyim, el livraison, el annulations, el chikayet w el followers fi 90 youm lekhrin.'**
+  /// **'Mebni 3al ta9yim, el livraison, el annulations, el chikayet w el followers fi 90 youm lekhrin.'**
   String get performanceHint;
 
   /// No description provided for @performanceRating.
@@ -4144,7 +4144,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleBlocked.
   ///
   /// In aeb, this message translates to:
-  /// **'Ma tnajjemch tab3ath: famma blocage bin kom'**
+  /// **'Ma tnajjemch tab3ath: famma blocage binkom'**
   String get ruleBlocked;
 
   /// No description provided for @ruleInvalidMessage.
@@ -4270,13 +4270,13 @@ abstract class AppLocalizations {
   /// No description provided for @ruleFlashSaleRunning.
   ///
   /// In aeb, this message translates to:
-  /// **'Famma flash sale dayra deja fel live hedha'**
+  /// **'Famma ta5fidh sari3 deja fel live hedha'**
   String get ruleFlashSaleRunning;
 
   /// No description provided for @flashSaleStart.
   ///
   /// In aeb, this message translates to:
-  /// **'Ebda flash sale'**
+  /// **'Ebda ta5fidh sari3'**
   String get flashSaleStart;
 
   /// No description provided for @flashKindPercent.
@@ -4306,7 +4306,7 @@ abstract class AppLocalizations {
   /// No description provided for @flashQuantity.
   ///
   /// In aeb, this message translates to:
-  /// **'9addech 9it3a bel soum hedha'**
+  /// **'9addech men 9it3a bel soum hedha'**
   String get flashQuantity;
 
   /// No description provided for @flashDuration.
@@ -4318,7 +4318,7 @@ abstract class AppLocalizations {
   /// No description provided for @flashMinutes.
   ///
   /// In aeb, this message translates to:
-  /// **'{count} d9'**
+  /// **'{count} d9i9a'**
   String flashMinutes(int count);
 
   /// No description provided for @flashPreview.
@@ -4342,7 +4342,7 @@ abstract class AppLocalizations {
   /// No description provided for @flashSaleTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Flash: {title}'**
+  /// **'ta5fidh sari3: {title}'**
   String flashSaleTitle(String title);
 
   /// No description provided for @flashLeft.
@@ -4390,7 +4390,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleCouponFollowersOnly.
   ///
   /// In aeb, this message translates to:
-  /// **'El code hedha ken lel nes elli tetba3 el boutique'**
+  /// **'El code hedha ken lel nes elli taba3 fel boutique'**
   String get ruleCouponFollowersOnly;
 
   /// No description provided for @couponsTitle.
@@ -4426,13 +4426,13 @@ abstract class AppLocalizations {
   /// No description provided for @couponMaxUsesLabel.
   ///
   /// In aeb, this message translates to:
-  /// **'9addech men marra fel kol (ikhtiyari)'**
+  /// **'9addech men marra tosta3mel(ikhtiyari)'**
   String get couponMaxUsesLabel;
 
   /// No description provided for @couponDaysLabel.
   ///
   /// In aeb, this message translates to:
-  /// **'Sa7i7 9addech'**
+  /// **'Modet sala7eya'**
   String get couponDaysLabel;
 
   /// No description provided for @couponDays.
@@ -4450,7 +4450,7 @@ abstract class AppLocalizations {
   /// No description provided for @couponFollowers.
   ///
   /// In aeb, this message translates to:
-  /// **'Ken lel nes elli tetba3ni'**
+  /// **'Ken lel nes elli taba3 faya'**
   String get couponFollowers;
 
   /// No description provided for @couponCreate.
@@ -4492,7 +4492,7 @@ abstract class AppLocalizations {
   /// No description provided for @couponFollowersShort.
   ///
   /// In aeb, this message translates to:
-  /// **'Followers ken'**
+  /// **'Ken lel followers '**
   String get couponFollowersShort;
 
   /// No description provided for @checkoutCouponLabel.
@@ -4522,7 +4522,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleInvalidOffer.
   ///
   /// In aeb, this message translates to:
-  /// **'Es-soum lazem ykoun men nos soum el 7aja w a9al menou'**
+  /// **'Essoum lazem ykoun men nos soum el 7aja w a9al menou'**
   String get ruleInvalidOffer;
 
   /// No description provided for @ruleOfferClosed.
@@ -4576,19 +4576,19 @@ abstract class AppLocalizations {
   /// No description provided for @offerSent.
   ///
   /// In aeb, this message translates to:
-  /// **'Offre tba3thet lel bayya3'**
+  /// **'Offre tba3thet lel baye3'**
   String get offerSent;
 
   /// No description provided for @offerPending.
   ///
   /// In aeb, this message translates to:
-  /// **'Offre {amount} · testanna fil bayya3'**
+  /// **'Offre {amount} · testanna fil baye3'**
   String offerPending(String amount);
 
   /// No description provided for @offerCountered.
   ///
   /// In aeb, this message translates to:
-  /// **'El bayya3 y9ollek {amount}'**
+  /// **'El baye3 y9ollek {amount}'**
   String offerCountered(String amount);
 
   /// No description provided for @offerWithdraw.
@@ -4606,7 +4606,7 @@ abstract class AppLocalizations {
   /// No description provided for @offerReject.
   ///
   /// In aeb, this message translates to:
-  /// **'Erfedh'**
+  /// **'Rfadh'**
   String get offerReject;
 
   /// No description provided for @offerCounter.
@@ -4678,7 +4678,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleCouponReturningOnly.
   ///
   /// In aeb, this message translates to:
-  /// **'El code hedha ken lel nes elli 3andhom commande wfét m3a el boutique'**
+  /// **'El code hedha ken lel nes elli 3andhom commande wfet m3a el boutique'**
   String get ruleCouponReturningOnly;
 
   /// No description provided for @ruleInvalidLoyalty.
@@ -4756,7 +4756,7 @@ abstract class AppLocalizations {
   /// No description provided for @loyaltyReversed.
   ///
   /// In aeb, this message translates to:
-  /// **'Commande trajje3et'**
+  /// **'Commande retour'**
   String get loyaltyReversed;
 
   /// No description provided for @badgeFirstOrder.
@@ -4792,13 +4792,13 @@ abstract class AppLocalizations {
   /// No description provided for @loyaltyReturningBuyers.
   ///
   /// In aeb, this message translates to:
-  /// **'{returning} men {total} clients rj3ou'**
+  /// **'{returning} men {total} clients raj3ou'**
   String loyaltyReturningBuyers(int returning, int total);
 
   /// No description provided for @loyaltyReturningOrders.
   ///
   /// In aeb, this message translates to:
-  /// **'{returning} men {total} commandes jew men clients rj3ou'**
+  /// **'{returning} men {total} commandes jew men clients raj3ou'**
   String loyaltyReturningOrders(int returning, int total);
 
   /// No description provided for @loyaltyProgramTitle.
@@ -4840,7 +4840,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleMuted.
   ///
   /// In aeb, this message translates to:
-  /// **'Il bayya3 sakkatek chwaya, ma tnajjemch tekteb tawa'**
+  /// **'Il baye3 saktek chwaya, ma tnajjemch tekteb tawa'**
   String get ruleMuted;
 
   /// No description provided for @ruleBlockedWord.
@@ -4870,19 +4870,19 @@ abstract class AppLocalizations {
   /// No description provided for @ruleInvalidPoll.
   ///
   /// In aeb, this message translates to:
-  /// **'Sou2al w men 2 l 4 ejweba (40 7arf l kol jweb)'**
+  /// **'Sou2al w men 2 l 4 ajouba (40 7arf l kol jaweb)'**
   String get ruleInvalidPoll;
 
   /// No description provided for @rulePollOpen.
   ///
   /// In aeb, this message translates to:
-  /// **'Fama sondage ma7loul, sakkru 9bal'**
+  /// **'Fama istetle3 ma7loul, sakrou 9bal'**
   String get rulePollOpen;
 
   /// No description provided for @rulePollClosed.
   ///
   /// In aeb, this message translates to:
-  /// **'Sondage tsakkar'**
+  /// **'istetle3 tsakkar'**
   String get rulePollClosed;
 
   /// No description provided for @audienceTab.
@@ -4900,7 +4900,7 @@ abstract class AppLocalizations {
   /// No description provided for @viewersEmpty.
   ///
   /// In aeb, this message translates to:
-  /// **'7atta 7ad ma da5el tawa'**
+  /// **'7atta 7ad ma da5el ltaw'**
   String get viewersEmpty;
 
   /// No description provided for @viewerVerified.
@@ -4912,13 +4912,13 @@ abstract class AppLocalizations {
   /// No description provided for @viewerMutedUntil.
   ///
   /// In aeb, this message translates to:
-  /// **'Msakket 7atta {time}'**
+  /// **'Msaktinek 7atta {time}'**
   String viewerMutedUntil(String time);
 
   /// No description provided for @muteFor.
   ///
   /// In aeb, this message translates to:
-  /// **'Sakket {minutes} d9aye9'**
+  /// **'Saket {minutes} d9aye9'**
   String muteFor(int minutes);
 
   /// No description provided for @unmuteViewer.
@@ -4954,13 +4954,13 @@ abstract class AppLocalizations {
   /// No description provided for @blockedWordsButton.
   ///
   /// In aeb, this message translates to:
-  /// **'Klem mamnou3a'**
+  /// **'Klem mamnou3'**
   String get blockedWordsButton;
 
   /// No description provided for @blockedWordsTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Klem mamnou3a fil chat'**
+  /// **'Klem mamnou3 fil chat'**
   String get blockedWordsTitle;
 
   /// No description provided for @blockedWordHint.
@@ -4984,25 +4984,25 @@ abstract class AppLocalizations {
   /// No description provided for @newPollButton.
   ///
   /// In aeb, this message translates to:
-  /// **'Sondage jdid'**
+  /// **'Istetle3 jdid'**
   String get newPollButton;
 
   /// No description provided for @pollQuestionLabel.
   ///
   /// In aeb, this message translates to:
-  /// **'Es-sou2al'**
+  /// **'Esou2al'**
   String get pollQuestionLabel;
 
   /// No description provided for @pollOptionLabel.
   ///
   /// In aeb, this message translates to:
-  /// **'Jweb {n}'**
+  /// **'Jaweb {n}'**
   String pollOptionLabel(int n);
 
   /// No description provided for @pollAddOption.
   ///
   /// In aeb, this message translates to:
-  /// **'Zid jweb'**
+  /// **'Zid jeweb'**
   String get pollAddOption;
 
   /// No description provided for @pollStart.
@@ -5068,7 +5068,7 @@ abstract class AppLocalizations {
   /// No description provided for @mutedNotice.
   ///
   /// In aeb, this message translates to:
-  /// **'El bayya3 sakkatek 7atta {time}'**
+  /// **'El bayya3 saktek 7atta {time}'**
   String mutedNotice(String time);
 
   /// No description provided for @verifiedOnlyNotice.
@@ -5080,13 +5080,13 @@ abstract class AppLocalizations {
   /// No description provided for @statsTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Arqam el live'**
+  /// **'Ar9am el live'**
   String get statsTitle;
 
   /// No description provided for @openLiveStats.
   ///
   /// In aeb, this message translates to:
-  /// **'Arqam'**
+  /// **'Ar9am'**
   String get openLiveStats;
 
   /// No description provided for @statsViewers.
@@ -5104,7 +5104,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsProducts.
   ///
   /// In aeb, this message translates to:
-  /// **'Produits mabi3a'**
+  /// **'Produits mobe3'**
   String get statsProducts;
 
   /// No description provided for @statsActiveOrders.
@@ -5122,7 +5122,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsAuction.
   ///
   /// In aeb, this message translates to:
-  /// **'Men el enchères (ta9diri)'**
+  /// **'Men el mazadet (ta9diri)'**
   String get statsAuction;
 
   /// No description provided for @statsFixed.
@@ -5194,7 +5194,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleAccountRestricted.
   ///
   /// In aeb, this message translates to:
-  /// **'Hesabek mamnou3 mel chri tawa'**
+  /// **'Hesabek mamnou3 mel chari tawa'**
   String get ruleAccountRestricted;
 
   /// No description provided for @ruleTooManyRequests.
@@ -5218,7 +5218,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustTile.
   ///
   /// In aeb, this message translates to:
-  /// **'Hesabi w chri'**
+  /// **'Hesabi w chari'**
   String get trustTile;
 
   /// No description provided for @trustReservations.
@@ -5236,13 +5236,13 @@ abstract class AppLocalizations {
   /// No description provided for @trustRestricted.
   ///
   /// In aeb, this message translates to:
-  /// **'Hesabek m7added: tnajjem t7ajez 7aja 9lila barka 9bal ma tconfirmi'**
+  /// **'Hesabek m7added: tnajjem ta7jez 7aja 9lila barka 9bal ma tconfirmi'**
   String get trustRestricted;
 
   /// No description provided for @trustBlocked.
   ///
   /// In aeb, this message translates to:
-  /// **'Hesabek mamnou3 mel chri, el mzeyda w el offres'**
+  /// **'Hesabek mamnou3 mel chari, el mozeyda w el offres'**
   String get trustBlocked;
 
   /// No description provided for @trustUntil.
@@ -5254,7 +5254,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustWhy.
   ///
   /// In aeb, this message translates to:
-  /// **'El 7add ytla3 ki el colis yetrafadh wala commande ma tetconfirmach. Confirmi commandetek w 9ou3d el colis bech yarja3 el 7add.'**
+  /// **'El 7add ytla3 ki el colis yeterfadh wala commande ma tetconfirmach. Confirmi commandetek w 5oudh el colis bech yarja3 el limite'**
   String get trustWhy;
 
   /// No description provided for @trustAppeal.
@@ -5266,7 +5266,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustAppealHint.
   ///
   /// In aeb, this message translates to:
-  /// **'9olna 3lech t7eb nrajj3ou el 7add'**
+  /// **'9olna 3lech t7eb nrajj3ou el limite'**
   String get trustAppealHint;
 
   /// No description provided for @trustAppealSend.
@@ -5284,7 +5284,7 @@ abstract class AppLocalizations {
   /// No description provided for @trustAppealAnswered.
   ///
   /// In aeb, this message translates to:
-  /// **'Jewbna 3la talabek'**
+  /// **'Jewebna 3la talabek'**
   String get trustAppealAnswered;
 
   /// No description provided for @ruleInvalidAutoBid.
@@ -5296,19 +5296,19 @@ abstract class AppLocalizations {
   /// No description provided for @autoBidOpen.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeyda auto'**
+  /// **'Mozeyda auto'**
   String get autoBidOpen;
 
   /// No description provided for @autoBidTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeyda automatique'**
+  /// **'Mozeyda automatique'**
   String get autoBidTitle;
 
   /// No description provided for @autoBidHelp.
   ///
   /// In aeb, this message translates to:
-  /// **'N7otlek mzeyda wa7da 3la wa7da, 7atta l max mte3ek. 7add ma ychouf el max mte3ek.'**
+  /// **'N7otlek mozeyda bi taref bi taref , 7atta limite max mte3ek. 7add ma ychouf el limite max mte3ek.'**
   String get autoBidHelp;
 
   /// No description provided for @autoBidMax.
@@ -5338,7 +5338,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoBidSaved.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeyda auto msajla'**
+  /// **'Mozeyda auto msajla'**
   String get autoBidSaved;
 
   /// No description provided for @autoBidTag.
@@ -5350,49 +5350,49 @@ abstract class AppLocalizations {
   /// No description provided for @rulePreBiddingOff.
   ///
   /// In aeb, this message translates to:
-  /// **'El bayya3 ma 7allech el mzeyda 9bal el live 3la el 7aja hedhi'**
+  /// **'El bayya3 ma 7allech el mozeyda 9bal el live 3la el 7aja hedhi'**
   String get rulePreBiddingOff;
 
   /// No description provided for @preBidOpen.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeyda 9bal'**
+  /// **'Mozeyda 9bal'**
   String get preBidOpen;
 
   /// No description provided for @preBidTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeyda 9bal el live'**
+  /// **'Mozeyda 9bal el live'**
   String get preBidTitle;
 
   /// No description provided for @preBidHelp.
   ///
   /// In aeb, this message translates to:
-  /// **'9oul akther soum t7ebb tod5el bih. Ki tebda el mzeyda, n7otlek mzeyda wa7da 3la wa7da 7atta l max mte3ek. 7add ma ychouf el max mte3ek.'**
+  /// **'9oul akther soum t7ebb tod5el bih. Ki tebda el mozeyda, n7otlek mozeyda wa7da 3la wa7da 7atta l max mte3ek. 7add ma ychouf el max mte3ek.'**
   String get preBidHelp;
 
   /// No description provided for @preBidMine.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeyda 9bal: 7atta {amount}'**
+  /// **'Mozeyda 9bal: 7atta {amount}'**
   String preBidMine(String amount);
 
   /// No description provided for @preBidSaved.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeydtek msajla'**
+  /// **'Mozeydtek msajla'**
   String get preBidSaved;
 
   /// No description provided for @preBidCancel.
   ///
   /// In aeb, this message translates to:
-  /// **'Na77i el mzeyda'**
+  /// **'Na77i el mozeyda'**
   String get preBidCancel;
 
   /// No description provided for @preBidToggle.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeyda 9bal el live'**
+  /// **'Mozeyda 9bal el live'**
   String get preBidToggle;
 
   /// No description provided for @preBidCount.
@@ -5410,25 +5410,25 @@ abstract class AppLocalizations {
   /// No description provided for @openCameraHelp.
   ///
   /// In aeb, this message translates to:
-  /// **'Telifoun hedha y-bath el live'**
+  /// **'Telifoun hedha ybath el live'**
   String get openCameraHelp;
 
   /// No description provided for @openControls.
   ///
   /// In aeb, this message translates to:
-  /// **'Télécommande'**
+  /// **'Ta7akom 3an bo3ed'**
   String get openControls;
 
   /// No description provided for @openControlsHelp.
   ///
   /// In aeb, this message translates to:
-  /// **'Telifoun theni: pin, mzeydet w commandes, bla camera'**
+  /// **'Telifoun theni: 3aredh montajet w el mazadet w talabiyet bla camera '**
   String get openControlsHelp;
 
   /// No description provided for @controlsBanner.
   ///
   /// In aeb, this message translates to:
-  /// **'Télécommande · el camera fi telifoun e5er'**
+  /// **'Ta7akom 3an bo3ed · el camera fi telifoun e5er'**
   String get controlsBanner;
 
   /// No description provided for @liveOrdersTab.
@@ -5440,7 +5440,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveOrdersEmpty.
   ///
   /// In aeb, this message translates to:
-  /// **'Mazelt 7atta commande fel live hedha'**
+  /// **'Mazelt ma t3adet 7atta commande fel live hedha'**
   String get liveOrdersEmpty;
 
   /// No description provided for @checkoutJoinsPackage.
@@ -5554,7 +5554,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkWarning.
   ///
   /// In aeb, this message translates to:
-  /// **'Ratte7'**
+  /// **'rod belek'**
   String get checkWarning;
 
   /// No description provided for @checkFailed.
@@ -5572,43 +5572,43 @@ abstract class AppLocalizations {
   /// No description provided for @rehearsalButton.
   ///
   /// In aeb, this message translates to:
-  /// **'Prova'**
+  /// **'tajerba'**
   String get rehearsalButton;
 
   /// No description provided for @rehearsalTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Prova khassa'**
+  /// **'Tajerba khassa'**
   String get rehearsalTitle;
 
   /// No description provided for @rehearsalBanner.
   ///
   /// In aeb, this message translates to:
-  /// **'Prova khassa: 7add ma ychoufek, w el bi3 test barka. 7atta commande ma tetsna3.'**
+  /// **'Tajerba khassa: 7add ma ychoufek, w el byou3 test barka. 7atta commande ma tet3ada.'**
   String get rehearsalBanner;
 
   /// No description provided for @rehearsalBuy.
   ///
   /// In aeb, this message translates to:
-  /// **'Client test yechri'**
+  /// **'Client tajribi yechri'**
   String get rehearsalBuy;
 
   /// No description provided for @rehearsalPin.
   ///
   /// In aeb, this message translates to:
-  /// **'Pin'**
+  /// **'3arehd'**
   String get rehearsalPin;
 
   /// No description provided for @rehearsalStartAuction.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeyda test'**
+  /// **'Tajrebet mozeyda'**
   String get rehearsalStartAuction;
 
   /// No description provided for @rehearsalBid.
   ///
   /// In aeb, this message translates to:
-  /// **'Client test yzid'**
+  /// **'faux client yjareb yzeyed'**
   String get rehearsalBid;
 
   /// No description provided for @rehearsalClose.
@@ -5650,13 +5650,13 @@ abstract class AppLocalizations {
   /// No description provided for @rehearsalSales.
   ///
   /// In aeb, this message translates to:
-  /// **'{count} bi3a test'**
+  /// **'{count} test byou3'**
   String rehearsalSales(int count);
 
   /// No description provided for @rehearsalEnd.
   ///
   /// In aeb, this message translates to:
-  /// **'Kammel el prova'**
+  /// **'Kammel el test'**
   String get rehearsalEnd;
 
   /// No description provided for @liveRepeatWeekly.
@@ -5746,7 +5746,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveWinnerAuction.
   ///
   /// In aeb, this message translates to:
-  /// **'rba7 el enchère!'**
+  /// **'rba7 el mazed!'**
   String get liveWinnerAuction;
 
   /// No description provided for @liveLeading.
@@ -5782,7 +5782,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveWalletLabel.
   ///
   /// In aeb, this message translates to:
-  /// **'Commandti'**
+  /// **'Commandeti'**
   String get liveWalletLabel;
 
   /// No description provided for @liveShopLabel.
@@ -5794,7 +5794,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveWalletTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Commandti f el live hedha'**
+  /// **'Commandeti f el live hedha'**
   String get liveWalletTitle;
 
   /// No description provided for @liveWalletEmpty.
@@ -5818,13 +5818,13 @@ abstract class AppLocalizations {
   /// No description provided for @liveHideChat.
   ///
   /// In aeb, this message translates to:
-  /// **'Khabbi el commentairat'**
+  /// **'Khabbi el commentairet'**
   String get liveHideChat;
 
   /// No description provided for @liveShowChat.
   ///
   /// In aeb, this message translates to:
-  /// **'Warri el commentairat'**
+  /// **'Warri el commentairet'**
   String get liveShowChat;
 
   /// No description provided for @liveLeave.
@@ -5860,13 +5860,13 @@ abstract class AppLocalizations {
   /// No description provided for @liveLike.
   ///
   /// In aeb, this message translates to:
-  /// **'N7ebbou'**
+  /// **'3jebni'**
   String get liveLike;
 
   /// No description provided for @liveMyBidTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Mise mta3ek'**
+  /// **'Mozeyda mta3ek'**
   String get liveMyBidTitle;
 
   /// No description provided for @liveWatchToWin.
@@ -5878,7 +5878,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveGiveaway.
   ///
   /// In aeb, this message translates to:
-  /// **'Giveaway'**
+  /// **'Cadeaux'**
   String get liveGiveaway;
 
   /// No description provided for @liveGiveawayEntries.
@@ -5920,7 +5920,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountSecurityGoogle.
   ///
   /// In aeb, this message translates to:
-  /// **'Hesabek mrbout b Google, ma 3andekch mot de passe fi FripiLive. Ken nsit, wala tsarq, wala tbaddel el telephone: rajja3 hesab Google mta3ek w odkhol mel jdid, tal9a kol chay kima howa.'**
+  /// **'Hesabek mrbout b Google, ma 3andekch mot de passe fi FripiLive. Ken nsit, wala tesra9 , wala tbaddel el telephone: rajja3 hesab Google mta3ek w odkhol mel jdid, tal9a kol chay kima howa.'**
   String get accountSecurityGoogle;
 
   /// No description provided for @signOutOthers.
@@ -5956,7 +5956,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportHacked.
   ///
   /// In aeb, this message translates to:
-  /// **'Hesabi tsarq'**
+  /// **'Hesabi tesra9'**
   String get reportHacked;
 
   /// No description provided for @reportHackedHelp.
@@ -5968,19 +5968,19 @@ abstract class AppLocalizations {
   /// No description provided for @reportHackedTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Hesabek tsarq?'**
+  /// **'Hesabek tesra9?'**
   String get reportHackedTitle;
 
   /// No description provided for @reportHackedBody.
   ///
   /// In aeb, this message translates to:
-  /// **'Ki tab3ath:\n• el lives elli fil hawa yetsakkrou\n• el boutique, el commandet el ma7loulin w el messaget yetjammdou\n• nkharjouk men kol telephone e5er\nBa3d nchoufou hesabek b yeddina w nraj3ouhlek.'**
+  /// **'Ki tab3ath:\n• el lives elli yemchiw yetsakkrou\n• el boutique, el commandet el ma7loulin w el messaget yetjammdou\n• nkharjouk men kol telephone e5er\nBa3d nchoufou hesabek b yeddina w nraj3ouhoulek.'**
   String get reportHackedBody;
 
   /// No description provided for @reportHackedGoogleFirst.
   ///
   /// In aeb, this message translates to:
-  /// **'9bal kol chay, amman hesab Google mta3ek (baddel el mot de passe).'**
+  /// **'9bal kol chay, amen hesab Google mta3ek (baddel el mot de passe).'**
   String get reportHackedGoogleFirst;
 
   /// No description provided for @reportHackedNote.
@@ -6010,7 +6010,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountReleasedNote.
   ///
   /// In aeb, this message translates to:
-  /// **'Chafna hesabek w rja3 ye5dem.'**
+  /// **'Chofna hsebek w rja3 ye5dem.'**
   String get accountReleasedNote;
 
   /// Seller notification: a buyer pressed Buy Now and holds the piece.
@@ -6046,7 +6046,7 @@ abstract class AppLocalizations {
   /// No description provided for @openChat.
   ///
   /// In aeb, this message translates to:
-  /// **'Ftah chat'**
+  /// **'7al chat'**
   String get openChat;
 
   /// No description provided for @chatWithBuyer.
@@ -6058,19 +6058,19 @@ abstract class AppLocalizations {
   /// No description provided for @talkToSeller.
   ///
   /// In aeb, this message translates to:
-  /// **'A7ki m3a el bayya3'**
+  /// **'A7ki m3a el baye3'**
   String get talkToSeller;
 
   /// No description provided for @orderSentTitle.
   ///
   /// In aeb, this message translates to:
-  /// **'Commandtek tba3thet'**
+  /// **'Commande mte3ek tba3thet'**
   String get orderSentTitle;
 
   /// No description provided for @orderSentBody.
   ///
   /// In aeb, this message translates to:
-  /// **'B3athna lel bayya3 esmek, adrestek, noumrou w chnouwa theb techri. Tnajjem t7ki m3ah tawa.'**
+  /// **'B3athna lel baye3 esmek, adrestek, noumrouk w chnouwa theb techri. Tnajjem t7ki m3ah tawa.'**
   String get orderSentBody;
 
   /// No description provided for @orderSentLater.
@@ -6130,7 +6130,7 @@ abstract class AppLocalizations {
   /// Under Buy Now: the seller sees the buyer name and phone.
   ///
   /// In aeb, this message translates to:
-  /// **'Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.'**
+  /// **'Ki tenzel 3la Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.'**
   String get buyNowPrivacyNote;
 
   /// Fixed price, every unit held: join the backup line.
@@ -6142,19 +6142,19 @@ abstract class AppLocalizations {
   /// No description provided for @buyerJoinLineHint.
   ///
   /// In aeb, this message translates to:
-  /// **'El 9ta3 el kol mahjouzin. Ken wa7ed ma confirmach, tji 3lik.'**
+  /// **'El 9taya3 el kol mahjouzin. Ken wa7ed ma confirmach, tji 3lik.'**
   String get buyerJoinLineHint;
 
   /// The buyer holds a unit: open their order in this live.
   ///
   /// In aeb, this message translates to:
-  /// **'Kammel commandtek'**
+  /// **'Kammel commande mte3ek'**
   String get buyerHolding;
 
   /// No description provided for @buyerWaiting.
   ///
   /// In aeb, this message translates to:
-  /// **'Rak fel saf, tsanna dourek'**
+  /// **'Rak fel saf, stana dourek'**
   String get buyerWaiting;
 
   /// No description provided for @buyerSoldOut.
@@ -6166,31 +6166,31 @@ abstract class AppLocalizations {
   /// Auction not started, pre-bidding open.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeyda 9bal · men {price}'**
+  /// **'Mozeyda 9bal · men {price}'**
   String buyerPreBid(String price);
 
   /// No description provided for @buyerPreBidMine.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzeydtek: {price} · badel'**
+  /// **'Mozeydtek: {price} · badel'**
   String buyerPreBidMine(String price);
 
   /// No description provided for @buyerAuctionSoon.
   ///
   /// In aeb, this message translates to:
-  /// **'El mzed mazel ma bdech'**
+  /// **'El mazed mazel ma bdech'**
   String get buyerAuctionSoon;
 
   /// No description provided for @buyerAuctionOver.
   ///
   /// In aeb, this message translates to:
-  /// **'Kmel el mzed, tsanna el 9at3a el jeya'**
+  /// **'Kmel el mazed, stanna el 9at3a el jeya'**
   String get buyerAuctionOver;
 
   /// Layout only until the owner legal check (P3-08).
   ///
   /// In aeb, this message translates to:
-  /// **'Giveaway: etfarej w tnajjem terba7'**
+  /// **'Cadeaux: etfarej w tnajjem terba7'**
   String get buyerGiveaway;
 
   /// No description provided for @buyerVerifiedOnly.
@@ -6208,19 +6208,19 @@ abstract class AppLocalizations {
   /// No description provided for @chipAuction.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzed'**
+  /// **'Mazed'**
   String get chipAuction;
 
   /// No description provided for @chipAuctionNow.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzed taw'**
+  /// **'Mazed taw'**
   String get chipAuctionNow;
 
   /// No description provided for @chipAuctionOver.
   ///
   /// In aeb, this message translates to:
-  /// **'Mzed kmel'**
+  /// **'Mazed kmel'**
   String get chipAuctionOver;
 }
 
