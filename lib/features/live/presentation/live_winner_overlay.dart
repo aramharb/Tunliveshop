@@ -13,7 +13,7 @@ import 'package:souk_live/l10n/gen/app_localizations.dart';
 const Duration winnerShowTime = LiveRoomStyle.winnerHold;
 
 /// The big confirmation in the middle of a live when someone gets a
-/// product: a round initial, their name and "rba7 el enchère!" or "chra
+/// product: a round initial, their name and "rba7 el mazed!" or "chra
 /// #012!" (2026-12-17, from the owner's reference picture). Everyone in the
 /// live sees it, for [winnerShowTime]; only events that arrive while the
 /// screen is open show, never older ones. It lets taps through.

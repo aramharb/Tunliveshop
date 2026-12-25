@@ -110,7 +110,7 @@ void main() {
       expect(find.byKey(const Key('buyNow')), findsOneWidget);
       expect(
         find.text(
-          'Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.',
+          'Ki tenzel 3la Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.',
         ),
         findsOneWidget,
       );

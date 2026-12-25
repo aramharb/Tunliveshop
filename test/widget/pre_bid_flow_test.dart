@@ -73,7 +73,10 @@ void main() {
     await tester.tap(find.byKey(const Key('autoBidSave')));
     await tester.pumpAndSettle();
     expect(db.preBids[('l1', 's2-4', 'b1')]?.maxMillimes, 30000);
-    expect(find.textContaining('Mzeyda 9bal: 7atta 30.000 DT'), findsOneWidget);
+    expect(
+      find.textContaining('Mozeyda 9bal: 7atta 30.000 DT'),
+      findsOneWidget,
+    );
 
     // The seller sees how many pre-bid, never how much.
     db.currentUserId = 's2';

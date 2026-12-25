@@ -51,7 +51,7 @@ void main() {
       counterMillimes: 48000,
     );
     await tester.pumpAndSettle();
-    expect(find.text('El bayya3 y9ollek 48.000 DT'), findsOneWidget);
+    expect(find.text('El baye3 y9ollek 48.000 DT'), findsOneWidget);
     await tester.ensureVisible(find.byKey(Key('offerAccept-${offer.id}')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key('offerAccept-${offer.id}')));

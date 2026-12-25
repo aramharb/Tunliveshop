@@ -85,7 +85,7 @@ void main() {
       find.text('El nes el kol bech ychoufou wejhek. Met2aked?'),
       findsOneWidget,
     );
-    await tester.tap(find.text('Batel'));
+    await tester.tap(find.text('cancel'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(stream.faceMask.value, FaceMaskState.masked);

@@ -79,6 +79,7 @@ void main() {
 
     await tester.tap(find.byKey(Key('order-${yassine.id}')));
     await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('sellerNote')));
     await tester.tap(find.byKey(const Key('sellerNote')));
     await tester.pumpAndSettle();
     await tester.enterText(

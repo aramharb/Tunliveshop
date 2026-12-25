@@ -114,7 +114,7 @@ String sellingMethodLabel(AppLocalizations l10n, SellingMethod method) =>
       SellingMethod.auction => l10n.sellingMethodAuction,
     };
 
-/// "Jahez", or what the product still needs before it can be pinned.
+/// "7adher", or what the product still needs before it can be pinned.
 String pinReadinessLabel(AppLocalizations l10n, SellerItem item) {
   final blockers = pinBlockers(item);
   if (blockers.isEmpty) return l10n.productReady;

@@ -48,7 +48,7 @@ void main() {
     await scrollTo(tester, find.byKey(const Key('sellerLoyalty')));
     await tester.tap(find.byKey(const Key('sellerLoyalty')));
     await tester.pumpAndSettle();
-    expect(find.text('0 men 0 clients rj3ou'), findsOneWidget);
+    expect(find.text('0 men 0 clients raj3ou'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('loyaltyActive')));
     await tester.tap(find.byKey(const Key('loyaltyOrders-5')));

@@ -40,7 +40,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get liveConnecting => '9a3ed yconnecti...';
 
   @override
-  String get liveReconnecting => 'El connexion ta7et, 9a3ed nraj3ouha...';
+  String get liveReconnecting => 'El connexion ta7et, 9a3din nraj3ou faha...';
 
   @override
   String get liveEnded => 'El live wfa';
@@ -57,13 +57,13 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get loginTitle => 'Marhbe bik fi FripiLive';
 
   @override
-  String get loginSubtitle => 'Chri w bi3 fel live, b soum mezyen';
+  String get loginSubtitle => 'echhri w bi3 fel live, b soum sem7';
 
   @override
   String get loginGoogle => 'Odkhol b Google';
 
   @override
-  String get loginGoogleSoon => 'Google yemchi ki nzidou el mfeti7';
+  String get loginGoogleSoon => 'Google yemchi ki nzidouh el key';
 
   @override
   String get loginDevBuyer => 'Odkhol ka chari (test)';
@@ -96,7 +96,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get retry => '3awed';
 
   @override
-  String get cancel => 'Batel';
+  String get cancel => 'cancel';
 
   @override
   String get pinnedItemTitle => 'El 7aja elli tetbe3 taw';
@@ -147,7 +147,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get ruleNotOwner => 'Ma3andekch el 7a9 ta3mel hedhi';
 
   @override
-  String get ruleNotFound => 'Ma l9inech';
+  String get ruleNotFound => 'mch mawjoud';
 
   @override
   String get ruleLiveNotOn => 'El live mouch ye5dem taw';
@@ -156,7 +156,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get networkError => 'Famma mochkla fel internet';
 
   @override
-  String get profileRoleSeller => 'Bayya3';
+  String get profileRoleSeller => 'baya3';
 
   @override
   String get profileRoleBuyer => 'Chari';
@@ -178,11 +178,11 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get buyReserved =>
-      'Mabrouk! El produit mahjouzlek, el bayya3 bech ykallmek bech t2akked';
+      'Mabrouk! El produit mahjouzlek, el bayya3 bech ykallmek bech yconfirmi';
 
   @override
   String buyBackup(int position) {
-    return 'Sbe9ek 7ad. Enti n°$position fil liste: ken el lowel ma akkedch, el bayya3 ykallmek';
+    return 'seb9ouk fel offre. Enti n°$position fil liste: ken el lowel ma akkedch, el bayya3 ykallmek';
   }
 
   @override
@@ -194,10 +194,11 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get ruleSoldOut => 'Tbe3 kol chay, sbe9ek 7ad';
+  String get ruleSoldOut => 'Tbe3 kol chay, sbe9ouk elli jaw bekry';
 
   @override
-  String get ruleNotForSale => 'El produit hedha ma yetbe3ch b Echri taw';
+  String get ruleNotForSale =>
+      'El produit hedha ma yetbe3ch b boutton Echri taw';
 
   @override
   String get ruleNotPinnable =>
@@ -207,19 +208,20 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get buyersPanelTitle => 'Chkoun chra';
 
   @override
-  String get buyersPanelEmpty => 'Mazelt 7atta 7ad ma chra';
+  String get buyersPanelEmpty => 'mazel machra had ';
 
   @override
   String get purchaseStatusReserved => 'Mahjouz';
 
   @override
-  String get purchaseStatusBackup => 'Yestanna';
+  String get purchaseStatusBackup => 'asbar';
 
   @override
-  String get passToNext => 'Fet lel e5er';
+  String get passToNext => 't3ada leli ba3dou';
 
   @override
-  String get passToNextTooltip => 'Ma akkedch: a3ti el produit lel li ba3dou';
+  String get passToNextTooltip =>
+      'ma confirmach : a3ti lproduit leli ba3dou fel lista ';
 
   @override
   String get passedToNext => 'T3adda lel li ba3dou';
@@ -233,10 +235,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get studioOpenPurchasesTitle => 'Chkoun chra w mazel yestanna';
 
   @override
-  String get studioOpenPurchasesEmpty => 'Mafamma 7atta chra yestanna';
+  String get studioOpenPurchasesEmpty => 'Mafamma 7atta chy mechry';
 
   @override
-  String get productReady => 'Jahez';
+  String get productReady => '7adher';
 
   @override
   String productMissing(String missing) {
@@ -258,16 +260,16 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get sellingMethodFixed => 'Soum thabet';
+  String get sellingMethodFixed => 'soum fixe';
 
   @override
-  String get sellingMethodAuction => 'Enchère';
+  String get sellingMethodAuction => 'chkoun zad';
 
   @override
   String get save => 'Sajjel';
 
   @override
-  String get saved => 'Tsajjel';
+  String get saved => 'tsajalt mabrouk';
 
   @override
   String get delete => 'Fasakh';
@@ -318,7 +320,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get addressLabel => 'Esm el adresse (dar, khedma...)';
 
   @override
-  String get addressRecipient => 'Chkoun bech yestlem';
+  String get addressRecipient => 'chkoun chya5ou commande';
 
   @override
   String get addressPhone => 'Noumrou el telifoun';
@@ -339,10 +341,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get addressInstructions => 'Kelma lel livreur (ki t7eb)';
 
   @override
-  String get addressDefault => 'El adresse el asesiya';
+  String get addressDefault => 'adresse principale';
 
   @override
-  String get addressMakeDefault => 'Ja3elha el asesiya';
+  String get addressMakeDefault => 'rodha principale';
 
   @override
   String get ruleInvalidPhone => 'Noumrou tounsi ghalet: lazem 8 ar9am';
@@ -352,7 +354,7 @@ class AppLocalizationsAeb extends AppLocalizations {
       'Username ghalet: men 3 l 20 7arf, a-z 0-9 _ .';
 
   @override
-  String get ruleUsernameTaken => 'El username hedha 5dhih 7ad e5er';
+  String get ruleUsernameTaken => 'El ism hedha 5dhah 7ad e5er';
 
   @override
   String get ruleInvalidName => 'Ekteb esm s7i7';
@@ -380,7 +382,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get shopCategories => 'Chnowa tbi3';
 
   @override
-  String get shopPhone => 'Noumrou el contact';
+  String get shopPhone => 'Noumrouk';
 
   @override
   String get shopCity => 'El blasa (mdina)';
@@ -398,13 +400,13 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get shopPickLogo => 'Logo';
 
   @override
-  String get shopPickCover => 'Taswira el foug';
+  String get shopPickCover => 'taswiret l\'ambalage';
 
   @override
   String get shopDeliveryPolicy => 'El livraison';
 
   @override
-  String get shopReturnPolicy => 'El rajja3';
+  String get shopReturnPolicy => 'El retour';
 
   @override
   String get shopExchangePolicy => 'El tabdil';
@@ -486,10 +488,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get itemPrice => 'El soum';
 
   @override
-  String get itemStartPrice => 'Soum el bidaya';
+  String get itemStartPrice => 'Soum el loul';
 
   @override
-  String get itemQuantity => '9addech mawjoud';
+  String get itemQuantity => '9addech fama';
 
   @override
   String get itemCategory => 'El categorie';
@@ -501,7 +503,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get itemColor => 'El lon';
 
   @override
-  String get itemDescription => 'Chwaya kalam 3al produit';
+  String get itemDescription => 'a3tini rayek';
 
   @override
   String get itemLiveOnly => 'Ken fel live';
@@ -584,14 +586,14 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get liveCancel => 'Batel el live';
 
   @override
-  String get liveCancelled => 'Live mbattel';
+  String get liveCancelled => 'live tlgha';
 
   @override
   String get liveCancelConfirm => 'Tbatel el live hedha?';
 
   @override
   String get prepareNoProducts =>
-      'Ma 5tartech produits lel live. Tnajjem tpinni ay produit ma7loul.';
+      'Ma 5tartech produits lel live. Tnajjem twarinni ay produit ma7loul.';
 
   @override
   String get ruleInvalidLive =>
@@ -615,22 +617,22 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get endLiveYes => 'Ey, wa99ef';
 
   @override
-  String get micOff => 'Sakket el micro';
+  String get micOff => 'Sakker el micro';
 
   @override
-  String get micOn => 'Khalli el micro';
+  String get micOn => 'Khadem el micro';
 
   @override
   String get cameraOff => 'Tafi el camera';
 
   @override
-  String get cameraOn => 'Chaal el camera';
+  String get cameraOn => 'khadem el camera';
 
   @override
   String get switchCamera => 'Baddel el camera';
 
   @override
-  String get cameraOffNotice => 'El camera mtafya';
+  String get cameraOffNotice => 'El camera tafya';
 
   @override
   String get faceMaskOn => 'Khabbi wejhi';
@@ -665,7 +667,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get linkPoor => 'Connexion dh3ifa';
 
   @override
-  String get linkLost => 'Connexion ma9tou3a';
+  String get linkLost => 'Connexion ma9sousa';
 
   @override
   String get linkUnknown => 'Connexion: 9a3ed nchoufou';
@@ -682,10 +684,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get liveShopBuyNow => 'Echri taw';
 
   @override
-  String get liveShopAuction => 'Enchères';
+  String get liveShopAuction => 'el mazadet';
 
   @override
-  String get liveShopSold => 'Wfew';
+  String get liveShopSold => 'tba3o';
 
   @override
   String get liveShopEmpty => 'Ma famma 7atta produit houni';
@@ -696,7 +698,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get liveShopAuctionSoon => 'El enchère tebda ki ywarrih el bayya3';
+  String get liveShopAuctionSoon => 'El mazed yebda ki baya3 ywarri el produit';
 
   @override
   String get liveShopImport => 'Zid men el stock';
@@ -711,7 +713,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get unpinButton => 'Na77i';
 
   @override
-  String get nextProduct => 'Elli ba3dou';
+  String get nextProduct => 'produit Elli ba3dou';
 
   @override
   String get noNextProduct => 'Ma famma 7atta produit akher yetwarra';
@@ -721,25 +723,25 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get ruleInvalidAuction =>
-      'Soum el bidaya, el zyeda w el wa9t lazem ykounou s7a7';
+      'lezem ykoun soum loul w zyade w el w9t kol shah';
 
   @override
-  String get ruleAuctionRunning => 'Famma enchère dayra deja fel live hedha';
+  String get ruleAuctionRunning => 'Famma mazed deja fel live hedha';
 
   @override
-  String get ruleAuctionOver => 'El enchère wfet';
+  String get ruleAuctionOver => 'El mazad wfe';
 
   @override
-  String get ruleAuctionNotOver => 'El enchère mazelet ma wfetch';
+  String get ruleAuctionNotOver => 'El mazad mazele ma wfech';
 
   @override
-  String get ruleBidTooLow => 'El mise sghira barcha';
+  String get ruleBidTooLow => 'El soum tayah barcha';
 
   @override
-  String get ruleAlreadyHighest => 'Enti deja el a3la';
+  String get ruleAlreadyHighest => 'soumk déjà a3la soum';
 
   @override
-  String get auctionStart => 'Ebda enchère';
+  String get auctionStart => 'Ebda lmazad';
 
   @override
   String get auctionStartPrice => 'Soum el bidaya (DT)';
@@ -759,11 +761,11 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get auctionStandard => '3adi';
 
   @override
-  String get auctionSuddenDeath => 'Sudden Death';
+  String get auctionSuddenDeath => 'wa9t fixe';
 
   @override
   String get auctionModeHelp =>
-      '3adi: mise fel 10 sec lekhrin tzid 10 sec. Sudden Death: ma tzidch.';
+      '3adi: mise fel 10 sec lekhrin tzid 10 sec. Wa9t fixe: ma tzidch.';
 
   @override
   String auctionCurrentBid(String price) {
@@ -772,7 +774,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String auctionNoBid(String price) {
-    return 'Mazel 7atta mise, el bidaya b $price';
+    return 'Mazel thamach hata mise, el bidaya b $price';
   }
 
   @override
@@ -786,7 +788,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get auctionYouLead => 'Enti el a3la!';
+  String get auctionYouLead => 'Enti akther wahed!';
 
   @override
   String auctionBidButton(String price) {
@@ -816,13 +818,13 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get auctionUnsold => 'Ma tba3ech, rja3 lel stock';
 
   @override
-  String get auctionRestart => '3awed el enchère';
+  String get auctionRestart => '3awed el mozayda';
 
   @override
-  String get auctionExtended => 'Zedna fel wa9t!';
+  String get auctionExtended => 'zedna fel wa9t !';
 
   @override
-  String get auctionStartButton => 'Enchère';
+  String get auctionStartButton => 'mazad';
 
   @override
   String get ruleInvalidComment =>
@@ -859,13 +861,13 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get chatPinned => 'Message mthabbet';
+  String get chatPinned => 'commentaire fixe';
 
   @override
-  String get pinMessage => 'Thabbet el message';
+  String get pinMessage => 'rod el commentaire fixe';
 
   @override
-  String get unpinMessage => 'Na7i el tathbit';
+  String get unpinMessage => 'na7i el commentaire';
 
   @override
   String reactionTotal(int count) {
@@ -904,7 +906,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get orderLineBuyNow => 'Echri taw';
 
   @override
-  String get orderLineAuction => 'Rba7tou fel enchère';
+  String get orderLineAuction => 'rbe7tou fel mazad';
 
   @override
   String get orderSubtotal => 'Sous-total';
@@ -977,10 +979,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get orderStatusAwaitingSeller => 'Testanna ta2kid el boutique';
 
   @override
-  String get orderStatusConfirmed => 'Mta2kda';
+  String get orderStatusConfirmed => 'commande mrgla confirmé';
 
   @override
-  String get orderStatusExpired => 'Wfet el wa9t';
+  String get orderStatusExpired => 'wfe lwa9t';
 
   @override
   String get orderStatusCancelled => 'Tna77at';
@@ -989,7 +991,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get orderDelivery => 'Livraison';
 
   @override
-  String get orderCashTotal => 'Cash ki tousllek';
+  String get orderCashTotal => 'paiment ki youselk lcolis';
 
   @override
   String get ruleWrongOrderStatus =>
@@ -1075,7 +1077,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get navDiscover => 'Lawwej';
 
   @override
-  String get navFollowing => 'Nitba3';
+  String get navFollowing => 'suivis';
 
   @override
   String get navOrders => 'Commandes';
@@ -1100,13 +1102,13 @@ class AppLocalizationsAeb extends AppLocalizations {
       'Mazelt ma tab3t 7atta boutique. Lawwej 3la boutiquet t7ebha.';
 
   @override
-  String get switchToBuying => 'Chri';
+  String get switchToBuying => 'Echri';
 
   @override
   String get switchToSelling => 'Arja3 lel Seller Hub';
 
   @override
-  String get orderStatusPreparing => 'Fi west el t7adhir';
+  String get orderStatusPreparing => '9a3da ta7dher';
 
   @override
   String get orderStatusReady => '7adhra lel livreur';
@@ -1121,7 +1123,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get orderStatusDelivered => 'Woslet';
 
   @override
-  String get orderStatusCompleted => 'Kmlet';
+  String get orderStatusCompleted => 'Kemla';
 
   @override
   String get orderStatusDeliveryFailed => 'El livraison ma t3addetch';
@@ -1130,13 +1132,13 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get orderStatusRefused => 'El client rfadh el colis';
 
   @override
-  String get orderStatusReturning => 'Rej3a lel boutique';
+  String get orderStatusReturning => 'Raj3a lel boutique';
 
   @override
-  String get orderStatusReturned => 'Rej3et lel boutique';
+  String get orderStatusReturned => 'Raj3et lel boutique';
 
   @override
-  String get stepPreparing => 'Bda t7adher';
+  String get stepPreparing => 'Bdat ta7dher';
 
   @override
   String get stepReady => '7adhra lel livreur';
@@ -1157,7 +1159,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get stepRefused => 'El client rfadh';
 
   @override
-  String get stepReturning => 'Rej3a lel boutique';
+  String get stepReturning => 'Raj3a lel boutique';
 
   @override
   String get stepReturned => 'Woslet lel boutique';
@@ -1175,16 +1177,16 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get stepDone => 'Tsajjel';
 
   @override
-  String get deliverTitle => 'El cash elli tkhallas';
+  String get deliverTitle => 'El cash elli tkhalles';
 
   @override
-  String get deliverAmount => '9addeh tkhallas (DT)';
+  String get deliverAmount => '9addeh tkhalles (DT)';
 
   @override
-  String get collectedBySeller => 'Ena 9bedht el flous';
+  String get collectedBySeller => 'Ena 9badht el flous';
 
   @override
-  String get collectedByCourier => 'El livreur 9bedhom';
+  String get collectedByCourier => 'El livreur 9badhom';
 
   @override
   String get returnTitle => 'El colis rja3 lel boutique';
@@ -1199,16 +1201,16 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String cashCollectedBySeller(String amount) {
-    return 'Cash: $amount, 9bedhtou enti';
+    return 'Cash: $amount, 9badhtou enti';
   }
 
   @override
   String cashCollectedByCourier(String amount) {
-    return 'Cash: $amount, 9bedhou el livreur';
+    return 'Cash: $amount, 9abdhou el livreur';
   }
 
   @override
-  String get cashNotCollected => 'Ma tkhallas chay';
+  String get cashNotCollected => 'Ma tkhalles chay';
 
   @override
   String get settlementAwaiting => 'Testanna el flous mel livreur';
@@ -1223,7 +1225,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get settleDone => 'Tsajjel: el flous wosloulek';
 
   @override
-  String get confirmReceipt => 'Wosolni el colis';
+  String get confirmReceipt => 'Wsolni el colis';
 
   @override
   String get receiptDone => 'Ya3tik essa7a! El commande kmlet';
@@ -1237,7 +1239,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get ruleInvalidCash => 'Ekteb 9addeh tkhallas w chkoun 9bedh el flous';
+  String get ruleInvalidCash => 'Ekteb 9addeh tkhalles w chkoun 9bedh el flous';
 
   @override
   String get ordersSearchHint => 'Lawwej: esm, telifoun, FRP-…, #code';
@@ -1249,7 +1251,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get stageToConfirm => 'Lel ta2kid';
 
   @override
-  String get stageToPrepare => 'Lel t7adhir';
+  String get stageToPrepare => 'Lel ta7dhir';
 
   @override
   String get stageOnTheWay => 'Fi thnia';
@@ -1276,7 +1278,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get exportCsv => 'Export CSV';
 
   @override
-  String get packingList => 'Liste mta3 el t7adhir';
+  String get packingList => 'Liste mta3 el ta7dhir';
 
   @override
   String packingListTitle(String date, int count) {
@@ -1286,7 +1288,7 @@ class AppLocalizationsAeb extends AppLocalizations {
       other: '$count commandes',
       one: '1 commande',
     );
-    return 'Liste t7adhir · $date · $_temp0';
+    return 'Liste ta7dhir · $date · $_temp0';
   }
 
   @override
@@ -1331,14 +1333,14 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get ruleLastLine => 'Hedha e5er produit: annuler el commande kamla';
 
   @override
-  String get shopFreeDeliveryFrom => 'Livraison bilech men';
+  String get shopFreeDeliveryFrom => 'Livraison blech a partir men';
 
   @override
   String get shopFreeDeliveryFromHelp =>
-      'Ken el commande wosslet l hal soum, el livraison bilech. Fadhi = jamais.';
+      'Ken el commande wosslet l hal soum, el livraison bilech. Fergha = jamais.';
 
   @override
-  String get shopFreeDeliveryInvalid => 'Soum mech s7i7 (men 0.001 l 10000 DT)';
+  String get shopFreeDeliveryInvalid => 'Soum mech s7i7 (men 1 l 10000 DT)';
 
   @override
   String get ruleInvalidShipment =>
@@ -1381,11 +1383,11 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String labelFrom(String shop) {
-    return 'Men: $shop';
+    return 'Min: $shop';
   }
 
   @override
-  String get labelTo => 'Lel:';
+  String get labelTo => 'Ila :';
 
   @override
   String labelCod(String amount) {
@@ -1473,17 +1475,18 @@ class AppLocalizationsAeb extends AppLocalizations {
       'Famma talab fi west el khedma 3al commande hedhi';
 
   @override
-  String get ruleReturnWindowClosed => 'Wfet el w9t bech tbalegh 3la mochkla';
+  String get ruleReturnWindowClosed =>
+      'Wfa el w9t eli tnajem tbalegh fih 3la mochkla';
 
   @override
   String get ruleInvalidRequest =>
       'Barcha tsawer (5 akther 7aja) wela soum ghalet';
 
   @override
-  String get requestCancelOrder => 'Nheb nalghi el commande';
+  String get requestCancelOrder => 'Nheb nelghi el commande';
 
   @override
-  String get requestCancelLine => 'Nheb nna77i produit';
+  String get requestCancelLine => 'Nheb na77i produit';
 
   @override
   String get requestReport => 'Famma mochkla';
@@ -1492,22 +1495,22 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get requestTitle => 'Talab';
 
   @override
-  String get requestKindCancelOrder => 'Ilgha el commande';
+  String get requestKindCancelOrder => 'Ilgha2 el commande';
 
   @override
-  String get requestKindCancelLine => 'Ilgha produit';
+  String get requestKindCancelLine => 'Ilgha2 el produit';
 
   @override
   String get requestKindReport => 'Mochkla fel commande';
 
   @override
-  String get reasonChangedMind => 'Baddalt ra2yi';
+  String get reasonChangedMind => 'Baddalt rayi';
 
   @override
-  String get reasonMistake => 'Ghlett fel chri';
+  String get reasonMistake => 'Ghlot fi charyen';
 
   @override
-  String get reasonTooSlow => 'Twallet barcha';
+  String get reasonTooSlow => 'Btat barcha';
 
   @override
   String get reasonDamaged => 'Mkasser wela mfassed';
@@ -1516,7 +1519,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get reasonMissing => 'Na9es produit';
 
   @override
-  String get reasonIncorrect => 'Mouch el produit elli chrit';
+  String get reasonIncorrect => 'Mouch el produit elli chrito';
 
   @override
   String get reasonNotAsDescribed => 'Mouch kima fel live';
@@ -1561,7 +1564,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get requestSent => 'El talab wsel lel boutique';
 
   @override
-  String get requestStatusPending => 'Testanna jweb el boutique';
+  String get requestStatusPending => 'Testanna jaweb el boutique';
 
   @override
   String get requestStatusAccepted => 'El boutique 9blet';
@@ -1590,7 +1593,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String requestReportUntil(String date) {
-    return 'Tnajem tbalegh 3la mochkla 7atta $date';
+    return 'Tnajem tbalagh 3la mochkla 7atta $date';
   }
 
   @override
@@ -1600,22 +1603,22 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get requestEscalate => 'Nheb FripiLive ychouf';
 
   @override
-  String get requestEscalated => 'El talab b3ath lel FripiLive';
+  String get requestEscalated => 'El talab teb3ath lel FripiLive';
 
   @override
-  String get requestAccept => '9bal';
+  String get requestAccept => 'E9bel';
 
   @override
   String get requestRefuse => 'Orfodh';
 
   @override
-  String get requestRefuseHint => '3lech rafadht? (3 7rouf 3al a9al)';
+  String get requestRefuseHint => '3lech rfadht? (3 7rouf 3al a9al)';
 
   @override
   String get requestAcceptNote => 'Kelma lel client (ikhtiyari)';
 
   @override
-  String get requestAnswered => 'El jweb tb3ath';
+  String get requestAnswered => 'El jaweb tb3ath';
 
   @override
   String get requestResolve => 'Sajjel el flous elli rajja3thom';
@@ -1642,11 +1645,11 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get stageRequests => 'Talabat';
 
   @override
-  String get shopReturnWindow => 'Ayyem bech yrajja3 el client';
+  String get shopReturnWindow => '9adeh yab9a client periode bech yrajja3 ';
 
   @override
   String get shopReturnWindowHelp =>
-      '9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famma raja3.';
+      '9addeh men nhar ba3d el livraison ynajem yballegh 3la mochkla. 0 = ma famech tarji3.';
 
   @override
   String get financeOpen => 'El 7sebet mte3i';
@@ -1674,7 +1677,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get financeLiveHint =>
-      'Ki tekhtar live wa7ed, el masarif ma yetla3ouch fel 7seb.';
+      'Ki tekhtar live wa7ed, el masarif ma yetel3ouch fel 7seb.';
 
   @override
   String financeOrderCount(int count) {
@@ -1682,19 +1685,19 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get financeTotalValue => 'Qimet el commandes lkol';
+  String get financeTotalValue => '9imet el commandes lkol';
 
   @override
   String get financeConfirmed => 'Commandes confirmé';
 
   @override
-  String get financeActive => 'Mazel fi thniya (taqdir)';
+  String get financeActive => 'Mazelet fi thniya (taqdir)';
 
   @override
   String get financeDelivered => 'Cash dkhal';
 
   @override
-  String get financeCourier => 'Menhom 9bedhou el livreur';
+  String get financeCourier => 'Menhom eli 9abdhou el livreur';
 
   @override
   String get financeDeliveryCost => 'Masarif el livraison';
@@ -1706,19 +1709,19 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get financeDiscounts => 'Remises';
 
   @override
-  String get financeRefunds => 'Flous rja3et lel chari';
+  String get financeRefunds => 'Flous raj3et lel chari';
 
   @override
-  String get financeCancelled => 'Commandes tbattlou';
+  String get financeCancelled => 'Commandes bottlou';
 
   @override
-  String get financeRefused => 'Rfadhouhom 3and el livraison';
+  String get financeRefused => 'Rafdhouhom 3and el livraison';
 
   @override
   String get financeReturned => 'Raj3in wala rj3ou';
 
   @override
-  String get financeNet => 'Er rbe7 es safi';
+  String get financeNet => 'Ereba7 esafi';
 
   @override
   String get financeStatsTitle => 'Statistiques';
@@ -1765,7 +1768,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get expenseAmount => 'El mablagh (DT)';
 
   @override
-  String get expenseNote => 'Mle7dha (ken t7eb)';
+  String get expenseNote => 'Mole7dha (ken t7eb)';
 
   @override
   String expenseDate(String date) {
@@ -1785,23 +1788,23 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get expenseInvalid => 'Ekteb mablagh s7i7';
 
   @override
-  String get ruleAlreadySeller => 'Enti deja bayya3';
+  String get ruleAlreadySeller => 'Enti deja baye3';
 
   @override
-  String get ruleApplicationOpen => 'Talbek mazel yestanna fel mouraj3a';
+  String get ruleApplicationOpen => 'Talab mte3ek mazel yestanna fel mouraj3a';
 
   @override
-  String get sellerApplyTile => 'Walli bayya3 3al FripiLive';
+  String get sellerApplyTile => 'Walli baye3 3al FripiLive';
 
   @override
-  String get sellerApplyTileHint => 'Ab3ath talbek w nrodou 3lik';
+  String get sellerApplyTileHint => 'Ab3ath talab w nrodou 3lik';
 
   @override
-  String get sellerApplyTitle => 'Talab bech twalli bayya3';
+  String get sellerApplyTitle => 'Talab bech twalli baye3';
 
   @override
   String get sellerApplyIntro =>
-      'Nchoufou talbek b yedna. Ki nqablouh, tet7al el boutique mte3ek w tnajjem ta3mel lives.';
+      'Nchoufou talab mte3ek b yedna. Ki ne9eblouh, tet7al el boutique mte3ek w tnajjem ta3mel lives.';
 
   @override
   String get sellerApplyShopName => 'Esm el boutique';
@@ -1819,13 +1822,13 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get sellerApplyKindCompany => 'Charika';
 
   @override
-  String get sellerApplyBusinessName => 'Esm ech charika';
+  String get sellerApplyBusinessName => 'Esm echarika';
 
   @override
   String get sellerApplyRegistration => 'Noumrou et-tasjil (RNE)';
 
   @override
-  String get sellerApplyIdFront => 'Taswira l9oddem mta3 el carte d\'identité';
+  String get sellerApplyIdFront => 'Taswira 9odameya lel carte d\'identité';
 
   @override
   String get sellerApplyIdBack => 'Taswira mel lteli mta3 el carte';
@@ -1841,16 +1844,17 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get sellerApplySend => 'Ab3ath et-talab';
 
   @override
-  String get sellerApplySent => 'Talbek wsel';
+  String get sellerApplySent => 'Talab mte3ek wsel';
 
   @override
-  String get sellerStatusPending => 'Talbek yestanna fel mouraj3a';
+  String get sellerStatusPending => 'Talab mte3ek yestanna fel mouraj3a';
 
   @override
-  String get sellerStatusApproved => 'Mabrouk! Talbek tqabel, enti tawa bayya3';
+  String get sellerStatusApproved =>
+      'Mabrouk! Talab mte3ek te9bel, enti tawa bayya3';
 
   @override
-  String get sellerStatusRefused => 'Talbek ma tqabelch';
+  String get sellerStatusRefused => 'Talab mte3ek ma te9belech';
 
   @override
   String sellerStatusReason(String reason) {
@@ -1861,13 +1865,13 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get sellerApplyAgain => '3awed ab3ath talab';
 
   @override
-  String get sellerVerified => 'Bayya3 mwatheq';
+  String get sellerVerified => 'Bayya3 mwatha9';
 
   @override
-  String get sellerStartSelling => 'Ebda tbi3';
+  String get sellerStartSelling => 'Abda bi3';
 
   @override
-  String get summaryTitle => 'Molakhas el live';
+  String get summaryTitle => 'Molakhes el live';
 
   @override
   String get summaryDuration => 'El modda';
@@ -1876,7 +1880,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get summaryPeakViewers => 'Akther 3dad tfarrjou m3a b3adhhom';
 
   @override
-  String get summaryOrderValue => 'Qimet el bi3';
+  String get summaryOrderValue => '9imet el byou3';
 
   @override
   String get summaryDeliveryFees => 'Masarif el livraison (taqdir)';
@@ -1885,7 +1889,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get summaryRequests => 'Talabet Buy Now';
 
   @override
-  String get summaryConversion => 'Men el moutafarrjin chrew';
+  String get summaryConversion => 'Men el metfarjin chrew';
 
   @override
   String get summaryComments => 'Commentaires';
@@ -1895,20 +1899,20 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String summarySold(int count) {
-    return 'Elli tba3 ($count)';
+    return 'Elli tbe3 ($count)';
   }
 
   @override
   String summaryUnsold(int count) {
-    return 'Elli ma tba3ch ($count)';
+    return 'Elli ma tbe3ch ($count)';
   }
 
   @override
-  String get summaryAuctions => 'Natayej el enchères';
+  String get summaryAuctions => 'Nata2ej el mazed';
 
   @override
   String summaryAuctionWon(String amount, int bidders) {
-    return '$amount · $bidders mzaydin';
+    return '$amount · $bidders mozaydin';
   }
 
   @override
@@ -1916,7 +1920,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String summaryBuyers(int count) {
-    return 'El chera ($count)';
+    return 'El charin ($count)';
   }
 
   @override
@@ -1954,10 +1958,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get analyticsProducts => '7weyej tba3ou';
 
   @override
-  String get analyticsAverageOrder => 'Mo3addel el commande';
+  String get analyticsAverageOrder => 'Mo3addel les commandes';
 
   @override
-  String get analyticsAverageAuction => 'Mo3addel soum el enchère';
+  String get analyticsAverageAuction => 'Mo3addel soum el mazed';
 
   @override
   String get analyticsConfirmation => 'Nesbet et-ta2kid';
@@ -1975,7 +1979,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get analyticsReturn => 'Nesbet el raj3in';
 
   @override
-  String get analyticsRepeat => 'Chera rja3ou chrew marra okhra';
+  String get analyticsRepeat => 'Des clients rja3ou chrew marra okhra';
 
   @override
   String get analyticsTopLives => 'A7sen lives';
@@ -1998,26 +2002,26 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get notificationsEmpty => 'Mafamma 7atta notification lin tawa';
+  String get notificationsEmpty => 'Mafamma 7atta notification ltaw';
 
   @override
-  String get notificationPrefsTitle => 'Chnowa t7eb tousslek';
+  String get notificationPrefsTitle => 'Chnowa t7eb yousslek';
 
   @override
-  String get notificationGroupLives => 'Lives mta3 el vendeurs eli tetba3hom';
+  String get notificationGroupLives => 'Lives mta3 el vendeurs eli taba3 fehom';
 
   @override
   String get notificationGroupAuctions => 'Enchères (7ad 3adda 3lik, rba7t)';
 
   @override
-  String get notificationGroupOrders => 'Achats w commandes';
+  String get notificationGroupOrders => 'Mochtarayet w talabiyet';
 
   @override
   String get notificationGroupSelling => 'Bi3 (stock 9lil, demande vendeur)';
 
   @override
   String get notificationPushNote =>
-      'Les notifications 3al telephone yemchiw ki ykoun el serveur jehez. Tawa tal9ahom lehna.';
+      'Les notifications 3al telephone yemchiw ki ykoun el serveur jehez. Tawa tal9ahom lahna.';
 
   @override
   String notifFollowedLive(String title) {
@@ -2031,7 +2035,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String notifLiveReminder(String title) {
-    return 'Ba3d sa3a yebda el live: $title';
+    return 'Ba3d se3a yebda el live: $title';
   }
 
   @override
@@ -2041,12 +2045,12 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String notifOutbid(String amount) {
-    return '7ad 3adda 3lik: $amount';
+    return '7ad fetek : $amount';
   }
 
   @override
   String notifAuctionWon(String amount) {
-    return 'Rba7t el enchère b $amount';
+    return 'Rba7t el mazed b $amount';
   }
 
   @override
@@ -2064,11 +2068,11 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get notifApplicationApproved =>
-      'Demande el vendeur t9ablet, tnajem tebda tbi3';
+      'Demande el vendeur t9eblet, tnajem tebda tbi3';
 
   @override
   String get notifApplicationRefused =>
-      'Demande el vendeur ma t9ableteech, chouf el sebba';
+      'Demande el vendeur ma t9ebletech, chouf el sbab';
 
   @override
   String get ruleLimitReached => 'Wselt lel 7add. Na77i 7aja 9bal ma tzid.';
@@ -2113,32 +2117,32 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get followingUpcoming => 'Jeyin';
 
   @override
-  String get followingSellers => 'El vendeurs eli tetba3hom';
+  String get followingSellers => 'El baye3a eli taba3 fehom';
 
   @override
-  String get followingBookmarkedItems => 'Produits msajjlin';
+  String get followingBookmarkedItems => 'Produits msajlin';
 
   @override
-  String get followingBookmarkedLives => 'Lives msajjlin';
+  String get followingBookmarkedLives => 'Lives msajlin';
 
   @override
-  String get followingSavedSearches => 'Recherches msajjlin';
+  String get followingSavedSearches => 'Recherches msajlin';
 
   @override
   String get followingNothingYet =>
-      'Tba3 vendeurs, sajjel produits w lives, w y\'odhrou lehna.';
+      'Taba3 vendeurs, sajel produits w lives, w yodhhrou lehna.';
 
   @override
-  String get saveSearch => 'Sajjel el recherche';
+  String get saveSearch => 'Sajel el recherche';
 
   @override
   String get saveSearchName => 'Esm el recherche';
 
   @override
-  String get saveSearchDone => 'Tsajjlet';
+  String get saveSearchDone => 'Tsajlet';
 
   @override
-  String get deleteSavedSearch => 'Na77i';
+  String get deleteSavedSearch => 'Afsa5';
 
   @override
   String get ruleAlreadyReviewed => '3titou ra2yek 3al commande hedhi 9bal';
@@ -2149,14 +2153,14 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String notifReviewReceived(String stars, String number) {
-    return 'Avis jdid $stars★ 3la commande $number';
+    return 'Ta9yim jdid $stars★ 3la commande $number';
   }
 
   @override
-  String get reviewsTitle => 'Avis';
+  String get reviewsTitle => 'Ta9yimet';
 
   @override
-  String get reviewNone => 'Mazel 7atta avis';
+  String get reviewNone => 'Famech ta9yimet';
 
   @override
   String reviewAverage(String average, String count) {
@@ -2177,7 +2181,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get reviewReply => 'Jaweb';
 
   @override
-  String get reviewReplyDone => 'Tba3ath el jweb';
+  String get reviewReplyDone => 'Jawebek teb3ath';
 
   @override
   String get reviewReport => 'Signali';
@@ -2192,7 +2196,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get reviewMine => 'Ra2yek';
 
   @override
-  String get reviewStars => 'Najmet (lazem)';
+  String get reviewStars => 'Njoum (lazem)';
 
   @override
   String get reviewQuality => 'Qualité el produit';
@@ -2201,13 +2205,13 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get reviewCommunication => 'Ta3amol el vendeur';
 
   @override
-  String get reviewPackaging => 'Tghlif';
+  String get reviewPackaging => 'Taghlif';
 
   @override
   String get reviewAccuracy => 'Kima fel description';
 
   @override
-  String get reviewBody => 'Ktib ra2yek (ikhtiyari)';
+  String get reviewBody => 'Ektib rayek (ikhtiyari)';
 
   @override
   String get reviewSend => 'Ab3ath';
@@ -2263,16 +2267,16 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get filterApply => 'Warri el lives';
 
   @override
-  String get reasonFollowed => 'Bayya3 tetba3ou';
+  String get reasonFollowed => 'Baye3 taba3 fih';
 
   @override
   String get reasonInterest => 'Kif el 7wayej elli t7ebhom';
 
   @override
-  String get reasonSimilar => 'Kif el bayya3a elli tetba3hom';
+  String get reasonSimilar => 'Kif el bayya3a elli taba3 fehom ';
 
   @override
-  String get reasonNewSeller => 'Bayya3 jdid';
+  String get reasonNewSeller => 'Baye3 jdid';
 
   @override
   String get performanceTitle => 'Tartibek fel app';
@@ -2284,7 +2288,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get performanceHint =>
-      'Mabni 3al taqyim, el livraison, el annulations, el chikayet w el followers fi 90 youm lekhrin.';
+      'Mebni 3al ta9yim, el livraison, el annulations, el chikayet w el followers fi 90 youm lekhrin.';
 
   @override
   String get performanceRating => 'Taqyim';
@@ -2305,7 +2309,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get performanceFollowers => 'Followers';
 
   @override
-  String get ruleBlocked => 'Ma tnajjemch tab3ath: famma blocage bin kom';
+  String get ruleBlocked => 'Ma tnajjemch tab3ath: famma blocage binkom';
 
   @override
   String get ruleInvalidMessage => 'El message lazem bin 1 w 1000 7arf';
@@ -2377,11 +2381,10 @@ class AppLocalizationsAeb extends AppLocalizations {
       'El ta5fidh, el kammiya w el wa9t lazem ykounou s7a7';
 
   @override
-  String get ruleFlashSaleRunning =>
-      'Famma flash sale dayra deja fel live hedha';
+  String get ruleFlashSaleRunning => 'Famma ta5fidh sari3 deja fel live hedha';
 
   @override
-  String get flashSaleStart => 'Ebda flash sale';
+  String get flashSaleStart => 'Ebda ta5fidh sari3';
 
   @override
   String get flashKindPercent => 'Pourcentage';
@@ -2396,14 +2399,14 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get flashValueAmount => '9addech tna9es (DT)';
 
   @override
-  String get flashQuantity => '9addech 9it3a bel soum hedha';
+  String get flashQuantity => '9addech men 9it3a bel soum hedha';
 
   @override
   String get flashDuration => 'El wa9t';
 
   @override
   String flashMinutes(int count) {
-    return '$count d9';
+    return '$count d9i9a';
   }
 
   @override
@@ -2419,7 +2422,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String flashSaleTitle(String title) {
-    return 'Flash: $title';
+    return 'ta5fidh sari3: $title';
   }
 
   @override
@@ -2449,7 +2452,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get ruleCouponFollowersOnly =>
-      'El code hedha ken lel nes elli tetba3 el boutique';
+      'El code hedha ken lel nes elli taba3 fel boutique';
 
   @override
   String get couponsTitle => 'Codes promo';
@@ -2468,10 +2471,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get couponMinLabel => 'Minimum mta3 el commande (DT, ikhtiyari)';
 
   @override
-  String get couponMaxUsesLabel => '9addech men marra fel kol (ikhtiyari)';
+  String get couponMaxUsesLabel => '9addech men marra tosta3mel(ikhtiyari)';
 
   @override
-  String get couponDaysLabel => 'Sa7i7 9addech';
+  String get couponDaysLabel => 'Modet sala7eya';
 
   @override
   String couponDays(int count) {
@@ -2482,7 +2485,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get couponOnce => 'Marra wa7da l kol client';
 
   @override
-  String get couponFollowers => 'Ken lel nes elli tetba3ni';
+  String get couponFollowers => 'Ken lel nes elli taba3 faya';
 
   @override
   String get couponCreate => 'A3mel el code';
@@ -2511,7 +2514,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get couponFollowersShort => 'Followers ken';
+  String get couponFollowersShort => 'Ken lel followers ';
 
   @override
   String get checkoutCouponLabel => 'Code promo';
@@ -2529,7 +2532,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get ruleInvalidOffer =>
-      'Es-soum lazem ykoun men nos soum el 7aja w a9al menou';
+      'Essoum lazem ykoun men nos soum el 7aja w a9al menou';
 
   @override
   String get ruleOfferClosed => 'El offre hedhi wfét wala jéha jweb';
@@ -2562,16 +2565,16 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get offerSend => 'Ab3ath';
 
   @override
-  String get offerSent => 'Offre tba3thet lel bayya3';
+  String get offerSent => 'Offre tba3thet lel baye3';
 
   @override
   String offerPending(String amount) {
-    return 'Offre $amount · testanna fil bayya3';
+    return 'Offre $amount · testanna fil baye3';
   }
 
   @override
   String offerCountered(String amount) {
-    return 'El bayya3 y9ollek $amount';
+    return 'El baye3 y9ollek $amount';
   }
 
   @override
@@ -2581,7 +2584,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get offerAccept => '9bel';
 
   @override
-  String get offerReject => 'Erfedh';
+  String get offerReject => 'Rfadh';
 
   @override
   String get offerCounter => 'A3ti soum e5er';
@@ -2632,7 +2635,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get ruleCouponReturningOnly =>
-      'El code hedha ken lel nes elli 3andhom commande wfét m3a el boutique';
+      'El code hedha ken lel nes elli 3andhom commande wfet m3a el boutique';
 
   @override
   String get ruleInvalidLoyalty => 'Thabbet fil 3adad, fil ta5fidh w fil modda';
@@ -2679,7 +2682,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get loyaltyReversed => 'Commande trajje3et';
+  String get loyaltyReversed => 'Commande retour';
 
   @override
   String get badgeFirstOrder => 'Awel commande';
@@ -2698,12 +2701,12 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String loyaltyReturningBuyers(int returning, int total) {
-    return '$returning men $total clients rj3ou';
+    return '$returning men $total clients raj3ou';
   }
 
   @override
   String loyaltyReturningOrders(int returning, int total) {
-    return '$returning men $total commandes jew men clients rj3ou';
+    return '$returning men $total commandes jew men clients raj3ou';
   }
 
   @override
@@ -2728,7 +2731,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get ruleMuted => 'Il bayya3 sakkatek chwaya, ma tnajjemch tekteb tawa';
+  String get ruleMuted => 'Il baye3 saktek chwaya, ma tnajjemch tekteb tawa';
 
   @override
   String get ruleBlockedWord => 'Fama kelma mamnou3a fi commentaire mte3ek';
@@ -2745,13 +2748,13 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get ruleInvalidPoll =>
-      'Sou2al w men 2 l 4 ejweba (40 7arf l kol jweb)';
+      'Sou2al w men 2 l 4 ajouba (40 7arf l kol jaweb)';
 
   @override
-  String get rulePollOpen => 'Fama sondage ma7loul, sakkru 9bal';
+  String get rulePollOpen => 'Fama istetle3 ma7loul, sakrou 9bal';
 
   @override
-  String get rulePollClosed => 'Sondage tsakkar';
+  String get rulePollClosed => 'istetle3 tsakkar';
 
   @override
   String get audienceTab => 'Jomhour';
@@ -2762,19 +2765,19 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get viewersEmpty => '7atta 7ad ma da5el tawa';
+  String get viewersEmpty => '7atta 7ad ma da5el ltaw';
 
   @override
   String get viewerVerified => 'Mwatha9';
 
   @override
   String viewerMutedUntil(String time) {
-    return 'Msakket 7atta $time';
+    return 'Msaktinek 7atta $time';
   }
 
   @override
   String muteFor(int minutes) {
-    return 'Sakket $minutes d9aye9';
+    return 'Saket $minutes d9aye9';
   }
 
   @override
@@ -2793,10 +2796,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get verifiedOnlySubtitle => 'Elli wosletlhom commande 9bal';
 
   @override
-  String get blockedWordsButton => 'Klem mamnou3a';
+  String get blockedWordsButton => 'Klem mamnou3';
 
   @override
-  String get blockedWordsTitle => 'Klem mamnou3a fil chat';
+  String get blockedWordsTitle => 'Klem mamnou3 fil chat';
 
   @override
   String get blockedWordHint => 'Kelma';
@@ -2808,18 +2811,18 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get blockedWordsEmpty => 'Ma famma 7atta kelma';
 
   @override
-  String get newPollButton => 'Sondage jdid';
+  String get newPollButton => 'Istetle3 jdid';
 
   @override
-  String get pollQuestionLabel => 'Es-sou2al';
+  String get pollQuestionLabel => 'Esou2al';
 
   @override
   String pollOptionLabel(int n) {
-    return 'Jweb $n';
+    return 'Jaweb $n';
   }
 
   @override
-  String get pollAddOption => 'Zid jweb';
+  String get pollAddOption => 'Zid jeweb';
 
   @override
   String get pollStart => 'Ab3ath';
@@ -2855,7 +2858,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String mutedNotice(String time) {
-    return 'El bayya3 sakkatek 7atta $time';
+    return 'El bayya3 saktek 7atta $time';
   }
 
   @override
@@ -2863,10 +2866,10 @@ class AppLocalizationsAeb extends AppLocalizations {
       'El chra lel clients elli wosletlhom commande 9bal';
 
   @override
-  String get statsTitle => 'Arqam el live';
+  String get statsTitle => 'Ar9am el live';
 
   @override
-  String get openLiveStats => 'Arqam';
+  String get openLiveStats => 'Ar9am';
 
   @override
   String get statsViewers => 'Ytfarrjou tawa';
@@ -2875,7 +2878,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get statsDuration => '9adech 3add';
 
   @override
-  String get statsProducts => 'Produits mabi3a';
+  String get statsProducts => 'Produits mobe3';
 
   @override
   String get statsActiveOrders => 'Commandes mazelou mechyin';
@@ -2884,7 +2887,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get statsGross => '9imet el commandes (ta9diri)';
 
   @override
-  String get statsAuction => 'Men el enchères (ta9diri)';
+  String get statsAuction => 'Men el mazadet (ta9diri)';
 
   @override
   String get statsFixed => 'Men Buy now (ta9diri)';
@@ -2923,7 +2926,7 @@ class AppLocalizationsAeb extends AppLocalizations {
       '3andek barcha 7ajet mazelt ma tconfirmach. Confirmi commandetek 9bal';
 
   @override
-  String get ruleAccountRestricted => 'Hesabek mamnou3 mel chri tawa';
+  String get ruleAccountRestricted => 'Hesabek mamnou3 mel chari tawa';
 
   @override
   String get ruleTooManyRequests => 'Barcha fard wa9t, stanna chwaya w 3awed';
@@ -2935,7 +2938,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get ruleAppealOpen => '3andek talab mazel ma jewbouch';
 
   @override
-  String get trustTile => 'Hesabi w chri';
+  String get trustTile => 'Hesabi w chari';
 
   @override
   String trustReservations(int open, int limit) {
@@ -2947,10 +2950,11 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get trustRestricted =>
-      'Hesabek m7added: tnajjem t7ajez 7aja 9lila barka 9bal ma tconfirmi';
+      'Hesabek m7added: tnajjem ta7jez 7aja 9lila barka 9bal ma tconfirmi';
 
   @override
-  String get trustBlocked => 'Hesabek mamnou3 mel chri, el mzeyda w el offres';
+  String get trustBlocked =>
+      'Hesabek mamnou3 mel chari, el mozeyda w el offres';
 
   @override
   String trustUntil(String date) {
@@ -2959,13 +2963,13 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get trustWhy =>
-      'El 7add ytla3 ki el colis yetrafadh wala commande ma tetconfirmach. Confirmi commandetek w 9ou3d el colis bech yarja3 el 7add.';
+      'El 7add ytla3 ki el colis yeterfadh wala commande ma tetconfirmach. Confirmi commandetek w 5oudh el colis bech yarja3 el limite';
 
   @override
   String get trustAppeal => 'Nchouf ghalta? Ab3ath talab';
 
   @override
-  String get trustAppealHint => '9olna 3lech t7eb nrajj3ou el 7add';
+  String get trustAppealHint => '9olna 3lech t7eb nrajj3ou el limite';
 
   @override
   String get trustAppealSend => 'Ab3ath';
@@ -2974,20 +2978,20 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get trustAppealOpen => 'Talabek wsel, nraj3ouh fi a9rab wa9t';
 
   @override
-  String get trustAppealAnswered => 'Jewbna 3la talabek';
+  String get trustAppealAnswered => 'Jewebna 3la talabek';
 
   @override
   String get ruleInvalidAutoBid => 'El max lazem bin 0 w 100 000 DT';
 
   @override
-  String get autoBidOpen => 'Mzeyda auto';
+  String get autoBidOpen => 'Mozeyda auto';
 
   @override
-  String get autoBidTitle => 'Mzeyda automatique';
+  String get autoBidTitle => 'Mozeyda automatique';
 
   @override
   String get autoBidHelp =>
-      'N7otlek mzeyda wa7da 3la wa7da, 7atta l max mte3ek. 7add ma ychouf el max mte3ek.';
+      'N7otlek mozeyda bi taref bi taref , 7atta limite max mte3ek. 7add ma ychouf el limite max mte3ek.';
 
   @override
   String get autoBidMax => 'Akther soum (DT)';
@@ -3004,38 +3008,38 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get autoBidCancel => 'Na77i el auto';
 
   @override
-  String get autoBidSaved => 'Mzeyda auto msajla';
+  String get autoBidSaved => 'Mozeyda auto msajla';
 
   @override
   String get autoBidTag => 'auto';
 
   @override
   String get rulePreBiddingOff =>
-      'El bayya3 ma 7allech el mzeyda 9bal el live 3la el 7aja hedhi';
+      'El bayya3 ma 7allech el mozeyda 9bal el live 3la el 7aja hedhi';
 
   @override
-  String get preBidOpen => 'Mzeyda 9bal';
+  String get preBidOpen => 'Mozeyda 9bal';
 
   @override
-  String get preBidTitle => 'Mzeyda 9bal el live';
+  String get preBidTitle => 'Mozeyda 9bal el live';
 
   @override
   String get preBidHelp =>
-      '9oul akther soum t7ebb tod5el bih. Ki tebda el mzeyda, n7otlek mzeyda wa7da 3la wa7da 7atta l max mte3ek. 7add ma ychouf el max mte3ek.';
+      '9oul akther soum t7ebb tod5el bih. Ki tebda el mozeyda, n7otlek mozeyda wa7da 3la wa7da 7atta l max mte3ek. 7add ma ychouf el max mte3ek.';
 
   @override
   String preBidMine(String amount) {
-    return 'Mzeyda 9bal: 7atta $amount';
+    return 'Mozeyda 9bal: 7atta $amount';
   }
 
   @override
-  String get preBidSaved => 'Mzeydtek msajla';
+  String get preBidSaved => 'Mozeydtek msajla';
 
   @override
-  String get preBidCancel => 'Na77i el mzeyda';
+  String get preBidCancel => 'Na77i el mozeyda';
 
   @override
-  String get preBidToggle => 'Mzeyda 9bal el live';
+  String get preBidToggle => 'Mozeyda 9bal el live';
 
   @override
   String preBidCount(int count) {
@@ -3046,23 +3050,24 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get openCamera => 'El camera men hna';
 
   @override
-  String get openCameraHelp => 'Telifoun hedha y-bath el live';
+  String get openCameraHelp => 'Telifoun hedha ybath el live';
 
   @override
-  String get openControls => 'Télécommande';
+  String get openControls => 'Ta7akom 3an bo3ed';
 
   @override
   String get openControlsHelp =>
-      'Telifoun theni: pin, mzeydet w commandes, bla camera';
+      'Telifoun theni: 3aredh montajet w el mazadet w talabiyet bla camera ';
 
   @override
-  String get controlsBanner => 'Télécommande · el camera fi telifoun e5er';
+  String get controlsBanner => 'Ta7akom 3an bo3ed · el camera fi telifoun e5er';
 
   @override
   String get liveOrdersTab => 'Commandes';
 
   @override
-  String get liveOrdersEmpty => 'Mazelt 7atta commande fel live hedha';
+  String get liveOrdersEmpty =>
+      'Mazelt ma t3adet 7atta commande fel live hedha';
 
   @override
   String checkoutJoinsPackage(String number) {
@@ -3130,7 +3135,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get checkOk => 'Behi';
 
   @override
-  String get checkWarning => 'Ratte7';
+  String get checkWarning => 'rod belek';
 
   @override
   String get checkFailed => 'Mouch 5adem';
@@ -3139,26 +3144,26 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get checkNoPreview => 'Ma famech apercu lel camera';
 
   @override
-  String get rehearsalButton => 'Prova';
+  String get rehearsalButton => 'tajerba';
 
   @override
-  String get rehearsalTitle => 'Prova khassa';
+  String get rehearsalTitle => 'Tajerba khassa';
 
   @override
   String get rehearsalBanner =>
-      'Prova khassa: 7add ma ychoufek, w el bi3 test barka. 7atta commande ma tetsna3.';
+      'Tajerba khassa: 7add ma ychoufek, w el byou3 test barka. 7atta commande ma tet3ada.';
 
   @override
-  String get rehearsalBuy => 'Client test yechri';
+  String get rehearsalBuy => 'Client tajribi yechri';
 
   @override
-  String get rehearsalPin => 'Pin';
+  String get rehearsalPin => '3arehd';
 
   @override
-  String get rehearsalStartAuction => 'Mzeyda test';
+  String get rehearsalStartAuction => 'Tajrebet mozeyda';
 
   @override
-  String get rehearsalBid => 'Client test yzid';
+  String get rehearsalBid => 'faux client yjareb yzeyed';
 
   @override
   String get rehearsalClose => 'Sakker';
@@ -3186,11 +3191,11 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String rehearsalSales(int count) {
-    return '$count bi3a test';
+    return '$count test byou3';
   }
 
   @override
-  String get rehearsalEnd => 'Kammel el prova';
+  String get rehearsalEnd => 'Kammel el test';
 
   @override
   String get liveRepeatWeekly => 'Kol jem3a';
@@ -3254,7 +3259,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get liveWinnerAuction => 'rba7 el enchère!';
+  String get liveWinnerAuction => 'rba7 el mazed!';
 
   @override
   String liveLeading(String name) {
@@ -3274,13 +3279,13 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get liveShareLabel => 'Partagi';
 
   @override
-  String get liveWalletLabel => 'Commandti';
+  String get liveWalletLabel => 'Commandeti';
 
   @override
   String get liveShopLabel => 'Boutique';
 
   @override
-  String get liveWalletTitle => 'Commandti f el live hedha';
+  String get liveWalletTitle => 'Commandeti f el live hedha';
 
   @override
   String get liveWalletEmpty =>
@@ -3294,10 +3299,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get liveMyOrders => 'Commandeti el kol';
 
   @override
-  String get liveHideChat => 'Khabbi el commentairat';
+  String get liveHideChat => 'Khabbi el commentairet';
 
   @override
-  String get liveShowChat => 'Warri el commentairat';
+  String get liveShowChat => 'Warri el commentairet';
 
   @override
   String get liveLeave => 'Okhrej mel live';
@@ -3319,16 +3324,16 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get liveDeliveryExtra => '+ livraison';
 
   @override
-  String get liveLike => 'N7ebbou';
+  String get liveLike => '3jebni';
 
   @override
-  String get liveMyBidTitle => 'Mise mta3ek';
+  String get liveMyBidTitle => 'Mozeyda mta3ek';
 
   @override
   String get liveWatchToWin => 'Etfarej w erba7';
 
   @override
-  String get liveGiveaway => 'Giveaway';
+  String get liveGiveaway => 'Cadeaux';
 
   @override
   String liveGiveawayEntries(int count) {
@@ -3355,7 +3360,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get accountSecurityGoogle =>
-      'Hesabek mrbout b Google, ma 3andekch mot de passe fi FripiLive. Ken nsit, wala tsarq, wala tbaddel el telephone: rajja3 hesab Google mta3ek w odkhol mel jdid, tal9a kol chay kima howa.';
+      'Hesabek mrbout b Google, ma 3andekch mot de passe fi FripiLive. Ken nsit, wala tesra9 , wala tbaddel el telephone: rajja3 hesab Google mta3ek w odkhol mel jdid, tal9a kol chay kima howa.';
 
   @override
   String get signOutOthers => 'Okhrej mel telephonet lo5rin';
@@ -3374,22 +3379,22 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get signOutOthersDone => 'Kharrejnek mel telephonet lo5rin.';
 
   @override
-  String get reportHacked => 'Hesabi tsarq';
+  String get reportHacked => 'Hesabi tesra9';
 
   @override
   String get reportHackedHelp =>
       'Njammdou el boutique, el lives w el commandet 7atta nchoufou hesabek b yeddina.';
 
   @override
-  String get reportHackedTitle => 'Hesabek tsarq?';
+  String get reportHackedTitle => 'Hesabek tesra9?';
 
   @override
   String get reportHackedBody =>
-      'Ki tab3ath:\n• el lives elli fil hawa yetsakkrou\n• el boutique, el commandet el ma7loulin w el messaget yetjammdou\n• nkharjouk men kol telephone e5er\nBa3d nchoufou hesabek b yeddina w nraj3ouhlek.';
+      'Ki tab3ath:\n• el lives elli yemchiw yetsakkrou\n• el boutique, el commandet el ma7loulin w el messaget yetjammdou\n• nkharjouk men kol telephone e5er\nBa3d nchoufou hesabek b yeddina w nraj3ouhoulek.';
 
   @override
   String get reportHackedGoogleFirst =>
-      '9bal kol chay, amman hesab Google mta3ek (baddel el mot de passe).';
+      '9bal kol chay, amen hesab Google mta3ek (baddel el mot de passe).';
 
   @override
   String get reportHackedNote => 'Chnowa sar? (ikhtiyari)';
@@ -3406,7 +3411,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   }
 
   @override
-  String get accountReleasedNote => 'Chafna hesabek w rja3 ye5dem.';
+  String get accountReleasedNote => 'Chofna hsebek w rja3 ye5dem.';
 
   @override
   String notifBuyRequest(
@@ -3438,20 +3443,20 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get notifBuyerNoPhone => 'Ma 7attech noumrou';
 
   @override
-  String get openChat => 'Ftah chat';
+  String get openChat => '7al chat';
 
   @override
   String get chatWithBuyer => 'A7ki m3a el client';
 
   @override
-  String get talkToSeller => 'A7ki m3a el bayya3';
+  String get talkToSeller => 'A7ki m3a el baye3';
 
   @override
-  String get orderSentTitle => 'Commandtek tba3thet';
+  String get orderSentTitle => 'Commande mte3ek tba3thet';
 
   @override
   String get orderSentBody =>
-      'B3athna lel bayya3 esmek, adrestek, noumrou w chnouwa theb techri. Tnajjem t7ki m3ah tawa.';
+      'B3athna lel baye3 esmek, adrestek, noumrouk w chnouwa theb techri. Tnajjem t7ki m3ah tawa.';
 
   @override
   String get orderSentLater => 'Ba3d';
@@ -3496,7 +3501,7 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get buyNowPrivacyNote =>
-      'Ki tenzel 3al Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.';
+      'Ki tenzel 3la Echri, el bayya3 ychouf esmek w noumrou tel mte3ek.';
 
   @override
   String buyerJoinLine(String price) {
@@ -3505,35 +3510,35 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get buyerJoinLineHint =>
-      'El 9ta3 el kol mahjouzin. Ken wa7ed ma confirmach, tji 3lik.';
+      'El 9taya3 el kol mahjouzin. Ken wa7ed ma confirmach, tji 3lik.';
 
   @override
-  String get buyerHolding => 'Kammel commandtek';
+  String get buyerHolding => 'Kammel commande mte3ek';
 
   @override
-  String get buyerWaiting => 'Rak fel saf, tsanna dourek';
+  String get buyerWaiting => 'Rak fel saf, stana dourek';
 
   @override
   String get buyerSoldOut => 'Tba3et';
 
   @override
   String buyerPreBid(String price) {
-    return 'Mzeyda 9bal · men $price';
+    return 'Mozeyda 9bal · men $price';
   }
 
   @override
   String buyerPreBidMine(String price) {
-    return 'Mzeydtek: $price · badel';
+    return 'Mozeydtek: $price · badel';
   }
 
   @override
-  String get buyerAuctionSoon => 'El mzed mazel ma bdech';
+  String get buyerAuctionSoon => 'El mazed mazel ma bdech';
 
   @override
-  String get buyerAuctionOver => 'Kmel el mzed, tsanna el 9at3a el jeya';
+  String get buyerAuctionOver => 'Kmel el mazed, stanna el 9at3a el jeya';
 
   @override
-  String get buyerGiveaway => 'Giveaway: etfarej w tnajjem terba7';
+  String get buyerGiveaway => 'Cadeaux: etfarej w tnajjem terba7';
 
   @override
   String get buyerVerifiedOnly =>
@@ -3543,11 +3548,11 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get chipFixedPrice => 'Soum fix';
 
   @override
-  String get chipAuction => 'Mzed';
+  String get chipAuction => 'Mazed';
 
   @override
-  String get chipAuctionNow => 'Mzed taw';
+  String get chipAuctionNow => 'Mazed taw';
 
   @override
-  String get chipAuctionOver => 'Mzed kmel';
+  String get chipAuctionOver => 'Mazed kmel';
 }

@@ -20,6 +20,6 @@ void main() {
     final l2 = tester.getTopLeft(find.byKey(const Key('live-l2')));
     expect(l2.dy < l1.dy || (l2.dy == l1.dy && l2.dx < l1.dx), isTrue);
     expect(find.byKey(const Key('forYouReason-l2')), findsOneWidget);
-    expect(find.text('Bayya3 tetba3ou'), findsOneWidget);
+    expect(find.text('Baye3 taba3 fih'), findsOneWidget);
   });
 }
