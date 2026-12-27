@@ -12,6 +12,7 @@ Prices read on vendor pages on 14 Dec 2026. List prices, not quotes.
 | Firebase (FCM, Crashlytics) | $0 | $0 | Never |
 | GitHub Actions | $0 (in the $12 included credit) | $0 | Above about 2,000 Linux minutes/mo |
 | Search | $0 (Postgres) | $0 | Typesense Cloud ≈ $21.60/mo if ever needed |
+| Seller voice commands (ADR 0019) | $0 | $0 (runs on the phone; one 31 MB file on GitHub, later in R2's free tier) | Never per use |
 | Payments | $0 (cash on delivery) | $0 | Konnect: about 1.8–2.5% per payment |
 | Domain | — | yearly fee (not checked) | — |
 | **Total per month** | **$0** | **about €6–20 + domain** | |

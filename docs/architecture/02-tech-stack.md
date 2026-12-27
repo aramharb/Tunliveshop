@@ -21,6 +21,7 @@ added by the flutter-engineer when the feature that needs them is built.
 | Device care | Wakelock, permissions, network state | wakelock_plus, permission_handler, connectivity_plus | yes |
 | i18n | gen-l10n, locale `aeb` (Arabizi) with French fallback | flutter_localizations, intl | yes |
 | Logging | logger | logger | yes |
+| Seller voice commands (ADR 0019) | On-device recognition, `vosk-model-small-fr-0.22` int8 | sherpa_onnx 2.0.4; path_provider 2.1.7, archive 4.7.1 and crypto 3.0.8 for the model download (versions read 22 Dec 2026) | *later* (P4-10) |
 
 `dio` is kept for R2 uploads and any non-Supabase HTTP. Supabase calls go through
 `supabase_flutter`, not `dio`.

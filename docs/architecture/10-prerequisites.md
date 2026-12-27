@@ -41,7 +41,14 @@ flutter-engineer agent). No agent creates accounts or accepts terms.
 
 - [ ] One cheap low-end Android test phone (Android 10+) | est.: purchase
 
+## G. Voice command test (P4-10, ADR 0019)
+
+- [ ] Find at least 5 Tunisian speakers who agree to be recorded reading 20 French phrases twice | owner: you | needs: the test screen | est.: about 15 min per speaker
+- [ ] Run the counted test on a low-end Android and fill in the results table in ADR 0019 | owner: you with Dev | needs: the recordings, the low-end phone (section F) | est.: half a day
+
 ## Later, before public launch
+
+- [ ] Copy the voice model file to R2 behind a custom domain and set `VOICE_MODEL_URL` | owner: Dev | needs: P1-15, domain, P4-10 passed | est.: 30 min
 
 - [ ] Domain name + EU VPS, self-host LiveKit (see `03-streaming.md`)
 - [ ] Closed test on Google Play with real testers
