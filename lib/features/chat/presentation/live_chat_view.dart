@@ -473,7 +473,7 @@ class _ChatInputState extends ConsumerState<ChatInput> {
       borderSide: BorderSide(color: Colors.white54),
     );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 0, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 0, 6),
       child: Row(
         children: [
           Expanded(
@@ -491,7 +491,12 @@ class _ChatInputState extends ConsumerState<ChatInput> {
                 isDense: true,
                 filled: true,
                 fillColor: Colors.black26,
-                contentPadding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+                contentPadding: const EdgeInsetsDirectional.fromSTEB(
+                  16,
+                  12,
+                  4,
+                  12,
+                ),
                 border: pill,
                 enabledBorder: pill,
                 focusedBorder: pill.copyWith(
@@ -554,7 +559,7 @@ class _ChatInputState extends ConsumerState<ChatInput> {
     final iconColor = widget.onVideo ? Colors.white : null;
     if (widget.onVideo) return _videoInput(l10n);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 4, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 4, 8),
       child: Row(
         children: [
           Expanded(
@@ -710,8 +715,9 @@ class _FloatingEmoji extends StatelessWidget {
       tween: Tween(begin: 0, end: 1),
       duration: const Duration(milliseconds: 1600),
       onEnd: onDone,
-      builder: (context, t, child) => Positioned(
-        right: right,
+      // On the side of the action buttons, which is the left in Arabic.
+      builder: (context, t, child) => PositionedDirectional(
+        end: right,
         bottom: 120 + 220 * t,
         child: Opacity(opacity: 1 - t, child: child),
       ),

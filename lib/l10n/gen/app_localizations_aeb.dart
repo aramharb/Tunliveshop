@@ -72,6 +72,9 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get loginDevSeller => 'Odkhol ka bayya3 (test)';
 
   @override
+  String get appLanguage => 'El lougha';
+
+  @override
   String get navProfile => 'Profil';
 
   @override

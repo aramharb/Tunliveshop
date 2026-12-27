@@ -157,7 +157,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                 children: [
                   for (final (i, p) in _photos.indexed)
                     Padding(
-                      padding: const EdgeInsets.only(right: 8),
+                      padding: const EdgeInsetsDirectional.only(end: 8),
                       child: InputChip(
                         avatar: CircleAvatar(backgroundImage: photoImage(p)),
                         label: Text('${i + 1}'),

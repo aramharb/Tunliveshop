@@ -114,7 +114,7 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen> {
               children: [
                 for (final stage in OrderStage.values)
                   Padding(
-                    padding: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsetsDirectional.only(end: 6),
                     child: ChoiceChip(
                       key: Key('stage-${stage.name}'),
                       label: Text(_stageLabel(l10n, stage)),

@@ -414,7 +414,7 @@ class _AuctionCountdownState extends ConsumerState<AuctionCountdown> {
       children: [
         if (_extended)
           Padding(
-            padding: const EdgeInsets.only(right: 6),
+            padding: const EdgeInsetsDirectional.only(end: 6),
             child: Text(
               l10n.auctionExtended,
               style: TextStyle(color: Theme.of(context).colorScheme.tertiary),

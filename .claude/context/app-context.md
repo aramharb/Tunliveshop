@@ -57,6 +57,10 @@ Examples: `a7mar` (red), `asfar` (yellow), `haw` (here it is), `kifach` (how),
 `mte3i` (mine), `sa7a` (well done).
 Code, identifiers, comments and commit messages stay in English.
 
+Since 27 Dec 2026 (scope 18.1) the app also speaks Arabic (right to left), French and
+English. Tounsi stays the default and the template (`app_aeb.arb`); the user picks the
+language on the login screen or later in the profile.
+
 ## Validated architecture (14 Dec 2026)
 
 Minimum-cost launch, Android and iOS (iOS built on GitHub's free macOS runner, ADR 0018): Flutter + Supabase Free (Postgres, Auth with Google

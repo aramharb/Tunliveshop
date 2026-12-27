@@ -139,8 +139,8 @@ class _Header extends StatelessWidget {
                   )
                 : Image(image: cover, fit: BoxFit.cover),
           ),
-          Positioned(
-            left: 16,
+          PositionedDirectional(
+            start: 16,
             bottom: 0,
             child: CircleAvatar(
               radius: 40,
@@ -233,7 +233,10 @@ class _Details extends StatelessWidget {
                 tilePadding: EdgeInsets.zero,
                 title: Text(title),
                 children: [
-                  Align(alignment: Alignment.centerLeft, child: Text(text)),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(text),
+                  ),
                 ],
               ),
         ],

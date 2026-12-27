@@ -260,7 +260,7 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
           SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(4, 4, 8, 8),
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 8, 8),
               child: Row(
                 children: [
                   if (sellerId != null)
