@@ -4,6 +4,12 @@
 /// `dev` and `prod` use real services once their keys exist.
 enum AppMode { mock, dev, prod }
 
+/// True only in the build made for the voice recognition test (P4-10):
+/// `--dart-define=VOICE_TEST=true`. It is a constant, so every other build is
+/// compiled without that screen. `android/app/build.gradle.kts` reads the
+/// same value and leaves the speech engine out of normal APKs.
+const bool voiceTestBuild = bool.fromEnvironment('VOICE_TEST');
+
 /// Build-time configuration, passed with `--dart-define`.
 ///
 /// Example once keys exist:

@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:souk_live/app/app_shell.dart';
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/core/env/app_env.dart';
 import 'package:souk_live/features/auth/data/auth_repository.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/auth/presentation/login_screen.dart';
@@ -49,6 +50,7 @@ import 'package:souk_live/features/orders/presentation/my_orders_screen.dart';
 import 'package:souk_live/features/orders/presentation/order_details_screen.dart';
 import 'package:souk_live/features/orders/presentation/seller_orders_screen.dart';
 import 'package:souk_live/features/studio/presentation/studio_screen.dart';
+import 'package:souk_live/features/voice/presentation/voice_test_screen.dart';
 
 part 'router.g.dart';
 
@@ -96,6 +98,9 @@ abstract final class AppRoutes {
   static const String webSellersOnly = '/web-sellers';
   static const String rehearsal = '/seller/rehearsal/:liveId';
   static const String liveSummary = '/seller/summary/:liveId';
+
+  /// Exists only in voice test builds ([voiceTestBuild], P4-10).
+  static const String voiceTest = '/voice-test';
 
   static String liveRoomFor(String liveId) => '/live/$liveId';
   static String checkoutFor(String orderId) => '/checkout/$orderId';
@@ -361,6 +366,12 @@ GoRouter appRouter(Ref ref) {
           ),
         ],
       ),
+      // Recognition test of the voice commands (P4-10).
+      if (voiceTestBuild)
+        GoRoute(
+          path: AppRoutes.voiceTest,
+          builder: (context, state) => const VoiceTestScreen(),
+        ),
       // Private messages (P3-04).
       GoRoute(
         path: AppRoutes.messages,
