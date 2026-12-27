@@ -90,9 +90,9 @@ class LiveGridCard extends ConsumerWidget {
                         color: Colors.white24,
                       ),
                     ),
-                    Positioned(
+                    PositionedDirectional(
                       top: 8,
-                      left: 8,
+                      start: 8,
                       child: onAir
                           ? _Pill(
                               color: AppTheme.live,
@@ -106,9 +106,9 @@ class LiveGridCard extends ConsumerWidget {
                             ),
                     ),
                     if (!onAir)
-                      Positioned(
+                      PositionedDirectional(
                         top: 0,
-                        right: 0,
+                        end: 0,
                         child: BookmarkButton(liveId: live.id),
                       ),
                   ],

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/language_picker.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/result.dart';
@@ -50,6 +51,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // The language is chosen before entering the app.
+                const LanguagePicker(),
+                const SizedBox(height: 32),
                 Icon(Icons.live_tv, size: 72, color: theme.colorScheme.primary),
                 const SizedBox(height: 16),
                 Text(

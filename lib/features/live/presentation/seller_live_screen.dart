@@ -153,14 +153,14 @@ class _SellerLiveScreenState extends ConsumerState<SellerLiveScreen> {
                 if (onAir) ReactionLayer(liveId: widget.liveId),
                 if (onAir && live != null)
                   Align(
-                    alignment: Alignment.topLeft,
+                    alignment: AlignmentDirectional.topStart,
                     child: Padding(
                       padding: const EdgeInsets.all(8),
                       child: OnAirStats(live: live),
                     ),
                   ),
                 Align(
-                  alignment: Alignment.topRight,
+                  alignment: AlignmentDirectional.topEnd,
                   child: LiveStateBanner(
                     state: onAir
                         ? connection ?? const LiveConnecting()

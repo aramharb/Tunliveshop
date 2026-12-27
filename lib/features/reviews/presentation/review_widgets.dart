@@ -121,7 +121,7 @@ class ReviewTile extends ConsumerWidget {
     final theme = Theme.of(context);
     return Padding(
       key: Key('review-${review.id}'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

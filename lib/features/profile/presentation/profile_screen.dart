@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/language_picker.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/web_dashboard.dart';
@@ -146,6 +147,7 @@ class ProfileScreen extends ConsumerWidget {
             title: Text(l10n.addressesTitle),
             onTap: () => unawaited(context.push(AppRoutes.addresses)),
           ),
+          const LanguageTile(),
           if (env.usesFakeData)
             ListTile(
               leading: const Icon(Icons.science_outlined),

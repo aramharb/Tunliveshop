@@ -163,7 +163,7 @@ search), `auth` (accounts and roles), `studio`, `profile`.
 General
 - FE-01 MUST read `.claude/context/app-context.md` before starting.
 - FE-02 MUST keep `flutter analyze` at 0 issues and `flutter test` green before reporting done.
-- FE-03 NEVER hardcode a user-facing string in Dart. Every string lives in `lib/l10n/app_aeb.arb`, written in Tunisian Arabizi.
+- FE-03 NEVER hardcode a user-facing string in Dart. Every string lives in `lib/l10n/app_aeb.arb`, written in Tunisian Arabizi, with the same key in `app_ar.arb`, `app_fr.arb` and `app_en.arb` (scope 18.1). Use start/end (`EdgeInsetsDirectional`, `AlignmentDirectional`, `PositionedDirectional`) for one-sided layout, so Arabic reads right to left.
 - FE-04 MUST follow the feature-first structure; `domain/` never imports Flutter, `presentation/` never calls `dio` or LiveKit directly.
 - FE-05 MUST use Riverpod for state and DI; no `setState` for anything but local, purely visual state; no global singletons.
 - FE-06 MUST model data with immutable `freezed` classes and sealed unions; switch over them exhaustively with no `default`.

@@ -161,7 +161,7 @@ class _SearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
       child: Row(
         children: [
           Expanded(

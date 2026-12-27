@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -14,10 +15,14 @@ import 'package:souk_live/l10n/gen/app_localizations.dart';
 ///
 /// The built-in PDF font only draws Latin letters, so other letters (a name
 /// typed in Arabic script) print as "?" until a Unicode font is bundled.
+/// For the same reason, when the app is in Arabic the label is in French.
 Future<Uint8List> shippingLabelsPdf(
-  AppLocalizations l10n,
+  AppLocalizations appL10n,
   OrderSummary summary,
 ) {
+  final l10n = appL10n.localeName.startsWith('ar')
+      ? lookupAppLocalizations(const Locale('fr'))
+      : appL10n;
   final order = summary.order;
   final delivery = order.delivery;
   final count = order.packageCount < 1 ? 1 : order.packageCount;

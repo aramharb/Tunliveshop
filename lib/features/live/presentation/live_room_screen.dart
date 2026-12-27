@@ -238,7 +238,7 @@ class _TopBar extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final current = live;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 8, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 4),
       child: Row(
         children: [
           Expanded(
@@ -386,7 +386,7 @@ class _ViewerPill extends ConsumerWidget {
         opacity: state.stale ? 0.5 : 1,
         child: Container(
           height: 40,
-          padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 12, 4),
           decoration: ShapeDecoration(
             color: st.glass,
             shape: const StadiumBorder(),
@@ -431,7 +431,7 @@ class _GiveawayRow extends ConsumerWidget {
     if (teaser == null) return const SizedBox.shrink();
     // Leaves room on the right for the side buttons.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 4, 8 + _railWidth, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 8 + _railWidth, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -440,7 +440,7 @@ class _GiveawayRow extends ConsumerWidget {
             Flexible(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                alignment: Alignment.topLeft,
+                alignment: AlignmentDirectional.topStart,
                 child: _WatchToWinCard(teaser: teaser),
               ),
             ),
@@ -448,7 +448,7 @@ class _GiveawayRow extends ConsumerWidget {
           Flexible(
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              alignment: Alignment.topRight,
+              alignment: AlignmentDirectional.topEnd,
               child: _GiveawayCard(teaser: teaser),
             ),
           ),
@@ -772,9 +772,9 @@ class _RailButton extends StatelessWidget {
               children: [
                 Padding(padding: const EdgeInsets.all(2), child: icon),
                 if (badge case final b?)
-                  Positioned(
+                  PositionedDirectional(
                     top: -6,
-                    right: -10,
+                    end: -10,
                     child: Container(
                       constraints: const BoxConstraints(minWidth: 18),
                       padding: const EdgeInsets.symmetric(
@@ -1503,7 +1503,7 @@ class _TypeChip extends StatelessWidget {
     };
     return Container(
       key: const Key('sellingTypeChip'),
-      padding: const EdgeInsets.fromLTRB(6, 2, 8, 2),
+      padding: const EdgeInsetsDirectional.fromSTEB(6, 2, 8, 2),
       decoration: ShapeDecoration(color: st.chip, shape: const StadiumBorder()),
       child: Row(
         mainAxisSize: MainAxisSize.min,

@@ -77,9 +77,9 @@ until the owner gives real keys (P1-15).
 | P4-07 | Recurring lives and interested-buyer count | 2.4 | P3-01 | Weekly live repeats | done |
 | P4-08 | Web seller dashboard | 1, 18.2 | Phase 2 | After the phone apps | done (hosting waits on the owner) |
 | P4-12 | Seller face mask: a cartoon face over the seller's own, before and during the live (Android; iPhone later) | 18.4 | P1-05, P4-06 | No raw picture leaves the mask while it is on (test); at least 15 fps on a low-end phone (ADR 0020) | built, waiting for a test on a real phone |
+| P4-13 | Language choice: Tounsi, Arabic, French or English, picked at login and later in the profile; Arabic right to left | 1, 18.1 | — | Same texts, placeholders and plurals in the four files (test); the choice is kept after a restart (test) | built, waiting for the owner's review |
 
 ## Not planned (owner decisions)
 
 - Phone OTP and SMS (2.1, 3.1, 3.9, 4.5, 12): not built, section 18.1.
-- Arabic, French and English UI (1): not built until the owner asks, section 18.1.
 - Monetization (17): owner decision.

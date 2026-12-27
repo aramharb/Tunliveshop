@@ -1,7 +1,7 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.2, 25 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.2
-> adds section 18.4). Written from the owner's
+> **Status: v1.3, 27 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.2
+> adds section 18.4; v1.3 adds the Arabic, French and English UI in 18.1). Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -1068,8 +1068,11 @@ from sections 1 to 17, the decision wins.*
   at checkout for the courier, without an SMS check. The phone OTP lines in sections
   2.1, 3.1, 3.9, 4.5 and 12 are not built unless the owner adds them later, since each
   SMS costs money.
-- **UI language: Tunisian Arabizi.** Arabic, French and English (section 1) are not
-  built until the owner asks for them.
+- **UI language: Tunisian Arabizi by default.** Arabic, French and English (section 1)
+  were added on the owner's ask (27 Dec 2026, translations validated by the owner the
+  same day): the language is picked on the login screen, before entering the app, and
+  can be changed later in the profile. The choice stays on the phone. Arabic shows
+  right to left; the video is never mirrored.
 - **Product code and price** are set the easiest way: the code is generated
   automatically (section 2.3) and the price is quick to pick.
 - **Cost:** keep costs to a minimum. Anything that costs money (recordings, video
