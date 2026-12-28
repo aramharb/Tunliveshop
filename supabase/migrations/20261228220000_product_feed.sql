@@ -50,7 +50,7 @@ as $$
   where i.status = 'active'
     and i.stock > 0
     and not i.live_only
-    and (p_category is null or i.category = p_category)
+    and (p_category is null or public.matches_category(i.category, p_category))
     and (p_governorate is null or s.governorate = p_governorate)
     and (p_before is null or (i.created_at, i.id) < (p_before, p_before_id))
   order by i.created_at desc, i.id desc

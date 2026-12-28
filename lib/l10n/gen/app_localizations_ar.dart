@@ -81,19 +81,115 @@ class AppLocalizationsAr extends AppLocalizations {
   String get categoryAll => 'الكل';
 
   @override
-  String get categoryClothes => 'ملابس';
-
-  @override
-  String get categoryShoes => 'أحذية';
-
-  @override
-  String get categoryBeauty => 'مستحضرات التجميل';
-
-  @override
-  String get categoryTech => 'إلكترونيات';
-
-  @override
-  String get categoryHome => 'المنزل';
+  String categoryName(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'hwayej': 'ملابس',
+      'hwayej_robe': 'فساتين',
+      'hwayej_mrawel': 'سراويل',
+      'hwayej_jean': 'جينز',
+      'hwayej_jupe': 'تنانير',
+      'hwayej_tricou': 'تيشرتات',
+      'hwayej_chemise': 'قمصان',
+      'hwayej_vestoett': 'سترات',
+      'hwayej_kabbout': 'معاطف',
+      'hwayej_pull': 'كنزات',
+      'hwayej_costume': 'بدلات رسمية',
+      'hwayej_jebba': 'جبة ولباس تقليدي',
+      'hwayej_sport': 'ملابس رياضية',
+      'hwayej_pyjama': 'بيجامات',
+      'hwayej_dakhili': 'ملابس داخلية',
+      'hwayej_hijab': 'حجاب',
+      'sbabet': 'أحذية',
+      'sbabet_sbadri': 'أحذية رياضية',
+      'sbabet_sandale': 'صنادل',
+      'sbabet_botte': 'جزم',
+      'sbabet_talon': 'كعب عال',
+      'sbabet_claquette': 'شباشب',
+      'sbabet_mocassin': 'موكاسان',
+      'accessoires': 'إكسسوارات',
+      'accessoires_sac': 'حقائب يد',
+      'accessoires_montre': 'ساعات',
+      'accessoires_bijoux': 'مجوهرات',
+      'accessoires_lunettes': 'نظارات',
+      'accessoires_foulard': 'أوشحة',
+      'accessoires_ceinture': 'أحزمة',
+      'accessoires_casquette': 'قبعات',
+      'accessoires_portefeuille': 'محافظ',
+      'sghar': 'أطفال',
+      'sghar_bebe': 'رضع',
+      'sghar_bnet': 'بنات',
+      'sghar_wled': 'أولاد',
+      'sghar_sbabet': 'أحذية أطفال',
+      'sghar_jouets': 'ألعاب',
+      'sghar_poussette': 'عربات أطفال',
+      'maquillage': 'مستحضرات التجميل',
+      'maquillage_wejh': 'وجه',
+      'maquillage_yeux': 'عيون',
+      'maquillage_levres': 'شفاه',
+      'maquillage_ongles': 'أظافر',
+      'maquillage_parfum': 'عطور',
+      'maquillage_peau': 'عناية بالبشرة',
+      'maquillage_cheveux': 'شعر',
+      'electronique': 'إلكترونيات',
+      'electronique_telephone': 'هواتف',
+      'electronique_casque': 'سماعات',
+      'electronique_chargeur': 'شواحن وكابلات',
+      'electronique_montre': 'ساعات ذكية',
+      'electronique_pc': 'حواسيب وأجهزة لوحية',
+      'electronique_tv': 'تلفاز',
+      'electronique_jeuxvideo': 'ألعاب فيديو',
+      'electronique_photo': 'كاميرات',
+      'electromenager': 'أجهزة منزلية',
+      'electromenager_frigo': 'ثلاجات',
+      'electromenager_machine': 'غسالات',
+      'electromenager_four': 'أفران ومواقد',
+      'electromenager_climatiseur': 'مكيفات',
+      'electromenager_petit': 'أجهزة صغيرة',
+      'dar': 'المنزل',
+      'dar_tapis': 'سجاد',
+      'dar_rideaux': 'ستائر',
+      'dar_lampe': 'مصابيح',
+      'dar_decoration': 'ديكور',
+      'dar_mraya': 'مرايا',
+      'dar_jardin': 'حديقة',
+      'bitnoum': 'غرفة نوم',
+      'bitnoum_lit': 'أسرة',
+      'bitnoum_matelas': 'مراتب',
+      'bitnoum_armoire': 'خزائن ملابس',
+      'bitnoum_draps': 'شراشف',
+      'bitnoum_couverture': 'أغطية',
+      'bitnoum_oreiller': 'مخدات',
+      'sala': 'صالون',
+      'sala_canape': 'أرائك',
+      'sala_table': 'طاولات',
+      'sala_meubletv': 'طاولات تلفاز',
+      'sala_chaise': 'كراسي',
+      'sala_coussin': 'وسائد',
+      'koujina': 'مطبخ',
+      'koujina_fnajel': 'فناجين وكؤوس',
+      'koujina_plats': 'صحون',
+      'koujina_casseroles': 'أواني طبخ',
+      'koujina_nappe': 'مفارش طاولة',
+      'koujina_rangement': 'تخزين وترتيب',
+      'sport': 'رياضة',
+      'sport_equipement': 'معدات رياضية',
+      'sport_velo': 'دراجات',
+      'sport_foot': 'كرة قدم',
+      'sport_camping': 'تخييم',
+      'ktob': 'كتب ودراسة',
+      'ktob_livres': 'كتب',
+      'ktob_fournitures': 'أدوات مدرسية',
+      'ktob_cartable': 'حقائب مدرسية',
+      'ktob_jeux': 'ألعاب تعليمية',
+      'artisanat': 'صناعات تقليدية',
+      'artisanat_fokhar': 'فخار',
+      'artisanat_margoum': 'مرقوم',
+      'artisanat_cuivre': 'نحاس',
+      'artisanat_bois': 'خشب',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get retry => 'أعد المحاولة';
@@ -500,6 +596,93 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemCategory => 'الفئة';
 
   @override
+  String get categoryPickerTitle => 'اختر الفئة';
+
+  @override
+  String get categoryPickerSearch => 'ابحث عن فئة...';
+
+  @override
+  String get categoryPickerEmpty => 'لم نجد أي فئة';
+
+  @override
+  String categoryWholeGroup(String group) {
+    return 'الكل: $group';
+  }
+
+  @override
+  String get tagsTitle => 'اختر الوسوم';
+
+  @override
+  String tagsCount(int count) {
+    return '$count/10';
+  }
+
+  @override
+  String get tagGroupForWhom => 'لمن';
+
+  @override
+  String get tagGroupMaterial => 'الخامة';
+
+  @override
+  String get tagGroupStyle => 'الأسلوب';
+
+  @override
+  String get tagGroupOccasion => 'المناسبة';
+
+  @override
+  String get tagGroupSeason => 'الموسم';
+
+  @override
+  String get tagGroupExtras => 'المزيد';
+
+  @override
+  String tagName(String tag) {
+    String _temp0 = intl.Intl.selectLogic(tag, {
+      'nsa': 'نساء',
+      'rjel': 'رجال',
+      'sghar': 'أطفال',
+      'bebe': 'رضع',
+      'unisex': 'للجنسين',
+      'coton': 'قطن',
+      'souf': 'صوف',
+      'jeld': 'جلد',
+      'hrir': 'حرير',
+      'lin': 'كتان',
+      'denim': 'دنيم',
+      'velours': 'مخمل',
+      'khchab': 'خشب',
+      'metal': 'معدن',
+      'casual': 'كاجوال',
+      'chic': 'أنيق',
+      'classique': 'كلاسيكي',
+      'sportif': 'رياضي',
+      'vintage': 'فينتاج',
+      'moderne': 'عصري',
+      'traditionnel': 'تقليدي',
+      'oversize': 'واسع',
+      'ers': 'عرس',
+      'aid': 'عيد',
+      'khedma': 'عمل',
+      'sahra': 'سهرة',
+      'rentree': 'عودة مدرسية',
+      'cadeau': 'هدية',
+      'sif': 'صيف',
+      'chta': 'شتاء',
+      'rabi': 'ربيع',
+      'khrif': 'خريف',
+      'fripe': 'مستعمل',
+      'promo': 'تخفيض',
+      'marque': 'ماركة',
+      'faitmain': 'صناعة يدوية',
+      'original': 'أصلي',
+      'tounsi': 'تونسي',
+      'limite': 'كمية محدودة',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get itemSize => 'المقاس';
 
   @override
@@ -550,9 +733,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get liveDescription => 'حول البث';
-
-  @override
-  String get liveTags => 'الوسوم';
 
   @override
   String get liveCover => 'صورة أو فيديو للبث';
@@ -2246,7 +2426,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterClear => 'مسح الكل';
 
   @override
-  String get filterApply => 'اعرض البثوث';
+  String get filterApply => 'اعرض';
+
+  @override
+  String get discoveryProducts => 'المنتجات';
+
+  @override
+  String get filterRemove => 'أزل التصفية';
 
   @override
   String get reasonFollowed => 'بائع تتابعه';

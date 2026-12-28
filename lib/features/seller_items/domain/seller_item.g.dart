@@ -27,6 +27,9 @@ _SellerItem _$SellerItemFromJson(Map<String, dynamic> json) => _SellerItem(
   photoUrls:
       (json['photoUrls'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const <String>[],
+  tags:
+      (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
   liveOnly: json['liveOnly'] as bool? ?? false,
   soldCount: (json['soldCount'] as num?)?.toInt() ?? 0,
 );
@@ -47,6 +50,7 @@ Map<String, dynamic> _$SellerItemToJson(_SellerItem instance) =>
       'color': instance.color,
       'condition': _$ItemConditionEnumMap[instance.condition],
       'photoUrls': instance.photoUrls,
+      'tags': instance.tags,
       'liveOnly': instance.liveOnly,
       'soldCount': instance.soldCount,
     };

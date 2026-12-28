@@ -15,7 +15,7 @@ insert into public.items
   (id, seller_id, title, category, price_millimes, stock, status, live_only, selling_method, photo_paths, created_at) values
   ('00000000-0000-0000-0000-00000000f4a1', '00000000-0000-0000-0000-00000000f401', 'Fixed', 'feedcat', 10000, 3, 'active', false, 'fixed_price', '{a.jpg,b.jpg,c.jpg,d.jpg,e.jpg,f.jpg,g.jpg}', now() + interval '1 day'),
   ('00000000-0000-0000-0000-00000000f4a2', '00000000-0000-0000-0000-00000000f401', 'Auction', 'feedcat', 5000, 1, 'active', false, 'auction', '{}', now() + interval '2 days'),
-  ('00000000-0000-0000-0000-00000000f4a3', '00000000-0000-0000-0000-00000000f402', 'Other', 'feedother', 7000, 1, 'active', false, 'fixed_price', '{}', now() + interval '3 days'),
+  ('00000000-0000-0000-0000-00000000f4a3', '00000000-0000-0000-0000-00000000f402', 'Other', 'feedother.sub', 7000, 1, 'active', false, 'fixed_price', '{}', now() + interval '3 days'),
   ('00000000-0000-0000-0000-00000000f4b1', '00000000-0000-0000-0000-00000000f401', 'Draft', 'feedcat', 10000, 3, 'draft', false, 'fixed_price', '{}', now() + interval '4 days'),
   ('00000000-0000-0000-0000-00000000f4b2', '00000000-0000-0000-0000-00000000f401', 'Inactive', 'feedcat', 10000, 3, 'inactive', false, 'fixed_price', '{}', now() + interval '4 days'),
   ('00000000-0000-0000-0000-00000000f4b3', '00000000-0000-0000-0000-00000000f401', 'Sold out', 'feedcat', 10000, 0, 'active', false, 'fixed_price', '{}', now() + interval '4 days'),
@@ -47,6 +47,11 @@ begin
   end if;
   if array(select id from public.product_feed(p_category => 'feedcat')) <> array[a2, a1] then
     raise exception 'category';
+  end if;
+  -- A group finds its subcategories, never the other way round.
+  if array(select id from public.product_feed(p_category => 'feedother')) <> array[a3]
+     or exists (select 1 from public.product_feed(p_category => 'feedcat.sub')) then
+    raise exception 'subcategory';
   end if;
   if exists (select 1 from public.product_feed(p_governorate => 'sfax') where id = a3)
      or not exists (select 1 from public.product_feed(p_governorate => 'sfax') where id = a1)

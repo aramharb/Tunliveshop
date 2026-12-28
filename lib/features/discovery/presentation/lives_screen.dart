@@ -9,13 +9,13 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/app/theme/app_spacing.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/catalog/categories.dart';
+import 'package:souk_live/core/ui/category_icons.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/core/ui/load_failed.dart';
 import 'package:souk_live/core/ui/return_listener.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
-import 'package:souk_live/features/discovery/presentation/category_icon.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_screen.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
@@ -277,7 +277,7 @@ class _CategoryRow extends ConsumerWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         children: [
-          for (final category in Categories.all)
+          for (final category in Categories.groups)
             SizedBox(
               width: 76,
               child: InkWell(

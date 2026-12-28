@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:souk_live/core/fake/fake_backend.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/discovery/data/fake_product_feed_repository.dart';
 import 'package:souk_live/features/discovery/domain/product_feed.dart';
@@ -34,7 +34,7 @@ void main() {
   test('only products on sale: active, in stock, not live-only, of a '
       'seller', () async {
     const filter = ProductFeedFilter(category: Categories.home);
-    expect(await ids(filter), ['s5-1', 's5-2', 's5-3', 's5-4']);
+    expect(await ids(filter), ['s5-1', 's5-3', 's5-4']);
     final item = db.items['s5-1']!;
     for (final hidden in [
       item.copyWith(status: ItemStatus.draft),
@@ -105,6 +105,19 @@ void main() {
     expect(all.toSet(), hasLength(45));
   });
 
+  test(
+    'a category group finds its subcategories, a leaf only itself',
+    () async {
+      expect(
+        await ids(const ProductFeedFilter(category: Categories.home)),
+        contains('s5-1'),
+      );
+      expect(await ids(const ProductFeedFilter(category: 'dar.tapis')), [
+        's5-1',
+      ]);
+    },
+  );
+
   test('at most 5 photos, in the order of the seller; none is an empty '
       'list', () async {
     db.items['s5-1'] = db.items['s5-1']!.copyWith(
@@ -114,7 +127,7 @@ void main() {
     List<String> photos(String id) =>
         page.products.singleWhere((p) => p.id == id).photoUrls;
     expect(photos('s5-1'), ['a', 'b', 'c', 'd', 'e']);
-    expect(photos('s5-2'), isEmpty);
+    expect(photos('s5-3'), isEmpty);
   });
 
   test('the feed says which prices are only a start', () async {

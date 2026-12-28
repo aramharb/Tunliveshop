@@ -39,8 +39,10 @@ keys exist.
   (`live_shares`, sellers reading their followers, P3-11), and trust and fraud
   (`trust_settings`, `account_restrictions`, reservation limits, `rate_hits`,
   `fraud_flags`, `audit_log`, `restriction_appeals`, `my_trust`, P3-12), and
-  automatic bids (`auto_bids`, `set_auto_bid`, `resolve_auto_bids`, P4-01), and the
-  product feed of the buyer's Accueil (`product_feed`, P4-14).
+  automatic bids (`auto_bids`, `set_auto_bid`, `resolve_auto_bids`, P4-01),
+  subcategories, product tags and product search (`items.tags`, `search_products`,
+  `search_lives` with tags and per-word label ids, scope 18.6), and the product feed
+  of the buyer's Accueil (`product_feed`, P4-14).
 
   Trust work for the owner (SQL editor):
   `select * from fraud_flags where not reviewed order by created_at desc;`,

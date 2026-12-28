@@ -9,6 +9,7 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/page.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/discovery/domain/text_match.dart';
 import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
@@ -34,9 +35,14 @@ class _Lives extends FakeLiveRepository {
   int searches = 0;
 
   @override
-  Future<Result<PageResult<LiveSession>>> search(LiveFilter filter) async {
+  Future<Result<PageResult<LiveSession>>> search(
+    LiveFilter filter, {
+    WordLabels labels = const {},
+  }) async {
     searches++;
-    return net.down ? const Err(NetworkFailure()) : super.search(filter);
+    return net.down
+        ? const Err(NetworkFailure())
+        : super.search(filter, labels: labels);
   }
 }
 

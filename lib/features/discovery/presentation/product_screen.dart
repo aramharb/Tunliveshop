@@ -76,7 +76,9 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(32),
                   child: Text(
-                    l10n.productGone,
+                    item?.liveOnly == true && item?.status == ItemStatus.active
+                        ? l10n.productOnlyInLive
+                        : l10n.productGone,
                     key: const Key('productGone'),
                     textAlign: TextAlign.center,
                   ),
