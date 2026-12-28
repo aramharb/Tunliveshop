@@ -13,15 +13,20 @@ import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/core/ui/load_failed.dart';
 import 'package:souk_live/core/ui/return_listener.dart';
+import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
 import 'package:souk_live/features/discovery/presentation/product_photo.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/offers/presentation/offer_widgets.dart';
+import 'package:souk_live/features/profile/presentation/profile_providers.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// One product, opened from the Accueil (scope 14). There is no buy button:
-/// buying happens in the seller's live.
+/// One product, opened from the Accueil or a shop page (scope 14). A
+/// fixed-price product is bought, or gets a price offer, from here; an
+/// auction is won only in the seller's live.
 /// The product is loaded again each time the buyer opens or comes back to it.
 class ProductScreen extends ConsumerStatefulWidget {
   const ProductScreen({required this.itemId, super.key});
@@ -55,11 +60,26 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
     // Drafts, hidden and live-only products are never shown outside a live.
     final shown =
         item != null && item.status == ItemStatus.active && !item.liveOnly;
+    final me = ref.watch(currentUserProvider).value?.id;
+    final forSale =
+        shown &&
+        item.sellingMethod == SellingMethod.fixedPrice &&
+        item.stock > 0 &&
+        me != null &&
+        me != item.sellerId;
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.productTitle),
         actions: [if (shown) BookmarkButton(itemId: itemId)],
       ),
+      bottomNavigationBar: forSale
+          ? _BuyBar(
+              onBuy: () =>
+                  unawaited(context.push(AppRoutes.directCheckoutFor(item.id))),
+              onPropose: () =>
+                  unawaited(proposePriceFlow(context, ref, item: item)),
+            )
+          : null,
       body: ReturnListener(
         onReturn: _reload,
         child: shown
@@ -84,6 +104,55 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
                   ),
                 ),
               ),
+      ),
+    );
+  }
+}
+
+/// "Echri taw" and "Proposi soum", always in reach under the page.
+class _BuyBar extends StatelessWidget {
+  const _BuyBar({required this.onBuy, required this.onPropose});
+
+  final VoidCallback onBuy;
+  final VoidCallback onPropose;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppTheme.line)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.page,
+            vertical: 10,
+          ),
+          child: Row(
+            spacing: AppSpacing.field,
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  key: const Key('productPropose'),
+                  onPressed: onPropose,
+                  child: Text(
+                    l10n.productProposePrice,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: FilledButton(
+                  key: const Key('productBuy'),
+                  onPressed: onBuy,
+                  child: Text(l10n.buyNow, textAlign: TextAlign.center),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -115,6 +184,12 @@ class _Product extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text(
+                formatProductCode(item.code),
+                key: const Key('productCode'),
+                textDirection: TextDirection.ltr,
+                style: const TextStyle(color: AppTheme.muted),
+              ),
               Text(item.title, style: text.titleLarge),
               const SizedBox(height: 4),
               if (item.sellingMethod == SellingMethod.auction)
@@ -136,6 +211,14 @@ class _Product extends ConsumerWidget {
                   style: const TextStyle(color: AppTheme.live),
                 ),
               const SizedBox(height: 8),
+              if (place.isNotEmpty)
+                _InfoLine(
+                  key: const Key('productPlace'),
+                  icon: Icons.place_outlined,
+                  text: place,
+                ),
+              _Delivery(item: item),
+              const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -152,19 +235,24 @@ class _Product extends ConsumerWidget {
                 const SizedBox(height: 12),
                 Text(description),
               ],
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  const Icon(Icons.live_tv, size: 20, color: AppTheme.muted),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.productOnlyInLive,
-                      style: const TextStyle(color: AppTheme.muted),
-                    ),
-                  ),
-                ],
-              ),
+              if (item.tags.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  key: const Key('productTags'),
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final tag in item.tags)
+                      Chip(
+                        avatar: const Icon(Icons.sell_outlined, size: 16),
+                        label: Text(tagLabel(l10n, tag)),
+                      ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 12),
+              if (item.sellingMethod == SellingMethod.auction)
+                _InfoLine(icon: Icons.live_tv, text: l10n.productOnlyInLive),
             ],
           ),
         ),
@@ -177,7 +265,6 @@ class _Product extends ConsumerWidget {
                 : null,
           ),
           title: Text(name),
-          subtitle: place.isEmpty ? null : Text(place),
           trailing: const Icon(Icons.chevron_right),
           onTap: () =>
               unawaited(context.push(AppRoutes.shopFor(item.sellerId))),
@@ -199,6 +286,56 @@ class _Product extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// What delivery costs this buyer: the fee for their default address, as at
+/// checkout, or the lowest one while they have no address.
+class _Delivery extends ConsumerWidget {
+  const _Delivery({required this.item});
+
+  final SellerItem item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final loadedShop = ref.watch(shopProvider(item.sellerId));
+    final addresses = ref.watch(myAddressesProvider);
+    // Never a price that changes a moment later.
+    if (!loadedShop.hasValue || !addresses.hasValue && !addresses.hasError) {
+      return const SizedBox.shrink();
+    }
+    final shop = loadedShop.value ?? Shop(sellerId: item.sellerId, name: '');
+    final to = ref.watch(buyerGovernorateProvider);
+    final fee = to == null ? null : checkoutFee(shop, to, item.priceMillimes);
+    return _InfoLine(
+      key: const Key('productDelivery'),
+      icon: Icons.local_shipping_outlined,
+      text: to == null || fee == null
+          ? l10n.shopDeliveryFrom(formatMillimes(lowestDeliveryFee(shop)))
+          : fee == 0
+          ? l10n.productDeliveryFree
+          : l10n.productDeliveryTo(to.label, formatMillimes(fee)),
+    );
+  }
+}
+
+class _InfoLine extends StatelessWidget {
+  const _InfoLine({required this.icon, required this.text, super.key});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Row(
+      children: [
+        Icon(icon, size: 20, color: AppTheme.muted),
+        const SizedBox(width: 8),
+        Expanded(child: Text(text)),
+      ],
+    ),
+  );
 }
 
 /// The photos side by side, one square at a time, with "1/3" when there are

@@ -156,9 +156,7 @@ class _AcceptedOffer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final orders =
-        ref
-            .watch(isBuyer ? buyerOrdersProvider : sellerOrdersProvider)
-            .value ??
+        ref.watch(isBuyer ? buyerOrdersProvider : sellerOrdersProvider).value ??
         const <OrderSummary>[];
     final order = orders
         .where((o) => o.lines.any((l) => l.purchaseId == offer.purchaseId))

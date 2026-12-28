@@ -55,6 +55,8 @@ void main() {
     await tester.tap(find.byKey(const Key('openShop')));
     await tester.pumpAndSettle();
     expect(find.text('4.0 (1 avis)'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('shopTabAbout')));
+    await tester.pumpAndSettle();
     await scrollTo(tester, find.byKey(Key('reviewReply-${review.id}')));
     expect(find.text('Jweb el vendeur: Ya3tik sa77a'), findsOneWidget);
     // The buyer who wrote it cannot report their own review.

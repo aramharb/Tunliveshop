@@ -237,8 +237,7 @@ class FakeOfferRepository implements OfferRepository {
     final alreadyDone = switch (answer) {
       OfferAnswer.accept => offer.status == OfferStatus.accepted,
       OfferAnswer.reject => offer.status == OfferStatus.rejected,
-      OfferAnswer.withdraw =>
-        !seller && offer.status == OfferStatus.withdrawn,
+      OfferAnswer.withdraw => !seller && offer.status == OfferStatus.withdrawn,
       OfferAnswer.counter =>
         seller &&
             offer.status == OfferStatus.countered &&
@@ -291,8 +290,9 @@ class FakeOfferRepository implements OfferRepository {
         event = OfferEvent.accepted;
       case OfferAnswer.counter:
         if (blocked) return const Err(RuleFailure(RuleCode.blocked));
-        if (checkCounter(offer, counterMillimes ?? 0)
-            case Err(:final failure)) {
+        if (checkCounter(offer, counterMillimes ?? 0) case Err(
+          :final failure,
+        )) {
           return Err(failure);
         }
         if (fakeFrozenRefusal(_db, [callerId]) case final code?) {
@@ -397,16 +397,17 @@ class FakeOfferRepository implements OfferRepository {
     final pending = offer.status == OfferStatus.pending;
     final countered = offer.status == OfferStatus.countered;
 
-    Result<PriceOffer> accept(int price) => switch (_hold(offer, liveId, price)) {
-      Ok(:final value) => Ok(
-        offer.copyWith(
-          status: OfferStatus.accepted,
-          purchaseId: value,
-          answeredAt: now,
-        ),
-      ),
-      Err(:final failure) => Err(failure),
-    };
+    Result<PriceOffer> accept(int price) =>
+        switch (_hold(offer, liveId, price)) {
+          Ok(:final value) => Ok(
+            offer.copyWith(
+              status: OfferStatus.accepted,
+              purchaseId: value,
+              answeredAt: now,
+            ),
+          ),
+          Err(:final failure) => Err(failure),
+        };
 
     final Result<PriceOffer> next;
     if (seller) {

@@ -42,7 +42,7 @@ keys exist.
   automatic bids (`auto_bids`, `set_auto_bid`, `resolve_auto_bids`, P4-01),
   subcategories, product tags and product search (`items.tags`, `search_products`,
   `search_lives` with tags and per-word label ids, scope 18.6), the product feed of
-  the buyer's Accueil (`product_feed`, P4-14), and buying and price offers outside a
+  the buyer's Accueil and of a shop page (`product_feed`, P4-14, P4-16), and buying and price offers outside a
   live (`buy_direct`, `make_direct_offer`, `preview_coupon_direct`, a null `live_id`,
   offer steps in `messages`, ADR 0021).
 

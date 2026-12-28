@@ -52,6 +52,7 @@ class FakeProductFeedRepository implements ProductFeedRepository {
       (_db.users[item.sellerId]?.isSeller ?? false);
 
   bool _matches(SellerItem item, ProductFeedFilter filter) =>
+      (filter.sellerId == null || item.sellerId == filter.sellerId) &&
       (filter.category == null ||
           matchesCategory(item.category, filter.category!)) &&
       (filter.governorate == null ||

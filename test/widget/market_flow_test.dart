@@ -275,9 +275,7 @@ void main() {
     expect(_key('myShop'), findsOneWidget);
   });
 
-  testWidgets('product page: details, save, shop, message; no buy button', (
-    tester,
-  ) async {
+  testWidgets('product page: details, save, shop, message', (tester) async {
     await start(tester);
     await _tap(tester, 'marketLocal');
     await _tap(tester, 'product-s6-1');
@@ -287,7 +285,6 @@ void main() {
     expect(find.text('El 9yes: L'), findsOneWidget);
     expect(find.text('Mesta3mal'), findsOneWidget);
     expect(_key('productStartPrice'), findsNothing);
-    expect(find.text('Echri taw'), findsNothing);
     await _tap(tester, 'bookmark-s6-1');
     expect(db.bookmarks.single.itemId, 's6-1');
 
@@ -307,6 +304,8 @@ void main() {
     await scrollTo(tester, _key('product-s6-3'));
     await _tap(tester, 'product-s6-3');
     expect(find.text('Soum el loul'), findsOneWidget);
+    expect(find.text('Techri ken fel live mta3 el bayya3'), findsOneWidget);
+    expect(find.text('Echri taw'), findsNothing);
     await _back(tester);
   });
 

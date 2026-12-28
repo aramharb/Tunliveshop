@@ -134,6 +134,9 @@ abstract final class AppRoutes {
   static String liveEditItemFor(String liveId, String itemId) =>
       '/seller/live/$liveId/item/$itemId';
   static String shopFor(String sellerId) => '/shop/$sellerId';
+
+  /// The shop form, opened by the seller from their own shop page.
+  static String editShopFor(String sellerId) => '/shop/$sellerId/edit';
   static String productFor(String itemId) => '/product/$itemId';
 
   /// The conversation with [otherId]; [orderId] starts the next message about
@@ -412,8 +415,22 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.shop,
         builder: (context, state) =>
             ShopScreen(sellerId: state.pathParameters['sellerId']!),
+        routes: [
+          GoRoute(
+            path: 'edit',
+            // The form is always about the signed-in seller.
+            redirect: (context, state) {
+              final sellerId = state.pathParameters['sellerId']!;
+              final user = refresh.user;
+              return user?.id == sellerId && user!.isSeller
+                  ? null
+                  : AppRoutes.shopFor(sellerId);
+            },
+            builder: (context, state) => const ShopEditScreen(),
+          ),
+        ],
       ),
-      // One product, without a buy button (scope 14).
+      // One product (scope 14).
       GoRoute(
         path: AppRoutes.product,
         builder: (context, state) =>

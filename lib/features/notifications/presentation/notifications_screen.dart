@@ -270,8 +270,8 @@ String? notificationTarget(AppNotification n) {
     // Outside a live (ADR 0021): the order, or the thread with the offer.
     NotificationKind.purchaseConfirmed when order is String =>
       AppRoutes.orderFor(order),
-    NotificationKind.offerReceived ||
-    NotificationKind.offerAnswered when live == null && from is String =>
+    NotificationKind.offerReceived || NotificationKind.offerAnswered
+        when live == null && from is String =>
       AppRoutes.threadWith(from),
     NotificationKind.orderUpdate ||
     NotificationKind.requestUpdate when toSeller => AppRoutes.sellerOrders,

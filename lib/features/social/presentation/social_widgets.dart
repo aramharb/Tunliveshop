@@ -22,8 +22,23 @@ void _showFailure(BuildContext context, Result<Object?> result) {
   }
 }
 
-/// Follow or unfollow a seller, with their follower count (P3-01). Hidden
-/// on the person's own shop.
+/// How many people follow a seller.
+class FollowerCount extends ConsumerWidget {
+  const FollowerCount({required this.sellerId, super.key});
+
+  final String sellerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(followerCountProvider(sellerId)).value ?? 0;
+    return Text(
+      AppLocalizations.of(context).followerCount('$count'),
+      key: const Key('followerCount'),
+    );
+  }
+}
+
+/// Follow or unfollow a seller (P3-01). Not for the person's own shop.
 class FollowButton extends ConsumerWidget {
   const FollowButton({required this.sellerId, super.key});
 
@@ -33,32 +48,22 @@ class FollowButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final me = ref.watch(currentUserProvider).value?.id;
-    final count = ref.watch(followerCountProvider(sellerId)).value ?? 0;
+    if (me == null || me == sellerId) return const SizedBox.shrink();
     final following =
         ref.watch(followedSellersProvider).value?.contains(sellerId) ?? false;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(l10n.followerCount('$count'), key: const Key('followerCount')),
-        if (me != null && me != sellerId) ...[
-          const SizedBox(width: 8),
-          if (following)
-            OutlinedButton.icon(
-              key: const Key('unfollow'),
-              icon: const Icon(Icons.check),
-              label: Text(l10n.unfollow),
-              onPressed: () => _set(context, ref, me, follow: false),
-            )
-          else
-            FilledButton.icon(
-              key: const Key('follow'),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.follow),
-              onPressed: () => _set(context, ref, me, follow: true),
-            ),
-        ],
-      ],
-    );
+    return following
+        ? OutlinedButton.icon(
+            key: const Key('unfollow'),
+            icon: const Icon(Icons.check),
+            label: Text(l10n.unfollow, textAlign: TextAlign.center),
+            onPressed: () => _set(context, ref, me, follow: false),
+          )
+        : FilledButton.icon(
+            key: const Key('follow'),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.follow, textAlign: TextAlign.center),
+            onPressed: () => _set(context, ref, me, follow: true),
+          );
   }
 
   void _set(

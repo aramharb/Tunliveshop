@@ -516,7 +516,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shopLives => 'Les lives';
 
   @override
-  String get shopNoLives => 'Aucun live pour le moment';
+  String get shopAboutTab => 'La boutique';
+
+  @override
+  String get shopEditOpen => 'Modifier ma boutique';
 
   @override
   String get shopProducts => 'Les produits';
@@ -4134,6 +4137,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get productOnlyInLive =>
       'L\'achat se fait seulement pendant le live du vendeur';
+
+  @override
+  String productDeliveryTo(String governorate, String fee) {
+    return 'Livraison à $governorate : $fee';
+  }
+
+  @override
+  String get productDeliveryFree => 'Livraison gratuite';
 
   @override
   String get profileFollowing => 'Suivis';

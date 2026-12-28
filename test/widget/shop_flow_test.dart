@@ -166,6 +166,8 @@ void main() {
     addTearDown(db.dispose);
     await pumpApp(tester, db, signInAsSeller: false);
     await _openShopFromLive(tester);
+    await tester.tap(find.byKey(const Key('shopTabAbout')));
+    await tester.pumpAndSettle();
 
     Finder chip(ItemCondition c) =>
         find.byKey(Key('shopConditionChip-${c.name}'));
@@ -196,11 +198,7 @@ void main() {
     expect(find.text('Sabbat Sami'), findsWidgets);
     expect(find.text('Livraison men 5.000 DT'), findsOneWidget);
     expect(find.text('Tousel 3adatan fi 2 iyem'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('shopItem-s2-2')),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.byKey(const Key('shopItem-s2-2')), findsOneWidget);
+    await scrollTo(tester, find.byKey(const Key('product-s2-2')));
+    expect(find.byKey(const Key('product-s2-2')), findsOneWidget);
   });
 }

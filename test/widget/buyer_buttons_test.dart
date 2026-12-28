@@ -107,6 +107,11 @@ void main() {
     'the "..." menu': (t) => _tap(t, 'marketOptions'),
     'Live': (t) => _tap(t, 'navLive'),
     'the product page': (t) => _go(t, AppRoutes.productFor('s6-1')),
+    'a shop page': (t) => _go(t, AppRoutes.shopFor('s2')),
+    'about a shop': (t) async {
+      await _go(t, AppRoutes.shopFor('s2'));
+      await _tap(t, 'shopTabAbout');
+    },
     'the profile': (t) => _go(t, AppRoutes.profile),
     'the saved page': (t) => _go(t, AppRoutes.saved),
   };
@@ -136,10 +141,16 @@ void main() {
           // Already there: the picked tab of the bar and the picked pill.
           except: (button) =>
               _isCurrentTab(tester, button) ||
-              name == 'Accueil' && button.startsWith('marketDiscover '),
+              name == 'Accueil' && button.startsWith('marketDiscover ') ||
+              // The open tab, and the share sheet of the phone.
+              name == 'a shop page' && button.startsWith('shopPage [') ||
+              name == 'about a shop' && button.startsWith('shopPage [') ||
+              button.startsWith('shareShop '),
         );
         expect(dead, isEmpty);
         expect(checked, isNotEmpty);
+        // The last button may have opened a live, which takes a moment to join.
+        await tester.pump(const Duration(seconds: 1));
       });
     }
   }

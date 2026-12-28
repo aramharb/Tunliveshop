@@ -185,7 +185,8 @@
   "shopReturnPolicy": "El retour",
   "shopExchangePolicy": "El tabdil",
   "shopLives": "El lives",
-  "shopNoLives": "Mafamma 7atta live taw",
+  "shopAboutTab": "3al boutique",
+  "shopEditOpen": "Baddel el boutique",
   "shopProducts": "El produits",
   "shopNoProducts": "Mafamma 7atta produit",
   "shopDeliveryFrom": "Livraison men {fee}",
@@ -2685,6 +2686,18 @@
   "productTitle": "El produit",
   "productGone": "El produit hedha ma 3adech mawjoud",
   "productOnlyInLive": "Techri ken fel live mta3 el bayya3",
+  "productDeliveryTo": "Livraison l {governorate}: {fee}",
+  "@productDeliveryTo": {
+    "placeholders": {
+      "governorate": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "productDeliveryFree": "Livraison bilech",
   "profileFollowing": "Suivies",
   "profileFollowingEmpty": "Mazelt ma tab3t 7atta bayya3",
   "profileSaved": "El 7ajet el msajlin",

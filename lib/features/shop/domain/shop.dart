@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:souk_live/features/profile/domain/tunisia.dart';
@@ -59,6 +61,10 @@ abstract class Shop with _$Shop {
 /// Delivery fee the shop charges for [to] (scope 2.2, 3.9).
 int deliveryFeeFor(Shop shop, Governorate to) =>
     shop.deliveryFees[to] ?? shop.defaultDeliveryFeeMillimes;
+
+/// The lowest fee of [shop], for "delivery from".
+int lowestDeliveryFee(Shop shop) =>
+    [shop.defaultDeliveryFeeMillimes, ...shop.deliveryFees.values].reduce(min);
 
 /// The delivery fee at checkout: free from the shop's threshold
 /// ([Shop.freeDeliveryFromMillimes]), otherwise [deliveryFeeFor]. Same rule

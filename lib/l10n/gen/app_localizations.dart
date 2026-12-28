@@ -855,11 +855,17 @@ abstract class AppLocalizations {
   /// **'El lives'**
   String get shopLives;
 
-  /// No description provided for @shopNoLives.
+  /// No description provided for @shopAboutTab.
   ///
   /// In aeb, this message translates to:
-  /// **'Mafamma 7atta live taw'**
-  String get shopNoLives;
+  /// **'3al boutique'**
+  String get shopAboutTab;
+
+  /// No description provided for @shopEditOpen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Baddel el boutique'**
+  String get shopEditOpen;
 
   /// No description provided for @shopProducts.
   ///
@@ -6920,6 +6926,18 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Techri ken fel live mta3 el bayya3'**
   String get productOnlyInLive;
+
+  /// No description provided for @productDeliveryTo.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Livraison l {governorate}: {fee}'**
+  String productDeliveryTo(String governorate, String fee);
+
+  /// No description provided for @productDeliveryFree.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Livraison bilech'**
+  String get productDeliveryFree;
 
   /// No description provided for @profileFollowing.
   ///

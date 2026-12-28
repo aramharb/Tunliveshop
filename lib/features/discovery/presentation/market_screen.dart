@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,12 +8,11 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/theme.dart';
-import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/core/ui/return_listener.dart';
-import 'package:souk_live/features/discovery/presentation/market_product_card.dart';
 import 'package:souk_live/features/discovery/presentation/market_sheets.dart';
 import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
+import 'package:souk_live/features/discovery/presentation/product_feed_slivers.dart';
 import 'package:souk_live/features/messages/presentation/message_providers.dart';
 import 'package:souk_live/features/notifications/presentation/notification_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -256,118 +254,34 @@ class _Tab extends StatelessWidget {
 class _Feed extends ConsumerWidget {
   const _Feed();
 
-  static const double _gap = 4;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
     final state = ref.watch(marketViewModelProvider);
     final feed = ref.read(marketViewModelProvider.notifier);
-    final products = state.products;
     return RefreshIndicator(
       onRefresh: () async {
         await feed.refresh();
         if (!context.mounted) return;
-        final after = ref.read(marketViewModelProvider);
-        if (after.failure case final failure? when after.products.isNotEmpty) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(failureText(l10n, failure))));
-        }
+        showRefreshFailure(context, ref.read(marketViewModelProvider));
       },
       child: NotificationListener<ScrollNotification>(
         onNotification: (n) {
-          if (n.metrics.extentAfter < 600) unawaited(feed.loadMore());
+          if (n.metrics.extentAfter < feedLoadAhead) {
+            unawaited(feed.loadMore());
+          }
           return false;
         },
         child: CustomScrollView(
           // Another filter starts again from the top.
           key: ValueKey(state.filter),
           physics: const AlwaysScrollableScrollPhysics(),
-          slivers: products.isEmpty
-              ? [
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Center(
-                      child: state.loading
-                          ? const CircularProgressIndicator()
-                          : state.failure != null
-                          ? _Failure(failure: state.failure!)
-                          : Padding(
-                              padding: const EdgeInsets.all(32),
-                              child: Text(
-                                l10n.marketEmpty,
-                                key: const Key('marketEmpty'),
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                    ),
-                  ),
-                ]
-              : [
-                  SliverLayoutBuilder(
-                    builder: (context, constraints) {
-                      final all = constraints.crossAxisExtent;
-                      // Two per row on a phone, more on a tablet.
-                      final columns = max(2, all ~/ 300);
-                      final width = (all - _gap * (columns - 1)) / columns;
-                      return SliverGrid.builder(
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: columns,
-                          crossAxisSpacing: _gap,
-                          mainAxisExtent: MarketProductCard.heightFor(
-                            context,
-                            width,
-                          ),
-                        ),
-                        itemCount: products.length,
-                        itemBuilder: (context, i) => MarketProductCard(
-                          product: products[i],
-                          width: width,
-                          index: i,
-                        ),
-                      );
-                    },
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Center(
-                        child: state.failure != null
-                            ? _Failure(failure: state.failure!)
-                            : state.loading && state.next != null
-                            ? const CircularProgressIndicator()
-                            : null,
-                      ),
-                    ),
-                  ),
-                ],
+          slivers: productFeedSlivers(
+            state: state,
+            onRetry: () => unawaited(feed.retry()),
+            emptyText: AppLocalizations.of(context).marketEmpty,
+          ),
         ),
       ),
-    );
-  }
-}
-
-class _Failure extends ConsumerWidget {
-  const _Failure({required this.failure});
-
-  final AppFailure failure;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(failureText(l10n, failure), textAlign: TextAlign.center),
-        const SizedBox(height: 12),
-        FilledButton(
-          key: const Key('marketRetry'),
-          onPressed: () =>
-              unawaited(ref.read(marketViewModelProvider.notifier).retry()),
-          child: Text(l10n.retry),
-        ),
-      ],
     );
   }
 }

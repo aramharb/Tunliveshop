@@ -54,18 +54,15 @@ final class BuyerGovernorateProvider
 
 String _$buyerGovernorateHash() => r'3e46387973c2a8f7c4cad5f554952b7b5cb61287';
 
-/// The product feed of the Accueil (scope 14): every filter is a new server
-/// query, one page at a time (FE-22).
+/// The product feed of the Accueil (scope 14).
 
 @ProviderFor(MarketViewModel)
 final marketViewModelProvider = MarketViewModelProvider._();
 
-/// The product feed of the Accueil (scope 14): every filter is a new server
-/// query, one page at a time (FE-22).
+/// The product feed of the Accueil (scope 14).
 final class MarketViewModelProvider
     extends $NotifierProvider<MarketViewModel, MarketState> {
-  /// The product feed of the Accueil (scope 14): every filter is a new server
-  /// query, one page at a time (FE-22).
+  /// The product feed of the Accueil (scope 14).
   MarketViewModelProvider._()
     : super(
         from: null,
@@ -93,10 +90,9 @@ final class MarketViewModelProvider
   }
 }
 
-String _$marketViewModelHash() => r'3f4945587b3c61d6872e225ec7a7fafdaa12dc9c';
+String _$marketViewModelHash() => r'0d39bff8c1266c8058fb9f0646f002bb7052dfa4';
 
-/// The product feed of the Accueil (scope 14): every filter is a new server
-/// query, one page at a time (FE-22).
+/// The product feed of the Accueil (scope 14).
 
 abstract class _$MarketViewModel extends $Notifier<MarketState> {
   MarketState build();

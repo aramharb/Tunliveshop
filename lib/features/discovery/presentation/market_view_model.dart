@@ -33,24 +33,11 @@ abstract class MarketState with _$MarketState {
   }) = _MarketState;
 }
 
-/// The product feed of the Accueil (scope 14): every filter is a new server
-/// query, one page at a time (FE-22).
+/// The product feed of the Accueil (scope 14).
 @riverpod
-class MarketViewModel extends _$MarketViewModel {
-  int _generation = 0;
-
-  /// When the first page was last loaded; null until then.
-  DateTime? _loadedAt;
-
-  /// The quiet check under way, as its [_generation].
-  int? _checking;
-  bool _moreAfterCheck = false;
-
+class MarketViewModel extends _$MarketViewModel with ProductFeedPager {
   @override
-  MarketState build() {
-    unawaited(Future.microtask(() => _load(reset: true)));
-    return const MarketState();
-  }
+  MarketState build() => open();
 
   /// Découvrir: everything, newest first.
   void showAll() => _apply(const ProductFeedFilter());
@@ -61,6 +48,26 @@ class MarketViewModel extends _$MarketViewModel {
 
   void setCategory(String? category) =>
       _apply(state.filter.copyWith(category: category));
+}
+
+/// Loads a product feed (Accueil, shop page): every filter is a new server
+/// query, one page at a time (FE-22).
+mixin ProductFeedPager on AnyNotifier<MarketState, MarketState> {
+  int _generation = 0;
+
+  /// When the first page was last loaded; null until then.
+  DateTime? _loadedAt;
+
+  /// The quiet check under way, as its [_generation].
+  int? _checking;
+  bool _moreAfterCheck = false;
+
+  /// For `build`: starts on the first page of [filter].
+  @protected
+  MarketState open([ProductFeedFilter filter = const ProductFeedFilter()]) {
+    unawaited(Future.microtask(() => _load(reset: true)));
+    return MarketState(filter: filter);
+  }
 
   Future<void> refresh() => _load(reset: true);
 

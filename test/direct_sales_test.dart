@@ -107,10 +107,7 @@ void main() {
           .where((n) => n.kind == NotificationKind.purchaseConfirmed)
           .single;
       expect(toBuyer.data['live_id'], isNull);
-      expect(
-        notificationTarget(toBuyer),
-        AppRoutes.orderFor(order.order.id),
-      );
+      expect(notificationTarget(toBuyer), AppRoutes.orderFor(order.order.id));
       // The seller hears of the order, not of a line of buyers.
       final toSeller = db.notifications.where((n) => n.userId == 's2');
       expect(
@@ -176,10 +173,7 @@ void main() {
     });
 
     test('a changed price or a higher total holds nothing', () async {
-      expect(
-        await buy('p1', price: 50000),
-        failsWith(RuleCode.priceChanged),
-      );
+      expect(await buy('p1', price: 50000), failsWith(RuleCode.priceChanged));
       expect(
         await buy('p1', total: 55000 - 1),
         failsWith(RuleCode.priceChanged),
@@ -209,12 +203,9 @@ void main() {
     });
 
     test('a live order of the same buyer stays apart', () async {
-      await FakePurchaseRepository(db).buyNow(
-        purchaseId: 'live',
-        liveId: 'l1',
-        itemId: 's2-3',
-        buyerId: 'b1',
-      );
+      await FakePurchaseRepository(
+        db,
+      ).buyNow(purchaseId: 'live', liveId: 'l1', itemId: 's2-3', buyerId: 'b1');
       await buy('p1');
       final mine = await orders.watchBuyerOrders('b1').first;
       expect(mine, hasLength(2));
@@ -236,9 +227,11 @@ void main() {
     test('accepted: the order has the agreed price', () async {
       await offer('o1', 40000);
       expect(stock('s2-2'), 4, reason: 'an offer holds nothing');
-      final accepted =
-          (await answer('o1', 's2', OfferAnswer.accept) as Ok<PriceOffer>)
-              .value;
+      final accepted = (await answer(
+        'o1',
+        's2',
+        OfferAnswer.accept,
+      ) as Ok<PriceOffer>).value;
       expect(stock('s2-2'), 3);
       // Again: the same answer, not a second piece.
       expect(await answer('o1', 's2', OfferAnswer.accept), isA<Ok<void>>());
@@ -257,9 +250,11 @@ void main() {
 
     test('accepted but not confirmed: expires, the piece returns', () async {
       await offer('o1', 40000);
-      final accepted =
-          (await answer('o1', 's2', OfferAnswer.accept) as Ok<PriceOffer>)
-              .value;
+      final accepted = (await answer(
+        'o1',
+        's2',
+        OfferAnswer.accept,
+      ) as Ok<PriceOffer>).value;
       final orderId = db.purchases[accepted.purchaseId]!.orderId!;
       final mine = await orders.watchBuyerOrders('b1').first;
       expect(mine.single.confirmBy, now.add(orderConfirmWindow));
@@ -318,10 +313,7 @@ void main() {
 
     test('one open offer per product; an expired one gives way', () async {
       await offer('o1', 40000);
-      expect(
-        await offer('o2', 41000),
-        failsWith(RuleCode.offerAlreadyOpen),
-      );
+      expect(await offer('o2', 41000), failsWith(RuleCode.offerAlreadyOpen));
       now = now.add(offerLifetime);
       expect(
         await answer('o1', 's2', OfferAnswer.accept),

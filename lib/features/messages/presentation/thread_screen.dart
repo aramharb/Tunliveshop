@@ -186,10 +186,7 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
         o.id: o,
     };
     // Messages are oldest first, so the last step of each offer wins.
-    final latestStep = {
-      for (final m in messages)
-        ?m.offerId: m.id,
-    };
+    final latestStep = {for (final m in messages) ?m.offerId: m.id};
     final blocked = ref.watch(iBlockedProvider(widget.otherId)).value ?? false;
     final sellerId = _sellerId(me);
     // Opening the thread, and each new message while it is open, reads it.

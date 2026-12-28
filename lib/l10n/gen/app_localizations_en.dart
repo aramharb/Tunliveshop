@@ -516,7 +516,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopLives => 'Lives';
 
   @override
-  String get shopNoLives => 'No lives right now';
+  String get shopAboutTab => 'About';
+
+  @override
+  String get shopEditOpen => 'Edit my shop';
 
   @override
   String get shopProducts => 'Products';
@@ -4112,6 +4115,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get productOnlyInLive => 'You can only buy during the seller\'s live';
+
+  @override
+  String productDeliveryTo(String governorate, String fee) {
+    return 'Delivery to $governorate: $fee';
+  }
+
+  @override
+  String get productDeliveryFree => 'Free delivery';
 
   @override
   String get profileFollowing => 'Following';

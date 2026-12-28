@@ -517,7 +517,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get shopLives => 'El lives';
 
   @override
-  String get shopNoLives => 'Mafamma 7atta live taw';
+  String get shopAboutTab => '3al boutique';
+
+  @override
+  String get shopEditOpen => 'Baddel el boutique';
 
   @override
   String get shopProducts => 'El produits';
@@ -4109,6 +4112,14 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get productOnlyInLive => 'Techri ken fel live mta3 el bayya3';
+
+  @override
+  String productDeliveryTo(String governorate, String fee) {
+    return 'Livraison l $governorate: $fee';
+  }
+
+  @override
+  String get productDeliveryFree => 'Livraison bilech';
 
   @override
   String get profileFollowing => 'Suivies';

@@ -116,12 +116,7 @@ class _DirectCheckoutScreenState extends ConsumerState<DirectCheckoutScreen> {
         await _reload(item);
       case Err(:final failure):
         setState(() => _sending = false);
-        await showDirectRefusal(
-          context,
-          ref,
-          failure,
-          sellerId: item.sellerId,
-        );
+        await showDirectRefusal(context, ref, failure, sellerId: item.sellerId);
     }
   }
 

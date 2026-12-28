@@ -514,7 +514,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shopLives => 'البثوث المباشرة';
 
   @override
-  String get shopNoLives => 'لا يوجد بث مباشر حاليًا';
+  String get shopAboutTab => 'عن المتجر';
+
+  @override
+  String get shopEditOpen => 'تعديل المتجر';
 
   @override
   String get shopProducts => 'المنتجات';
@@ -4083,6 +4086,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get productOnlyInLive => 'الشراء متاح فقط أثناء البث المباشر للبائع';
+
+  @override
+  String productDeliveryTo(String governorate, String fee) {
+    return 'التوصيل إلى $governorate: $fee';
+  }
+
+  @override
+  String get productDeliveryFree => 'توصيل مجاني';
 
   @override
   String get profileFollowing => 'المتابَعون';

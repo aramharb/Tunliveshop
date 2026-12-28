@@ -80,6 +80,25 @@ void main() {
     );
   });
 
+  test('one seller: only their products on sale, page by page', () async {
+    final base = db.items['s2-1']!;
+    for (var i = 10; i < 36; i++) {
+      db.items['x$i'] = base.copyWith(id: 'x$i');
+      db.itemCreatedAt['x$i'] = now;
+    }
+    db.items['x10'] = base.copyWith(id: 'x10', liveOnly: true);
+    db.items['x11'] = base.copyWith(id: 'x11', status: ItemStatus.draft);
+    const filter = ProductFeedFilter(sellerId: 's2');
+    final first = await load(filter);
+    final second = await load(filter, first.next);
+    final all = [...first.products, ...second.products];
+    expect(first.products, hasLength(20));
+    expect(second.next, isNull);
+    expect(all.map((p) => p.id).toSet(), hasLength(28));
+    expect({for (final p in all) p.sellerId}, {'s2'});
+    expect(await ids(const ProductFeedFilter(sellerId: 'b1')), isEmpty);
+  });
+
   test('pages never repeat a product, even when one is added meanwhile or '
       'many have the same date', () async {
     final base = db.items['s2-1']!;

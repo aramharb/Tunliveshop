@@ -17,7 +17,7 @@ import '../support/pump_app.dart';
 Finder _key(String key) => find.byKey(Key(key));
 
 /// ADR 0021 on screen: the direct checkout, "Proposi soum" and the offer
-/// cards in the thread. The product page is wired later (part 2).
+/// cards in the thread. From the product page: seller_shop_flow_test.
 void main() {
   late FakeBackend db;
   late DateTime now;

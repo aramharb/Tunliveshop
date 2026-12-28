@@ -44,12 +44,15 @@ void main() {
     await tester.pump();
     expect(share.texts.last, contains('https://fripilive.app/shop/s2'));
 
-    await scrollTo(tester, find.byKey(const Key('bookmark-s2-2')));
+    // A product is kept from its own page.
+    await scrollTo(tester, find.byKey(const Key('product-s2-2')));
+    await tester.tap(find.byKey(const Key('product-s2-2')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('bookmark-s2-2')));
     await tester.pumpAndSettle();
     expect(db.bookmarks.single.itemId, 's2-2');
 
-    for (var i = 0; i < 2; i++) {
+    for (var i = 0; i < 3; i++) {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
     }

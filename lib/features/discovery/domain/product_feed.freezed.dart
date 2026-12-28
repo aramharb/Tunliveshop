@@ -311,7 +311,8 @@ as Governorate?,
 /// @nodoc
 mixin _$ProductFeedFilter {
 
- String? get category; Governorate? get governorate;
+ String? get category; Governorate? get governorate;/// Only the products of this seller: their shop page (scope 14).
+ String? get sellerId;
 /// Create a copy of ProductFeedFilter
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -323,20 +324,20 @@ $ProductFeedFilterCopyWith<ProductFeedFilter> get copyWith => _$ProductFeedFilte
 @override
 bool operator ==(Object other) {
   final _this = this as ProductFeedFilter;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductFeedFilter&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.governorate, _this.governorate) || other.governorate == _this.governorate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductFeedFilter&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.governorate, _this.governorate) || other.governorate == _this.governorate)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ProductFeedFilter;
-  return Object.hash(runtimeType,_this.category,_this.governorate);
+  return Object.hash(runtimeType,_this.category,_this.governorate,_this.sellerId);
 }
 
 @override
 String toString() {
   final _this = this as ProductFeedFilter;
-  return 'ProductFeedFilter(category: ${_this.category}, governorate: ${_this.governorate})';
+  return 'ProductFeedFilter(category: ${_this.category}, governorate: ${_this.governorate}, sellerId: ${_this.sellerId})';
 }
 
 
@@ -347,7 +348,7 @@ abstract mixin class $ProductFeedFilterCopyWith<$Res>  {
   factory $ProductFeedFilterCopyWith(ProductFeedFilter value, $Res Function(ProductFeedFilter) _then) = _$ProductFeedFilterCopyWithImpl;
 @useResult
 $Res call({
- String? category, Governorate? governorate
+ String? category, Governorate? governorate, String? sellerId
 });
 
 
@@ -364,11 +365,12 @@ class _$ProductFeedFilterCopyWithImpl<$Res>
 
 /// Create a copy of ProductFeedFilter
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? category = freezed,Object? governorate = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? category = freezed,Object? governorate = freezed,Object? sellerId = freezed,}) {
   return _then(ProductFeedFilter(
 category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String?,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
-as Governorate?,
+as Governorate?,sellerId: freezed == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -453,10 +455,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? category,  Governorate? governorate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? category,  Governorate? governorate,  String? sellerId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductFeedFilter() when $default != null:
-return $default(_that.category,_that.governorate);case _:
+return $default(_that.category,_that.governorate,_that.sellerId);case _:
   return orElse();
 
 }
@@ -474,10 +476,10 @@ return $default(_that.category,_that.governorate);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? category,  Governorate? governorate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? category,  Governorate? governorate,  String? sellerId)  $default,) {final _that = this;
 switch (_that) {
 case _ProductFeedFilter():
-return $default(_that.category,_that.governorate);case _:
+return $default(_that.category,_that.governorate,_that.sellerId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -494,10 +496,10 @@ return $default(_that.category,_that.governorate);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? category,  Governorate? governorate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? category,  Governorate? governorate,  String? sellerId)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductFeedFilter() when $default != null:
-return $default(_that.category,_that.governorate);case _:
+return $default(_that.category,_that.governorate,_that.sellerId);case _:
   return null;
 
 }
@@ -509,11 +511,13 @@ return $default(_that.category,_that.governorate);case _:
 
 
 class _ProductFeedFilter implements ProductFeedFilter {
-  const _ProductFeedFilter({this.category, this.governorate});
+  const _ProductFeedFilter({this.category, this.governorate, this.sellerId});
   
 
 @override final  String? category;
 @override final  Governorate? governorate;
+/// Only the products of this seller: their shop page (scope 14).
+@override final  String? sellerId;
 
 /// Create a copy of ProductFeedFilter
 /// with the given fields replaced by the non-null parameter values.
@@ -525,18 +529,18 @@ _$ProductFeedFilterCopyWith<_ProductFeedFilter> get copyWith => __$ProductFeedFi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductFeedFilter&&(identical(other.category, category) || other.category == category)&&(identical(other.governorate, governorate) || other.governorate == governorate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductFeedFilter&&(identical(other.category, category) || other.category == category)&&(identical(other.governorate, governorate) || other.governorate == governorate)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,category,governorate);
+    return Object.hash(runtimeType,category,governorate,sellerId);
 }
 
 @override
 String toString() {
-    return 'ProductFeedFilter(category: $category, governorate: $governorate)';
+    return 'ProductFeedFilter(category: $category, governorate: $governorate, sellerId: $sellerId)';
 }
 
 
@@ -547,7 +551,7 @@ abstract mixin class _$ProductFeedFilterCopyWith<$Res> implements $ProductFeedFi
   factory _$ProductFeedFilterCopyWith(_ProductFeedFilter value, $Res Function(_ProductFeedFilter) _then) = __$ProductFeedFilterCopyWithImpl;
 @override @useResult
 $Res call({
- String? category, Governorate? governorate
+ String? category, Governorate? governorate, String? sellerId
 });
 
 
@@ -564,11 +568,12 @@ class __$ProductFeedFilterCopyWithImpl<$Res>
 
 /// Create a copy of ProductFeedFilter
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? category = freezed,Object? governorate = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? category = freezed,Object? governorate = freezed,Object? sellerId = freezed,}) {
   return _then(_ProductFeedFilter(
 category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String?,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
-as Governorate?,
+as Governorate?,sellerId: freezed == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

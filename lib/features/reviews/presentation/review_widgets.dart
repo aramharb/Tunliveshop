@@ -85,7 +85,11 @@ class ShopRatingLine extends ConsumerWidget {
       children: [
         StarRow(value: average.round(), size: 16),
         const SizedBox(width: 6),
-        Text(l10n.reviewAverage(average.toStringAsFixed(1), '${rating.count}')),
+        Flexible(
+          child: Text(
+            l10n.reviewAverage(average.toStringAsFixed(1), '${rating.count}'),
+          ),
+        ),
       ],
     );
   }

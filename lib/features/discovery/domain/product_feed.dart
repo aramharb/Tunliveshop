@@ -31,12 +31,15 @@ abstract class FeedProduct with _$FeedProduct {
   }) = _FeedProduct;
 }
 
-/// What the Accueil shows. Null means "any".
+/// What the feed shows. Null means "any".
 @freezed
 abstract class ProductFeedFilter with _$ProductFeedFilter {
   const factory ProductFeedFilter({
     String? category,
     Governorate? governorate,
+
+    /// Only the products of this seller: their shop page (scope 14).
+    String? sellerId,
   }) = _ProductFeedFilter;
 }
 
