@@ -8,3 +8,5 @@
 | O-4 | **Who delivers and collects cash** (delivery partner or each seller) | Each seller handles delivery at launch; the app only records the order | First real orders | Order flow details |
 | O-5 | **Budget ceiling for scaling** | Review when Supabase or LiveKit reaches its first limit | Before the first paid upgrade | Pro plan, bigger VPS |
 | O-6 | **Live categories list** | 6–10 categories in Arabizi (for example `7wayej`, `sabebet`, `electro`) | Discovery feature | Filters |
+| O-7 | **One refused package with several orders: one refusal or several?** Today each order counts, and 2 refusals restrict the buyer. Orders outside a live make this more frequent (ADR 0021). The same question applies to loyalty rewards ("every N orders") | Count once per package in both | First real orders outside a live | Fair buyer limits and rewards |
+| O-8 | **How long may a seller leave a sent order unanswered?** Today there is no limit: the piece stays held and the buyer waits (ADR 0021) | Cancel it automatically after 3 days, without blaming the buyer | First real orders outside a live | Stock not blocked by an inactive shop |

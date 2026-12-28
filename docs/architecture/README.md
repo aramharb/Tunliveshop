@@ -64,4 +64,30 @@ flowchart LR
 | `08-costs.md` | Monthly cost now, at launch, and when each item becomes paid |
 | `09-open-decisions.md` | Points still waiting on the owner |
 | `10-prerequisites.md` | Ordered checklist before development starts |
-| `adr/` | One record per validated decision |
+| `adr/` | One record per decision (index below) |
+
+## ADR index
+
+| ADR | Decision |
+|---|---|
+| [0001](adr/0001-client-architecture.md) | Client architecture |
+| [0002](adr/0002-live-video.md) | Live video |
+| [0003](adr/0003-backend-platform.md) | Backend platform |
+| [0004](adr/0004-database.md) | Database |
+| [0005](adr/0005-live-events.md) | Live events |
+| [0006](adr/0006-authentication.md) | Authentication |
+| [0007](adr/0007-file-storage.md) | File storage |
+| [0008](adr/0008-search.md) | Search |
+| [0009](adr/0009-payments.md) | Payments |
+| [0010](adr/0010-hosting-region.md) | Hosting region |
+| [0011](adr/0011-push-notifications.md) | Push notifications |
+| [0012](adr/0012-server-code.md) | Server code |
+| [0013](adr/0013-recording.md) | Recording |
+| [0014](adr/0014-moderation.md) | Moderation |
+| [0015](adr/0015-observability.md) | Observability |
+| [0016](adr/0016-ci-cd.md) | CI/CD |
+| [0017](adr/0017-hardware.md) | Hardware |
+| [0018](adr/0018-ios.md) | iOS |
+| [0019](adr/0019-voice-commands.md) | Seller voice commands |
+| [0020](adr/0020-seller-face-mask.md) | Seller face mask |
+| [0021](adr/0021-direct-sales.md) | Buying and price offers outside a live (method and defaults: owner can change) |

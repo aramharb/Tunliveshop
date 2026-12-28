@@ -8,14 +8,16 @@ erDiagram
   profiles ||--o{ lives : hosts
   lives ||--o{ live_items : includes
   items ||--o{ live_items : "shown in"
-  lives ||--o{ purchases : receives
+  lives |o--o{ purchases : "receives (none if direct)"
   items ||--o{ purchases : "bought as"
   profiles ||--o{ purchases : makes
   lives ||--o{ auctions : runs
   auctions ||--o{ bids : receives
   lives ||--o{ live_messages : "chat of"
-  lives ||--o{ orders : "one per buyer"
+  lives |o--o{ orders : "one per buyer (none if direct)"
   orders ||--o{ purchases : bundles
+  items ||--o{ price_offers : "offered on"
+  price_offers |o--o{ messages : "shown as"
   profiles ||--o{ follows : follows
   profiles ||--o{ reports : files
   profiles ||--o{ device_tokens : owns
@@ -114,6 +116,25 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - Accepting inserts a reserved purchase at the agreed price (`purchases.offer_id`),
   so the order trigger puts it in the buyer's order like Buy now. Notifications
   `offer_received` (seller) and `offer_answered`.
+
+### Buying and offers outside a live (ADR 0021, planned)
+
+- `purchases.live_id`, `orders.live_id` and `price_offers.live_id` may be null: a sale
+  made from the shop or product page. Never a backup, an auction win or a flash sale.
+  Each direct purchase has its own order; package joining (P4-05) still applies.
+- `buy_direct` checks the rules, takes one piece, makes the order and sends it to the
+  seller in one transaction, so nothing is held without an address. It refuses
+  `priceChanged` when the price moved or the total is above what the buyer saw, and
+  `alreadyOrdered` while the same product waits in an unconfirmed order.
+- Not sold directly: auction, `live_only`, draft, inactive and sold-out products, the
+  seller's own, those of a frozen seller, and a product during its flash sale. A product
+  shown in a live on air can be bought from both places, from the same stock.
+- `make_direct_offer` writes the offer and a message in the buyer and seller's thread
+  (`messages.offer_id`, `offer_event`) with one notification; `answer_offer` does the same
+  for each answer. Accepting holds one piece at that price in an `open` order.
+- Such an open order expires after the shop's confirmation window, counted from the
+  order's creation. A direct purchase cannot be passed on (`lastLine`): the seller cancels
+  the order.
 
 ### Loyalty (P3-09)
 
@@ -231,7 +252,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 - `lives`: edited by the seller only while scheduled; `cancel_live()` cancels a scheduled live.
 - `purchases`: buyer and seller read their own. **Writes go only through the database
   functions `buy_now` and `pass_to_next`, called by Edge Functions** (FE-32), and
-  `close_auction` for auction wins.
+  `close_auction` for auction wins (plus `buy_direct` and `answer_offer`, ADR 0021).
 - `auctions` and `bids`: everyone signed in reads them; writes go only through
   `start_auction`, `place_bid` (service role) and `close_auction`. The database clock
   decides the deadline; a standard-mode bid in the last 10 s moves the end to now + 10 s.
@@ -300,6 +321,7 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 | `livekit-token` | Checks the user and the live; only the live's seller gets publish rights; returns a room token (TTL ≈ 2 h). `role: "control"` (seller only, P4-04): identity `<seller>:control`, no publishing, hidden | App |
 | `livekit-webhook` | Verifies LiveKit's signature; updates `lives.status`, `viewer_count` | LiveKit |
 | `buy-now` | Calls `buy_now`: atomic reservation, up to 2 backups, idempotent on the client UUID | App (buyer) |
+| `buy-direct` (planned, ADR 0021) | Calls `buy_direct`: one piece bought and sent to the seller outside a live, idempotent on the client UUID. `offers` gains `makeDirect` and `coupon` gains `previewDirect` | App (buyer) |
 | `purchase-pass` | Calls `pass_to_next`: the next backup gets the unit, or it goes back to stock | App (seller) |
 | `order-confirm` | Calls `confirm_order`: the seller confirms a sent order (P1-12) | App (seller) |
 | `order-cancel` | Calls `cancel_order`: the seller cancels with a reason; each product goes to the next buyer in line or back to stock (P1-12) | App (seller) |

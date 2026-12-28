@@ -1,9 +1,10 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.5, 28 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.6, 28 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
-> choice in 2.2; v1.5 changes the buyer navigation in 14). Written from the owner's
+> choice in 2.2; v1.5 changes the buyer navigation in 14; v1.6
+> adds buying and price offers outside a live in 2.10, 3.5, 3.6, 3.8 and 14). Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -269,6 +270,9 @@ All purchases are paid in cash upon delivery.
 - Configure coupon usage conditions.
 - Receive price offers from buyers.
 - Accept, reject or counter eligible buyer offers.
+- Outside a live, receive price offers as private messages and accept, reject or counter
+  them in the conversation. Accepting holds one piece at that price until the buyer
+  confirms, within the shop's confirmation window.
 
 ## 2.11. Giveaways
 
@@ -564,6 +568,8 @@ No online payment collection, platform-held balance or electronic payout system 
 - View individual product details.
 - Bookmark interesting products.
 - Submit price offers for eligible products.
+- Submit a price offer outside a live too ("Proposi soum" on the product page): it reaches
+  the seller as a private message, with the same rules as in a live.
 - Purchase available fixed-price products even when they are not pinned.
 
 ## 3.6. Fixed-price purchases
@@ -580,6 +586,13 @@ No online payment collection, platform-held balance or electronic payout system 
 - Purchase multiple products during the same live session.
 - Automatically add purchases to the same seller order.
 - View the current order total during the live session.
+- Outside a live (owner, 28 Dec 2026): buy an available fixed-price product from its
+  product page with "Echri taw".
+- Choose the delivery address and see product + delivery = total before confirming;
+  cash on delivery only.
+- One piece per purchase; the piece is reserved when the order is sent to the seller.
+  When the stock is gone the product is sold out, with no waiting line.
+- Products reserved for lives, auction products and drafts cannot be bought this way.
 
 ## 3.7. Auction participation
 
@@ -616,6 +629,9 @@ No online payment collection, platform-held balance or electronic payout system 
 - Continue adding products until the live session ends.
 - Submit or finalize the grouped order.
 - Receive a complete order summary.
+- Outside a live, each "Echri taw" or accepted offer is its own order. Orders from the
+  same seller to the same address that have not left yet travel in one package with one
+  delivery fee.
 
 ## 3.9. Cash-on-delivery checkout
 
@@ -989,8 +1005,12 @@ A buyer must understand that winning an auction creates a purchase commitment, s
 - **Buyer navigation (owner, 28 Dec 2026):** Accueil · Live · Lawwej · Commandes · Profil.
   - **Accueil:** a feed of products for sale, two photos per row, newest first, with
     tabs to sell, see everything, see the products of one governorate, or pick a
-    category. A product opens a simple page without a buy button: buying stays in
-    the live.
+    category. A product opens its page: photos, price, details, tags, the seller's
+    location and the delivery price. A fixed-price product has two buttons there,
+    "Echri taw" and "Proposi soum" (3.6, 3.5), also when there is no live. Auction
+    products are still sold only in a live.
+  - **Shop page:** each seller's page shows their products like Accueil: photos that
+    change by themselves and the price on each one. A product opens the same product page.
   - **Live:** the lives on now and coming up, the categories and the seller lists
     (the former Home).
   - **Lawwej:** search and filters (unchanged).
@@ -1156,3 +1176,6 @@ Asked for and approved by the owner on 22 Dec 2026.
 - v1.4, 28 Dec 2026: new or second-hand choice for the whole shop added (2.2).
 - v1.5, 28 Dec 2026: buyer navigation changed to Accueil, Live, Lawwej, Commandes, Profil;
   Accueil is a product feed and followed sellers move to the profile (14).
+- v1.6, 28 Dec 2026: buying ("Echri taw") and price offers ("Proposi soum", sent as a
+  private message) outside a live, and the seller's shop page shown like Accueil
+  (2.10, 3.5, 3.6, 3.8, 14).
