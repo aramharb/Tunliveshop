@@ -8,19 +8,22 @@ part of 'discovery_view_model.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Search and filter across lives. Typing is debounced 300 ms and every
+/// Search and filter across lives and products, two lists that load and
+/// fail on their own. Typing is debounced 300 ms and every
 /// filter goes to the server, one page at a time (FE-22). Kept alive so a
 /// saved search opened from the saved page is there when Discover shows.
 
 @ProviderFor(DiscoveryViewModel)
 final discoveryViewModelProvider = DiscoveryViewModelProvider._();
 
-/// Search and filter across lives. Typing is debounced 300 ms and every
+/// Search and filter across lives and products, two lists that load and
+/// fail on their own. Typing is debounced 300 ms and every
 /// filter goes to the server, one page at a time (FE-22). Kept alive so a
 /// saved search opened from the saved page is there when Discover shows.
 final class DiscoveryViewModelProvider
     extends $NotifierProvider<DiscoveryViewModel, DiscoveryState> {
-  /// Search and filter across lives. Typing is debounced 300 ms and every
+  /// Search and filter across lives and products, two lists that load and
+  /// fail on their own. Typing is debounced 300 ms and every
   /// filter goes to the server, one page at a time (FE-22). Kept alive so a
   /// saved search opened from the saved page is there when Discover shows.
   DiscoveryViewModelProvider._()
@@ -51,9 +54,10 @@ final class DiscoveryViewModelProvider
 }
 
 String _$discoveryViewModelHash() =>
-    r'2a24da93b3cd3d3e45fdd4060096762a6e9a6d7b';
+    r'806e97e228a0ee9cd5dfe00cb970c5c444d449f5';
 
-/// Search and filter across lives. Typing is debounced 300 ms and every
+/// Search and filter across lives and products, two lists that load and
+/// fail on their own. Typing is debounced 300 ms and every
 /// filter goes to the server, one page at a time (FE-22). Kept alive so a
 /// saved search opened from the saved page is there when Discover shows.
 

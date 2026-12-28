@@ -82,19 +82,115 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryAll => 'All';
 
   @override
-  String get categoryClothes => 'Clothes';
-
-  @override
-  String get categoryShoes => 'Shoes';
-
-  @override
-  String get categoryBeauty => 'Beauty';
-
-  @override
-  String get categoryTech => 'Electronics';
-
-  @override
-  String get categoryHome => 'Home';
+  String categoryName(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'hwayej': 'Clothes',
+      'hwayej_robe': 'Dresses',
+      'hwayej_mrawel': 'Trousers',
+      'hwayej_jean': 'Jeans',
+      'hwayej_jupe': 'Skirts',
+      'hwayej_tricou': 'T-shirts',
+      'hwayej_chemise': 'Shirts',
+      'hwayej_vestoett': 'Jackets',
+      'hwayej_kabbout': 'Coats',
+      'hwayej_pull': 'Sweaters',
+      'hwayej_costume': 'Suits',
+      'hwayej_jebba': 'Jebba and traditional wear',
+      'hwayej_sport': 'Sportswear',
+      'hwayej_pyjama': 'Pyjamas',
+      'hwayej_dakhili': 'Underwear',
+      'hwayej_hijab': 'Hijabs',
+      'sbabet': 'Shoes',
+      'sbabet_sbadri': 'Sneakers',
+      'sbabet_sandale': 'Sandals',
+      'sbabet_botte': 'Boots',
+      'sbabet_talon': 'High heels',
+      'sbabet_claquette': 'Slippers',
+      'sbabet_mocassin': 'Loafers',
+      'accessoires': 'Accessories',
+      'accessoires_sac': 'Bags',
+      'accessoires_montre': 'Watches',
+      'accessoires_bijoux': 'Jewellery',
+      'accessoires_lunettes': 'Glasses',
+      'accessoires_foulard': 'Scarves',
+      'accessoires_ceinture': 'Belts',
+      'accessoires_casquette': 'Caps and hats',
+      'accessoires_portefeuille': 'Wallets',
+      'sghar': 'Kids',
+      'sghar_bebe': 'Baby',
+      'sghar_bnet': 'Girls',
+      'sghar_wled': 'Boys',
+      'sghar_sbabet': 'Kids shoes',
+      'sghar_jouets': 'Toys',
+      'sghar_poussette': 'Strollers',
+      'maquillage': 'Beauty',
+      'maquillage_wejh': 'Face',
+      'maquillage_yeux': 'Eyes',
+      'maquillage_levres': 'Lips',
+      'maquillage_ongles': 'Nails',
+      'maquillage_parfum': 'Perfume',
+      'maquillage_peau': 'Skin care',
+      'maquillage_cheveux': 'Hair',
+      'electronique': 'Electronics',
+      'electronique_telephone': 'Phones',
+      'electronique_casque': 'Headphones',
+      'electronique_chargeur': 'Chargers and cables',
+      'electronique_montre': 'Smartwatches',
+      'electronique_pc': 'Computers and tablets',
+      'electronique_tv': 'TV',
+      'electronique_jeuxvideo': 'Video games',
+      'electronique_photo': 'Cameras',
+      'electromenager': 'Home appliances',
+      'electromenager_frigo': 'Fridges',
+      'electromenager_machine': 'Washing machines',
+      'electromenager_four': 'Ovens and cookers',
+      'electromenager_climatiseur': 'Air conditioners',
+      'electromenager_petit': 'Small appliances',
+      'dar': 'Home',
+      'dar_tapis': 'Rugs',
+      'dar_rideaux': 'Curtains',
+      'dar_lampe': 'Lamps',
+      'dar_decoration': 'Decoration',
+      'dar_mraya': 'Mirrors',
+      'dar_jardin': 'Garden',
+      'bitnoum': 'Bedroom',
+      'bitnoum_lit': 'Beds',
+      'bitnoum_matelas': 'Mattresses',
+      'bitnoum_armoire': 'Wardrobes',
+      'bitnoum_draps': 'Bed sheets',
+      'bitnoum_couverture': 'Blankets',
+      'bitnoum_oreiller': 'Pillows',
+      'sala': 'Living room',
+      'sala_canape': 'Sofas',
+      'sala_table': 'Tables',
+      'sala_meubletv': 'TV stands',
+      'sala_chaise': 'Chairs',
+      'sala_coussin': 'Cushions',
+      'koujina': 'Kitchen',
+      'koujina_fnajel': 'Cups and glasses',
+      'koujina_plats': 'Plates and dishes',
+      'koujina_casseroles': 'Pots and pans',
+      'koujina_nappe': 'Tablecloths',
+      'koujina_rangement': 'Storage',
+      'sport': 'Sport',
+      'sport_equipement': 'Sports equipment',
+      'sport_velo': 'Bikes',
+      'sport_foot': 'Football',
+      'sport_camping': 'Camping',
+      'ktob': 'Books and school',
+      'ktob_livres': 'Books',
+      'ktob_fournitures': 'School supplies',
+      'ktob_cartable': 'School bags',
+      'ktob_jeux': 'Educational games',
+      'artisanat': 'Handicrafts',
+      'artisanat_fokhar': 'Pottery',
+      'artisanat_margoum': 'Margoum rugs',
+      'artisanat_cuivre': 'Copper',
+      'artisanat_bois': 'Wood',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get retry => 'Retry';
@@ -502,6 +598,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemCategory => 'Category';
 
   @override
+  String get categoryPickerTitle => 'Choose a category';
+
+  @override
+  String get categoryPickerSearch => 'Search categories...';
+
+  @override
+  String get categoryPickerEmpty => 'No category found';
+
+  @override
+  String categoryWholeGroup(String group) {
+    return 'All $group';
+  }
+
+  @override
+  String get tagsTitle => 'Choose tags';
+
+  @override
+  String tagsCount(int count) {
+    return '$count/10';
+  }
+
+  @override
+  String get tagGroupForWhom => 'For whom';
+
+  @override
+  String get tagGroupMaterial => 'Material';
+
+  @override
+  String get tagGroupStyle => 'Style';
+
+  @override
+  String get tagGroupOccasion => 'Occasion';
+
+  @override
+  String get tagGroupSeason => 'Season';
+
+  @override
+  String get tagGroupExtras => 'Extras';
+
+  @override
+  String tagName(String tag) {
+    String _temp0 = intl.Intl.selectLogic(tag, {
+      'nsa': 'Women',
+      'rjel': 'Men',
+      'sghar': 'Kids',
+      'bebe': 'Baby',
+      'unisex': 'Unisex',
+      'coton': 'Cotton',
+      'souf': 'Wool',
+      'jeld': 'Leather',
+      'hrir': 'Silk',
+      'lin': 'Linen',
+      'denim': 'Denim',
+      'velours': 'Velvet',
+      'khchab': 'Wood',
+      'metal': 'Metal',
+      'casual': 'Casual',
+      'chic': 'Elegant',
+      'classique': 'Classic',
+      'sportif': 'Sporty',
+      'vintage': 'Vintage',
+      'moderne': 'Modern',
+      'traditionnel': 'Traditional',
+      'oversize': 'Oversized',
+      'ers': 'Wedding',
+      'aid': 'Eid',
+      'khedma': 'Work',
+      'sahra': 'Evening',
+      'rentree': 'Back to school',
+      'cadeau': 'Gift',
+      'sif': 'Summer',
+      'chta': 'Winter',
+      'rabi': 'Spring',
+      'khrif': 'Autumn',
+      'fripe': 'Second-hand',
+      'promo': 'On sale',
+      'marque': 'Brand name',
+      'faitmain': 'Handmade',
+      'original': 'Original',
+      'tounsi': 'Tunisian',
+      'limite': 'Limited stock',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get itemSize => 'Size';
 
   @override
@@ -552,9 +735,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get liveDescription => 'About the live';
-
-  @override
-  String get liveTags => 'Tags';
 
   @override
   String get liveCover => 'Live photo or video';
@@ -2263,7 +2443,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterClear => 'Clear all';
 
   @override
-  String get filterApply => 'Show lives';
+  String get filterApply => 'Show';
+
+  @override
+  String get discoveryProducts => 'Products';
+
+  @override
+  String get filterRemove => 'Remove filter';
 
   @override
   String get reasonFollowed => 'Seller you follow';
@@ -3907,7 +4093,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get marketMore => 'More';
 
   @override
-  String get marketBadgeNew => 'New';
+  String get marketBadgeNew => 'New listing';
 
   @override
   String get marketBadgeNearby => 'Near you';
@@ -3990,5 +4176,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String itemStockChanged(String stock) {
     return 'The quantity changed: it is now $stock. Check it and save again.';
+  }
+
+  @override
+  String priceFrom(String price) {
+    return 'From $price';
   }
 }

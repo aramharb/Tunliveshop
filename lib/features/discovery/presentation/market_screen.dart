@@ -11,6 +11,7 @@ import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/core/ui/return_listener.dart';
 import 'package:souk_live/features/discovery/presentation/market_product_card.dart';
 import 'package:souk_live/features/discovery/presentation/market_sheets.dart';
 import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
@@ -19,20 +20,25 @@ import 'package:souk_live/features/notifications/presentation/notification_provi
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// The buyer's Accueil (scope 14): products for sale, two photos per row.
-class MarketScreen extends StatelessWidget {
+class MarketScreen extends ConsumerWidget {
   const MarketScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => const Scaffold(
-    body: SafeArea(
-      bottom: false,
-      child: Column(
-        children: [
-          _Header(),
-          _Tabs(),
-          SizedBox(height: 4),
-          Expanded(child: _Feed()),
-        ],
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+    body: ReturnListener(
+      onReturn: () => unawaited(
+        ref.read(marketViewModelProvider.notifier).refreshIfStale(),
+      ),
+      child: const SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            _Header(),
+            _Tabs(),
+            SizedBox(height: 4),
+            Expanded(child: _Feed()),
+          ],
+        ),
       ),
     ),
   );
@@ -318,6 +324,7 @@ class _Feed extends ConsumerWidget {
                         itemBuilder: (context, i) => MarketProductCard(
                           product: products[i],
                           width: width,
+                          index: i,
                         ),
                       );
                     },

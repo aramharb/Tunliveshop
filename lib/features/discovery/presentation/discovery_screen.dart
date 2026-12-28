@@ -8,10 +8,14 @@ import 'package:uuid/uuid.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme/app_spacing.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/catalog/categories.dart';
+import 'package:souk_live/core/ui/category_picker.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/core/ui/tag_selector.dart';
+import 'package:souk_live/features/discovery/presentation/active_filters.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
 import 'package:souk_live/features/discovery/presentation/live_grid_card.dart';
+import 'package:souk_live/features/discovery/presentation/product_strip.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -21,7 +25,7 @@ import 'package:souk_live/features/social/domain/social.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// Buyer home: search and filter across lives (FE-22).
+/// Buyer search: products and lives by words, category and filters (FE-22).
 class DiscoveryScreen extends ConsumerStatefulWidget {
   const DiscoveryScreen({super.key});
 
@@ -69,7 +73,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
             ),
           ),
           const _CategoryChips(),
-          const Expanded(child: _LiveList()),
+          const Expanded(child: _Results()),
         ],
       ),
     );
@@ -88,10 +92,7 @@ class _SaveSearchButton extends ConsumerWidget {
       discoveryViewModelProvider.select((s) => s.filter),
     );
     final me = ref.watch(currentUserProvider).value?.id;
-    if (me == null ||
-        filter.query.trim().isEmpty &&
-            filter.category == null &&
-            activeSheetFilters(filter) == 0) {
+    if (me == null || !hasSearch(filter)) {
       return const SizedBox.shrink();
     }
     return IconButton(
@@ -115,6 +116,7 @@ class _SaveSearchButton extends ConsumerWidget {
         initial: defaultSearchName(
           filter,
           category: (c) => categoryLabel(l10n, c),
+          tag: (t) => tagLabel(l10n, t),
         ),
       ),
     );
@@ -171,6 +173,7 @@ class _FilterButton extends ConsumerWidget {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
+      useSafeArea: true,
       builder: (context) => FilterSheet(initial: filter),
     );
     if (picked == null) return;
@@ -178,7 +181,7 @@ class _FilterButton extends ConsumerWidget {
   }
 }
 
-/// Governorate, seller rating, Buy Now or auction and price range. Pops the
+/// Tags, governorate, seller rating, Buy Now or auction and price range. Pops the
 /// new filter on apply; the search words and category stay as they were.
 class FilterSheet extends StatefulWidget {
   const FilterSheet({required this.initial, super.key});
@@ -190,6 +193,7 @@ class FilterSheet extends StatefulWidget {
 }
 
 class _FilterSheetState extends State<FilterSheet> {
+  late List<String> _tags = widget.initial.tags;
   late Governorate? _governorate = widget.initial.governorate;
   late double? _minRating = widget.initial.minRating;
   late SellingMethod? _format = widget.initial.format;
@@ -223,6 +227,7 @@ class _FilterSheetState extends State<FilterSheet> {
     if (min != null && max != null && min > max) (min, max) = (max, min);
     Navigator.of(context).pop(
       widget.initial.copyWith(
+        tags: _tags,
         governorate: _governorate,
         minRating: _minRating,
         format: _format,
@@ -234,6 +239,7 @@ class _FilterSheetState extends State<FilterSheet> {
 
   void _clear() => Navigator.of(context).pop(
     widget.initial.copyWith(
+      tags: const [],
       governorate: null,
       minRating: null,
       format: null,
@@ -248,97 +254,122 @@ class _FilterSheetState extends State<FilterSheet> {
     final title = Theme.of(context).textTheme.titleSmall;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.filterTitle,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 16),
-            Text(l10n.filterGovernorate, style: title),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final g in <Governorate?>[null, ...Governorate.values])
-                  ChoiceChip(
-                    key: Key('filterGovernorate-${g?.name ?? 'any'}'),
-                    label: Text(g?.label ?? l10n.filterAnyGovernorate),
-                    selected: _governorate == g,
-                    onSelected: (_) => setState(() => _governorate = g),
+      // The buttons stay on screen: the choices above are a long list.
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    l10n.filterTitle,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(l10n.filterRating, style: title),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final stars in <double?>[null, ...ratingSteps])
-                  ChoiceChip(
-                    key: Key('filterRating-${stars ?? 'any'}'),
-                    label: Text(
-                      stars == null
-                          ? l10n.filterAny
-                          : l10n.filterRatingAtLeast(_stars(stars)),
-                    ),
-                    selected: _minRating == stars,
-                    onSelected: (_) => setState(() => _minRating = stars),
+                  const SizedBox(height: 16),
+                  TagSelector(
+                    key: const Key('filterTags'),
+                    category: widget.initial.category,
+                    selected: _tags,
+                    onChanged: (tags) => setState(() => _tags = tags),
                   ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(l10n.filterFormat, style: title),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final method in <SellingMethod?>[
-                  null,
-                  ...SellingMethod.values,
-                ])
-                  ChoiceChip(
-                    key: Key('filterFormat-${method?.name ?? 'any'}'),
-                    label: Text(
-                      method == null
-                          ? l10n.filterAny
-                          : sellingMethodLabel(l10n, method),
-                    ),
-                    selected: _format == method,
-                    onSelected: (_) => setState(() => _format = method),
+                  const SizedBox(height: 8),
+                  Text(l10n.filterGovernorate, style: title),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final g in <Governorate?>[
+                        null,
+                        ...Governorate.values,
+                      ])
+                        ChoiceChip(
+                          key: Key('filterGovernorate-${g?.name ?? 'any'}'),
+                          label: Text(g?.label ?? l10n.filterAnyGovernorate),
+                          selected: _governorate == g,
+                          onSelected: (_) => setState(() => _governorate = g),
+                        ),
+                    ],
                   ),
-              ],
-            ),
-            AppSpacing.fieldGap,
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    key: const Key('filterMinPrice'),
-                    controller: _minPrice,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: InputDecoration(labelText: l10n.filterMinPrice),
+                  const SizedBox(height: 8),
+                  Text(l10n.filterRating, style: title),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final stars in <double?>[null, ...ratingSteps])
+                        ChoiceChip(
+                          key: Key('filterRating-${stars ?? 'any'}'),
+                          label: Text(
+                            stars == null
+                                ? l10n.filterAny
+                                : l10n.filterRatingAtLeast(starsText(stars)),
+                          ),
+                          selected: _minRating == stars,
+                          onSelected: (_) => setState(() => _minRating = stars),
+                        ),
+                    ],
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextField(
-                    key: const Key('filterMaxPrice'),
-                    controller: _maxPrice,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: InputDecoration(labelText: l10n.filterMaxPrice),
+                  const SizedBox(height: 8),
+                  Text(l10n.filterFormat, style: title),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final method in <SellingMethod?>[
+                        null,
+                        ...SellingMethod.values,
+                      ])
+                        ChoiceChip(
+                          key: Key('filterFormat-${method?.name ?? 'any'}'),
+                          label: Text(
+                            method == null
+                                ? l10n.filterAny
+                                : sellingMethodLabel(l10n, method),
+                          ),
+                          selected: _format == method,
+                          onSelected: (_) => setState(() => _format = method),
+                        ),
+                    ],
                   ),
-                ),
-              ],
+                  AppSpacing.fieldGap,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          key: const Key('filterMinPrice'),
+                          controller: _minPrice,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          decoration: InputDecoration(
+                            labelText: l10n.filterMinPrice,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          key: const Key('filterMaxPrice'),
+                          controller: _maxPrice,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          decoration: InputDecoration(
+                            labelText: l10n.filterMaxPrice,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-            AppSpacing.actionGap,
-            OverflowBar(
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: OverflowBar(
               alignment: MainAxisAlignment.spaceBetween,
               overflowAlignment: OverflowBarAlignment.end,
               overflowSpacing: 8,
@@ -355,14 +386,11 @@ class _FilterSheetState extends State<FilterSheet> {
                 ),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
-
-  static String _stars(double stars) =>
-      stars == stars.roundToDouble() ? '${stars.round()}' : '$stars';
 }
 
 class _NameDialog extends StatefulWidget {
@@ -409,6 +437,8 @@ class _NameDialogState extends State<_NameDialog> {
   }
 }
 
+/// "Kol chay" and the category groups, with a button that opens every
+/// category at the end.
 class _CategoryChips extends ConsumerWidget {
   const _CategoryChips();
 
@@ -419,26 +449,122 @@ class _CategoryChips extends ConsumerWidget {
       discoveryViewModelProvider.select((s) => s.filter.category),
     );
     final vm = ref.read(discoveryViewModelProvider.notifier);
-    return SizedBox(
-      height: 56,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        children: [
-          for (final category in <String?>[null, ...Categories.all])
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: ChoiceChip(
-                label: Text(
-                  category == null
-                      ? l10n.categoryAll
-                      : categoryLabel(l10n, category),
+    return Row(
+      children: [
+        Expanded(
+          child: _ChipRow(
+            chips: [
+              for (final group in <String?>[null, ...Categories.groups])
+                ChoiceChip(
+                  key: Key('groupCategory-${group ?? 'all'}'),
+                  label: Text(
+                    group == null
+                        ? l10n.categoryAll
+                        : categoryLabel(l10n, group),
+                  ),
+                  selected:
+                      (selected == null ? null : groupOf(selected)) == group,
+                  onSelected: (_) => vm.setCategory(group),
                 ),
-                selected: selected == category,
-                onSelected: (_) => vm.setCategory(category),
-              ),
+            ],
+          ),
+        ),
+        IconButton(
+          key: const Key('openCategoryPicker'),
+          tooltip: l10n.categoryPickerTitle,
+          icon: const Icon(Icons.apps),
+          onPressed: () async {
+            final picked = await pickCategory(context, selected: selected);
+            if (picked != null) vm.setCategory(picked);
+          },
+        ),
+      ],
+    );
+  }
+}
+
+/// The subcategories of the chosen group; hidden until one is chosen.
+class _LeafChips extends ConsumerWidget {
+  const _LeafChips();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final selected = ref.watch(
+      discoveryViewModelProvider.select((s) => s.filter.category),
+    );
+    if (selected == null) return const SizedBox.shrink();
+    final group = groupOf(selected);
+    final leaves = Categories.leavesOf(group);
+    if (leaves.isEmpty) return const SizedBox.shrink();
+    final vm = ref.read(discoveryViewModelProvider.notifier);
+    return _ChipRow(
+      // Starts from the first chip again when the group changes.
+      key: ValueKey(group),
+      chips: [
+        for (final id in [group, ...leaves])
+          ChoiceChip(
+            key: Key('leafCategory-$id'),
+            label: Text(
+              id == group
+                  ? l10n.categoryWholeGroup(categoryLabel(l10n, group))
+                  : categoryLabel(l10n, id),
             ),
-        ],
+            selected: selected == id,
+            onSelected: (_) => vm.setCategory(id),
+          ),
+      ],
+    );
+  }
+}
+
+/// One line of chips that scrolls sideways.
+class _ChipRow extends StatelessWidget {
+  const _ChipRow({required this.chips, super.key});
+
+  final List<Widget> chips;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 56,
+    child: ListView.separated(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      itemCount: chips.length,
+      separatorBuilder: (_, _) => const SizedBox(width: 8),
+      itemBuilder: (_, i) => chips[i],
+    ),
+  );
+}
+
+/// Everything under the search box: subcategories, filters in use, matching
+/// products, then the lives.
+class _Results extends ConsumerWidget {
+  const _Results();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.read(discoveryViewModelProvider.notifier);
+    return RefreshIndicator(
+      onRefresh: vm.refresh,
+      child: NotificationListener<ScrollNotification>(
+        onNotification: (n) {
+          // The chips and the products scroll sideways inside this list.
+          if (n.metrics.axis == Axis.vertical && n.metrics.extentAfter < 400) {
+            unawaited(vm.loadMore());
+          }
+          return false;
+        },
+        child: const CustomScrollView(
+          key: Key('discoveryResults'),
+          physics: AlwaysScrollableScrollPhysics(),
+          slivers: [
+            SliverToBoxAdapter(child: _LeafChips()),
+            SliverToBoxAdapter(child: ActiveFilters()),
+            SliverToBoxAdapter(child: ProductStrip()),
+            _LiveList(),
+          ],
+        ),
       ),
     );
   }
@@ -450,73 +576,70 @@ class _LiveList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final state = ref.watch(discoveryViewModelProvider);
+    final (lives, nextPage, loading, failure) = ref.watch(
+      discoveryViewModelProvider.select(
+        (s) => (s.lives, s.nextPage, s.loading, s.failure),
+      ),
+    );
     final vm = ref.read(discoveryViewModelProvider.notifier);
 
-    if (state.lives.isEmpty) {
-      if (state.loading) {
-        return const Center(child: CircularProgressIndicator());
-      }
-      final failure = state.failure;
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              failure == null
-                  ? l10n.discoveryEmpty
-                  : failureText(l10n, failure),
-            ),
-            if (failure != null)
-              TextButton(
-                onPressed: () => unawaited(vm.refresh()),
-                child: Text(l10n.retry),
-              ),
-          ],
+    if (lives.isEmpty) {
+      return SliverFillRemaining(
+        hasScrollBody: false,
+        child: Center(
+          child: loading
+              ? const CircularProgressIndicator()
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      failure == null
+                          ? l10n.discoveryEmpty
+                          : failureText(l10n, failure),
+                    ),
+                    if (failure != null)
+                      TextButton(
+                        onPressed: () => unawaited(vm.refresh()),
+                        child: Text(l10n.retry),
+                      ),
+                  ],
+                ),
         ),
       );
     }
 
-    final rows = (state.lives.length + 1) ~/ 2;
-    return RefreshIndicator(
-      onRefresh: vm.refresh,
-      child: NotificationListener<ScrollNotification>(
-        onNotification: (n) {
-          if (n.metrics.extentAfter < 400) unawaited(vm.loadMore());
-          return false;
-        },
-        // Two tall cards per row, like the home grid.
-        child: ListView.builder(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.page,
-            4,
-            AppSpacing.page,
-            16,
-          ),
-          itemCount: rows + (state.nextPage == null ? 0 : 1),
-          itemBuilder: (context, index) {
-            if (index == rows) {
-              return const Padding(
-                padding: EdgeInsets.all(16),
-                child: Center(child: CircularProgressIndicator()),
-              );
-            }
-            final lives = state.lives;
-            final i = index * 2;
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: LiveGridCard(live: lives[i])),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: i + 1 < lives.length
-                      ? LiveGridCard(live: lives[i + 1])
-                      : const SizedBox.shrink(),
-                ),
-              ],
+    final rows = (lives.length + 1) ~/ 2;
+    // Two tall cards per row, like the home grid.
+    return SliverPadding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        4,
+        AppSpacing.page,
+        16,
+      ),
+      sliver: SliverList.builder(
+        itemCount: rows + (nextPage == null ? 0 : 1),
+        itemBuilder: (context, index) {
+          if (index == rows) {
+            return const Padding(
+              padding: EdgeInsets.all(16),
+              child: Center(child: CircularProgressIndicator()),
             );
-          },
-        ),
+          }
+          final i = index * 2;
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: LiveGridCard(live: lives[i])),
+              const SizedBox(width: 10),
+              Expanded(
+                child: i + 1 < lives.length
+                    ? LiveGridCard(live: lives[i + 1])
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -538,9 +661,14 @@ class LiveTile extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: ListTile(
         key: Key('live-${live.id}'),
-        onTap: onAir
-            ? () => unawaited(context.push(AppRoutes.liveRoomFor(live.id)))
-            : null,
+        // A live that is not on air has no room: its seller's shop instead.
+        onTap: () => unawaited(
+          context.push(
+            onAir
+                ? AppRoutes.liveRoomFor(live.id)
+                : AppRoutes.shopFor(live.sellerId),
+          ),
+        ),
         leading: CircleAvatar(
           backgroundColor: onAir
               ? theme.colorScheme.primary
@@ -556,6 +684,8 @@ class LiveTile extends ConsumerWidget {
             l10n.sellerBy(seller),
             categoryLabel(l10n, live.category),
             if (onAir) l10n.viewerCount(live.viewerCount),
+            if (live.status == LiveStatus.ended) l10n.liveEnded,
+            if (live.status == LiveStatus.cancelled) l10n.liveCancelled,
           ].join(' · '),
         ),
         trailing: onAir

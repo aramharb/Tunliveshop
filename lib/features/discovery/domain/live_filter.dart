@@ -13,13 +13,22 @@ enum LiveSort { viewers, newest }
 const List<double> ratingSteps = [3, 4, 4.5];
 
 /// How many of the sheet's filters are set, for the badge on its button.
-int activeSheetFilters(LiveFilter f) => [
-  f.governorate,
-  f.minRating,
-  f.format,
-  f.minPriceMillimes,
-  f.maxPriceMillimes,
-].where((v) => v != null).length;
+int activeSheetFilters(LiveFilter f) =>
+    f.tags.length +
+    [
+      f.governorate,
+      f.minRating,
+      f.format,
+      f.minPriceMillimes,
+      f.maxPriceMillimes,
+    ].where((v) => v != null).length;
+
+/// Whether something is searched or filtered: matching products show above
+/// the lives, and the search can be saved.
+bool hasSearch(LiveFilter f) =>
+    f.query.trim().isNotEmpty ||
+    f.category != null ||
+    activeSheetFilters(f) > 0;
 
 /// Buyer's discovery filter, sent to the server as query params (FE-22).
 @freezed
@@ -27,6 +36,9 @@ abstract class LiveFilter with _$LiveFilter {
   const factory LiveFilter({
     @Default('') String query,
     String? category,
+
+    /// Ticked tags: one of each tag group is enough (`tagFilterGroups`).
+    @Default(<String>[]) List<String> tags,
     int? minPriceMillimes,
     int? maxPriceMillimes,
     LiveStatus? status,

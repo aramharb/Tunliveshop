@@ -32,9 +32,14 @@ class LiveGridCard extends ConsumerWidget {
     return InkWell(
       key: Key('live-${live.id}'),
       borderRadius: BorderRadius.circular(10),
-      onTap: onAir
-          ? () => unawaited(context.push(AppRoutes.liveRoomFor(live.id)))
-          : null,
+      // A live that is not on air has no room: its seller's shop instead.
+      onTap: () => unawaited(
+        context.push(
+          onAir
+              ? AppRoutes.liveRoomFor(live.id)
+              : AppRoutes.shopFor(live.sellerId),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: Column(

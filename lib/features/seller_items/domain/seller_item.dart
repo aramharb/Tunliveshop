@@ -37,6 +37,9 @@ abstract class SellerItem with _$SellerItem {
     ItemCondition? condition,
     @Default(<String>[]) List<String> photoUrls,
 
+    /// Ticked from the tag catalogue, 10 at most (scope 18.6).
+    @Default(<String>[]) List<String> tags,
+
     /// Sold only during lives, not from the shop page (scope 2.3).
     @Default(false) bool liveOnly,
     @Default(0) int soldCount,

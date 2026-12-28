@@ -1,3 +1,4 @@
+import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/discovery/data/product_feed_repository.dart';
@@ -51,7 +52,8 @@ class FakeProductFeedRepository implements ProductFeedRepository {
       (_db.users[item.sellerId]?.isSeller ?? false);
 
   bool _matches(SellerItem item, ProductFeedFilter filter) =>
-      (filter.category == null || item.category == filter.category) &&
+      (filter.category == null ||
+          matchesCategory(item.category, filter.category!)) &&
       (filter.governorate == null ||
           _db.shops[item.sellerId]?.governorate == filter.governorate);
 
@@ -60,9 +62,10 @@ class FakeProductFeedRepository implements ProductFeedRepository {
     sellerId: item.sellerId,
     title: item.title,
     priceMillimes: item.priceMillimes,
+    sellingMethod: item.sellingMethod,
     // A product put straight in the fake backend has no date: it is old.
     createdAt: _db.itemCreatedAt[item.id] ?? DateTime(2000),
-    photoUrl: item.photoUrls.firstOrNull,
+    photoUrls: item.photoUrls.take(maxFeedPhotos).toList(),
     governorate: _db.shops[item.sellerId]?.governorate,
   );
 

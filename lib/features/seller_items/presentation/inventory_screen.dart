@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme/app_spacing.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
@@ -117,7 +117,7 @@ class _SearchAndFilters extends ConsumerWidget {
                   onSelected: (on) =>
                       notifier.update(q.copyWith(status: () => on ? s : null)),
                 ),
-              for (final c in Categories.all)
+              for (final c in Categories.groups)
                 FilterChip(
                   key: Key('categoryFilter-$c'),
                   label: Text(categoryLabel(l10n, c)),

@@ -11,6 +11,8 @@ import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/core/ui/load_failed.dart';
+import 'package:souk_live/core/ui/return_listener.dart';
 import 'package:souk_live/features/discovery/presentation/product_photo.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -20,13 +22,33 @@ import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// One product, opened from the Accueil (scope 14). There is no buy button:
 /// buying happens in the seller's live.
-class ProductScreen extends ConsumerWidget {
+/// The product is loaded again each time the buyer opens or comes back to it.
+class ProductScreen extends ConsumerStatefulWidget {
   const ProductScreen({required this.itemId, super.key});
 
   final String itemId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ProductScreen> createState() => _ProductScreenState();
+}
+
+class _ProductScreenState extends ConsumerState<ProductScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Another page under this one may hold an older copy.
+    if (ref.read(itemProvider(widget.itemId).exists)) {
+      scheduleMicrotask(() {
+        if (mounted) _reload();
+      });
+    }
+  }
+
+  void _reload() => ref.invalidate(itemProvider(widget.itemId));
+
+  @override
+  Widget build(BuildContext context) {
+    final itemId = widget.itemId;
     final l10n = AppLocalizations.of(context);
     final loaded = ref.watch(itemProvider(itemId));
     final item = loaded.value;
@@ -38,34 +60,31 @@ class ProductScreen extends ConsumerWidget {
         title: Text(l10n.productTitle),
         actions: [if (shown) BookmarkButton(itemId: itemId)],
       ),
-      body: shown
-          ? _Product(item: item)
-          : loaded.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : loaded.hasError
-          ? Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(l10n.liveFailed),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    onPressed: () => ref.invalidate(itemProvider(itemId)),
-                    child: Text(l10n.retry),
+      body: ReturnListener(
+        onReturn: _reload,
+        child: shown
+            ? _Product(item: item)
+            : !loaded.hasValue && loaded.hasError
+            ? LoadFailed(
+                error: loaded.error,
+                busy: loaded.isLoading && !loaded.retrying,
+                onRetry: _reload,
+              )
+            : !loaded.hasValue
+            ? const Center(child: CircularProgressIndicator())
+            : Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Text(
+                    item?.liveOnly == true && item?.status == ItemStatus.active
+                        ? l10n.productOnlyInLive
+                        : l10n.productGone,
+                    key: const Key('productGone'),
+                    textAlign: TextAlign.center,
                   ),
-                ],
-              ),
-            )
-          : Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(
-                  l10n.productGone,
-                  key: const Key('productGone'),
-                  textAlign: TextAlign.center,
                 ),
               ),
-            ),
+      ),
     );
   }
 }
@@ -123,6 +142,8 @@ class _Product extends ConsumerWidget {
                 children: [
                   if (item.size case final size?)
                     Chip(label: Text('${l10n.itemSize}: $size')),
+                  if (item.color case final color?)
+                    Chip(label: Text('${l10n.itemColor}: $color')),
                   if (item.condition case final condition?)
                     Chip(label: Text(conditionLabel(l10n, condition))),
                 ],

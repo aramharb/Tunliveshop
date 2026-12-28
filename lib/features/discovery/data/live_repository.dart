@@ -2,13 +2,27 @@ import 'package:souk_live/core/page.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
+import 'package:souk_live/features/discovery/domain/text_match.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 /// Lives and pinning.
 /// Real implementation: Supabase tables + Edge Functions (Milestone 4).
 abstract interface class LiveRepository {
-  /// Server-side filter and search, paginated (FE-22).
-  Future<Result<PageResult<LiveSession>>> search(LiveFilter filter);
+  /// Server-side filter and search, paginated (FE-22). [labels] says which
+  /// categories and tags the typed words name. Server: `search_lives`.
+  Future<Result<PageResult<LiveSession>>> search(
+    LiveFilter filter, {
+    WordLabels labels = const {},
+  });
+
+  /// Products on sale that match the same [filter] (its status and sort are
+  /// for lives only), newest first, 20 per page. Drafts, hidden, sold-out
+  /// and live-only products are left out. Server: `search_products`.
+  Future<Result<PageResult<SellerItem>>> searchProducts(
+    LiveFilter filter, {
+    WordLabels labels = const {},
+  });
 
   Stream<LiveSession?> watchLive(String liveId);
 

@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FeedProduct {
 
- String get id; String get sellerId; String get title; int get priceMillimes; DateTime get createdAt; String? get photoUrl;/// Where the seller's shop is; null when the seller has not said.
+ String get id; String get sellerId; String get title; int get priceMillimes; DateTime get createdAt; SellingMethod get sellingMethod;/// In the seller's order, at most [maxFeedPhotos]; empty without photos.
+ List<String> get photoUrls;/// Where the seller's shop is; null when the seller has not said.
  Governorate? get governorate;
 /// Create a copy of FeedProduct
 /// with the given fields replaced by the non-null parameter values.
@@ -28,20 +29,20 @@ $FeedProductCopyWith<FeedProduct> get copyWith => _$FeedProductCopyWithImpl<Feed
 @override
 bool operator ==(Object other) {
   final _this = this as FeedProduct;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedProduct&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.priceMillimes, _this.priceMillimes) || other.priceMillimes == _this.priceMillimes)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl)&&(identical(other.governorate, _this.governorate) || other.governorate == _this.governorate));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedProduct&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.priceMillimes, _this.priceMillimes) || other.priceMillimes == _this.priceMillimes)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.sellingMethod, _this.sellingMethod) || other.sellingMethod == _this.sellingMethod)&&const DeepCollectionEquality().equals(other.photoUrls, _this.photoUrls)&&(identical(other.governorate, _this.governorate) || other.governorate == _this.governorate));
 }
 
 
 @override
 int get hashCode {
   final _this = this as FeedProduct;
-  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.priceMillimes,_this.createdAt,_this.photoUrl,_this.governorate);
+  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.priceMillimes,_this.createdAt,_this.sellingMethod,const DeepCollectionEquality().hash(_this.photoUrls),_this.governorate);
 }
 
 @override
 String toString() {
   final _this = this as FeedProduct;
-  return 'FeedProduct(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, priceMillimes: ${_this.priceMillimes}, createdAt: ${_this.createdAt}, photoUrl: ${_this.photoUrl}, governorate: ${_this.governorate})';
+  return 'FeedProduct(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, priceMillimes: ${_this.priceMillimes}, createdAt: ${_this.createdAt}, sellingMethod: ${_this.sellingMethod}, photoUrls: ${_this.photoUrls}, governorate: ${_this.governorate})';
 }
 
 
@@ -52,7 +53,7 @@ abstract mixin class $FeedProductCopyWith<$Res>  {
   factory $FeedProductCopyWith(FeedProduct value, $Res Function(FeedProduct) _then) = _$FeedProductCopyWithImpl;
 @useResult
 $Res call({
- String id, String sellerId, String title, int priceMillimes, DateTime createdAt, String? photoUrl, Governorate? governorate
+ String id, String sellerId, String title, int priceMillimes, DateTime createdAt, SellingMethod sellingMethod, List<String> photoUrls, Governorate? governorate
 });
 
 
@@ -69,15 +70,16 @@ class _$FeedProductCopyWithImpl<$Res>
 
 /// Create a copy of FeedProduct
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? createdAt = null,Object? photoUrl = freezed,Object? governorate = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? createdAt = null,Object? sellingMethod = null,Object? photoUrls = null,Object? governorate = freezed,}) {
   return _then(FeedProduct(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMillimes // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
-as String?,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
+as DateTime,sellingMethod: null == sellingMethod ? _self.sellingMethod : sellingMethod // ignore: cast_nullable_to_non_nullable
+as SellingMethod,photoUrls: null == photoUrls ? _self.photoUrls : photoUrls // ignore: cast_nullable_to_non_nullable
+as List<String>,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
 as Governorate?,
   ));
 }
@@ -163,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  DateTime createdAt,  String? photoUrl,  Governorate? governorate)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  DateTime createdAt,  SellingMethod sellingMethod,  List<String> photoUrls,  Governorate? governorate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FeedProduct() when $default != null:
-return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.createdAt,_that.photoUrl,_that.governorate);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.createdAt,_that.sellingMethod,_that.photoUrls,_that.governorate);case _:
   return orElse();
 
 }
@@ -184,10 +186,10 @@ return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.cr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  DateTime createdAt,  String? photoUrl,  Governorate? governorate)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  DateTime createdAt,  SellingMethod sellingMethod,  List<String> photoUrls,  Governorate? governorate)  $default,) {final _that = this;
 switch (_that) {
 case _FeedProduct():
-return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.createdAt,_that.photoUrl,_that.governorate);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.createdAt,_that.sellingMethod,_that.photoUrls,_that.governorate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +206,10 @@ return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.cr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  int priceMillimes,  DateTime createdAt,  String? photoUrl,  Governorate? governorate)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  int priceMillimes,  DateTime createdAt,  SellingMethod sellingMethod,  List<String> photoUrls,  Governorate? governorate)?  $default,) {final _that = this;
 switch (_that) {
 case _FeedProduct() when $default != null:
-return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.createdAt,_that.photoUrl,_that.governorate);case _:
+return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.createdAt,_that.sellingMethod,_that.photoUrls,_that.governorate);case _:
   return null;
 
 }
@@ -219,7 +221,7 @@ return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.cr
 
 
 class _FeedProduct implements FeedProduct {
-  const _FeedProduct({required this.id, required this.sellerId, required this.title, required this.priceMillimes, required this.createdAt, this.photoUrl, this.governorate});
+  const _FeedProduct({required this.id, required this.sellerId, required this.title, required this.priceMillimes, required this.createdAt, this.sellingMethod = SellingMethod.fixedPrice,  List<String> photoUrls = const <String>[], this.governorate}): _photoUrls = photoUrls;
   
 
 @override final  String id;
@@ -227,7 +229,16 @@ class _FeedProduct implements FeedProduct {
 @override final  String title;
 @override final  int priceMillimes;
 @override final  DateTime createdAt;
-@override final  String? photoUrl;
+@override@JsonKey() final  SellingMethod sellingMethod;
+/// In the seller's order, at most [maxFeedPhotos]; empty without photos.
+ final  List<String> _photoUrls;
+/// In the seller's order, at most [maxFeedPhotos]; empty without photos.
+@override@JsonKey() List<String> get photoUrls {
+  if (_photoUrls is EqualUnmodifiableListView) return _photoUrls;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_photoUrls);
+}
+
 /// Where the seller's shop is; null when the seller has not said.
 @override final  Governorate? governorate;
 
@@ -241,18 +252,18 @@ _$FeedProductCopyWith<_FeedProduct> get copyWith => __$FeedProductCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.priceMillimes, priceMillimes) || other.priceMillimes == priceMillimes)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl)&&(identical(other.governorate, governorate) || other.governorate == governorate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.priceMillimes, priceMillimes) || other.priceMillimes == priceMillimes)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.sellingMethod, sellingMethod) || other.sellingMethod == sellingMethod)&&const DeepCollectionEquality().equals(other.photoUrls, _photoUrls)&&(identical(other.governorate, governorate) || other.governorate == governorate));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,sellerId,title,priceMillimes,createdAt,photoUrl,governorate);
+    return Object.hash(runtimeType,id,sellerId,title,priceMillimes,createdAt,sellingMethod,const DeepCollectionEquality().hash(_photoUrls),governorate);
 }
 
 @override
 String toString() {
-    return 'FeedProduct(id: $id, sellerId: $sellerId, title: $title, priceMillimes: $priceMillimes, createdAt: $createdAt, photoUrl: $photoUrl, governorate: $governorate)';
+    return 'FeedProduct(id: $id, sellerId: $sellerId, title: $title, priceMillimes: $priceMillimes, createdAt: $createdAt, sellingMethod: $sellingMethod, photoUrls: $photoUrls, governorate: $governorate)';
 }
 
 
@@ -263,7 +274,7 @@ abstract mixin class _$FeedProductCopyWith<$Res> implements $FeedProductCopyWith
   factory _$FeedProductCopyWith(_FeedProduct value, $Res Function(_FeedProduct) _then) = __$FeedProductCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String sellerId, String title, int priceMillimes, DateTime createdAt, String? photoUrl, Governorate? governorate
+ String id, String sellerId, String title, int priceMillimes, DateTime createdAt, SellingMethod sellingMethod, List<String> photoUrls, Governorate? governorate
 });
 
 
@@ -280,15 +291,16 @@ class __$FeedProductCopyWithImpl<$Res>
 
 /// Create a copy of FeedProduct
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? createdAt = null,Object? photoUrl = freezed,Object? governorate = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? createdAt = null,Object? sellingMethod = null,Object? photoUrls = null,Object? governorate = freezed,}) {
   return _then(_FeedProduct(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMillimes // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
-as String?,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
+as DateTime,sellingMethod: null == sellingMethod ? _self.sellingMethod : sellingMethod // ignore: cast_nullable_to_non_nullable
+as SellingMethod,photoUrls: null == photoUrls ? _self._photoUrls : photoUrls // ignore: cast_nullable_to_non_nullable
+as List<String>,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
 as Governorate?,
   ));
 }

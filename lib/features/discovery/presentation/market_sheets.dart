@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/router.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
-import 'package:souk_live/features/discovery/presentation/category_icon.dart';
+import 'package:souk_live/core/ui/category_icons.dart';
 import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -142,7 +142,7 @@ class _Title extends StatelessWidget {
   );
 }
 
-/// "Kol chay" and every category; a tap filters the feed and closes the
+/// "Kol chay" and every category group; a tap filters the feed and closes the
 /// sheet.
 class _CategoryTiles extends ConsumerWidget {
   const _CategoryTiles({required this.keyPrefix});
@@ -158,7 +158,7 @@ class _CategoryTiles extends ConsumerWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (final c in [null, ...Categories.all])
+        for (final c in [null, ...Categories.groups])
           ListTile(
             key: Key('$keyPrefix-${c ?? 'all'}'),
             leading: Icon(c == null ? Icons.apps : categoryIcon(c)),

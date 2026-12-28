@@ -1,3 +1,4 @@
+import 'package:souk_live/core/catalog/tags.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -32,16 +33,12 @@ Result<LiveSession> validateLivePlan(
     }
     if (!ids.contains(id)) ids.add(id);
   }
-  final tags = {
-    for (final t in live.tags)
-      if (t.trim().isNotEmpty) t.trim().toLowerCase().replaceFirst('#', ''),
-  }.take(10).toList();
   String? clean(String? v) => (v == null || v.trim().isEmpty) ? null : v.trim();
   return Ok(
     live.copyWith(
       title: title,
       description: clean(live.description),
-      tags: tags,
+      tags: normalizeTags(live.tags),
       productIds: ids,
     ),
   );

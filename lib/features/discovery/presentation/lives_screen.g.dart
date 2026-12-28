@@ -8,29 +8,35 @@ part of 'lives_screen.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Lives for the Live tab: on now first (most viewers), then upcoming.
+/// Lives for the Live tab: on now first (most viewers), then upcoming, and
+/// when they were loaded. Loading again keeps the old list until the new one
+/// is there, also when it fails.
 
 @ProviderFor(homeLives)
 final homeLivesProvider = HomeLivesProvider._();
 
-/// Lives for the Live tab: on now first (most viewers), then upcoming.
+/// Lives for the Live tab: on now first (most viewers), then upcoming, and
+/// when they were loaded. Loading again keeps the old list until the new one
+/// is there, also when it fails.
 
 final class HomeLivesProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<LiveSession>>,
-          List<LiveSession>,
-          FutureOr<List<LiveSession>>
+          AsyncValue<({List<LiveSession> lives, DateTime loadedAt})>,
+          ({List<LiveSession> lives, DateTime loadedAt}),
+          FutureOr<({List<LiveSession> lives, DateTime loadedAt})>
         >
     with
-        $FutureModifier<List<LiveSession>>,
-        $FutureProvider<List<LiveSession>> {
-  /// Lives for the Live tab: on now first (most viewers), then upcoming.
+        $FutureModifier<({List<LiveSession> lives, DateTime loadedAt})>,
+        $FutureProvider<({List<LiveSession> lives, DateTime loadedAt})> {
+  /// Lives for the Live tab: on now first (most viewers), then upcoming, and
+  /// when they were loaded. Loading again keeps the old list until the new one
+  /// is there, also when it fails.
   HomeLivesProvider._()
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: _noRetry,
         name: r'homeLivesProvider',
         isAutoDispose: true,
         dependencies: null,
@@ -42,17 +48,16 @@ final class HomeLivesProvider
 
   @$internal
   @override
-  $FutureProviderElement<List<LiveSession>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
+  $FutureProviderElement<({List<LiveSession> lives, DateTime loadedAt})>
+  $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<List<LiveSession>> create(Ref ref) {
+  FutureOr<({List<LiveSession> lives, DateTime loadedAt})> create(Ref ref) {
     return homeLives(ref);
   }
 }
 
-String _$homeLivesHash() => r'd8349be820855d6ff59d40fd133a3afa98f3d7cb';
+String _$homeLivesHash() => r'6a87373a6eacafcb38ef103d80de72e7830077db';
 
 /// Lives picked for the signed-in buyer, best first (P3-03); empty when
 /// signed out. The Live tab follows this order.
@@ -79,7 +84,7 @@ final class ForYouProvider
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: _noRetry,
         name: r'forYouProvider',
         isAutoDispose: true,
         dependencies: null,
@@ -101,14 +106,14 @@ final class ForYouProvider
   }
 }
 
-String _$forYouHash() => r'bb5a430a57b3b74d7c052ab5de7e5302df530a1b';
+String _$forYouHash() => r'a6d8ec64ee9c179f5e694f0d5ce7a93680a5b6c0';
 
-/// Seller ids for one home list (P3-02); empty when the server is away.
+/// Seller ids for one home list (P3-02).
 
 @ProviderFor(homeSellers)
 final homeSellersProvider = HomeSellersFamily._();
 
-/// Seller ids for one home list (P3-02); empty when the server is away.
+/// Seller ids for one home list (P3-02).
 
 final class HomeSellersProvider
     extends
@@ -118,12 +123,12 @@ final class HomeSellersProvider
           FutureOr<List<String>>
         >
     with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
-  /// Seller ids for one home list (P3-02); empty when the server is away.
+  /// Seller ids for one home list (P3-02).
   HomeSellersProvider._({
     required HomeSellersFamily super.from,
     required HomeSellerKind super.argument,
   }) : super(
-         retry: null,
+         retry: _noRetry,
          name: r'homeSellersProvider',
          isAutoDispose: true,
          dependencies: null,
@@ -163,22 +168,22 @@ final class HomeSellersProvider
   }
 }
 
-String _$homeSellersHash() => r'6c55c84534d7fd25e975f83c34eb53ebc3383c30';
+String _$homeSellersHash() => r'e0d7909eaf2224c0af101797666c6929f5d32d77';
 
-/// Seller ids for one home list (P3-02); empty when the server is away.
+/// Seller ids for one home list (P3-02).
 
 final class HomeSellersFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<List<String>>, HomeSellerKind> {
   HomeSellersFamily._()
     : super(
-        retry: null,
+        retry: _noRetry,
         name: r'homeSellersProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  /// Seller ids for one home list (P3-02); empty when the server is away.
+  /// Seller ids for one home list (P3-02).
 
   HomeSellersProvider call(HomeSellerKind kind) =>
       HomeSellersProvider._(argument: kind, from: this);

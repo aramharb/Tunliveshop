@@ -1,6 +1,8 @@
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
+import 'package:souk_live/core/catalog/categories.dart';
+import 'package:souk_live/core/catalog/tags.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/page.dart';
 import 'package:souk_live/core/result.dart';
@@ -9,6 +11,7 @@ import 'package:souk_live/features/discovery/data/live_repository.dart';
 import 'package:souk_live/features/discovery/data/fake_ranking.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
+import 'package:souk_live/features/discovery/domain/text_match.dart';
 import 'package:souk_live/features/live/domain/live_plan.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
@@ -26,42 +29,99 @@ class FakeLiveRepository implements LiveRepository {
   static const int pageSize = 20;
 
   @override
-  Future<Result<PageResult<LiveSession>>> search(LiveFilter filter) async {
+  Future<Result<PageResult<LiveSession>>> search(
+    LiveFilter filter, {
+    WordLabels labels = const {},
+  }) async {
     await _db.delay();
-    final query = normalizeArabizi(filter.query);
+    final words = queryWords(filter.query);
+    final tagGroups = tagFilterGroups(filter.tags);
     final matches = _db.lives.values.where((live) {
       if (live.status == LiveStatus.ended ||
           live.status == LiveStatus.cancelled) {
         return false;
       }
       if (filter.status != null && live.status != filter.status) return false;
-      if (filter.category != null && live.category != filter.category) {
-        return false;
-      }
       if (filter.sellerId != null && live.sellerId != filter.sellerId) {
         return false;
       }
       if (!_inPriceRange(live, filter)) return false;
-      if (!_matchesShop(live, filter)) return false;
+      if (!_matchesShop(live.sellerId, filter)) return false;
       if (!_hasFormat(live, filter.format)) return false;
-      if (query.isEmpty) return true;
+      if (!_hasCategoryAndTags(live, filter.category, tagGroups)) return false;
+      if (words.isEmpty) return true;
+      // Every word in the live and seller texts, or every word in one of
+      // the seller's products.
       final seller = _db.users[live.sellerId]?.displayName ?? '';
-      final itemTitles = _db.items.values
-          .where((i) => i.sellerId == live.sellerId)
-          .map((i) => i.title);
-      final haystack = normalizeArabizi(
-        [live.title, live.category, seller, ...itemTitles].join(' '),
-      );
-      return haystack.contains(query);
+      return matchesWords(
+            words,
+            text:
+                '${normalizeArabizi('${live.title} ${live.category}')} '
+                '${normalizeArabizi(seller)}',
+            category: live.category,
+            tags: live.tags,
+            labels: labels,
+          ) ||
+          _db.items.values.any(
+            (i) =>
+                i.sellerId == live.sellerId &&
+                i.status == ItemStatus.active &&
+                _itemMatchesWords(i, words, labels),
+          );
     }).toList()..sort((a, b) => _compare(a, b, filter.sort));
+    return Ok(_page(matches, filter.page));
+  }
 
-    final start = (filter.page - 1) * pageSize;
-    final pageItems = matches.skip(start).take(pageSize).toList();
-    final hasMore = start + pageSize < matches.length;
-    return Ok(
-      PageResult(items: pageItems, nextPage: hasMore ? filter.page + 1 : null),
+  @override
+  Future<Result<PageResult<SellerItem>>> searchProducts(
+    LiveFilter filter, {
+    WordLabels labels = const {},
+  }) async {
+    await _db.delay();
+    final words = queryWords(filter.query);
+    final tagGroups = tagFilterGroups(filter.tags);
+    final min = filter.minPriceMillimes;
+    final max = filter.maxPriceMillimes;
+    final matches = _db.items.values
+        .where(
+          (i) =>
+              i.status == ItemStatus.active &&
+              i.stock > 0 &&
+              !i.liveOnly &&
+              (filter.sellerId == null || i.sellerId == filter.sellerId) &&
+              (filter.category == null ||
+                  matchesCategory(i.category, filter.category!)) &&
+              matchesTagGroups(i.tags, tagGroups) &&
+              (min == null || i.priceMillimes >= min) &&
+              (max == null || i.priceMillimes <= max) &&
+              (filter.format == null || i.sellingMethod == filter.format) &&
+              _matchesShop(i.sellerId, filter) &&
+              _itemMatchesWords(i, words, labels),
+        )
+        .toList();
+    // Products are kept in the order they were added.
+    return Ok(_page(matches.reversed.toList(), filter.page));
+  }
+
+  PageResult<T> _page<T>(List<T> all, int page) {
+    final start = (page - 1) * pageSize;
+    return PageResult(
+      items: all.skip(start).take(pageSize).toList(),
+      nextPage: start + pageSize < all.length ? page + 1 : null,
     );
   }
+
+  /// Name, description, category and tags, like `items.search_text` in SQL.
+  bool _itemMatchesWords(SellerItem i, List<String> words, WordLabels labels) =>
+      matchesWords(
+        words,
+        text: normalizeArabizi(
+          '${i.title} ${i.description ?? ''} ${i.category}',
+        ),
+        category: i.category,
+        tags: i.tags,
+        labels: labels,
+      );
 
   bool _inPriceRange(LiveSession live, LiveFilter filter) {
     final min = filter.minPriceMillimes;
@@ -76,16 +136,16 @@ class FakeLiveRepository implements LiveRepository {
   }
 
   /// Governorate and rating come from the seller's shop, like `search_lives`.
-  bool _matchesShop(LiveSession live, LiveFilter filter) {
+  bool _matchesShop(String sellerId, LiveFilter filter) {
     final governorate = filter.governorate;
     if (governorate != null &&
-        _db.shops[live.sellerId]?.governorate != governorate) {
+        _db.shops[sellerId]?.governorate != governorate) {
       return false;
     }
     final minRating = filter.minRating;
     if (minRating != null) {
       final rating = shopRating(
-        _db.reviews.values.where((r) => r.sellerId == live.sellerId),
+        _db.reviews.values.where((r) => r.sellerId == sellerId),
       );
       if ((rating.average ?? 0) < minRating) return false;
     }
@@ -94,12 +154,26 @@ class FakeLiveRepository implements LiveRepository {
 
   /// A live with its own product list shows those; otherwise every product
   /// of the seller.
-  bool _hasFormat(LiveSession live, SellingMethod? format) {
-    if (format == null) return true;
-    final shown = live.productIds.isEmpty
-        ? _db.items.values.where((i) => i.sellerId == live.sellerId)
-        : live.productIds.map((id) => _db.items[id]).nonNulls;
-    return shown.any((i) => i.sellingMethod == format);
+  Iterable<SellerItem> _shown(LiveSession live) => live.productIds.isEmpty
+      ? _db.items.values.where((i) => i.sellerId == live.sellerId)
+      : live.productIds.map((id) => _db.items[id]).nonNulls;
+
+  bool _hasFormat(LiveSession live, SellingMethod? format) =>
+      format == null || _shown(live).any((i) => i.sellingMethod == format);
+
+  /// The category is the live's own or that of a product on sale it shows,
+  /// and the ticked tags are all met by the live or by one such product.
+  bool _hasCategoryAndTags(
+    LiveSession live,
+    String? category,
+    List<List<String>> tagGroups,
+  ) {
+    final active = _shown(live).where((i) => i.status == ItemStatus.active);
+    return (category == null ||
+            matchesCategory(live.category, category) ||
+            active.any((i) => matchesCategory(i.category, category))) &&
+        (matchesTagGroups(live.tags, tagGroups) ||
+            active.any((i) => matchesTagGroups(i.tags, tagGroups)));
   }
 
   int _compare(LiveSession a, LiveSession b, LiveSort sort) {

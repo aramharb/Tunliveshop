@@ -1,11 +1,15 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:souk_live/features/profile/domain/tunisia.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 part 'product_feed.freezed.dart';
 
 /// A product added in this many last days is shown as new.
 const int newProductDays = 7;
+
+/// The feed sends at most this many photos per product.
+const int maxFeedPhotos = 5;
 
 /// A product as a card of the Accueil shows it (scope 14). For an auction,
 /// [priceMillimes] is the starting price.
@@ -17,7 +21,10 @@ abstract class FeedProduct with _$FeedProduct {
     required String title,
     required int priceMillimes,
     required DateTime createdAt,
-    String? photoUrl,
+    @Default(SellingMethod.fixedPrice) SellingMethod sellingMethod,
+
+    /// In the seller's order, at most [maxFeedPhotos]; empty without photos.
+    @Default(<String>[]) List<String> photoUrls,
 
     /// Where the seller's shop is; null when the seller has not said.
     Governorate? governorate,
@@ -41,6 +48,12 @@ abstract class ProductFeedCursor with _$ProductFeedCursor {
     required DateTime createdAt,
     required String id,
   }) = _ProductFeedCursor;
+}
+
+/// Whether a list that ends at [cursor] covers [product].
+bool feedReaches(ProductFeedCursor cursor, FeedProduct product) {
+  final byDate = cursor.createdAt.compareTo(product.createdAt);
+  return byDate < 0 || byDate == 0 && cursor.id.compareTo(product.id) <= 0;
 }
 
 /// One page of the feed; [next] is null on the last page.

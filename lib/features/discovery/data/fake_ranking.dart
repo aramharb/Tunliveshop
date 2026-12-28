@@ -1,3 +1,4 @@
+import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
@@ -41,12 +42,12 @@ List<Recommendation> fakeRecommendations(
       if (followed.contains(l.sellerId)) l.category,
   };
   final followedCategories = {
-    for (final id in followed) ...?db.shops[id]?.categories,
+    for (final id in followed) ...?db.shops[id]?.categories.map(groupOf),
   };
   final similar = {
     for (final s in db.shops.values)
       if (!followed.contains(s.sellerId) &&
-          s.categories.any(followedCategories.contains))
+          s.categories.map(groupOf).any(followedCategories.contains))
         s.sellerId,
   };
   final newSellers = {

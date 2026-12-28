@@ -9,6 +9,9 @@ part of 'live_filter.dart';
 _LiveFilter _$LiveFilterFromJson(Map<String, dynamic> json) => _LiveFilter(
   query: json['query'] as String? ?? '',
   category: json['category'] as String?,
+  tags:
+      (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
   minPriceMillimes: (json['minPriceMillimes'] as num?)?.toInt(),
   maxPriceMillimes: (json['maxPriceMillimes'] as num?)?.toInt(),
   status: $enumDecodeNullable(_$LiveStatusEnumMap, json['status']),
@@ -25,6 +28,7 @@ Map<String, dynamic> _$LiveFilterToJson(_LiveFilter instance) =>
     <String, dynamic>{
       'query': instance.query,
       'category': instance.category,
+      'tags': instance.tags,
       'minPriceMillimes': instance.minPriceMillimes,
       'maxPriceMillimes': instance.maxPriceMillimes,
       'status': _$LiveStatusEnumMap[instance.status],

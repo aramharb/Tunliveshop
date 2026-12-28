@@ -39,16 +39,22 @@ String? checkSearchName(String raw) {
   return name.isEmpty || name.length > 60 ? null : name;
 }
 
-/// A short name for a search the person did not name: the words typed, or
-/// the category.
+/// A short name for a search the person did not name: the words typed, the
+/// category, the tags and the governorate, cut to the 60 characters a name
+/// may have.
 String defaultSearchName(
   LiveFilter f, {
   required String Function(String) category,
-}) => [
-  if (f.query.trim().isNotEmpty) f.query.trim(),
-  if (f.category != null) category(f.category!),
-  if (f.governorate != null) f.governorate!.label,
-].join(' · ');
+  String Function(String)? tag,
+}) {
+  final name = [
+    if (f.query.trim().isNotEmpty) f.query.trim(),
+    if (f.category != null) category(f.category!),
+    for (final t in f.tags) tag == null ? t : tag(t),
+    if (f.governorate != null) f.governorate!.label,
+  ].join(' · ');
+  return name.length > 60 ? name.substring(0, 60).trimRight() : name;
+}
 
 /// Saved page: followed sellers' lives on air (most watched first) and
 /// coming up (soonest first).

@@ -1,5 +1,7 @@
 import 'package:souk_live/features/live/domain/broadcast.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/catalog/categories.dart';
+import 'package:souk_live/core/catalog/tags.dart';
+import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/finance/domain/finance.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
@@ -93,16 +95,36 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
       },
     };
 
-/// Arabizi label for a category id.
-String categoryLabel(AppLocalizations l10n, String category) =>
-    switch (category) {
-      Categories.clothes => l10n.categoryClothes,
-      Categories.shoes => l10n.categoryShoes,
-      Categories.beauty => l10n.categoryBeauty,
-      Categories.tech => l10n.categoryTech,
-      Categories.home => l10n.categoryHome,
-      _ => category,
-    };
+/// The name of a category or subcategory in the app's language; the id
+/// itself when it is not in the catalogue.
+String categoryLabel(AppLocalizations l10n, String category) {
+  final label = l10n.categoryName(category.replaceAll('.', '_'));
+  return label.isEmpty ? category : label;
+}
+
+/// `7wayej · Mrawel`: a subcategory with its group in front.
+String categoryPathLabel(AppLocalizations l10n, String category) {
+  final group = groupOf(category);
+  return [
+    categoryLabel(l10n, group),
+    if (group != category) categoryLabel(l10n, category),
+  ].join(' · ');
+}
+
+/// The name of a tag; the tag itself for one typed before the catalogue.
+String tagLabel(AppLocalizations l10n, String tag) {
+  final label = l10n.tagName(tag);
+  return label.isEmpty ? tag : label;
+}
+
+String tagGroupLabel(AppLocalizations l10n, TagGroup group) => switch (group) {
+  TagGroup.forWhom => l10n.tagGroupForWhom,
+  TagGroup.material => l10n.tagGroupMaterial,
+  TagGroup.style => l10n.tagGroupStyle,
+  TagGroup.occasion => l10n.tagGroupOccasion,
+  TagGroup.season => l10n.tagGroupSeason,
+  TagGroup.extras => l10n.tagGroupExtras,
+};
 
 String purchaseStatusLabel(AppLocalizations l10n, PurchaseStatus status) =>
     switch (status) {
@@ -133,6 +155,22 @@ String pinReadinessLabel(AppLocalizations l10n, SellerItem item) {
       .join(', ');
   return l10n.productMissing(missing);
 }
+
+/// The price as buyers see it in lists: "15 DT", or "Men 15 DT" for an
+/// auction, whose price is only where it starts.
+String buyerPriceLabel(
+  AppLocalizations l10n,
+  SellingMethod method,
+  int priceMillimes,
+) => switch (method) {
+  SellingMethod.fixedPrice => formatMillimesShort(priceMillimes),
+  // In a right-to-left sentence "15 DT" would turn into "DT 15": keep it as
+  // one left-to-right piece.
+  SellingMethod.auction when l10n.localeName == 'ar' => l10n.priceFrom(
+    '\u2066${formatMillimesShort(priceMillimes)}\u2069',
+  ),
+  SellingMethod.auction => l10n.priceFrom(formatMillimesShort(priceMillimes)),
+};
 
 String conditionLabel(AppLocalizations l10n, ItemCondition condition) =>
     switch (condition) {
