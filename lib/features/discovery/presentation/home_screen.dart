@@ -9,7 +9,8 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/app/theme/app_spacing.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/catalog/categories.dart';
+import 'package:souk_live/core/ui/category_icons.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
@@ -226,15 +227,6 @@ class _Title extends StatelessWidget {
 class _CategoryRow extends ConsumerWidget {
   const _CategoryRow();
 
-  static IconData _icon(String category) => switch (category) {
-    Categories.clothes => Icons.checkroom,
-    Categories.shoes => Icons.directions_run,
-    Categories.beauty => Icons.face_retouching_natural,
-    Categories.tech => Icons.headphones,
-    Categories.home => Icons.chair_outlined,
-    _ => Icons.category_outlined,
-  };
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -245,7 +237,7 @@ class _CategoryRow extends ConsumerWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         children: [
-          for (final category in Categories.all)
+          for (final category in Categories.groups)
             SizedBox(
               width: 76,
               child: InkWell(
@@ -282,7 +274,7 @@ class _CategoryRow extends ConsumerWidget {
                           color: AppTheme.surface2,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Icon(_icon(category), size: 30),
+                        child: Icon(categoryIcon(category), size: 30),
                       ),
                     ],
                   ),

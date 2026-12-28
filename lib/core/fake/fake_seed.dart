@@ -1,3 +1,4 @@
+import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
@@ -12,17 +13,6 @@ abstract final class FakeIds {
 
   /// Fake buyers that press Buy during a simulated live.
   static const List<String> simulatedBuyers = ['b2', 'b3', 'b4', 'b5'];
-}
-
-/// Category ids. The UI shows them through Arabizi labels.
-abstract final class Categories {
-  static const String clothes = 'hwayej';
-  static const String shoes = 'sbabet';
-  static const String beauty = 'maquillage';
-  static const String tech = 'electronique';
-  static const String home = 'dar';
-
-  static const List<String> all = [clothes, shoes, beauty, tech, home];
 }
 
 /// Seed data for mock mode: 5 sellers, 20 articles and 3 lives, in Arabizi.
@@ -130,7 +120,8 @@ class FakeSeed {
       sellerId: 's1',
       code: 1,
       title: 'Robe a7mar',
-      category: Categories.clothes,
+      category: 'hwayej.robe',
+      tags: ['nsa', 'coton', 'sif'],
       priceMillimes: 45000,
       stock: 3,
       size: 'M',
@@ -142,7 +133,8 @@ class FakeSeed {
       sellerId: 's1',
       code: 2,
       title: 'Jacket jean zr9a',
-      category: Categories.clothes,
+      category: 'hwayej.vestoett',
+      tags: ['unisex', 'denim', 'casual'],
       priceMillimes: 60000,
       stock: 2,
       size: 'L',
@@ -154,7 +146,8 @@ class FakeSeed {
       sellerId: 's1',
       code: 3,
       title: 'Kabbout ak7el',
-      category: Categories.clothes,
+      category: 'hwayej.kabbout',
+      tags: ['rjel', 'souf', 'chta', 'fripe'],
       priceMillimes: 85000,
       stock: 1,
       size: 'XL',
@@ -166,7 +159,8 @@ class FakeSeed {
       sellerId: 's1',
       code: 4,
       title: 'Foulard 7rir asfar',
-      category: Categories.clothes,
+      category: 'accessoires.foulard',
+      tags: ['nsa', 'hrir', 'cadeau'],
       priceMillimes: 25000,
       stock: 5,
       color: 'asfar',
@@ -178,7 +172,8 @@ class FakeSeed {
       sellerId: 's2',
       code: 1,
       title: 'Sbadri Nike abyedh',
-      category: Categories.shoes,
+      category: 'sbabet.sbadri',
+      tags: ['sportif', 'marque', 'fripe'],
       priceMillimes: 120000,
       stock: 1,
       size: '42',
@@ -190,7 +185,8 @@ class FakeSeed {
       sellerId: 's2',
       code: 2,
       title: 'Sandale jeld',
-      category: Categories.shoes,
+      category: 'sbabet.sandale',
+      tags: ['nsa', 'jeld', 'sif'],
       priceMillimes: 55000,
       stock: 4,
       size: '38',
@@ -202,7 +198,8 @@ class FakeSeed {
       sellerId: 's2',
       code: 3,
       title: 'Botte ak7el',
-      category: Categories.shoes,
+      category: 'sbabet.botte',
+      tags: ['nsa', 'jeld', 'chta'],
       priceMillimes: 95000,
       stock: 2,
       size: '40',
@@ -214,7 +211,8 @@ class FakeSeed {
       sellerId: 's2',
       code: 4,
       title: 'Sabbat 3ers dhahbi',
-      category: Categories.shoes,
+      category: 'sbabet.talon',
+      tags: ['nsa', 'chic', 'ers'],
       priceMillimes: 70000,
       stock: 1,
       size: '37',
@@ -227,7 +225,8 @@ class FakeSeed {
       sellerId: 's3',
       code: 1,
       title: 'Rouge a levres a7mar',
-      category: Categories.beauty,
+      category: 'maquillage.levres',
+      tags: ['nsa', 'sahra'],
       priceMillimes: 18000,
       stock: 10,
       color: 'a7mar',
@@ -238,7 +237,8 @@ class FakeSeed {
       sellerId: 's3',
       code: 2,
       title: 'Palette ya3jbek',
-      category: Categories.beauty,
+      category: 'maquillage.yeux',
+      tags: ['nsa', 'promo'],
       priceMillimes: 42000,
       stock: 6,
       condition: ItemCondition.brandNew,
@@ -248,7 +248,8 @@ class FakeSeed {
       sellerId: 's3',
       code: 3,
       title: 'Parfum 50ml',
-      category: Categories.beauty,
+      category: 'maquillage.parfum',
+      tags: ['original', 'cadeau'],
       priceMillimes: 89000,
       stock: 3,
       condition: ItemCondition.brandNew,
@@ -269,7 +270,8 @@ class FakeSeed {
       sellerId: 's4',
       code: 1,
       title: 'Casque bluetooth ak7el',
-      category: Categories.tech,
+      category: 'electronique.casque',
+      tags: ['original'],
       priceMillimes: 75000,
       stock: 4,
       color: 'ak7el',
@@ -280,7 +282,8 @@ class FakeSeed {
       sellerId: 's4',
       code: 2,
       title: 'Chargeur rapide',
-      category: Categories.tech,
+      category: 'electronique.chargeur',
+      tags: ['promo'],
       priceMillimes: 25000,
       stock: 12,
       condition: ItemCondition.brandNew,
@@ -290,7 +293,8 @@ class FakeSeed {
       sellerId: 's4',
       code: 3,
       title: 'Montre connectee',
-      category: Categories.tech,
+      category: 'electronique.montre',
+      tags: ['cadeau'],
       priceMillimes: 110000,
       stock: 2,
       condition: ItemCondition.brandNew,
@@ -311,7 +315,8 @@ class FakeSeed {
       sellerId: 's5',
       code: 1,
       title: 'Tapis berbere',
-      category: Categories.home,
+      category: 'dar.tapis',
+      tags: ['souf', 'traditionnel', 'faitmain'],
       priceMillimes: 150000,
       stock: 1,
       size: '2x3 m',
@@ -322,7 +327,8 @@ class FakeSeed {
       sellerId: 's5',
       code: 2,
       title: 'Ta9m fnajel',
-      category: Categories.home,
+      category: 'koujina.fnajel',
+      tags: ['cadeau'],
       priceMillimes: 38000,
       stock: 3,
       condition: ItemCondition.brandNew,
@@ -332,7 +338,8 @@ class FakeSeed {
       sellerId: 's5',
       code: 3,
       title: 'Lampe 5achab',
-      category: Categories.home,
+      category: 'dar.lampe',
+      tags: ['khchab', 'faitmain'],
       priceMillimes: 64000,
       stock: 2,
       condition: ItemCondition.brandNew,
@@ -342,7 +349,8 @@ class FakeSeed {
       sellerId: 's5',
       code: 4,
       title: 'Mrayet dar',
-      category: Categories.home,
+      category: 'dar.mraya',
+      tags: ['vintage'],
       priceMillimes: 52000,
       stock: 2,
       condition: ItemCondition.secondHand,

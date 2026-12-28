@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/theme/app_spacing.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/core/media/image_picker_service.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/money.dart';
@@ -133,7 +133,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       description: _description.text,
       logoUrl: _logo,
       coverUrl: _cover,
-      categories: Categories.all.where(_categories.contains).toList(),
+      categories: Categories.groups.where(_categories.contains).toList(),
       conditions: ItemCondition.values.where(_conditions.contains).toList(),
       contactPhone: _phone.text,
       governorate: _governorate,
@@ -234,7 +234,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
             Wrap(
               spacing: 6,
               children: [
-                for (final c in Categories.all)
+                for (final c in Categories.groups)
                   FilterChip(
                     key: Key('shopCategory-$c'),
                     label: Text(categoryLabel(l10n, c)),

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/domain/order_request.dart';
@@ -146,7 +147,8 @@ typedef Recommendation = ({
 /// `recommended_lives` in SQL: followed seller 30, a category the buyer
 /// bought, bookmarked or follows 20, a seller with shop categories like a
 /// followed one 10, a new shop 8, on air 10, viewers up to 10, and 0.3 x the
-/// seller's score. The caller's own lives and lives more than 7 days away
+/// seller's score. Categories are compared by group: buying a dress brings
+/// every clothes live. The caller's own lives and lives more than 7 days away
 /// are left out.
 List<Recommendation> recommendLives({
   required String userId,
@@ -160,6 +162,7 @@ List<Recommendation> recommendLives({
   int limit = 20,
 }) {
   final horizon = now.add(const Duration(days: 7));
+  final interestGroups = interests.map(groupOf).toSet();
   final out = <Recommendation>[];
   for (final l in lives) {
     if (l.sellerId == userId) continue;
@@ -170,7 +173,7 @@ List<Recommendation> recommendLives({
         !l.scheduledAt!.isAfter(horizon);
     if (!onAir && !soon) continue;
     final isFollowed = followed.contains(l.sellerId);
-    final isInterest = interests.contains(l.category);
+    final isInterest = interestGroups.contains(groupOf(l.category));
     final isSimilar = similarSellers.contains(l.sellerId);
     final isNew = newSellers.contains(l.sellerId);
     final score =

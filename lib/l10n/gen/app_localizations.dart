@@ -237,35 +237,11 @@ abstract class AppLocalizations {
   /// **'Kol chay'**
   String get categoryAll;
 
-  /// No description provided for @categoryClothes.
+  /// No description provided for @categoryName.
   ///
   /// In aeb, this message translates to:
-  /// **'7wayej'**
-  String get categoryClothes;
-
-  /// No description provided for @categoryShoes.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Sbabet'**
-  String get categoryShoes;
-
-  /// No description provided for @categoryBeauty.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Maquillage'**
-  String get categoryBeauty;
-
-  /// No description provided for @categoryTech.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Electronique'**
-  String get categoryTech;
-
-  /// No description provided for @categoryHome.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Dar'**
-  String get categoryHome;
+  /// **'{category, select, hwayej{7wayej} hwayej_robe{Robe} hwayej_mrawel{Mrawel} hwayej_jean{Jean} hwayej_jupe{Jupe} hwayej_tricou{Tricou} hwayej_chemise{Chemise} hwayej_vestoett{Vestoett} hwayej_kabbout{Kabbout} hwayej_pull{Pull} hwayej_costume{Costume} hwayej_jebba{Jebba w lebsa ta9lidia} hwayej_sport{7wayej sport} hwayej_pyjama{Pyjama} hwayej_dakhili{7wayej dakhlania} hwayej_hijab{7ijab} sbabet{Sbabet} sbabet_sbadri{Sbadri} sbabet_sandale{Sandale} sbabet_botte{Botte} sbabet_talon{Talon} sbabet_claquette{Claquette} sbabet_mocassin{Mocassin} accessoires{Accessoires} accessoires_sac{Sac} accessoires_montre{Mongela} accessoires_bijoux{Bijoux} accessoires_lunettes{Nadharat} accessoires_foulard{Foulard} accessoires_ceinture{Sebta} accessoires_casquette{Casquette w bonnet} accessoires_portefeuille{Portefeuille} sghar{Sghar} sghar_bebe{Bebe} sghar_bnet{Bnet} sghar_wled{Wled} sghar_sbabet{Sbabet sghar} sghar_jouets{L3ab} sghar_poussette{Poussette} maquillage{Maquillage} maquillage_wejh{Wejh} maquillage_yeux{3inin} maquillage_levres{Chwereb} maquillage_ongles{Dhwefer} maquillage_parfum{Parfum} maquillage_peau{Creme w bachra} maquillage_cheveux{Ch3ar} electronique{Electronique} electronique_telephone{Telifoun} electronique_casque{Casque w kit} electronique_chargeur{Chargeur w cable} electronique_montre{Montre connectée} electronique_pc{PC w tablette} electronique_tv{TV} electronique_jeuxvideo{Jeux vidéo} electronique_photo{Appareil photo} electromenager{Electromenager} electromenager_frigo{Frigidaire} electromenager_machine{Machine ghsil} electromenager_four{Four w gaz} electromenager_climatiseur{Climatiseur} electromenager_petit{Petit electro} dar{Dar} dar_tapis{Zrabi} dar_rideaux{Rideaux} dar_lampe{Lampe} dar_decoration{Decoration} dar_mraya{Mraya} dar_jardin{Jnina} bitnoum{Bit noum} bitnoum_lit{Farch} bitnoum_matelas{Matelas} bitnoum_armoire{Khzena} bitnoum_draps{Drapet} bitnoum_couverture{Couverture w ghta} bitnoum_oreiller{Mkhadda} sala{Sala} sala_canape{Canapé} sala_table{Tawla} sala_meubletv{Meuble TV} sala_chaise{Kirsi} sala_coussin{Coussin} koujina{Koujina} koujina_fnajel{Fnajel w kisen} koujina_plats{S7oun} koujina_casseroles{Tnajer} koujina_nappe{Nappe} koujina_rangement{Rangement} sport{Sport} sport_equipement{Materiel sport} sport_velo{Bisklet} sport_foot{Koura} sport_camping{Camping} ktob{Ktob w 9raya} ktob_livres{Ktob} ktob_fournitures{Adawet 9raya} ktob_cartable{Cartable} ktob_jeux{Jeux w puzzle} artisanat{Artisanat} artisanat_fokhar{Fokhar} artisanat_margoum{Margoum} artisanat_cuivre{N7as} artisanat_bois{Khchab} other{}}'**
+  String categoryName(String category);
 
   /// No description provided for @retry.
   ///
@@ -1035,6 +1011,84 @@ abstract class AppLocalizations {
   /// **'El categorie'**
   String get itemCategory;
 
+  /// No description provided for @categoryPickerTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Khtar el categorie'**
+  String get categoryPickerTitle;
+
+  /// No description provided for @categoryPickerSearch.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lawej 3la categorie...'**
+  String get categoryPickerSearch;
+
+  /// No description provided for @categoryPickerEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mal9ina 7atta categorie'**
+  String get categoryPickerEmpty;
+
+  /// No description provided for @categoryWholeGroup.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kol {group}'**
+  String categoryWholeGroup(String group);
+
+  /// No description provided for @tagsTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Khtar les tags'**
+  String get tagsTitle;
+
+  /// No description provided for @tagsCount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count}/10'**
+  String tagsCount(int count);
+
+  /// No description provided for @tagGroupForWhom.
+  ///
+  /// In aeb, this message translates to:
+  /// **'L chkoun'**
+  String get tagGroupForWhom;
+
+  /// No description provided for @tagGroupMaterial.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El matiere'**
+  String get tagGroupMaterial;
+
+  /// No description provided for @tagGroupStyle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El style'**
+  String get tagGroupStyle;
+
+  /// No description provided for @tagGroupOccasion.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El mounesba'**
+  String get tagGroupOccasion;
+
+  /// No description provided for @tagGroupSeason.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El mousem'**
+  String get tagGroupSeason;
+
+  /// No description provided for @tagGroupExtras.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zeda'**
+  String get tagGroupExtras;
+
+  /// No description provided for @tagName.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{tag, select, nsa{Nsa} rjel{Rjel} sghar{Sghar} bebe{Bebe} unisex{Unisex} coton{Coton} souf{Souf} jeld{Jeld} hrir{7rir} lin{Lin} denim{Jean} velours{Velours} khchab{Khchab} metal{7did} casual{Casual} chic{Chic} classique{Classique} sportif{Sportif} vintage{Vintage} moderne{Moderne} traditionnel{Ta9lidi} oversize{Oversize} ers{3ers} aid{3id} khedma{Khedma} sahra{Sahra} rentree{Rentrée} cadeau{Hdiya} sif{Sif} chta{Chta} rabi{Rbi3} khrif{Khrif} fripe{Fripe} promo{Promo} marque{Marque} faitmain{Khedmet yed} original{Original} tounsi{Tounsi} limite{Kemmia 9lila} other{}}'**
+  String tagName(String tag);
+
   /// No description provided for @itemSize.
   ///
   /// In aeb, this message translates to:
@@ -1130,12 +1184,6 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'3la el live'**
   String get liveDescription;
-
-  /// No description provided for @liveTags.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Tags'**
-  String get liveTags;
 
   /// No description provided for @liveCover.
   ///
@@ -4122,8 +4170,20 @@ abstract class AppLocalizations {
   /// No description provided for @filterApply.
   ///
   /// In aeb, this message translates to:
-  /// **'Warri el lives'**
+  /// **'Warri'**
   String get filterApply;
+
+  /// No description provided for @discoveryProducts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Produits'**
+  String get discoveryProducts;
+
+  /// No description provided for @filterRemove.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Na77i el filtre'**
+  String get filterRemove;
 
   /// No description provided for @reasonFollowed.
   ///

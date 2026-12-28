@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/discovery/data/fake_live_repository.dart';

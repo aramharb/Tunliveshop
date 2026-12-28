@@ -1273,7 +1273,7 @@ final class BroadcastProvider
   }
 }
 
-String _$broadcastHash() => r'6fbb6321d187707a55c7dfc85dd83ecf3b12e13a';
+String _$broadcastHash() => r'19f8479cfe08c4fb5b8504351b70f6abb9c6cefe';
 
 /// The seller's mic, camera, camera side and face mask for one live
 /// (scope 2.6 and 18.4). Every

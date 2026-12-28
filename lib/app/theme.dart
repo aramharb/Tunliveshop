@@ -182,7 +182,13 @@ abstract final class AppTheme {
         backgroundColor: surface2,
         selectedColor: white,
         disabledColor: surface1,
-        labelStyle: text.labelLarge?.copyWith(color: white, fontSize: 13),
+        // Black on a selected (white) chip, white on the others.
+        labelStyle: text.labelLarge?.copyWith(
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? black : white,
+          ),
+          fontSize: 13,
+        ),
         secondaryLabelStyle: text.labelLarge?.copyWith(
           color: black,
           fontSize: 13,

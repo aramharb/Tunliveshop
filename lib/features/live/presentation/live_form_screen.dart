@@ -8,12 +8,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme/app_spacing.dart';
-import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/catalog/categories.dart';
+import 'package:souk_live/core/catalog/tags.dart';
 import 'package:souk_live/core/media/image_picker_service.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/core/ui/category_picker.dart';
+import 'package:souk_live/core/ui/form_check.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/core/ui/tag_selector.dart';
 import 'package:souk_live/features/live/domain/live_plan.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
@@ -37,8 +41,8 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
   final _form = GlobalKey<FormState>();
   final _title = TextEditingController();
   final _description = TextEditingController();
-  final _tags = TextEditingController();
   String _category = Categories.clothes;
+  List<String> _tags = const [];
   String? _cover;
   DateTime? _scheduledAt;
   List<String> _productIds = [];
@@ -60,8 +64,8 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
       _editing = live;
       _title.text = live.title;
       _description.text = live.description ?? '';
-      _tags.text = live.tags.map((t) => '#$t').join(' ');
       _category = live.category;
+      _tags = live.tags;
       _cover = live.thumbnailUrl;
       _scheduledAt = live.scheduledAt;
       _productIds = [...live.productIds];
@@ -73,12 +77,8 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
   void dispose() {
     _title.dispose();
     _description.dispose();
-    _tags.dispose();
     super.dispose();
   }
-
-  List<String> get _tagList =>
-      _tags.text.split(RegExp(r'[\s,]+')).where((t) => t.isNotEmpty).toList();
 
   Future<void> _pickSchedule() async {
     final now = DateTime.now();
@@ -119,7 +119,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
   }
 
   Future<void> _save() async {
-    if (!_form.currentState!.validate()) return;
+    if (!checkForm(_form)) return;
     final user = ref.read(authRepositoryProvider).currentUser;
     if (user == null) return;
     setState(() => _saving = true);
@@ -131,7 +131,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
             title: _title.text,
             category: _category,
             description: _description.text,
-            tags: _tagList,
+            tags: _tags,
             coverUrl: _cover,
             scheduledAt: _scheduledAt,
             productIds: _productIds,
@@ -143,7 +143,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
               title: _title.text,
               category: _category,
               description: _description.text,
-              tags: _tagList,
+              tags: _tags,
               thumbnailUrl: _cover,
               scheduledAt: _scheduledAt ?? DateTime.now(),
               productIds: _productIds,
@@ -184,155 +184,154 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
       ),
       body: Form(
         key: _form,
-        child: ListView(
+        // Not a lazy list: fields off screen must be checked on save too.
+        child: SingleChildScrollView(
           key: const Key('liveForm'),
           padding: const EdgeInsets.all(AppSpacing.page),
-          children: [
-            TextFormField(
-              key: const Key('newLiveTitle'),
-              controller: _title,
-              decoration: InputDecoration(labelText: l10n.newLiveTitleLabel),
-              validator: (v) =>
-                  (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
-            ),
-            AppSpacing.fieldGap,
-            TextFormField(
-              controller: _description,
-              decoration: InputDecoration(labelText: l10n.liveDescription),
-              maxLines: 3,
-              minLines: 1,
-            ),
-            AppSpacing.fieldGap,
-            Text(l10n.newLiveCategoryLabel),
-            Wrap(
-              spacing: 6,
-              children: [
-                for (final c in Categories.all)
-                  ChoiceChip(
-                    label: Text(categoryLabel(l10n, c)),
-                    selected: _category == c,
-                    onSelected: (_) => setState(() => _category = c),
-                  ),
-              ],
-            ),
-            AppSpacing.fieldGap,
-            TextFormField(
-              key: const Key('liveTags'),
-              controller: _tags,
-              decoration: InputDecoration(
-                labelText: l10n.liveTags,
-                hintText: '#fripe #sbabet',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                key: const Key('newLiveTitle'),
+                controller: _title,
+                decoration: InputDecoration(labelText: l10n.newLiveTitleLabel),
+                validator: (v) =>
+                    (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
               ),
-            ),
-            AppSpacing.fieldGap,
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(
-                backgroundImage: photoImage(_cover),
-                child: _cover == null ? const Icon(Icons.image_outlined) : null,
-              ),
-              title: Text(l10n.liveCover),
-              onTap: () async {
-                final path = await ref
-                    .read(imagePickerServiceProvider)
-                    .pick(fromCamera: false);
-                if (path != null && mounted) setState(() => _cover = path);
-              },
-            ),
-            if (_editing == null) ...[
               AppSpacing.fieldGap,
-              SegmentedButton<bool>(
-                key: const Key('liveWhen'),
-                segments: [
-                  ButtonSegment(value: false, label: Text(l10n.liveNow)),
-                  ButtonSegment(value: true, label: Text(l10n.liveLater)),
-                ],
-                selected: {when != null},
-                onSelectionChanged: (s) => s.first
-                    ? unawaited(_pickSchedule())
-                    : setState(() => _scheduledAt = null),
+              TextFormField(
+                controller: _description,
+                decoration: InputDecoration(labelText: l10n.liveDescription),
+                maxLines: 3,
+                minLines: 1,
+              ),
+              AppSpacing.fieldGap,
+              CategoryField(
+                key: const Key('liveCategory'),
+                label: l10n.newLiveCategoryLabel,
+                category: _category,
+                onChanged: (c) => setState(() => _category = c),
+              ),
+              AppSpacing.fieldGap,
+              TagSelector(
+                key: const Key('liveTags'),
+                category: _category,
+                selected: _tags,
+                limit: maxTags,
+                onChanged: (tags) => setState(() => _tags = tags),
+              ),
+              AppSpacing.fieldGap,
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: CircleAvatar(
+                  backgroundImage: photoImage(_cover),
+                  child: _cover == null
+                      ? const Icon(Icons.image_outlined)
+                      : null,
+                ),
+                title: Text(l10n.liveCover),
+                onTap: () async {
+                  final path = await ref
+                      .read(imagePickerServiceProvider)
+                      .pick(fromCamera: false);
+                  if (path != null && mounted) setState(() => _cover = path);
+                },
+              ),
+              if (_editing == null) ...[
+                AppSpacing.fieldGap,
+                SegmentedButton<bool>(
+                  key: const Key('liveWhen'),
+                  segments: [
+                    ButtonSegment(value: false, label: Text(l10n.liveNow)),
+                    ButtonSegment(value: true, label: Text(l10n.liveLater)),
+                  ],
+                  selected: {when != null},
+                  onSelectionChanged: (s) => s.first
+                      ? unawaited(_pickSchedule())
+                      : setState(() => _scheduledAt = null),
+                ),
+              ],
+              if (when != null)
+                ListTile(
+                  key: const Key('liveScheduledAt'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.event),
+                  title: Text(DateFormat('dd/MM/yyyy HH:mm').format(when)),
+                  trailing: Text(l10n.liveReschedule),
+                  onTap: () => unawaited(_pickSchedule()),
+                ),
+              SwitchListTile(
+                key: const Key('liveRepeatWeekly'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.liveRepeatWeekly),
+                subtitle: Text(l10n.liveRepeatWeeklyHelp),
+                value: _repeatWeekly,
+                onChanged: (v) => setState(() => _repeatWeekly = v),
+              ),
+              const Divider(),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  l10n.liveProducts(_productIds.length),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                trailing: TextButton.icon(
+                  key: const Key('liveChooseProducts'),
+                  icon: const Icon(Icons.playlist_add),
+                  label: Text(l10n.liveChooseProducts),
+                  onPressed: () => unawaited(_pickProducts(items)),
+                ),
+              ),
+              for (final (index, id) in _productIds.indexed)
+                if (byId[id] case final item?)
+                  ListTile(
+                    key: Key('liveProduct-$id'),
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Text('${index + 1}.'),
+                    title: Text(
+                      '${formatProductCode(item.code)} · ${item.title}',
+                    ),
+                    subtitle: Text(formatMillimes(item.priceMillimes)),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          key: Key('moveUp-$id'),
+                          tooltip: l10n.liveMoveUp,
+                          icon: const Icon(Icons.arrow_upward),
+                          onPressed: index == 0
+                              ? null
+                              : () => setState(
+                                  () => _productIds = moveProduct(
+                                    _productIds,
+                                    index,
+                                    index - 1,
+                                  ),
+                                ),
+                        ),
+                        IconButton(
+                          tooltip: l10n.delete,
+                          icon: const Icon(Icons.close),
+                          onPressed: () => setState(
+                            () => _productIds = [..._productIds]..remove(id),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              AppSpacing.actionGap,
+              FilledButton(
+                key: const Key('newLiveCreate'),
+                onPressed: _saving ? null : () => unawaited(_save()),
+                child: Text(
+                  _editing != null
+                      ? l10n.save
+                      : (when == null ? l10n.newLiveCreate : l10n.liveSchedule),
+                ),
               ),
             ],
-            if (when != null)
-              ListTile(
-                key: const Key('liveScheduledAt'),
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.event),
-                title: Text(DateFormat('dd/MM/yyyy HH:mm').format(when)),
-                trailing: Text(l10n.liveReschedule),
-                onTap: () => unawaited(_pickSchedule()),
-              ),
-            SwitchListTile(
-              key: const Key('liveRepeatWeekly'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.liveRepeatWeekly),
-              subtitle: Text(l10n.liveRepeatWeeklyHelp),
-              value: _repeatWeekly,
-              onChanged: (v) => setState(() => _repeatWeekly = v),
-            ),
-            const Divider(),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                l10n.liveProducts(_productIds.length),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              trailing: TextButton.icon(
-                key: const Key('liveChooseProducts'),
-                icon: const Icon(Icons.playlist_add),
-                label: Text(l10n.liveChooseProducts),
-                onPressed: () => unawaited(_pickProducts(items)),
-              ),
-            ),
-            for (final (index, id) in _productIds.indexed)
-              if (byId[id] case final item?)
-                ListTile(
-                  key: Key('liveProduct-$id'),
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  leading: Text('${index + 1}.'),
-                  title: Text(
-                    '${formatProductCode(item.code)} · ${item.title}',
-                  ),
-                  subtitle: Text(formatMillimes(item.priceMillimes)),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        key: Key('moveUp-$id'),
-                        tooltip: l10n.liveMoveUp,
-                        icon: const Icon(Icons.arrow_upward),
-                        onPressed: index == 0
-                            ? null
-                            : () => setState(
-                                () => _productIds = moveProduct(
-                                  _productIds,
-                                  index,
-                                  index - 1,
-                                ),
-                              ),
-                      ),
-                      IconButton(
-                        tooltip: l10n.delete,
-                        icon: const Icon(Icons.close),
-                        onPressed: () => setState(
-                          () => _productIds = [..._productIds]..remove(id),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            AppSpacing.actionGap,
-            FilledButton(
-              key: const Key('newLiveCreate'),
-              onPressed: _saving ? null : () => unawaited(_save()),
-              child: Text(
-                _editing != null
-                    ? l10n.save
-                    : (when == null ? l10n.newLiveCreate : l10n.liveSchedule),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

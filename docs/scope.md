@@ -1,9 +1,9 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.4, 28 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.6, 28 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
-> choice in 2.2). Written from the owner's
+> choice in 2.2; v1.6 adds product tags and subcategories in 18.6). Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -1132,6 +1132,17 @@ Asked for and approved by the owner on 22 Dec 2026.
 - A small recognition test (Tunisian speakers of French, live background noise) and a
   check of the model's licence come before the rest is built.
 
+## 18.6. Categories, tags and filtering (added 28 Dec 2026, v1.6)
+
+Asked for by the owner on 28 Dec 2026.
+
+- A large choice of categories, in groups with subcategories (for example accessoires,
+  bit noum, sala; and vestoett, mrawel, costume under 7wayej).
+- Products have tags, like lives (2.4). The seller ticks them in a ready-made list, for
+  products and for lives, and never types them.
+- Buyers filter by product name, description, category and tag, and see the matching
+  products as well as the lives.
+
 # 19. Changing this file
 
 1. The owner asks for the change.
@@ -1144,3 +1155,5 @@ Asked for and approved by the owner on 22 Dec 2026.
 - v1.2, 25 Dec 2026: face mask for the seller added (18.4).
 - v1.3, 27 Dec 2026: Arabic, French and English UI added (18.1).
 - v1.4, 28 Dec 2026: new or second-hand choice for the whole shop added (2.2).
+- v1.6, 28 Dec 2026: subcategories, product tags and wider buyer filters added (18.6).
+  v1.5 is the new buyer navigation, prepared on its own branch.

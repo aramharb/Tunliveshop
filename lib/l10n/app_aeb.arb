@@ -30,11 +30,14 @@
   "appLanguage": "El lougha",
   "navProfile": "Profil",
   "categoryAll": "Kol chay",
-  "categoryClothes": "7wayej",
-  "categoryShoes": "Sbabet",
-  "categoryBeauty": "Maquillage",
-  "categoryTech": "Electronique",
-  "categoryHome": "Dar",
+  "categoryName": "{category, select, hwayej{7wayej} hwayej_robe{Robe} hwayej_mrawel{Mrawel} hwayej_jean{Jean} hwayej_jupe{Jupe} hwayej_tricou{Tricou} hwayej_chemise{Chemise} hwayej_vestoett{Vestoett} hwayej_kabbout{Kabbout} hwayej_pull{Pull} hwayej_costume{Costume} hwayej_jebba{Jebba w lebsa ta9lidia} hwayej_sport{7wayej sport} hwayej_pyjama{Pyjama} hwayej_dakhili{7wayej dakhlania} hwayej_hijab{7ijab} sbabet{Sbabet} sbabet_sbadri{Sbadri} sbabet_sandale{Sandale} sbabet_botte{Botte} sbabet_talon{Talon} sbabet_claquette{Claquette} sbabet_mocassin{Mocassin} accessoires{Accessoires} accessoires_sac{Sac} accessoires_montre{Mongela} accessoires_bijoux{Bijoux} accessoires_lunettes{Nadharat} accessoires_foulard{Foulard} accessoires_ceinture{Sebta} accessoires_casquette{Casquette w bonnet} accessoires_portefeuille{Portefeuille} sghar{Sghar} sghar_bebe{Bebe} sghar_bnet{Bnet} sghar_wled{Wled} sghar_sbabet{Sbabet sghar} sghar_jouets{L3ab} sghar_poussette{Poussette} maquillage{Maquillage} maquillage_wejh{Wejh} maquillage_yeux{3inin} maquillage_levres{Chwereb} maquillage_ongles{Dhwefer} maquillage_parfum{Parfum} maquillage_peau{Creme w bachra} maquillage_cheveux{Ch3ar} electronique{Electronique} electronique_telephone{Telifoun} electronique_casque{Casque w kit} electronique_chargeur{Chargeur w cable} electronique_montre{Montre connectée} electronique_pc{PC w tablette} electronique_tv{TV} electronique_jeuxvideo{Jeux vidéo} electronique_photo{Appareil photo} electromenager{Electromenager} electromenager_frigo{Frigidaire} electromenager_machine{Machine ghsil} electromenager_four{Four w gaz} electromenager_climatiseur{Climatiseur} electromenager_petit{Petit electro} dar{Dar} dar_tapis{Zrabi} dar_rideaux{Rideaux} dar_lampe{Lampe} dar_decoration{Decoration} dar_mraya{Mraya} dar_jardin{Jnina} bitnoum{Bit noum} bitnoum_lit{Farch} bitnoum_matelas{Matelas} bitnoum_armoire{Khzena} bitnoum_draps{Drapet} bitnoum_couverture{Couverture w ghta} bitnoum_oreiller{Mkhadda} sala{Sala} sala_canape{Canapé} sala_table{Tawla} sala_meubletv{Meuble TV} sala_chaise{Kirsi} sala_coussin{Coussin} koujina{Koujina} koujina_fnajel{Fnajel w kisen} koujina_plats{S7oun} koujina_casseroles{Tnajer} koujina_nappe{Nappe} koujina_rangement{Rangement} sport{Sport} sport_equipement{Materiel sport} sport_velo{Bisklet} sport_foot{Koura} sport_camping{Camping} ktob{Ktob w 9raya} ktob_livres{Ktob} ktob_fournitures{Adawet 9raya} ktob_cartable{Cartable} ktob_jeux{Jeux w puzzle} artisanat{Artisanat} artisanat_fokhar{Fokhar} artisanat_margoum{Margoum} artisanat_cuivre{N7as} artisanat_bois{Khchab} other{}}",
+  "@categoryName": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "retry": "3awed",
   "cancel": "cancel",
   "pinnedItemTitle": "El 7aja elli tetbe3 taw",
@@ -228,6 +231,40 @@
   "itemStartPrice": "Soum el loul",
   "itemQuantity": "9addech fama",
   "itemCategory": "El categorie",
+  "categoryPickerTitle": "Khtar el categorie",
+  "categoryPickerSearch": "Lawej 3la categorie...",
+  "categoryPickerEmpty": "Mal9ina 7atta categorie",
+  "categoryWholeGroup": "Kol {group}",
+  "@categoryWholeGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "tagsTitle": "Khtar les tags",
+  "tagsCount": "{count}/10",
+  "@tagsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tagGroupForWhom": "L chkoun",
+  "tagGroupMaterial": "El matiere",
+  "tagGroupStyle": "El style",
+  "tagGroupOccasion": "El mounesba",
+  "tagGroupSeason": "El mousem",
+  "tagGroupExtras": "Zeda",
+  "tagName": "{tag, select, nsa{Nsa} rjel{Rjel} sghar{Sghar} bebe{Bebe} unisex{Unisex} coton{Coton} souf{Souf} jeld{Jeld} hrir{7rir} lin{Lin} denim{Jean} velours{Velours} khchab{Khchab} metal{7did} casual{Casual} chic{Chic} classique{Classique} sportif{Sportif} vintage{Vintage} moderne{Moderne} traditionnel{Ta9lidi} oversize{Oversize} ers{3ers} aid{3id} khedma{Khedma} sahra{Sahra} rentree{Rentrée} cadeau{Hdiya} sif{Sif} chta{Chta} rabi{Rbi3} khrif{Khrif} fripe{Fripe} promo{Promo} marque{Marque} faitmain{Khedmet yed} original{Original} tounsi{Tounsi} limite{Kemmia 9lila} other{}}",
+  "@tagName": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "itemSize": "El 9yes",
   "itemColor": "El lon",
   "itemDescription": "a3tini rayek",
@@ -251,7 +288,6 @@
   "studioInventory": "El stock mte3i",
   "liveEdit": "Badel el live",
   "liveDescription": "3la el live",
-  "liveTags": "Tags",
   "liveCover": "Taswira wala video lel live",
   "liveNow": "Taw",
   "liveLater": "Ba3d (7added wa9t)",
@@ -1305,7 +1341,9 @@
   "filterMinPrice": "Soum men (DT)",
   "filterMaxPrice": "Soum ila (DT)",
   "filterClear": "Fassa5 el kol",
-  "filterApply": "Warri el lives",
+  "filterApply": "Warri",
+  "discoveryProducts": "Produits",
+  "filterRemove": "Na77i el filtre",
   "@filterRatingAtLeast": {
     "placeholders": {
       "stars": {

@@ -1,3 +1,5 @@
+import 'package:souk_live/core/catalog/categories.dart';
+import 'package:souk_live/core/catalog/tags.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/text/arabizi.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -65,7 +67,7 @@ List<SellerItem> filterInventory(List<SellerItem> items, InventoryQuery q) {
         (i) =>
             matchesText(i) &&
             matchesStock(i) &&
-            (q.category == null || i.category == q.category) &&
+            (q.category == null || matchesCategory(i.category, q.category!)) &&
             (q.method == null || i.sellingMethod == q.method) &&
             (q.status == null || i.status == q.status),
       )
@@ -95,6 +97,7 @@ Result<SellerItem> validateItem(SellerItem item) {
       description: clean(item.description),
       size: clean(item.size),
       color: clean(item.color),
+      tags: normalizeTags(item.tags),
     ),
   );
 }
