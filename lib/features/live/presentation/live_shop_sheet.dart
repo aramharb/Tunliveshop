@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/app/theme/live_room_style.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
@@ -165,6 +166,7 @@ class _LiveShopSheetState extends ConsumerState<LiveShopSheet> {
                 prefixIcon: const Icon(Icons.search),
                 hintText: l10n.inventorySearchHint,
                 isDense: true,
+                contentPadding: AppSpacing.hintFieldDense,
               ),
               onChanged: (v) => setState(() => _search = v),
             ),

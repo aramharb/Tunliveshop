@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
@@ -310,7 +311,7 @@ class _FilterSheetState extends State<FilterSheet> {
                   ),
               ],
             ),
-            const SizedBox(height: 8),
+            AppSpacing.fieldGap,
             Row(
               children: [
                 Expanded(
@@ -336,7 +337,7 @@ class _FilterSheetState extends State<FilterSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            AppSpacing.actionGap,
             OverflowBar(
               alignment: MainAxisAlignment.spaceBetween,
               overflowAlignment: OverflowBarAlignment.end,
@@ -486,7 +487,12 @@ class _LiveList extends ConsumerWidget {
         },
         // Two tall cards per row, like the home grid.
         child: ListView.builder(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.page,
+            4,
+            AppSpacing.page,
+            16,
+          ),
           itemCount: rows + (state.nextPage == null ? 0 : 1),
           itemBuilder: (context, index) {
             if (index == rows) {

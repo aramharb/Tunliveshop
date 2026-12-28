@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/trust/domain/account_freeze.dart';
@@ -186,10 +187,10 @@ class _ReportHackedSheetState extends ConsumerState<ReportHackedSheet> {
     final theme = Theme.of(context);
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        20,
+        AppSpacing.page,
         0,
-        20,
-        20 + MediaQuery.viewInsetsOf(context).bottom,
+        AppSpacing.page,
+        AppSpacing.page + MediaQuery.viewInsetsOf(context).bottom,
       ),
       child: SingleChildScrollView(
         child: Column(
@@ -210,7 +211,7 @@ class _ReportHackedSheetState extends ConsumerState<ReportHackedSheet> {
               minLines: 2,
               decoration: InputDecoration(labelText: l10n.reportHackedNote),
             ),
-            const SizedBox(height: 8),
+            AppSpacing.actionGap,
             FilledButton(
               key: const Key('reportHackedSend'),
               style: FilledButton.styleFrom(

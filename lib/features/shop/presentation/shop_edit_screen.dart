@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/media/image_picker_service.dart';
 import 'package:souk_live/core/media/photo_image.dart';
@@ -185,7 +186,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       body: Form(
         key: _form,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.page),
           children: [
             Row(
               children: [
@@ -213,6 +214,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                 ),
               ],
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('shopName'),
               controller: _name,
@@ -220,13 +222,14 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
               validator: (v) =>
                   (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('shopDescription'),
               controller: _description,
               decoration: InputDecoration(labelText: l10n.shopDescription),
               maxLines: 3,
             ),
-            const SizedBox(height: 12),
+            AppSpacing.fieldGap,
             Text(l10n.shopCategories),
             Wrap(
               spacing: 6,
@@ -242,7 +245,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                   ),
               ],
             ),
-            const SizedBox(height: 12),
+            AppSpacing.fieldGap,
             Text(l10n.shopConditions),
             Wrap(
               spacing: 6,
@@ -258,6 +261,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                   ),
               ],
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('shopPhone'),
               controller: _phone,
@@ -274,6 +278,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                     : null;
               },
             ),
+            AppSpacing.fieldGap,
             DropdownButtonFormField<Governorate>(
               initialValue: _governorate,
               decoration: InputDecoration(labelText: l10n.addressGovernorate),
@@ -283,10 +288,12 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
               ],
               onChanged: (g) => setState(() => _governorate = g),
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               controller: _city,
               decoration: InputDecoration(labelText: l10n.shopCity),
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('shopDefaultFee'),
               controller: _defaultFee,
@@ -299,6 +306,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
               ),
               validator: (v) => fee(v, optional: false),
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('shopFreeDeliveryFrom'),
               controller: _freeFrom,
@@ -318,6 +326,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                     : null;
               },
             ),
+            AppSpacing.fieldGap,
             DropdownButtonFormField<int>(
               key: const Key('shopReturnWindow'),
               initialValue: _returnDays,
@@ -340,6 +349,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
               ],
               onChanged: (v) => setState(() => _returnDays = v ?? _returnDays),
             ),
+            AppSpacing.fieldGap,
             DropdownButtonFormField<int?>(
               key: const Key('shopDeliveryDays'),
               initialValue: _deliveryDays,
@@ -359,13 +369,15 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
               ],
               onChanged: (v) => setState(() => _deliveryDays = v),
             ),
+            AppSpacing.fieldGap,
             ExpansionTile(
               key: const Key('shopFeesPerGovernorate'),
               tilePadding: EdgeInsets.zero,
               title: Text(l10n.shopFeesPerGovernorate),
               subtitle: Text(l10n.shopFeesPerGovernorateHelp),
               children: [
-                for (final g in Governorate.values)
+                for (final g in Governorate.values) ...[
+                  if (g != Governorate.values.first) AppSpacing.fieldGap,
                   TextFormField(
                     key: Key('shopFee-${g.name}'),
                     controller: _fees[g],
@@ -378,13 +390,15 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                     ),
                     validator: (v) => fee(v, optional: true),
                   ),
+                ],
               ],
             ),
             for (final (key, controller, label) in [
               ('shopDeliveryPolicy', _deliveryPolicy, l10n.shopDeliveryPolicy),
               ('shopReturnPolicy', _returnPolicy, l10n.shopReturnPolicy),
               ('shopExchangePolicy', _exchangePolicy, l10n.shopExchangePolicy),
-            ])
+            ]) ...[
+              AppSpacing.fieldGap,
               TextFormField(
                 key: Key(key),
                 controller: controller,
@@ -392,7 +406,8 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                 maxLines: 3,
                 minLines: 1,
               ),
-            const SizedBox(height: 24),
+            ],
+            AppSpacing.actionGap,
             FilledButton(
               key: const Key('saveShop'),
               onPressed: _saving ? null : () => unawaited(_save()),

@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/shopping_mode.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/media/image_picker_service.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -76,7 +77,7 @@ class _StatusView extends ConsumerWidget {
       ),
     };
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.page),
       children: [
         ListTile(
           key: Key('applicationStatus-${application.status.name}'),
@@ -86,13 +87,13 @@ class _StatusView extends ConsumerWidget {
         ),
         if (application.ownerNote != null)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
             child: Text(
               l10n.sellerStatusReason(application.ownerNote!),
               key: const Key('applicationReason'),
             ),
           ),
-        const SizedBox(height: 16),
+        AppSpacing.actionGap,
         if (application.status == ApplicationStatus.refused)
           FilledButton(
             key: const Key('applyAgain'),
@@ -159,9 +160,10 @@ class _ApplicationFormState extends ConsumerState<_ApplicationForm> {
       key: _form,
       child: ListView(
         key: const Key('applicationForm'),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.page),
         children: [
           Text(l10n.sellerApplyIntro),
+          AppSpacing.fieldGap,
           TextFormField(
             key: const Key('applyShopName'),
             controller: _shopName,
@@ -169,6 +171,7 @@ class _ApplicationFormState extends ConsumerState<_ApplicationForm> {
             decoration: InputDecoration(labelText: l10n.sellerApplyShopName),
             validator: required,
           ),
+          AppSpacing.fieldGap,
           TextFormField(
             key: const Key('applyPhone'),
             controller: _phone,
@@ -181,6 +184,7 @@ class _ApplicationFormState extends ConsumerState<_ApplicationForm> {
                 ? l10n.ruleInvalidPhone
                 : null,
           ),
+          AppSpacing.fieldGap,
           DropdownButtonFormField<Governorate>(
             key: const Key('applyGovernorate'),
             isExpanded: true,
@@ -193,7 +197,7 @@ class _ApplicationFormState extends ConsumerState<_ApplicationForm> {
             onChanged: (g) => setState(() => _governorate = g),
             validator: (g) => g == null ? l10n.fieldRequired : null,
           ),
-          const SizedBox(height: 12),
+          AppSpacing.fieldGap,
           SegmentedButton<BusinessKind>(
             key: const Key('applyKind'),
             segments: [
@@ -213,6 +217,7 @@ class _ApplicationFormState extends ConsumerState<_ApplicationForm> {
             onSelectionChanged: (s) => setState(() => _kind = s.first),
           ),
           if (company) ...[
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('applyBusinessName'),
               controller: _businessName,
@@ -222,6 +227,7 @@ class _ApplicationFormState extends ConsumerState<_ApplicationForm> {
               ),
               validator: required,
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('applyRegistration'),
               controller: _registration,
@@ -233,7 +239,7 @@ class _ApplicationFormState extends ConsumerState<_ApplicationForm> {
                   (v?.trim().length ?? 0) < 3 ? l10n.fieldRequired : null,
             ),
           ],
-          const SizedBox(height: 12),
+          AppSpacing.fieldGap,
           for (final p in _Photo.values)
             ListTile(
               key: Key('applyPhoto-${p.name}'),
@@ -254,7 +260,7 @@ class _ApplicationFormState extends ConsumerState<_ApplicationForm> {
             l10n.sellerApplyPrivacy,
             style: Theme.of(context).textTheme.bodySmall,
           ),
-          const SizedBox(height: 16),
+          AppSpacing.actionGap,
           FilledButton(
             key: const Key('applySend'),
             onPressed: ready ? () => unawaited(_send(l10n)) : null,

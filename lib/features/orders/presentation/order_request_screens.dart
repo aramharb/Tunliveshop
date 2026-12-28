@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/media/image_picker_service.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/money.dart';
@@ -111,7 +112,7 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.page),
         children: [
           if (lineChoice)
             DropdownButtonFormField<String?>(
@@ -137,7 +138,7 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
                 }
               }),
             ),
-          const SizedBox(height: 8),
+          AppSpacing.fieldGap,
           Text(l10n.requestReason),
           RadioGroup<RequestReason>(
             groupValue: _reason,
@@ -154,6 +155,7 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
               ],
             ),
           ),
+          AppSpacing.fieldGap,
           TextField(
             key: const Key('requestDetails'),
             controller: _details,
@@ -164,6 +166,7 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
             onChanged: (_) => setState(() {}),
           ),
           if (widget.report) ...[
+            AppSpacing.fieldGap,
             CheckboxListTile(
               key: const Key('requestWantsReturn'),
               contentPadding: EdgeInsets.zero,
@@ -193,7 +196,7 @@ class _RequestFormScreenState extends ConsumerState<RequestFormScreen> {
               ],
             ),
           ],
-          const SizedBox(height: 16),
+          AppSpacing.actionGap,
           FilledButton(
             key: const Key('requestSend'),
             onPressed: ready ? () => unawaited(_send(kind)) : null,
@@ -358,7 +361,7 @@ class _RequestCard extends ConsumerWidget {
             if (r.refundMillimes case final refund?)
               Text(l10n.requestRefund(formatMillimes(refund))),
             Wrap(
-              spacing: 4,
+              spacing: 8,
               children: [
                 TextButton(
                   key: Key('requestMessages-${r.id}'),
@@ -605,7 +608,7 @@ class _RequestMessagesScreenState extends ConsumerState<RequestMessagesScreen> {
                 ? Center(child: Text(l10n.requestNoMessages))
                 : ListView(
                     key: const Key('requestMessageList'),
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(AppSpacing.page),
                     children: [
                       for (final m in messages)
                         Align(
@@ -636,7 +639,12 @@ class _RequestMessagesScreenState extends ConsumerState<RequestMessagesScreen> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.page,
+                8,
+                4,
+                8,
+              ),
               child: Row(
                 children: [
                   Expanded(
@@ -647,6 +655,7 @@ class _RequestMessagesScreenState extends ConsumerState<RequestMessagesScreen> {
                       decoration: InputDecoration(
                         hintText: l10n.requestMessageHint,
                         counterText: '',
+                        contentPadding: AppSpacing.hintField,
                       ),
                     ),
                   ),

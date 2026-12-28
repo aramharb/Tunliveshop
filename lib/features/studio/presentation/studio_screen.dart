@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/purchases/presentation/product_line_card.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -102,6 +103,7 @@ class StudioScreen extends ConsumerWidget {
                 key: Key('studioLine-${entry.key}'),
                 itemId: entry.key,
                 line: entry.value,
+                sideMargin: AppSpacing.page,
               ),
         ],
       ),

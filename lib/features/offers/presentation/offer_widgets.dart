@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -175,11 +176,12 @@ class _PriceInputDialogState extends State<PriceInputDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
+      scrollable: true,
       title: Text(widget.title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 8,
+        spacing: AppSpacing.field,
         children: [
           for (final line in widget.lines) Text(line),
           TextField(

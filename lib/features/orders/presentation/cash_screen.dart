@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -105,7 +106,8 @@ class _CashScreenState extends ConsumerState<CashScreen> {
                     : _picked.remove(o.order.id),
               ),
             ),
-          if (awaiting.isNotEmpty)
+          if (awaiting.isNotEmpty) ...[
+            AppSpacing.actionGap,
             FilledButton(
               key: const Key('recordSettlement'),
               onPressed: _picked.isEmpty || _busy
@@ -120,6 +122,7 @@ class _CashScreenState extends ConsumerState<CashScreen> {
                       ),
               ),
             ),
+          ],
           if (settlements.isNotEmpty) ...[
             const Divider(),
             Text(

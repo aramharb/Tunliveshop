@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/media/image_picker_service.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/result.dart';
@@ -91,7 +92,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
       body: Form(
         key: _form,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.page),
           children: [
             Center(
               child: CircleAvatar(
@@ -118,6 +119,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                 ),
               ],
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('nameField'),
               controller: _name,
@@ -125,6 +127,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               validator: (v) =>
                   (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('usernameField'),
               controller: _username,
@@ -137,6 +140,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   ? null
                   : l10n.ruleInvalidUsername,
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('phoneField'),
               controller: _phone,
@@ -154,7 +158,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     : null;
               },
             ),
-            const SizedBox(height: 24),
+            AppSpacing.actionGap,
             FilledButton(
               key: const Key('saveProfile'),
               onPressed: _saving ? null : () => unawaited(_save()),

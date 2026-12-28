@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/share/share_service.dart';
 import 'package:souk_live/features/orders/domain/order_dashboard.dart';
 import 'package:souk_live/core/money.dart';
@@ -96,20 +97,29 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.page,
+              8,
+              AppSpacing.page,
+              0,
+            ),
             child: TextField(
               key: const Key('ordersSearch'),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search),
                 hintText: l10n.ordersSearchHint,
                 isDense: true,
+                contentPadding: AppSpacing.hintFieldDense,
               ),
               onChanged: (v) => setState(() => _search = v),
             ),
           ),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.page,
+              vertical: 4,
+            ),
             child: Row(
               children: [
                 for (final stage in OrderStage.values)
@@ -126,7 +136,7 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
             child: Row(
               children: [
                 Expanded(

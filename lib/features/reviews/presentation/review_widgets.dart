@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -274,6 +275,7 @@ class _TextDialogState extends State<_TextDialog> {
         controller: _text,
         maxLines: 4,
         maxLength: maxReviewLength,
+        decoration: const InputDecoration(contentPadding: AppSpacing.hintField),
       ),
       actions: [
         TextButton(
@@ -317,11 +319,14 @@ class OrderReviewSection extends ConsumerWidget {
       );
     }
     if (!canReview(order, userId)) return const SizedBox.shrink();
-    return OutlinedButton.icon(
-      key: const Key('writeReview'),
-      icon: const Icon(Icons.star_outline),
-      label: Text(l10n.reviewWrite),
-      onPressed: () => unawaited(context.push(AppRoutes.reviewFor(order.id))),
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.field),
+      child: OutlinedButton.icon(
+        key: const Key('writeReview'),
+        icon: const Icon(Icons.star_outline),
+        label: Text(l10n.reviewWrite),
+        onPressed: () => unawaited(context.push(AppRoutes.reviewFor(order.id))),
+      ),
     );
   }
 }

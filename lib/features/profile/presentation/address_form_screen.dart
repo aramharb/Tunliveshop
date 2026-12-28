@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
@@ -136,19 +137,21 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
       body: Form(
         key: _form,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.page),
           children: [
             TextFormField(
               key: const Key('addressLabel'),
               controller: _label,
               decoration: InputDecoration(labelText: l10n.addressLabel),
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('addressRecipient'),
               controller: _recipient,
               decoration: InputDecoration(labelText: l10n.addressRecipient),
               validator: required,
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('addressPhone'),
               controller: _phone,
@@ -160,6 +163,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
               ),
               validator: (v) => phone(v, optional: false),
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('addressSecondPhone'),
               controller: _secondPhone,
@@ -170,6 +174,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
               ),
               validator: (v) => phone(v, optional: true),
             ),
+            AppSpacing.fieldGap,
             DropdownButtonFormField<Governorate>(
               key: const Key('addressGovernorate'),
               initialValue: _governorate,
@@ -181,23 +186,27 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
               onChanged: (g) => setState(() => _governorate = g),
               validator: (g) => g == null ? l10n.fieldRequired : null,
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('addressDelegation'),
               controller: _delegation,
               decoration: InputDecoration(labelText: l10n.addressDelegation),
               validator: required,
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('addressStreet'),
               controller: _street,
               decoration: InputDecoration(labelText: l10n.addressStreet),
               validator: required,
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               controller: _instructions,
               decoration: InputDecoration(labelText: l10n.addressInstructions),
               maxLines: 2,
             ),
+            AppSpacing.fieldGap,
             SwitchListTile(
               key: const Key('addressDefaultSwitch'),
               contentPadding: EdgeInsets.zero,
@@ -205,7 +214,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
               value: _isDefault,
               onChanged: (v) => setState(() => _isDefault = v),
             ),
-            const SizedBox(height: 16),
+            AppSpacing.actionGap,
             FilledButton(
               key: const Key('saveAddress'),
               onPressed: _saving ? null : () => unawaited(_save()),

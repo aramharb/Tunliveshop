@@ -7,6 +7,7 @@ import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/theme.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -576,6 +577,7 @@ class _ChatInputState extends ConsumerState<ChatInput> {
                 filled: true,
                 fillColor: Theme.of(context).colorScheme.surface,
                 border: const OutlineInputBorder(),
+                contentPadding: AppSpacing.hintFieldDense,
               ),
             ),
           ),

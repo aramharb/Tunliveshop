@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/media/image_picker_service.dart';
 import 'package:souk_live/core/media/photo_image.dart';
@@ -185,7 +186,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
         key: _form,
         child: ListView(
           key: const Key('liveForm'),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.page),
           children: [
             TextFormField(
               key: const Key('newLiveTitle'),
@@ -194,13 +195,14 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
               validator: (v) =>
                   (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               controller: _description,
               decoration: InputDecoration(labelText: l10n.liveDescription),
               maxLines: 3,
               minLines: 1,
             ),
-            const SizedBox(height: 12),
+            AppSpacing.fieldGap,
             Text(l10n.newLiveCategoryLabel),
             Wrap(
               spacing: 6,
@@ -213,6 +215,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
                   ),
               ],
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('liveTags'),
               controller: _tags,
@@ -221,6 +224,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
                 hintText: '#fripe #sbabet',
               ),
             ),
+            AppSpacing.fieldGap,
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: CircleAvatar(
@@ -235,7 +239,8 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
                 if (path != null && mounted) setState(() => _cover = path);
               },
             ),
-            if (_editing == null)
+            if (_editing == null) ...[
+              AppSpacing.fieldGap,
               SegmentedButton<bool>(
                 key: const Key('liveWhen'),
                 segments: [
@@ -247,6 +252,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
                     ? unawaited(_pickSchedule())
                     : setState(() => _scheduledAt = null),
               ),
+            ],
             if (when != null)
               ListTile(
                 key: const Key('liveScheduledAt'),
@@ -316,7 +322,7 @@ class _LiveFormScreenState extends ConsumerState<LiveFormScreen> {
                     ],
                   ),
                 ),
-            const SizedBox(height: 24),
+            AppSpacing.actionGap,
             FilledButton(
               key: const Key('newLiveCreate'),
               onPressed: _saving ? null : () => unawaited(_save()),

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/features/voice/domain/voice_model.dart';
 import 'package:souk_live/features/voice/presentation/voice_live_card.dart';
 import 'package:souk_live/features/voice/presentation/voice_model_card.dart';
@@ -69,7 +70,7 @@ class _VoiceTestScreenState extends ConsumerState<VoiceTestScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.voiceTestTitle)),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.page),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 8,

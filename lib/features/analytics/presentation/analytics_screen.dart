@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/core/result.dart';
@@ -94,7 +95,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
       ),
       body: ListView(
         key: const Key('analyticsList'),
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.page),
         children: [
           DropdownButton<FinanceRange>(
             key: const Key('analyticsRange'),
@@ -226,7 +227,15 @@ class _Stat extends StatelessWidget {
     dense: true,
     contentPadding: EdgeInsets.zero,
     title: Text(label),
-    trailing: Text(value, style: Theme.of(context).textTheme.titleSmall),
+    // A long value wraps instead of pushing the label out.
+    trailing: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 160),
+      child: Text(
+        value,
+        textAlign: TextAlign.end,
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+    ),
   );
 }
 

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/theme/filled_field_border.dart';
 import 'package:souk_live/app/theme/live_room_style.dart';
 
 /// App-wide look (owner, 16 Dec 2026): black like TikTok, with white for text
@@ -197,21 +198,13 @@ abstract final class AppTheme {
         hintStyle: const TextStyle(color: muted),
         labelStyle: const TextStyle(color: Color(0xFFB3B3B3)),
         floatingLabelStyle: const TextStyle(color: white),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
+        border: const FilledFieldBorder(),
+        enabledBorder: const FilledFieldBorder(),
+        focusedBorder: const FilledFieldBorder(
+          borderSide: BorderSide(color: white),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: white),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: live),
+        errorBorder: const FilledFieldBorder(
+          borderSide: BorderSide(color: live),
         ),
       ),
       bottomSheetTheme: const BottomSheetThemeData(

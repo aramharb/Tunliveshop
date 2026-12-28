@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -234,7 +235,7 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
             child: ListView(
               key: const Key('threadList'),
               reverse: true,
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.page),
               children: [
                 for (final m in messages.reversed)
                   _Bubble(
@@ -260,7 +261,12 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
           SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 8, 8),
+              padding: EdgeInsetsDirectional.fromSTEB(
+                sellerId == null ? AppSpacing.page : 4,
+                4,
+                4,
+                8,
+              ),
               child: Row(
                 children: [
                   if (sellerId != null)
@@ -282,6 +288,7 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                             ? l10n.buyChatHint
                             : l10n.messageHint,
                         counterText: '',
+                        contentPadding: AppSpacing.hintField,
                       ),
                     ),
                   ),
@@ -391,7 +398,7 @@ class _PendingChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 12),
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
     child: Row(
       children: [
         Expanded(child: child),
@@ -455,6 +462,7 @@ class _ReportDialogState extends State<_ReportDialog> {
         key: const Key('reportReason'),
         controller: _reason,
         maxLength: 500,
+        decoration: const InputDecoration(contentPadding: AppSpacing.hintField),
       ),
       actions: [
         TextButton(

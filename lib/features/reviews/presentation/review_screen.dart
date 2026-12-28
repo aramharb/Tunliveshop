@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/media/image_picker_service.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/result.dart';
@@ -43,7 +44,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.reviewWrite)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.page),
         children: [
           Text(
             l10n.reviewStars,
@@ -68,6 +69,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               ),
             ),
           ],
+          AppSpacing.fieldGap,
           TextField(
             key: const Key('reviewBody'),
             controller: _body,
@@ -75,6 +77,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
             maxLength: maxReviewLength,
             decoration: InputDecoration(labelText: l10n.reviewBody),
           ),
+          AppSpacing.fieldGap,
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -98,7 +101,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                 ),
             ],
           ),
-          const SizedBox(height: 16),
+          AppSpacing.actionGap,
           FilledButton(
             key: const Key('reviewSend'),
             onPressed: _draft.stars == 0 || _sending

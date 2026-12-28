@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/audience/domain/audience.dart';
@@ -528,6 +529,7 @@ class _BlockedWordsSheetState extends ConsumerState<BlockedWordsSheet> {
                     decoration: InputDecoration(
                       hintText: l10n.blockedWordHint,
                       counterText: '',
+                      contentPadding: AppSpacing.hintField,
                     ),
                     onSubmitted: (_) => unawaited(_add()),
                   ),
@@ -636,6 +638,7 @@ class _NewPollDialogState extends State<_NewPollDialog> {
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          spacing: AppSpacing.field,
           children: [
             TextField(
               key: const Key('pollQuestion'),

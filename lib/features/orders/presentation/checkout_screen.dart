@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -118,7 +119,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
       body: order == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppSpacing.page),
               children: [
                 Text(
                   l10n.orderTitle(formatOrderNumber(order.order.number)),
@@ -158,6 +159,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                   ),
                 ),
                 const Divider(),
+                AppSpacing.fieldGap,
                 Row(
                   children: [
                     Expanded(
@@ -239,7 +241,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(l10n.checkoutCashNote),
-                const SizedBox(height: 16),
+                AppSpacing.actionGap,
                 FilledButton(
                   key: const Key('confirmOrder'),
                   onPressed:

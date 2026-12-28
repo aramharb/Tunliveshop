@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/share/share_service.dart';
@@ -48,7 +49,7 @@ class OrderDetailsScreen extends ConsumerWidget {
         title: Text(l10n.orderTitle(formatOrderNumber(order.number))),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.page),
         children: [
           if (me != null) _SeenMarker(summary: summary, userId: me),
           Chip(
@@ -178,7 +179,7 @@ class OrderDetailsScreen extends ConsumerWidget {
               label: Text(l10n.printLabel),
               onPressed: () => unawaited(_shareLabels(ref, l10n, summary)),
             ),
-          const SizedBox(height: 16),
+          AppSpacing.actionGap,
           if (!asSeller && order.status == OrderStatus.open)
             FilledButton(
               key: const Key('goCheckout'),
@@ -198,7 +199,7 @@ class OrderDetailsScreen extends ConsumerWidget {
           if (asSeller)
             for (final (i, to) in orderNextSteps(order.status).indexed)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: AppSpacing.field),
                 child: i == 0
                     ? FilledButton(
                         key: Key('step-${to.name}'),
@@ -512,16 +513,21 @@ class _ReasonDialogState extends State<_ReasonDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
+    scrollable: true,
     title: Text(widget.title),
     content: Column(
       mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.field,
       children: [
         if (widget.note case final note?) Text(note),
         TextField(
           key: widget.fieldKey,
           controller: _reason,
           maxLength: 300,
-          decoration: InputDecoration(hintText: widget.hint),
+          decoration: InputDecoration(
+            hintText: widget.hint,
+            contentPadding: AppSpacing.hintField,
+          ),
           onChanged: (_) => setState(() {}),
         ),
       ],
@@ -570,9 +576,11 @@ class _DeliverDialogState extends State<_DeliverDialog> {
     final l10n = AppLocalizations.of(context);
     final cash = parseDinars(_amount.text);
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.deliverTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.field,
         children: [
           TextField(
             key: const Key('cashAmount'),
@@ -650,6 +658,7 @@ class _NoteDialogState extends State<_NoteDialog> {
         maxLength: sellerNoteMaxLength,
         maxLines: 4,
         minLines: 2,
+        decoration: const InputDecoration(contentPadding: AppSpacing.hintField),
       ),
       actions: [
         TextButton(
@@ -737,9 +746,11 @@ class _ShipmentDialogState extends State<_ShipmentDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.shipmentTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.field,
         children: [
           TextField(
             key: const Key('shipmentCarrier'),

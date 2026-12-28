@@ -8,6 +8,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -113,7 +114,9 @@ class HomeScreen extends ConsumerWidget {
                     // Two tall cards per row, like a short-video grid.
                     for (var i = 0; i < now.length; i += 2)
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.page,
+                        ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -161,7 +164,7 @@ class _SearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.page, 8, 4, 8),
       child: Row(
         children: [
           Expanded(

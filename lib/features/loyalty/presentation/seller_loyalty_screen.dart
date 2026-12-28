@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
@@ -21,7 +22,7 @@ class SellerLoyaltyScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.sellerLoyaltyTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.page),
         children: [
           if (stats != null) ...[
             Text(
@@ -129,7 +130,7 @@ class _ProgramFormState extends ConsumerState<_ProgramForm> {
     final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 8,
+      spacing: AppSpacing.field,
       children: [
         SwitchListTile(
           key: const Key('loyaltyActive'),
@@ -197,6 +198,7 @@ class _ProgramFormState extends ConsumerState<_ProgramForm> {
             l10n.ruleInvalidLoyalty,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
+        const SizedBox(height: AppSpacing.action - 2 * AppSpacing.field),
         FilledButton(
           key: const Key('loyaltySave'),
           onPressed: _saving ? null : _save,

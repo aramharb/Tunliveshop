@@ -27,10 +27,18 @@ Map<String, List<Purchase>> purchasesByProduct(List<Purchase> purchases) {
 /// seller passes a buyer who does not confirm to the next one in one tap
 /// (FE-19).
 class ProductLineCard extends ConsumerWidget {
-  const ProductLineCard({required this.itemId, required this.line, super.key});
+  const ProductLineCard({
+    required this.itemId,
+    required this.line,
+    this.sideMargin = 12,
+    super.key,
+  });
 
   final String itemId;
   final List<Purchase> line;
+
+  /// Space at both sides of the card; a page passes its own side margin.
+  final double sideMargin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,7 +46,7 @@ class ProductLineCard extends ConsumerWidget {
     final item = ref.watch(itemProvider(itemId)).value;
     final buyers = buyersInLine(line);
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      margin: EdgeInsets.symmetric(horizontal: sideMargin, vertical: 4),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Column(

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/media/photo_image.dart';
 import 'package:souk_live/core/money.dart';
@@ -66,19 +67,28 @@ class _SearchAndFilters extends ConsumerWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.page,
+            8,
+            AppSpacing.page,
+            0,
+          ),
           child: TextField(
             key: const Key('inventorySearch'),
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.search),
               hintText: l10n.inventorySearchHint,
+              contentPadding: AppSpacing.hintField,
             ),
             onChanged: (text) => notifier.update(q.copyWith(text: text)),
           ),
         ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.page,
+            vertical: 4,
+          ),
           child: Row(
             spacing: 6,
             children: [

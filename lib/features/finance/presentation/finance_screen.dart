@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/share/share_service.dart';
@@ -468,6 +469,7 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
               ],
               onChanged: (c) => setState(() => _category = c ?? _category),
             ),
+            AppSpacing.fieldGap,
             TextField(
               key: const Key('expenseAmount'),
               controller: _amount,
@@ -479,12 +481,14 @@ class _ExpenseDialogState extends State<_ExpenseDialog> {
                 errorText: _invalid ? l10n.expenseInvalid : null,
               ),
             ),
+            AppSpacing.fieldGap,
             TextField(
               key: const Key('expenseNote'),
               controller: _note,
               maxLength: 200,
               decoration: InputDecoration(labelText: l10n.expenseNote),
             ),
+            AppSpacing.fieldGap,
             TextButton.icon(
               key: const Key('expenseDate'),
               icon: const Icon(Icons.event_outlined),

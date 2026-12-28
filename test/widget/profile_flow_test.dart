@@ -51,6 +51,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('addressStreet')), 'Nahj 5');
     await tester.tap(find.byKey(const Key('addressDefaultSwitch')));
     await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('saveAddress')));
     await tester.tap(find.byKey(const Key('saveAddress')));
     await tester.pumpAndSettle();
 

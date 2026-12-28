@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/media/image_picker_service.dart';
 import 'package:souk_live/core/media/photo_image.dart';
@@ -148,7 +149,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       body: Form(
         key: _form,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.page),
           children: [
             SizedBox(
               height: 88,
@@ -178,6 +179,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                 ],
               ),
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('itemTitle'),
               controller: _title,
@@ -185,6 +187,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
               validator: (v) =>
                   (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
             ),
+            AppSpacing.fieldGap,
             SegmentedButton<SellingMethod>(
               key: const Key('itemMethod'),
               segments: [
@@ -197,6 +200,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
               selected: {_method},
               onSelectionChanged: (s) => setState(() => _method = s.first),
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('itemPrice'),
               controller: _price,
@@ -219,6 +223,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                 return null;
               },
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('itemStock'),
               controller: _stock,
@@ -229,6 +234,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                 return n == null || n < 0 ? l10n.ruleInvalidItem : null;
               },
             ),
+            AppSpacing.fieldGap,
             DropdownButtonFormField<String>(
               key: const Key('itemCategory'),
               initialValue: _category,
@@ -242,7 +248,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
               ],
               onChanged: (c) => setState(() => _category = c ?? _category),
             ),
-            const SizedBox(height: 8),
+            AppSpacing.fieldGap,
             Wrap(
               spacing: 6,
               children: [
@@ -256,14 +262,17 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                   ),
               ],
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               controller: _size,
               decoration: InputDecoration(labelText: l10n.itemSize),
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               controller: _color,
               decoration: InputDecoration(labelText: l10n.itemColor),
             ),
+            AppSpacing.fieldGap,
             TextFormField(
               key: const Key('itemDescription'),
               controller: _description,
@@ -271,6 +280,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
               maxLines: 3,
               minLines: 1,
             ),
+            AppSpacing.fieldGap,
             SwitchListTile(
               key: const Key('itemLiveOnly'),
               contentPadding: EdgeInsets.zero,
@@ -279,7 +289,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
               value: _liveOnly,
               onChanged: (v) => setState(() => _liveOnly = v),
             ),
-            const SizedBox(height: 16),
+            AppSpacing.actionGap,
             Row(
               spacing: 12,
               children: [

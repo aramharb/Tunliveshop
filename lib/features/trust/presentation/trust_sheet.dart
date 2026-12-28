@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/trust/domain/trust.dart';
@@ -101,61 +102,68 @@ class _TrustSheetState extends ConsumerState<TrustSheet> {
         16,
         16 + MediaQuery.viewInsetsOf(context).bottom,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            state,
-            key: const Key('trustState'),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          if (until != null)
-            Text(l10n.trustUntil(DateFormat('dd/MM/yyyy').format(until))),
-          const SizedBox(height: 8),
-          Text(
-            l10n.trustReservations(
-              trust.openReservations,
-              trust.reservationLimit,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              state,
+              key: const Key('trustState'),
+              style: Theme.of(context).textTheme.titleMedium,
             ),
-            key: const Key('trustReservations'),
-          ),
-          const SizedBox(height: 8),
-          Text(l10n.trustWhy, style: Theme.of(context).textTheme.bodySmall),
-          if (trust.isLimited) ...[
-            const SizedBox(height: 16),
-            switch (trust.appealStatus) {
-              AppealStatus.open => Text(
-                l10n.trustAppealOpen,
-                key: const Key('trustAppealOpen'),
+            if (until != null)
+              Text(l10n.trustUntil(DateFormat('dd/MM/yyyy').format(until))),
+            const SizedBox(height: 8),
+            Text(
+              l10n.trustReservations(
+                trust.openReservations,
+                trust.reservationLimit,
               ),
-              _ => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (trust.appealStatus == AppealStatus.answered)
-                    Text(l10n.trustAppealAnswered),
-                  Text(
-                    l10n.trustAppeal,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  TextField(
-                    key: const Key('trustAppealText'),
-                    controller: _message,
-                    maxLength: 500,
-                    maxLines: 3,
-                    minLines: 2,
-                    decoration: InputDecoration(hintText: l10n.trustAppealHint),
-                  ),
-                  FilledButton(
-                    key: const Key('trustAppealSend'),
-                    onPressed: _sending ? null : () => unawaited(_send()),
-                    child: Text(l10n.trustAppealSend),
-                  ),
-                ],
-              ),
-            },
+              key: const Key('trustReservations'),
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.trustWhy, style: Theme.of(context).textTheme.bodySmall),
+            if (trust.isLimited) ...[
+              const SizedBox(height: 16),
+              switch (trust.appealStatus) {
+                AppealStatus.open => Text(
+                  l10n.trustAppealOpen,
+                  key: const Key('trustAppealOpen'),
+                ),
+                _ => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (trust.appealStatus == AppealStatus.answered)
+                      Text(l10n.trustAppealAnswered),
+                    Text(
+                      l10n.trustAppeal,
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
+                    AppSpacing.fieldGap,
+                    TextField(
+                      key: const Key('trustAppealText'),
+                      controller: _message,
+                      maxLength: 500,
+                      maxLines: 3,
+                      minLines: 2,
+                      decoration: InputDecoration(
+                        hintText: l10n.trustAppealHint,
+                        contentPadding: AppSpacing.hintField,
+                      ),
+                    ),
+                    AppSpacing.actionGap,
+                    FilledButton(
+                      key: const Key('trustAppealSend'),
+                      onPressed: _sending ? null : () => unawaited(_send()),
+                      child: Text(l10n.trustAppealSend),
+                    ),
+                  ],
+                ),
+              },
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
