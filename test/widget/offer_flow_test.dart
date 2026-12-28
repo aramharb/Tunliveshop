@@ -9,7 +9,7 @@ import 'package:souk_live/features/purchases/domain/purchase.dart';
 import '../support/pump_app.dart';
 
 /// P3-07: a buyer offers a price from the live shop and accepts the
-/// seller's counter; the seller answers from the Offres tab.
+/// seller's counter; the seller answers from the Offres panel.
 void main() {
   testWidgets('buyer offers, then accepts the counter', (tester) async {
     final db = FakeBackend(latency: Duration.zero);
@@ -62,7 +62,7 @@ void main() {
     expect(find.byKey(const Key('buyerOffers')), findsNothing);
   });
 
-  testWidgets('seller counters an offer from the Offres tab', (tester) async {
+  testWidgets('seller counters an offer from the Offres panel', (tester) async {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
     await pumpApp(tester, db, signInAsSeller: true);
@@ -87,7 +87,12 @@ void main() {
       amountMillimes: 30000,
     );
     await tester.pumpAndSettle();
-    expect(find.text('Offres (1)'), findsOneWidget);
+    // The count of waiting offers is on the button, over the video.
+    Finder waiting(String count) => find.descendant(
+      of: find.byKey(const Key('tab-offers')),
+      matching: find.text(count),
+    );
+    expect(waiting('1'), findsOneWidget);
     await tester.tap(find.byKey(const Key('tab-offers')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('sellerOffer-o1')), findsOneWidget);
@@ -103,7 +108,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(db.offers['o1']!.status, OfferStatus.countered);
     expect(db.offers['o1']!.counterMillimes, 38000);
-    expect(find.text('Offres'), findsOneWidget);
+    expect(waiting('1'), findsNothing);
     expect(find.byKey(const Key('offerCounter-o1')), findsNothing);
   });
 }

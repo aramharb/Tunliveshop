@@ -74,8 +74,7 @@ void main() {
     await tester.pumpAndSettle();
     final liveId = db.lives.values.singleWhere((l) => l.sellerId == 's1').id;
 
-    await tester.tap(find.byKey(const Key('tab-chat')));
-    await tester.pumpAndSettle();
+    // The chat is always on the video, no tab to open.
     await tester.enterText(find.byKey(const Key('chatInput')), 'Mar7ba bikom');
     await tester.tap(find.byKey(const Key('chatSend')));
     await tester.pumpAndSettle();

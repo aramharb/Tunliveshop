@@ -15,8 +15,9 @@ abstract final class _Raw {
   static const white24 = Color(0x3DFFFFFF);
   static const white20 = Color(0x33FFFFFF);
 
-  /// Black at 85 %, 62 %, 55 %, 40 %, 33 % and 0 % opacity.
+  /// Black at 85 %, 80 %, 62 %, 55 %, 40 %, 33 % and 0 % opacity.
   static const black85 = Color(0xD9000000);
+  static const black80 = Color(0xCC000000);
   static const black55 = Color(0x8C000000);
   static const black40 = Color(0x66000000);
   static const black62 = Color(0x9E000000);
@@ -45,6 +46,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     required this.onStateFill,
     required this.accent,
     required this.dock,
+    required this.panel,
     required this.chip,
     required this.backdrop,
     required this.scrimTop,
@@ -100,6 +102,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     onStateFill: _Raw.white,
     accent: _Raw.live,
     dock: _Raw.black62,
+    panel: _Raw.black80,
     chip: _Raw.white20,
     backdrop: _Raw.black,
     scrimTop: [_Raw.black55, _Raw.black00],
@@ -170,6 +173,9 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
   /// The dark glass card that holds the product on show and its buttons,
   /// and the small tags inside it.
   final Color dock, chip;
+
+  /// A bottom panel with lists to read: the video still shows behind it.
+  final Color panel;
 
   /// Behind the video.
   final Color backdrop;
@@ -262,6 +268,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     Color? onStateFill,
     Color? accent,
     Color? dock,
+    Color? panel,
     Color? chip,
     Color? backdrop,
     List<Color>? scrimTop,
@@ -314,6 +321,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
     onStateFill: onStateFill ?? this.onStateFill,
     accent: accent ?? this.accent,
     dock: dock ?? this.dock,
+    panel: panel ?? this.panel,
     chip: chip ?? this.chip,
     backdrop: backdrop ?? this.backdrop,
     scrimTop: scrimTop ?? this.scrimTop,
@@ -377,6 +385,7 @@ class LiveRoomStyle extends ThemeExtension<LiveRoomStyle> {
       onStateFill: c(onStateFill, other.onStateFill),
       accent: c(accent, other.accent),
       dock: c(dock, other.dock),
+      panel: c(panel, other.panel),
       chip: c(chip, other.chip),
       backdrop: c(backdrop, other.backdrop),
       scrimTop: cs(scrimTop, other.scrimTop),

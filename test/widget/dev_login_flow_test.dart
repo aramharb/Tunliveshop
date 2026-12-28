@@ -74,8 +74,12 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
+    await tester.tap(find.byKey(const Key('tab-buyers')));
+    await tester.pumpAndSettle();
     expect(find.text('1. Mariem'), findsOneWidget);
     expect(find.byKey(const Key('pass-p1')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('closeSellerPanel')));
+    await tester.pumpAndSettle();
     // Leave the live screen so its fake-buyer timer stops.
     await tester.tap(find.byKey(const Key('endLive')));
     await tester.pumpAndSettle();

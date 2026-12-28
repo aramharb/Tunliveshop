@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:souk_live/app/theme/live_room_style.dart';
 import 'package:souk_live/features/analytics/presentation/live_stats_sheet.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
@@ -103,9 +104,12 @@ class _ElapsedChipState extends State<ElapsedChip> {
   }
 }
 
-/// Mic, camera on/off, camera switch and face mask for the seller.
+/// Mic, camera on/off, camera switch and face mask for the seller: one tall
+/// see-through box in the side column over the video.
 class BroadcastControlsBar extends ConsumerWidget {
   const BroadcastControlsBar({required this.liveId, super.key});
+
+  static const double buttonSize = 44;
 
   final String liveId;
 
@@ -139,52 +143,77 @@ class BroadcastControlsBar extends ConsumerWidget {
     final controls = ref.watch(broadcastProvider(liveId));
     final notifier = ref.read(broadcastProvider(liveId).notifier);
     final maskSupported = ref.watch(faceMaskSupportedProvider).value ?? false;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        IconButton.filledTonal(
-          key: const Key('toggleMic'),
-          tooltip: controls.micOn ? l10n.micOff : l10n.micOn,
-          isSelected: !controls.micOn,
-          icon: Icon(controls.micOn ? Icons.mic : Icons.mic_off),
-          onPressed: () => unawaited(notifier.toggleMic()),
-        ),
-        const SizedBox(width: 12),
-        IconButton.filledTonal(
-          key: const Key('toggleCamera'),
-          tooltip: controls.cameraOn ? l10n.cameraOff : l10n.cameraOn,
-          isSelected: !controls.cameraOn,
-          icon: Icon(controls.cameraOn ? Icons.videocam : Icons.videocam_off),
-          onPressed: () => unawaited(notifier.toggleCamera()),
-        ),
-        const SizedBox(width: 12),
-        IconButton.filledTonal(
-          key: const Key('switchCamera'),
-          tooltip: l10n.switchCamera,
-          icon: const Icon(Icons.cameraswitch),
-          onPressed: controls.cameraOn
-              ? () => unawaited(notifier.switchCamera())
-              : null,
-        ),
-        if (maskSupported) ...[
-          const SizedBox(width: 12),
-          IconButton.filledTonal(
-            key: const Key('toggleFaceMask'),
-            tooltip: controls.faceMaskOn ? l10n.faceMaskOff : l10n.faceMaskOn,
-            isSelected: controls.faceMaskOn,
-            icon: const Icon(Icons.theater_comedy),
-            onPressed: () async {
-              if (controls.faceMaskOn && !await _confirmMaskOff(context)) {
-                return;
-              }
-              if (context.mounted) await notifier.toggleFaceMask();
-            },
+    final st = LiveRoomStyle.of(context);
+    // White when the state is not the usual one (mic off, camera off, mask on).
+    final style = IconButton.styleFrom(
+      foregroundColor: st.text,
+      disabledForegroundColor: st.textMuted,
+      fixedSize: const Size.square(buttonSize),
+      minimumSize: const Size.square(buttonSize),
+      padding: EdgeInsets.zero,
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    );
+    final selected = style.copyWith(
+      backgroundColor: WidgetStatePropertyAll(st.actionFill),
+      foregroundColor: WidgetStatePropertyAll(st.onActionFill),
+    );
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      decoration: BoxDecoration(
+        color: st.dock,
+        borderRadius: BorderRadius.circular(st.railRadius),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            key: const Key('toggleMic'),
+            tooltip: controls.micOn ? l10n.micOff : l10n.micOn,
+            isSelected: !controls.micOn,
+            style: controls.micOn ? style : selected,
+            icon: Icon(controls.micOn ? Icons.mic : Icons.mic_off),
+            onPressed: () => unawaited(notifier.toggleMic()),
           ),
+          IconButton(
+            key: const Key('toggleCamera'),
+            tooltip: controls.cameraOn ? l10n.cameraOff : l10n.cameraOn,
+            isSelected: !controls.cameraOn,
+            style: controls.cameraOn ? style : selected,
+            icon: Icon(controls.cameraOn ? Icons.videocam : Icons.videocam_off),
+            onPressed: () => unawaited(notifier.toggleCamera()),
+          ),
+          IconButton(
+            key: const Key('switchCamera'),
+            tooltip: l10n.switchCamera,
+            style: style,
+            icon: const Icon(Icons.cameraswitch),
+            onPressed: controls.cameraOn
+                ? () => unawaited(notifier.switchCamera())
+                : null,
+          ),
+          if (maskSupported)
+            IconButton(
+              key: const Key('toggleFaceMask'),
+              tooltip: controls.faceMaskOn ? l10n.faceMaskOff : l10n.faceMaskOn,
+              isSelected: controls.faceMaskOn,
+              style: controls.faceMaskOn ? selected : style,
+              icon: const Icon(Icons.theater_comedy),
+              onPressed: () async {
+                if (controls.faceMaskOn && !await _confirmMaskOff(context)) {
+                  return;
+                }
+                if (context.mounted) await notifier.toggleFaceMask();
+              },
+            ),
         ],
-      ],
+      ),
     );
   }
 }
+
+/// Where messages sit on the seller's full-screen video: in the middle, but
+/// clear of the chat in the lower half.
+const Alignment _aboveTheChat = Alignment(0, -0.35);
 
 /// A clear message over the video while the network is being recovered.
 class ReconnectMessage extends StatelessWidget {
@@ -192,7 +221,8 @@ class ReconnectMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return Align(
+      alignment: _aboveTheChat,
       child: Card(
         key: const Key('reconnectMessage'),
         child: Padding(
@@ -224,7 +254,8 @@ class CameraOffNotice extends StatelessWidget {
   Widget build(BuildContext context) {
     return ColoredBox(
       color: Colors.black87,
-      child: Center(
+      child: Align(
+        alignment: _aboveTheChat,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

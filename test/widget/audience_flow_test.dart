@@ -129,8 +129,6 @@ void main() {
       text: 'raqmi 22 333 444',
     );
 
-    await tester.tap(find.byKey(const Key('tab-chat')));
-    await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('chatFilter-questions')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('chatFilter-questions')));
