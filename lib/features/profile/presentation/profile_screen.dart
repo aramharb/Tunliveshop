@@ -12,6 +12,7 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/env/app_env.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/media/photo_image.dart';
+import 'package:souk_live/features/following/presentation/followed_sellers.dart';
 import 'package:souk_live/features/messages/presentation/message_providers.dart';
 import 'package:souk_live/features/notifications/presentation/notification_providers.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
@@ -36,6 +37,9 @@ class ProfileScreen extends ConsumerWidget {
     final unread = ref.watch(unreadNotificationCountProvider);
     final unreadMessages = ref.watch(unreadConversationCountProvider);
     final frozen = ref.watch(myFreezeProvider).value?.isFrozen ?? false;
+    final web = ref.watch(webDashboardProvider);
+    // Following and saving belong to the buyer side (scope 14).
+    final buying = !web && (shopping || !(user?.isSeller ?? false));
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navProfile)),
       body: ListView(
@@ -62,6 +66,15 @@ class ProfileScreen extends ConsumerWidget {
                 ].join(' · '),
               ),
             ),
+          if (buying) ...[
+            const FollowedSellers(),
+            ListTile(
+              key: const Key('saved'),
+              leading: const Icon(Icons.bookmark_outline),
+              title: Text(l10n.profileSaved),
+              onTap: () => unawaited(context.push(AppRoutes.saved)),
+            ),
+          ],
           ListTile(
             key: const Key('editProfile'),
             leading: const Icon(Icons.edit_outlined),
@@ -102,7 +115,7 @@ class ProfileScreen extends ConsumerWidget {
             onTap: () => unawaited(context.push(AppRoutes.messages)),
           ),
           // No buyer side on the web dashboard (P4-08).
-          if ((user?.isSeller ?? false) && !ref.watch(webDashboardProvider))
+          if ((user?.isSeller ?? false) && !web)
             ListTile(
               key: Key(shopping ? 'switchToSelling' : 'switchToBuying'),
               leading: Icon(

@@ -8,7 +8,8 @@ import '../support/pump_app.dart';
 import '../support/recording_share.dart';
 
 /// P3-01: a buyer shares a live, follows its seller, keeps a product, saves
-/// a search, and finds all of it on the Following tab.
+/// a search, and finds all of it from the profile: the seller under Suivies,
+/// the rest on the saved page.
 void main() {
   testWidgets('follow, bookmark, share, saved search', (tester) async {
     final db = FakeBackend(latency: Duration.zero);
@@ -23,6 +24,7 @@ void main() {
     expect(find.byKey(const Key('followingDiscover')), findsNothing);
 
     // Live l1 belongs to Sabbat Sami (s2).
+    await openLives(tester);
     await tester.tap(find.byKey(const Key('live-l1')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('shareLive')));
@@ -69,12 +71,26 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
 
-    // Following shows the seller's live, the seller, the product, the search.
-    await tester.tap(find.text('suivis'));
+    // The profile shows the seller; a tap opens the shop.
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Suivies'), findsOneWidget);
+    final seller = find.byKey(const Key('followedSeller-s2'));
+    expect(
+      find.descendant(of: seller, matching: find.text('Sabbat Sami')),
+      findsOneWidget,
+    );
+    await tester.tap(seller);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('shopPage')), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    // The saved page shows the seller's live, the product, the search.
+    await tester.tap(find.byKey(const Key('saved')));
     await tester.pumpAndSettle();
     expect(find.text('Live tawa'), findsOneWidget);
     expect(find.byKey(const Key('live-l1')), findsOneWidget);
-    expect(find.byKey(const Key('followedSeller-s2')), findsOneWidget);
     expect(find.byKey(const Key('markedItem-s2-2')), findsOneWidget);
     final saved = db.savedSearches.values.single;
     await scrollTo(tester, find.byKey(Key('savedSearch-${saved.id}')));
@@ -89,5 +105,35 @@ void main() {
     );
     expect(find.byKey(const Key('live-l1')), findsOneWidget);
     expect(find.byKey(const Key('live-l2')), findsNothing);
+  });
+
+  testWidgets('Suivies lists every followed seller and drops an unfollowed '
+      'one', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    db.follows['b1'] = {'s2', 's3', 's4', 's5', 's6'};
+    await pumpApp(tester, db, signInAsSeller: false);
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    for (final id in ['s2', 's3', 's4', 's5', 's6']) {
+      final seller = find.byKey(Key('followedSeller-$id'));
+      await tester.scrollUntilVisible(
+        seller,
+        60,
+        scrollable: find.descendant(
+          of: find.byKey(const Key('followedSellers')),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      expect(seller, findsOneWidget);
+    }
+    await tester.tap(find.byKey(const Key('followedSeller-s6')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('unfollow')));
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('followedSeller-s5')), findsOneWidget);
+    expect(find.byKey(const Key('followedSeller-s6')), findsNothing);
   });
 }

@@ -10,7 +10,9 @@ import 'package:souk_live/features/auth/data/auth_repository.dart';
 import 'package:souk_live/features/auth/data/fake_auth_repository.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
+import 'package:souk_live/features/discovery/data/fake_product_feed_repository.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
+import 'package:souk_live/features/discovery/data/product_feed_repository.dart';
 import 'package:souk_live/features/finance/data/fake_finance_repository.dart';
 import 'package:souk_live/features/finance/data/finance_repository.dart';
 import 'package:souk_live/features/notifications/data/fake_notification_repository.dart';
@@ -77,6 +79,13 @@ ItemRepository itemRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
 @Riverpod(keepAlive: true)
 LiveRepository liveRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
     ? FakeLiveRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// Products on sale for the buyer's Accueil (P4-14).
+@Riverpod(keepAlive: true)
+ProductFeedRepository productFeedRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeProductFeedRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 @Riverpod(keepAlive: true)

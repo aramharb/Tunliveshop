@@ -13,6 +13,7 @@ import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
+import 'package:souk_live/features/discovery/presentation/category_icon.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_screen.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
@@ -22,9 +23,9 @@ import 'package:souk_live/features/shop/data/shop_repository.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-part 'home_screen.g.dart';
+part 'lives_screen.g.dart';
 
-/// Lives for the home feed: on now first (most viewers), then upcoming.
+/// Lives for the Live tab: on now first (most viewers), then upcoming.
 @riverpod
 Future<List<LiveSession>> homeLives(Ref ref) async {
   final result = await ref
@@ -37,7 +38,7 @@ Future<List<LiveSession>> homeLives(Ref ref) async {
 }
 
 /// Lives picked for the signed-in buyer, best first (P3-03); empty when
-/// signed out. The home lists follow this order.
+/// signed out. The Live tab follows this order.
 @riverpod
 Future<List<Recommendation>> forYou(Ref ref) async {
   final me = ref.watch(currentUserProvider).value?.id;
@@ -61,9 +62,9 @@ Future<List<String>> homeSellers(Ref ref, HomeSellerKind kind) async {
   };
 }
 
-/// Buyer home (scope 14): what is live now and what is coming.
-class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key});
+/// The buyer's Live tab (scope 14): what is live now and what is coming.
+class LivesScreen extends ConsumerWidget {
+  const LivesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -226,15 +227,6 @@ class _Title extends StatelessWidget {
 class _CategoryRow extends ConsumerWidget {
   const _CategoryRow();
 
-  static IconData _icon(String category) => switch (category) {
-    Categories.clothes => Icons.checkroom,
-    Categories.shoes => Icons.directions_run,
-    Categories.beauty => Icons.face_retouching_natural,
-    Categories.tech => Icons.headphones,
-    Categories.home => Icons.chair_outlined,
-    _ => Icons.category_outlined,
-  };
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -282,7 +274,7 @@ class _CategoryRow extends ConsumerWidget {
                           color: AppTheme.surface2,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Icon(_icon(category), size: 30),
+                        child: Icon(categoryIcon(category), size: 30),
                       ),
                     ],
                   ),

@@ -15,11 +15,11 @@ import 'package:souk_live/features/social/presentation/social_providers.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// Buyer's Following tab (scope 3.2, 3.3, 14; P3-01): followed sellers'
-/// lives on air and coming up, the sellers, bookmarked lives and products,
-/// and saved searches.
-class FollowingScreen extends ConsumerWidget {
-  const FollowingScreen({super.key});
+/// What the buyer keeps (scope 3.2, 3.3, 14; P3-01), opened from the profile:
+/// followed sellers' lives on air and coming up, bookmarked lives and
+/// products, and saved searches. The sellers themselves are on the profile.
+class SavedScreen extends ConsumerWidget {
+  const SavedScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,13 +33,17 @@ class FollowingScreen extends ConsumerWidget {
     final searches = ref.watch(mySavedSearchesProvider).value ?? const [];
     final liveMarks = bookmarks.where((b) => b.liveId != null).toList();
     final itemMarks = bookmarks.where((b) => b.itemId != null).toList();
-    final empty = followed.isEmpty && bookmarks.isEmpty && searches.isEmpty;
+    final empty =
+        feed.now.isEmpty &&
+        feed.upcoming.isEmpty &&
+        bookmarks.isEmpty &&
+        searches.isEmpty;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navFollowing)),
+      appBar: AppBar(title: Text(l10n.profileSaved)),
       body: empty
           ? const _Empty()
           : ListView(
-              key: const Key('followingList'),
+              key: const Key('savedList'),
               children: [
                 if (feed.now.isNotEmpty) ...[
                   _Title(l10n.followingLiveNow),
@@ -48,10 +52,6 @@ class FollowingScreen extends ConsumerWidget {
                 if (feed.upcoming.isNotEmpty) ...[
                   _Title(l10n.followingUpcoming),
                   for (final l in feed.upcoming) LiveTile(live: l),
-                ],
-                if (followed.isNotEmpty) ...[
-                  _Title(l10n.followingSellers),
-                  for (final id in followed) _SellerTile(sellerId: id),
                 ],
                 if (liveMarks.isNotEmpty) ...[
                   _Title(l10n.followingBookmarkedLives),
@@ -84,7 +84,7 @@ class _Empty extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.favorite_outline, size: 48),
+            const Icon(Icons.bookmark_outline, size: 48),
             const SizedBox(height: 12),
             Text(l10n.followingNothingYet, textAlign: TextAlign.center),
             const SizedBox(height: 12),
@@ -110,25 +110,6 @@ class _Title extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
     child: Text(text, style: Theme.of(context).textTheme.titleMedium),
   );
-}
-
-class _SellerTile extends ConsumerWidget {
-  const _SellerTile({required this.sellerId});
-
-  final String sellerId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final name = ref.watch(userNameProvider(sellerId));
-    return ListTile(
-      key: Key('followedSeller-$sellerId'),
-      leading: CircleAvatar(
-        child: Text(name.isEmpty ? '?' : name.characters.first),
-      ),
-      title: Text(name),
-      onTap: () => unawaited(context.push(AppRoutes.shopFor(sellerId))),
-    );
-  }
 }
 
 class _LiveMarkTile extends ConsumerWidget {

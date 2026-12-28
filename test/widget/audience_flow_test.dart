@@ -171,6 +171,7 @@ void main() {
     await audience.hideMessage(sellerId: 's2', messageId: 'c1', hidden: true);
 
     await pumpApp(tester, db, signInAsSeller: false);
+    await openLives(tester);
     await tester.tap(find.byKey(const Key('live-l1')));
     await tester.pumpAndSettle();
     expect(db.liveViewers['l1']?.keys, contains('b1'));

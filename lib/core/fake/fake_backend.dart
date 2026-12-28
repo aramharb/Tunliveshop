@@ -45,6 +45,9 @@ class FakeBackend {
 
   final Map<String, AppUser> users = {};
   final Map<String, SellerItem> items = {};
+
+  /// When each product was added (`items.created_at`), for the feed (P4-14).
+  final Map<String, DateTime> itemCreatedAt = {};
   final Map<String, LiveSession> lives = {};
 
   /// Creation order of lives, used for the "newest" sort.
@@ -237,6 +240,7 @@ class FakeBackend {
     }
     for (final i in seed.items) {
       items[i.id] = i;
+      itemCreatedAt[i.id] = seed.itemAddedAt(i);
     }
     for (final l in seed.lives) {
       addLive(l, notifyListeners: false);

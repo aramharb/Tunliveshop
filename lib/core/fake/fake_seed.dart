@@ -25,7 +25,7 @@ abstract final class Categories {
   static const List<String> all = [clothes, shoes, beauty, tech, home];
 }
 
-/// Seed data for mock mode: 5 sellers, 20 articles and 3 lives, in Arabizi.
+/// Seed data for mock mode: 6 sellers, 23 articles and 3 lives, in Arabizi.
 /// The dev seller (s1) has articles but no live, so the full
 /// "prepare, go live, pin, sell" path can be tried from scratch.
 class FakeSeed {
@@ -54,6 +54,13 @@ class FakeSeed {
       city: 'Nabeul',
     ),
     AppUser(id: 's5', displayName: 'Dar Zina', isSeller: true, city: 'Bizerte'),
+    // In the dev buyer's governorate, so Locale is not empty.
+    AppUser(
+      id: 's6',
+      displayName: 'Fripe Ariana',
+      isSeller: true,
+      city: 'Ariana',
+    ),
     AppUser(
       id: 'b1',
       displayName: 'Yassine',
@@ -120,6 +127,13 @@ class FakeSeed {
       city: 'Bizerte',
       // Opened this week: shows under "new sellers" on the home page.
       createdAt: now.subtract(const Duration(days: 3)),
+    ),
+    Shop(
+      sellerId: 's6',
+      name: 'Fripe Ariana',
+      categories: [Categories.clothes],
+      governorate: Governorate.ariana,
+      city: 'Ariana',
     ),
   ];
 
@@ -347,7 +361,52 @@ class FakeSeed {
       stock: 2,
       condition: ItemCondition.secondHand,
     ),
+    // s6: fripe
+    SellerItem(
+      id: 's6-1',
+      sellerId: 's6',
+      code: 1,
+      title: 'Veste jeld kahwi',
+      category: Categories.clothes,
+      priceMillimes: 90000,
+      stock: 1,
+      size: 'L',
+      color: 'kahwi',
+      condition: ItemCondition.secondHand,
+      description: 'Jeld 7a9i9i, 7ala bahia barcha.',
+    ),
+    SellerItem(
+      id: 's6-2',
+      sellerId: 's6',
+      code: 2,
+      title: 'Pull souf abyedh',
+      category: Categories.clothes,
+      priceMillimes: 22000,
+      stock: 2,
+      size: 'M',
+      color: 'abyedh',
+      condition: ItemCondition.secondHand,
+    ),
+    SellerItem(
+      id: 's6-3',
+      sellerId: 's6',
+      code: 3,
+      title: 'Sac 9dim vintage',
+      category: Categories.clothes,
+      priceMillimes: 15000,
+      stock: 1,
+      sellingMethod: SellingMethod.auction,
+      condition: ItemCondition.secondHand,
+    ),
   ];
+
+  /// When each product was added: s5's this week (shown as new).
+  DateTime itemAddedAt(SellerItem item) {
+    const daysAgo = {'s1': 60, 's2': 45, 's3': 30, 's4': 20, 's5': 3, 's6': 10};
+    return now.subtract(
+      Duration(days: daysAgo[item.sellerId]!, hours: item.code),
+    );
+  }
 
   List<LiveSession> get lives => [
     const LiveSession(

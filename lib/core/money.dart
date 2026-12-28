@@ -8,6 +8,11 @@ String formatMillimes(int millimes) {
   return '$sign$dinars.$rest DT';
 }
 
+/// The same, shorter for a small card: whole dinars lose their zeros
+/// (`45000` -> `45 DT`, `45500` -> `45.500 DT`).
+String formatMillimesShort(int millimes) =>
+    millimes % 1000 == 0 ? '${millimes ~/ 1000} DT' : formatMillimes(millimes);
+
 /// Reads dinars typed by a user (`7`, `7.5`, `7,500`, `7.500 DT`) as
 /// millimes. Null when it is not a number with at most 3 decimals.
 int? parseDinars(String input) {

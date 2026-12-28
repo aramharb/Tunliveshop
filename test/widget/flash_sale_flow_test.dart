@@ -89,6 +89,7 @@ void main() {
     db.pinned['l1'] = 's2-2';
 
     await pumpApp(tester, db, signInAsSeller: false);
+    await openLives(tester);
     await tester.tap(find.byKey(const Key('live-l1')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('flashSalePanel')), findsOneWidget);

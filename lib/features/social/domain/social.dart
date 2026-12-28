@@ -20,7 +20,7 @@ abstract class Bookmark with _$Bookmark {
   }) = _Bookmark;
 }
 
-/// A discovery search kept under a name, opened again from Following.
+/// A discovery search kept under a name, opened again from the saved page.
 @freezed
 abstract class SavedSearch with _$SavedSearch {
   const factory SavedSearch({
@@ -50,7 +50,7 @@ String defaultSearchName(
   if (f.governorate != null) f.governorate!.label,
 ].join(' · ');
 
-/// Following tab: followed sellers' lives on air (most watched first) and
+/// Saved page: followed sellers' lives on air (most watched first) and
 /// coming up (soonest first).
 ({List<LiveSession> now, List<LiveSession> upcoming}) followingFeed(
   Iterable<LiveSession> lives,

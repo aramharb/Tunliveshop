@@ -58,6 +58,7 @@ class FakeItemRepository implements ItemRepository {
     );
     _db
       ..items[saved.id] = saved
+      ..itemCreatedAt.putIfAbsent(saved.id, _db.clock)
       ..notify();
     return Ok(saved);
   }
@@ -88,6 +89,7 @@ class FakeItemRepository implements ItemRepository {
     );
     _db
       ..items[copy.id] = copy
+      ..itemCreatedAt[copy.id] = _db.clock()
       ..notify();
     return Ok(copy);
   }

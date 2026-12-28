@@ -5,17 +5,18 @@ import 'package:souk_live/core/fake/fake_backend.dart';
 
 import '../support/pump_app.dart';
 
-/// P3-03: the home page puts the buyer's picks first and says why; the
+/// P3-03: the Live tab puts the buyer's picks first and says why; the
 /// seller sees their ranking score in Statistics.
 void main() {
-  testWidgets('followed seller first on the home page', (tester) async {
+  testWidgets('followed seller first on the Live tab', (tester) async {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
     // l1 (Sabbat Sami) has more viewers; b1 follows Beauty by Amira (l2).
     db.follows['b1'] = {'s3'};
     await pumpApp(tester, db, signInAsSeller: false);
+    await openLives(tester);
 
-    // The home grid reads row by row, left to right: l2 comes first.
+    // The grid reads row by row, left to right: l2 comes first.
     final l1 = tester.getTopLeft(find.byKey(const Key('live-l1')));
     final l2 = tester.getTopLeft(find.byKey(const Key('live-l2')));
     expect(l2.dy < l1.dy || (l2.dy == l1.dy && l2.dx < l1.dx), isTrue);

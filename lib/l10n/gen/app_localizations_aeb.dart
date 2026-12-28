@@ -1083,9 +1083,6 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get navDiscover => 'Lawwej';
 
   @override
-  String get navFollowing => 'suivis';
-
-  @override
   String get navOrders => 'Commandes';
 
   @override
@@ -2121,9 +2118,6 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get followingUpcoming => 'Jeyin';
-
-  @override
-  String get followingSellers => 'El baye3a eli taba3 fehom';
 
   @override
   String get followingBookmarkedItems => 'Produits msajlin';
@@ -3884,4 +3878,58 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get voiceSayCancel => 'annuler';
+
+  @override
+  String get navLive => 'Live';
+
+  @override
+  String get marketMenu => 'Menu';
+
+  @override
+  String get marketOptions => 'Options';
+
+  @override
+  String get marketShortcuts => 'Raccourcis';
+
+  @override
+  String get marketSell => 'Vendre';
+
+  @override
+  String get marketDiscover => 'Découvrir';
+
+  @override
+  String get marketLocal => 'Locale';
+
+  @override
+  String get marketMore => 'Plus';
+
+  @override
+  String get marketBadgeNew => 'Jdid';
+
+  @override
+  String get marketBadgeNearby => '9rib menek';
+
+  @override
+  String get marketEmpty => 'Mazel ma famma 7atta produit lehna';
+
+  @override
+  String get marketPickGovernorate => 'Ekhtar el wilaya';
+
+  @override
+  String get productTitle => 'El produit';
+
+  @override
+  String get productGone => 'El produit hedha ma 3adech mawjoud';
+
+  @override
+  String get productOnlyInLive => 'Techri ken fel live mta3 el bayya3';
+
+  @override
+  String get profileFollowing => 'Suivies';
+
+  @override
+  String get profileFollowingEmpty => 'Mazelt ma tab3t 7atta bayya3';
+
+  @override
+  String get profileSaved => 'El 7ajet el msajlin';
 }

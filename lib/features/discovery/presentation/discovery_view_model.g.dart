@@ -10,19 +10,19 @@ part of 'discovery_view_model.dart';
 // ignore_for_file: type=lint, type=warning
 /// Search and filter across lives. Typing is debounced 300 ms and every
 /// filter goes to the server, one page at a time (FE-22). Kept alive so a
-/// saved search opened from Following is there when Discover shows.
+/// saved search opened from the saved page is there when Discover shows.
 
 @ProviderFor(DiscoveryViewModel)
 final discoveryViewModelProvider = DiscoveryViewModelProvider._();
 
 /// Search and filter across lives. Typing is debounced 300 ms and every
 /// filter goes to the server, one page at a time (FE-22). Kept alive so a
-/// saved search opened from Following is there when Discover shows.
+/// saved search opened from the saved page is there when Discover shows.
 final class DiscoveryViewModelProvider
     extends $NotifierProvider<DiscoveryViewModel, DiscoveryState> {
   /// Search and filter across lives. Typing is debounced 300 ms and every
   /// filter goes to the server, one page at a time (FE-22). Kept alive so a
-  /// saved search opened from Following is there when Discover shows.
+  /// saved search opened from the saved page is there when Discover shows.
   DiscoveryViewModelProvider._()
     : super(
         from: null,
@@ -55,7 +55,7 @@ String _$discoveryViewModelHash() =>
 
 /// Search and filter across lives. Typing is debounced 300 ms and every
 /// filter goes to the server, one page at a time (FE-22). Kept alive so a
-/// saved search opened from Following is there when Discover shows.
+/// saved search opened from the saved page is there when Discover shows.
 
 abstract class _$DiscoveryViewModel extends $Notifier<DiscoveryState> {
   DiscoveryState build();

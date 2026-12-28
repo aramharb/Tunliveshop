@@ -598,7 +598,6 @@
   "profileMyOrders": "Commandeti",
   "navHome": "Accueil",
   "navDiscover": "Lawwej",
-  "navFollowing": "suivis",
   "navOrders": "Commandes",
   "navHub": "Hub",
   "navStock": "Stock",
@@ -1226,7 +1225,6 @@
   "unbookmark": "Msajjel",
   "followingLiveNow": "Live tawa",
   "followingUpcoming": "Jeyin",
-  "followingSellers": "El baye3a eli taba3 fehom",
   "followingBookmarkedItems": "Produits msajlin",
   "followingBookmarkedLives": "Lives msajlin",
   "followingSavedSearches": "Recherches msajlin",
@@ -2633,5 +2631,23 @@
   "voiceSayCancel": "annuler",
   "@voiceSayCancel": {
     "description": "What the seller says, in French (scope 18.5): do not translate."
-  }
+  },
+  "navLive": "Live",
+  "marketMenu": "Menu",
+  "marketOptions": "Options",
+  "marketShortcuts": "Raccourcis",
+  "marketSell": "Vendre",
+  "marketDiscover": "Découvrir",
+  "marketLocal": "Locale",
+  "marketMore": "Plus",
+  "marketBadgeNew": "Jdid",
+  "marketBadgeNearby": "9rib menek",
+  "marketEmpty": "Mazel ma famma 7atta produit lehna",
+  "marketPickGovernorate": "Ekhtar el wilaya",
+  "productTitle": "El produit",
+  "productGone": "El produit hedha ma 3adech mawjoud",
+  "productOnlyInLive": "Techri ken fel live mta3 el bayya3",
+  "profileFollowing": "Suivies",
+  "profileFollowingEmpty": "Mazelt ma tab3t 7atta bayya3",
+  "profileSaved": "El 7ajet el msajlin"
 }

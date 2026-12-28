@@ -5,7 +5,7 @@ import 'package:souk_live/core/fake/fake_backend.dart';
 
 import '../support/pump_app.dart';
 
-/// P3-02: the home page lists new sellers and opens Discover on a category;
+/// P3-02: the Live tab lists new sellers and opens Discover on a category;
 /// the filter sheet narrows Discover by the seller's governorate.
 void main() {
   testWidgets('home sections, category chip and filter sheet', (tester) async {
@@ -13,6 +13,7 @@ void main() {
     addTearDown(db.dispose);
     db.follows['b2'] = {'s2'};
     await pumpApp(tester, db, signInAsSeller: false);
+    await openLives(tester);
 
     // Dar Zina (s5) opened this week; Sabbat Sami (s2) has a follower.
     final newSeller = find.byKey(const Key('homeSeller-newcomers-s5'));
@@ -26,7 +27,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
-    // A category tile (top of the home) opens Discover with it picked.
+    // A category tile (top of the Live tab) opens Discover with it picked.
     await tester.fling(
       find.byType(Scrollable).first,
       const Offset(0, 3000),

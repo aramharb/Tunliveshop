@@ -173,6 +173,59 @@ final class LiveRepositoryProvider
 
 String _$liveRepositoryHash() => r'30196402ddadd77c44ecd13a208782847f5b31a8';
 
+/// Products on sale for the buyer's Accueil (P4-14).
+
+@ProviderFor(productFeedRepository)
+final productFeedRepositoryProvider = ProductFeedRepositoryProvider._();
+
+/// Products on sale for the buyer's Accueil (P4-14).
+
+final class ProductFeedRepositoryProvider
+    extends
+        $FunctionalProvider<
+          ProductFeedRepository,
+          ProductFeedRepository,
+          ProductFeedRepository
+        >
+    with $Provider<ProductFeedRepository> {
+  /// Products on sale for the buyer's Accueil (P4-14).
+  ProductFeedRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'productFeedRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$productFeedRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ProductFeedRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ProductFeedRepository create(Ref ref) {
+    return productFeedRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ProductFeedRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ProductFeedRepository>(value),
+    );
+  }
+}
+
+String _$productFeedRepositoryHash() =>
+    r'7264eb25425e85a9d721f531d7dc315f7c7ab268';
+
 @ProviderFor(purchaseRepository)
 final purchaseRepositoryProvider = PurchaseRepositoryProvider._();
 

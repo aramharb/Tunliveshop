@@ -44,7 +44,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final vm = ref.read(discoveryViewModelProvider.notifier);
-    // A saved search opened from Following puts its words in the box.
+    // A saved search opened from the saved page puts its words in the box.
     ref.listen(discoveryViewModelProvider.select((s) => s.filter.query), (
       _,
       query,

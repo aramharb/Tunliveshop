@@ -1,9 +1,9 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.4, 28 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.5, 28 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
-> choice in 2.2). Written from the owner's
+> choice in 2.2; v1.5 changes the buyer navigation in 14). Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -986,7 +986,17 @@ A buyer must understand that winning an auction creates a purchase commitment, s
 
 # 14. Recommended navigation
 
-- **Buyer navigation:** Home · Discover · Following · Orders · Profile.
+- **Buyer navigation (owner, 28 Dec 2026):** Accueil · Live · Lawwej · Commandes · Profil.
+  - **Accueil:** a feed of products for sale, two photos per row, newest first, with
+    tabs to sell, see everything, see the products of one governorate, or pick a
+    category. A product opens a simple page without a buy button: buying stays in
+    the live.
+  - **Live:** the lives on now and coming up, the categories and the seller lists
+    (the former Home).
+  - **Lawwej:** search and filters (unchanged).
+  - **Profil:** lists every seller the buyer follows ("Suivies") and opens the saved
+    page (followed sellers' lives, saved lives, products and searches). There is no
+    Following tab any more.
 - **Seller navigation (Seller Hub):** Hub · Stock · Go Live · Orders · Profile.
 
 # 15. Development roadmap
@@ -1144,3 +1154,5 @@ Asked for and approved by the owner on 22 Dec 2026.
 - v1.2, 25 Dec 2026: face mask for the seller added (18.4).
 - v1.3, 27 Dec 2026: Arabic, French and English UI added (18.1).
 - v1.4, 28 Dec 2026: new or second-hand choice for the whole shop added (2.2).
+- v1.5, 28 Dec 2026: buyer navigation changed to Accueil, Live, Lawwej, Commandes, Profil;
+  Accueil is a product feed and followed sellers move to the profile (14).

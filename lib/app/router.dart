@@ -44,8 +44,10 @@ import 'package:souk_live/features/orders/presentation/cash_screen.dart';
 import 'package:souk_live/features/orders/presentation/order_request_screens.dart';
 import 'package:souk_live/features/orders/presentation/checkout_screen.dart';
 import 'package:souk_live/features/studio/presentation/go_live_screen.dart';
-import 'package:souk_live/features/following/presentation/following_screen.dart';
-import 'package:souk_live/features/discovery/presentation/home_screen.dart';
+import 'package:souk_live/features/following/presentation/saved_screen.dart';
+import 'package:souk_live/features/discovery/presentation/lives_screen.dart';
+import 'package:souk_live/features/discovery/presentation/market_screen.dart';
+import 'package:souk_live/features/discovery/presentation/product_screen.dart';
 import 'package:souk_live/features/orders/presentation/my_orders_screen.dart';
 import 'package:souk_live/features/orders/presentation/order_details_screen.dart';
 import 'package:souk_live/features/orders/presentation/seller_orders_screen.dart';
@@ -57,10 +59,10 @@ part 'router.g.dart';
 /// Route paths. Declare every route here and nowhere else.
 abstract final class AppRoutes {
   static const String login = '/login';
-  // Buyer tabs (scope 14): Home, Discover, Following, Orders, Profile.
+  // Buyer tabs (scope 14): Accueil, Live, Lawwej, Commandes, Profil.
   static const String discovery = '/';
+  static const String lives = '/lives';
   static const String discover = '/discover';
-  static const String following = '/following';
 
   // Seller tabs (Seller Hub): Hub, Stock, Go Live, Orders, Profile.
   static const String studio = '/studio';
@@ -76,12 +78,14 @@ abstract final class AppRoutes {
   static const String newItem = '/stock/new';
   static const String newLive = '/golive/new';
   static const String shop = '/shop/:sellerId';
+  static const String product = '/product/:itemId';
   static const String profile = '/profile';
   static const String editProfile = '/profile/edit';
   static const String addresses = '/profile/addresses';
   static const String sellerApplication = '/profile/seller';
   static const String notifications = '/profile/notifications';
   static const String loyalty = '/profile/loyalty';
+  static const String saved = '/profile/saved';
   static const String accountSecurity = '/profile/security';
   static const String messages = '/messages';
   static const String thread = '/messages/:otherId';
@@ -123,25 +127,30 @@ abstract final class AppRoutes {
   static String liveEditItemFor(String liveId, String itemId) =>
       '/seller/live/$liveId/item/$itemId';
   static String shopFor(String sellerId) => '/shop/$sellerId';
+  static String productFor(String itemId) => '/product/$itemId';
 
   /// The conversation with [otherId]; [orderId] starts the next message about
-  /// that order (P3-04).
-  static String threadWith(String otherId, {String? orderId}) => orderId == null
-      ? '/messages/$otherId'
-      : '/messages/$otherId?order=$orderId';
+  /// that order (P3-04), [itemId] about that product.
+  static String threadWith(String otherId, {String? orderId, String? itemId}) =>
+      Uri(
+        path: '/messages/$otherId',
+        queryParameters: orderId == null && itemId == null
+            ? null
+            : {'order': ?orderId, 'item': ?itemId},
+      ).toString();
   static String editItemFor(String itemId) => '/stock/$itemId';
   static String editLiveFor(String liveId) => '/golive/$liveId';
   static String editAddressFor(String addressId) =>
       '/profile/addresses/$addressId';
 
-  /// Paths only sellers may open.
   /// The buyer tabs of the bottom bar.
   static bool isBuyerTab(String location) =>
       location == discovery ||
+      location == lives ||
       location == discover ||
-      location == following ||
       location == myOrders;
 
+  /// Paths only sellers may open.
   static bool isSellerOnly(String location) => [
     studio,
     '/seller',
@@ -186,6 +195,7 @@ String? authRedirect(AppUser? user, String location, {bool web = false}) {
     }
     if (atLogin ||
         location == AppRoutes.webSellersOnly ||
+        location == AppRoutes.saved ||
         AppRoutes.isBuyerTab(location)) {
       return AppRoutes.studio;
     }
@@ -222,9 +232,9 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
           // Branch indexes are used by AppShell: buyer 0 to 4, seller 5 to 8.
-          _branch(AppRoutes.discovery, (_) => const HomeScreen()),
+          _branch(AppRoutes.discovery, (_) => const MarketScreen()),
+          _branch(AppRoutes.lives, (_) => const LivesScreen()),
           _branch(AppRoutes.discover, (_) => const DiscoveryScreen()),
-          _branch(AppRoutes.following, (_) => const FollowingScreen()),
           _branch(AppRoutes.myOrders, (_) => const MyOrdersScreen()),
           StatefulShellBranch(
             routes: [
@@ -240,6 +250,12 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'notifications',
                     builder: (context, state) => const NotificationsScreen(),
+                  ),
+                  // Followed sellers' lives, saved lives, products and
+                  // searches (P3-01).
+                  GoRoute(
+                    path: 'saved',
+                    builder: (context, state) => const SavedScreen(),
                   ),
                   // Points, badges and reward codes (P3-09).
                   GoRoute(
@@ -382,12 +398,19 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state) => ThreadScreen(
           otherId: state.pathParameters['otherId']!,
           orderId: state.uri.queryParameters['order'],
+          itemId: state.uri.queryParameters['item'],
         ),
       ),
       GoRoute(
         path: AppRoutes.shop,
         builder: (context, state) =>
             ShopScreen(sellerId: state.pathParameters['sellerId']!),
+      ),
+      // One product, without a buy button (scope 14).
+      GoRoute(
+        path: AppRoutes.product,
+        builder: (context, state) =>
+            ProductScreen(itemId: state.pathParameters['itemId']!),
       ),
       GoRoute(
         path: AppRoutes.order,

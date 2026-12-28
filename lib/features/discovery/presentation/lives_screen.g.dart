@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'home_screen.dart';
+part of 'lives_screen.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,12 +8,12 @@ part of 'home_screen.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Lives for the home feed: on now first (most viewers), then upcoming.
+/// Lives for the Live tab: on now first (most viewers), then upcoming.
 
 @ProviderFor(homeLives)
 final homeLivesProvider = HomeLivesProvider._();
 
-/// Lives for the home feed: on now first (most viewers), then upcoming.
+/// Lives for the Live tab: on now first (most viewers), then upcoming.
 
 final class HomeLivesProvider
     extends
@@ -25,7 +25,7 @@ final class HomeLivesProvider
     with
         $FutureModifier<List<LiveSession>>,
         $FutureProvider<List<LiveSession>> {
-  /// Lives for the home feed: on now first (most viewers), then upcoming.
+  /// Lives for the Live tab: on now first (most viewers), then upcoming.
   HomeLivesProvider._()
     : super(
         from: null,
@@ -55,13 +55,13 @@ final class HomeLivesProvider
 String _$homeLivesHash() => r'd8349be820855d6ff59d40fd133a3afa98f3d7cb';
 
 /// Lives picked for the signed-in buyer, best first (P3-03); empty when
-/// signed out. The home lists follow this order.
+/// signed out. The Live tab follows this order.
 
 @ProviderFor(forYou)
 final forYouProvider = ForYouProvider._();
 
 /// Lives picked for the signed-in buyer, best first (P3-03); empty when
-/// signed out. The home lists follow this order.
+/// signed out. The Live tab follows this order.
 
 final class ForYouProvider
     extends
@@ -74,7 +74,7 @@ final class ForYouProvider
         $FutureModifier<List<Recommendation>>,
         $FutureProvider<List<Recommendation>> {
   /// Lives picked for the signed-in buyer, best first (P3-03); empty when
-  /// signed out. The home lists follow this order.
+  /// signed out. The Live tab follows this order.
   ForYouProvider._()
     : super(
         from: null,

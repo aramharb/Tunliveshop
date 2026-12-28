@@ -1080,9 +1080,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navDiscover => 'Discover';
 
   @override
-  String get navFollowing => 'Following';
-
-  @override
   String get navOrders => 'Orders';
 
   @override
@@ -2120,9 +2117,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get followingUpcoming => 'Upcoming';
-
-  @override
-  String get followingSellers => 'Sellers you follow';
 
   @override
   String get followingBookmarkedItems => 'Saved items';
@@ -3887,4 +3881,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceSayCancel => 'annuler';
+
+  @override
+  String get navLive => 'Live';
+
+  @override
+  String get marketMenu => 'Menu';
+
+  @override
+  String get marketOptions => 'Options';
+
+  @override
+  String get marketShortcuts => 'Shortcuts';
+
+  @override
+  String get marketSell => 'Sell';
+
+  @override
+  String get marketDiscover => 'Discover';
+
+  @override
+  String get marketLocal => 'Local';
+
+  @override
+  String get marketMore => 'More';
+
+  @override
+  String get marketBadgeNew => 'New';
+
+  @override
+  String get marketBadgeNearby => 'Near you';
+
+  @override
+  String get marketEmpty => 'No products here yet';
+
+  @override
+  String get marketPickGovernorate => 'Choose the governorate';
+
+  @override
+  String get productTitle => 'Product';
+
+  @override
+  String get productGone => 'This product is no longer available';
+
+  @override
+  String get productOnlyInLive => 'You can only buy during the seller\'s live';
+
+  @override
+  String get profileFollowing => 'Following';
+
+  @override
+  String get profileFollowingEmpty => 'You don\'t follow any sellers yet';
+
+  @override
+  String get profileSaved => 'Saved';
 }

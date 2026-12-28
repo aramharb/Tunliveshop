@@ -1087,9 +1087,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navDiscover => 'Explorer';
 
   @override
-  String get navFollowing => 'Abonnements';
-
-  @override
   String get navOrders => 'Commandes';
 
   @override
@@ -2131,9 +2128,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get followingUpcoming => 'À venir';
-
-  @override
-  String get followingSellers => 'Vendeurs que tu suis';
 
   @override
   String get followingBookmarkedItems => 'Produits enregistrés';
@@ -3908,4 +3902,59 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get voiceSayCancel => 'annuler';
+
+  @override
+  String get navLive => 'Live';
+
+  @override
+  String get marketMenu => 'Menu';
+
+  @override
+  String get marketOptions => 'Options';
+
+  @override
+  String get marketShortcuts => 'Raccourcis';
+
+  @override
+  String get marketSell => 'Vendre';
+
+  @override
+  String get marketDiscover => 'Découvrir';
+
+  @override
+  String get marketLocal => 'Locale';
+
+  @override
+  String get marketMore => 'Plus';
+
+  @override
+  String get marketBadgeNew => 'Nouveau';
+
+  @override
+  String get marketBadgeNearby => 'Près de toi';
+
+  @override
+  String get marketEmpty => 'Aucun produit ici pour le moment';
+
+  @override
+  String get marketPickGovernorate => 'Choisis le gouvernorat';
+
+  @override
+  String get productTitle => 'Le produit';
+
+  @override
+  String get productGone => 'Ce produit n\'est plus disponible';
+
+  @override
+  String get productOnlyInLive =>
+      'L\'achat se fait seulement pendant le live du vendeur';
+
+  @override
+  String get profileFollowing => 'Suivis';
+
+  @override
+  String get profileFollowingEmpty => 'Tu ne suis encore aucun vendeur';
+
+  @override
+  String get profileSaved => 'Enregistrés';
 }

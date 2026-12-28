@@ -12,7 +12,7 @@ List<String> _labels(WidgetTester tester) => tester
     .toList();
 
 void main() {
-  testWidgets('buyer bar: Home, Discover, Following, Orders, Profile', (
+  testWidgets('buyer bar: Accueil, Live, Lawwej, Commandes, Profil', (
     tester,
   ) async {
     final db = FakeBackend(latency: Duration.zero);
@@ -20,26 +20,38 @@ void main() {
     await pumpApp(tester, db, signInAsSeller: false);
     expect(_labels(tester), [
       'Accueil',
+      'Live',
       'Lawwej',
-      'suivis',
       'Commandes',
       'Profil',
     ]);
+    // Accueil shows products, no lives.
+    expect(find.byKey(const Key('product-s5-1')), findsOneWidget);
+    expect(find.byKey(const Key('homeLiveNow')), findsNothing);
+
+    await tester.tap(find.text('Live'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('homeSearch')), findsOneWidget);
+    expect(find.byKey(const Key('homeMessages')), findsOneWidget);
+    expect(find.byKey(const Key('homeCategories')), findsOneWidget);
     expect(find.byKey(const Key('homeLiveNow')), findsOneWidget);
     expect(find.byKey(const Key('live-l1')), findsOneWidget);
+    await scrollTo(tester, find.byKey(const Key('homeUpcoming')));
+    expect(find.byKey(const Key('homeUpcoming')), findsOneWidget);
 
     await tester.tap(find.text('Lawwej'));
     await tester.pumpAndSettle();
     expect(find.byType(SearchBar), findsOneWidget);
-    await tester.tap(find.text('suivis'));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('followingDiscover')), findsOneWidget);
     await tester.tap(find.text('Commandes'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('ordersActive')), findsOneWidget);
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('switchToBuying')), findsNothing);
+    expect(find.byKey(const Key('profileFollowingEmpty')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('saved')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('followingDiscover')), findsOneWidget);
   });
 
   testWidgets('seller bar: Hub, Stock, Go Live, Orders, Profile; switching '
@@ -60,15 +72,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('ordersByLive')), findsOneWidget);
 
+    // The buyer's sellers and saved page are not on the seller's profile.
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('editProfile')), findsOneWidget);
+    expect(find.byKey(const Key('profileFollowing')), findsNothing);
+    expect(find.byKey(const Key('saved')), findsNothing);
+
     await tester.tap(find.text('Hub'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('switchToBuying')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('buyerBar')), findsOneWidget);
+    expect(_labels(tester), [
+      'Accueil',
+      'Live',
+      'Lawwej',
+      'Commandes',
+      'Profil',
+    ]);
+    await openLives(tester);
     expect(find.byKey(const Key('homeLiveNow')), findsOneWidget);
 
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('profileFollowing')), findsOneWidget);
     await tester.tap(find.byKey(const Key('switchToSelling')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('sellerBar')), findsOneWidget);

@@ -1,0 +1,833 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'product_feed.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$FeedProduct {
+
+ String get id; String get sellerId; String get title; int get priceMillimes; DateTime get createdAt; String? get photoUrl;/// Where the seller's shop is; null when the seller has not said.
+ Governorate? get governorate;
+/// Create a copy of FeedProduct
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$FeedProductCopyWith<FeedProduct> get copyWith => _$FeedProductCopyWithImpl<FeedProduct>(this as FeedProduct, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as FeedProduct;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedProduct&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.sellerId, _this.sellerId) || other.sellerId == _this.sellerId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.priceMillimes, _this.priceMillimes) || other.priceMillimes == _this.priceMillimes)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl)&&(identical(other.governorate, _this.governorate) || other.governorate == _this.governorate));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as FeedProduct;
+  return Object.hash(runtimeType,_this.id,_this.sellerId,_this.title,_this.priceMillimes,_this.createdAt,_this.photoUrl,_this.governorate);
+}
+
+@override
+String toString() {
+  final _this = this as FeedProduct;
+  return 'FeedProduct(id: ${_this.id}, sellerId: ${_this.sellerId}, title: ${_this.title}, priceMillimes: ${_this.priceMillimes}, createdAt: ${_this.createdAt}, photoUrl: ${_this.photoUrl}, governorate: ${_this.governorate})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $FeedProductCopyWith<$Res>  {
+  factory $FeedProductCopyWith(FeedProduct value, $Res Function(FeedProduct) _then) = _$FeedProductCopyWithImpl;
+@useResult
+$Res call({
+ String id, String sellerId, String title, int priceMillimes, DateTime createdAt, String? photoUrl, Governorate? governorate
+});
+
+
+
+
+}
+/// @nodoc
+class _$FeedProductCopyWithImpl<$Res>
+    implements $FeedProductCopyWith<$Res> {
+  _$FeedProductCopyWithImpl(this._self, this._then);
+
+  final FeedProduct _self;
+  final $Res Function(FeedProduct) _then;
+
+/// Create a copy of FeedProduct
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? createdAt = null,Object? photoUrl = freezed,Object? governorate = freezed,}) {
+  return _then(FeedProduct(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMillimes // ignore: cast_nullable_to_non_nullable
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
+as String?,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
+as Governorate?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [FeedProduct].
+extension FeedProductPatterns on FeedProduct {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _FeedProduct value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _FeedProduct() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _FeedProduct value)  $default,){
+final _that = this;
+switch (_that) {
+case _FeedProduct():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _FeedProduct value)?  $default,){
+final _that = this;
+switch (_that) {
+case _FeedProduct() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  DateTime createdAt,  String? photoUrl,  Governorate? governorate)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _FeedProduct() when $default != null:
+return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.createdAt,_that.photoUrl,_that.governorate);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String sellerId,  String title,  int priceMillimes,  DateTime createdAt,  String? photoUrl,  Governorate? governorate)  $default,) {final _that = this;
+switch (_that) {
+case _FeedProduct():
+return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.createdAt,_that.photoUrl,_that.governorate);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String sellerId,  String title,  int priceMillimes,  DateTime createdAt,  String? photoUrl,  Governorate? governorate)?  $default,) {final _that = this;
+switch (_that) {
+case _FeedProduct() when $default != null:
+return $default(_that.id,_that.sellerId,_that.title,_that.priceMillimes,_that.createdAt,_that.photoUrl,_that.governorate);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _FeedProduct implements FeedProduct {
+  const _FeedProduct({required this.id, required this.sellerId, required this.title, required this.priceMillimes, required this.createdAt, this.photoUrl, this.governorate});
+  
+
+@override final  String id;
+@override final  String sellerId;
+@override final  String title;
+@override final  int priceMillimes;
+@override final  DateTime createdAt;
+@override final  String? photoUrl;
+/// Where the seller's shop is; null when the seller has not said.
+@override final  Governorate? governorate;
+
+/// Create a copy of FeedProduct
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$FeedProductCopyWith<_FeedProduct> get copyWith => __$FeedProductCopyWithImpl<_FeedProduct>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedProduct&&(identical(other.id, id) || other.id == id)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.title, title) || other.title == title)&&(identical(other.priceMillimes, priceMillimes) || other.priceMillimes == priceMillimes)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl)&&(identical(other.governorate, governorate) || other.governorate == governorate));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,sellerId,title,priceMillimes,createdAt,photoUrl,governorate);
+}
+
+@override
+String toString() {
+    return 'FeedProduct(id: $id, sellerId: $sellerId, title: $title, priceMillimes: $priceMillimes, createdAt: $createdAt, photoUrl: $photoUrl, governorate: $governorate)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$FeedProductCopyWith<$Res> implements $FeedProductCopyWith<$Res> {
+  factory _$FeedProductCopyWith(_FeedProduct value, $Res Function(_FeedProduct) _then) = __$FeedProductCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String sellerId, String title, int priceMillimes, DateTime createdAt, String? photoUrl, Governorate? governorate
+});
+
+
+
+
+}
+/// @nodoc
+class __$FeedProductCopyWithImpl<$Res>
+    implements _$FeedProductCopyWith<$Res> {
+  __$FeedProductCopyWithImpl(this._self, this._then);
+
+  final _FeedProduct _self;
+  final $Res Function(_FeedProduct) _then;
+
+/// Create a copy of FeedProduct
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? sellerId = null,Object? title = null,Object? priceMillimes = null,Object? createdAt = null,Object? photoUrl = freezed,Object? governorate = freezed,}) {
+  return _then(_FeedProduct(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,priceMillimes: null == priceMillimes ? _self.priceMillimes : priceMillimes // ignore: cast_nullable_to_non_nullable
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
+as String?,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
+as Governorate?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$ProductFeedFilter {
+
+ String? get category; Governorate? get governorate;
+/// Create a copy of ProductFeedFilter
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductFeedFilterCopyWith<ProductFeedFilter> get copyWith => _$ProductFeedFilterCopyWithImpl<ProductFeedFilter>(this as ProductFeedFilter, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProductFeedFilter;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductFeedFilter&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.governorate, _this.governorate) || other.governorate == _this.governorate));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ProductFeedFilter;
+  return Object.hash(runtimeType,_this.category,_this.governorate);
+}
+
+@override
+String toString() {
+  final _this = this as ProductFeedFilter;
+  return 'ProductFeedFilter(category: ${_this.category}, governorate: ${_this.governorate})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProductFeedFilterCopyWith<$Res>  {
+  factory $ProductFeedFilterCopyWith(ProductFeedFilter value, $Res Function(ProductFeedFilter) _then) = _$ProductFeedFilterCopyWithImpl;
+@useResult
+$Res call({
+ String? category, Governorate? governorate
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProductFeedFilterCopyWithImpl<$Res>
+    implements $ProductFeedFilterCopyWith<$Res> {
+  _$ProductFeedFilterCopyWithImpl(this._self, this._then);
+
+  final ProductFeedFilter _self;
+  final $Res Function(ProductFeedFilter) _then;
+
+/// Create a copy of ProductFeedFilter
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? category = freezed,Object? governorate = freezed,}) {
+  return _then(ProductFeedFilter(
+category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String?,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
+as Governorate?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProductFeedFilter].
+extension ProductFeedFilterPatterns on ProductFeedFilter {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductFeedFilter value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProductFeedFilter() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductFeedFilter value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProductFeedFilter():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductFeedFilter value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProductFeedFilter() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? category,  Governorate? governorate)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProductFeedFilter() when $default != null:
+return $default(_that.category,_that.governorate);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? category,  Governorate? governorate)  $default,) {final _that = this;
+switch (_that) {
+case _ProductFeedFilter():
+return $default(_that.category,_that.governorate);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? category,  Governorate? governorate)?  $default,) {final _that = this;
+switch (_that) {
+case _ProductFeedFilter() when $default != null:
+return $default(_that.category,_that.governorate);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _ProductFeedFilter implements ProductFeedFilter {
+  const _ProductFeedFilter({this.category, this.governorate});
+  
+
+@override final  String? category;
+@override final  Governorate? governorate;
+
+/// Create a copy of ProductFeedFilter
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProductFeedFilterCopyWith<_ProductFeedFilter> get copyWith => __$ProductFeedFilterCopyWithImpl<_ProductFeedFilter>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductFeedFilter&&(identical(other.category, category) || other.category == category)&&(identical(other.governorate, governorate) || other.governorate == governorate));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,category,governorate);
+}
+
+@override
+String toString() {
+    return 'ProductFeedFilter(category: $category, governorate: $governorate)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProductFeedFilterCopyWith<$Res> implements $ProductFeedFilterCopyWith<$Res> {
+  factory _$ProductFeedFilterCopyWith(_ProductFeedFilter value, $Res Function(_ProductFeedFilter) _then) = __$ProductFeedFilterCopyWithImpl;
+@override @useResult
+$Res call({
+ String? category, Governorate? governorate
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProductFeedFilterCopyWithImpl<$Res>
+    implements _$ProductFeedFilterCopyWith<$Res> {
+  __$ProductFeedFilterCopyWithImpl(this._self, this._then);
+
+  final _ProductFeedFilter _self;
+  final $Res Function(_ProductFeedFilter) _then;
+
+/// Create a copy of ProductFeedFilter
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? category = freezed,Object? governorate = freezed,}) {
+  return _then(_ProductFeedFilter(
+category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String?,governorate: freezed == governorate ? _self.governorate : governorate // ignore: cast_nullable_to_non_nullable
+as Governorate?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$ProductFeedCursor {
+
+ DateTime get createdAt; String get id;
+/// Create a copy of ProductFeedCursor
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductFeedCursorCopyWith<ProductFeedCursor> get copyWith => _$ProductFeedCursorCopyWithImpl<ProductFeedCursor>(this as ProductFeedCursor, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ProductFeedCursor;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductFeedCursor&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.id, _this.id) || other.id == _this.id));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ProductFeedCursor;
+  return Object.hash(runtimeType,_this.createdAt,_this.id);
+}
+
+@override
+String toString() {
+  final _this = this as ProductFeedCursor;
+  return 'ProductFeedCursor(createdAt: ${_this.createdAt}, id: ${_this.id})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProductFeedCursorCopyWith<$Res>  {
+  factory $ProductFeedCursorCopyWith(ProductFeedCursor value, $Res Function(ProductFeedCursor) _then) = _$ProductFeedCursorCopyWithImpl;
+@useResult
+$Res call({
+ DateTime createdAt, String id
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProductFeedCursorCopyWithImpl<$Res>
+    implements $ProductFeedCursorCopyWith<$Res> {
+  _$ProductFeedCursorCopyWithImpl(this._self, this._then);
+
+  final ProductFeedCursor _self;
+  final $Res Function(ProductFeedCursor) _then;
+
+/// Create a copy of ProductFeedCursor
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? createdAt = null,Object? id = null,}) {
+  return _then(ProductFeedCursor(
+createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ProductFeedCursor].
+extension ProductFeedCursorPatterns on ProductFeedCursor {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductFeedCursor value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ProductFeedCursor() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductFeedCursor value)  $default,){
+final _that = this;
+switch (_that) {
+case _ProductFeedCursor():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductFeedCursor value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ProductFeedCursor() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime createdAt,  String id)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ProductFeedCursor() when $default != null:
+return $default(_that.createdAt,_that.id);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime createdAt,  String id)  $default,) {final _that = this;
+switch (_that) {
+case _ProductFeedCursor():
+return $default(_that.createdAt,_that.id);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime createdAt,  String id)?  $default,) {final _that = this;
+switch (_that) {
+case _ProductFeedCursor() when $default != null:
+return $default(_that.createdAt,_that.id);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _ProductFeedCursor implements ProductFeedCursor {
+  const _ProductFeedCursor({required this.createdAt, required this.id});
+  
+
+@override final  DateTime createdAt;
+@override final  String id;
+
+/// Create a copy of ProductFeedCursor
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ProductFeedCursorCopyWith<_ProductFeedCursor> get copyWith => __$ProductFeedCursorCopyWithImpl<_ProductFeedCursor>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductFeedCursor&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.id, id) || other.id == id));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,createdAt,id);
+}
+
+@override
+String toString() {
+    return 'ProductFeedCursor(createdAt: $createdAt, id: $id)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ProductFeedCursorCopyWith<$Res> implements $ProductFeedCursorCopyWith<$Res> {
+  factory _$ProductFeedCursorCopyWith(_ProductFeedCursor value, $Res Function(_ProductFeedCursor) _then) = __$ProductFeedCursorCopyWithImpl;
+@override @useResult
+$Res call({
+ DateTime createdAt, String id
+});
+
+
+
+
+}
+/// @nodoc
+class __$ProductFeedCursorCopyWithImpl<$Res>
+    implements _$ProductFeedCursorCopyWith<$Res> {
+  __$ProductFeedCursorCopyWithImpl(this._self, this._then);
+
+  final _ProductFeedCursor _self;
+  final $Res Function(_ProductFeedCursor) _then;
+
+/// Create a copy of ProductFeedCursor
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? createdAt = null,Object? id = null,}) {
+  return _then(_ProductFeedCursor(
+createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+// dart format on

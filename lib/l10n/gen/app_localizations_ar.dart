@@ -1073,9 +1073,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navDiscover => 'استكشف';
 
   @override
-  String get navFollowing => 'المتابَعة';
-
-  @override
   String get navOrders => 'الطلبات';
 
   @override
@@ -2103,9 +2100,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get followingUpcoming => 'القادمة';
-
-  @override
-  String get followingSellers => 'البائعون الذين تتابعهم';
 
   @override
   String get followingBookmarkedItems => 'المنتجات المحفوظة';
@@ -3858,4 +3852,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get voiceSayCancel => 'annuler';
+
+  @override
+  String get navLive => 'بث مباشر';
+
+  @override
+  String get marketMenu => 'القائمة';
+
+  @override
+  String get marketOptions => 'خيارات';
+
+  @override
+  String get marketShortcuts => 'اختصارات';
+
+  @override
+  String get marketSell => 'بيع';
+
+  @override
+  String get marketDiscover => 'اكتشف';
+
+  @override
+  String get marketLocal => 'محلي';
+
+  @override
+  String get marketMore => 'المزيد';
+
+  @override
+  String get marketBadgeNew => 'جديد';
+
+  @override
+  String get marketBadgeNearby => 'قريب منك';
+
+  @override
+  String get marketEmpty => 'لا توجد منتجات هنا بعد';
+
+  @override
+  String get marketPickGovernorate => 'اختر الولاية';
+
+  @override
+  String get productTitle => 'المنتج';
+
+  @override
+  String get productGone => 'لم يعد هذا المنتج متوفرًا';
+
+  @override
+  String get productOnlyInLive => 'الشراء متاح فقط أثناء البث المباشر للبائع';
+
+  @override
+  String get profileFollowing => 'المتابَعون';
+
+  @override
+  String get profileFollowingEmpty => 'لا تتابع أي بائع بعد';
+
+  @override
+  String get profileSaved => 'المحفوظات';
 }

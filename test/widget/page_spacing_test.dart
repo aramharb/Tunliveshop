@@ -256,8 +256,9 @@ void main() {
                   ]
                 : [
                     AppRoutes.discovery,
+                    AppRoutes.lives,
                     AppRoutes.discover,
-                    AppRoutes.following,
+                    AppRoutes.saved,
                     AppRoutes.myOrders,
                     AppRoutes.profile,
                     AppRoutes.editProfile,
@@ -270,6 +271,7 @@ void main() {
                     AppRoutes.messages,
                     AppRoutes.threadWith('s2'),
                     AppRoutes.shopFor('s2'),
+                    AppRoutes.productFor('s2-2'),
                     AppRoutes.checkoutFor(open),
                     AppRoutes.checkoutAddressFor(open),
                     AppRoutes.orderFor(done),

@@ -2037,12 +2037,6 @@ abstract class AppLocalizations {
   /// **'Lawwej'**
   String get navDiscover;
 
-  /// No description provided for @navFollowing.
-  ///
-  /// In aeb, this message translates to:
-  /// **'suivis'**
-  String get navFollowing;
-
   /// No description provided for @navOrders.
   ///
   /// In aeb, this message translates to:
@@ -3848,12 +3842,6 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Jeyin'**
   String get followingUpcoming;
-
-  /// No description provided for @followingSellers.
-  ///
-  /// In aeb, this message translates to:
-  /// **'El baye3a eli taba3 fehom'**
-  String get followingSellers;
 
   /// No description provided for @followingBookmarkedItems.
   ///
@@ -6782,6 +6770,114 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'annuler'**
   String get voiceSayCancel;
+
+  /// No description provided for @navLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Live'**
+  String get navLive;
+
+  /// No description provided for @marketMenu.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Menu'**
+  String get marketMenu;
+
+  /// No description provided for @marketOptions.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Options'**
+  String get marketOptions;
+
+  /// No description provided for @marketShortcuts.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Raccourcis'**
+  String get marketShortcuts;
+
+  /// No description provided for @marketSell.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Vendre'**
+  String get marketSell;
+
+  /// No description provided for @marketDiscover.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Découvrir'**
+  String get marketDiscover;
+
+  /// No description provided for @marketLocal.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Locale'**
+  String get marketLocal;
+
+  /// No description provided for @marketMore.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Plus'**
+  String get marketMore;
+
+  /// No description provided for @marketBadgeNew.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jdid'**
+  String get marketBadgeNew;
+
+  /// No description provided for @marketBadgeNearby.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9rib menek'**
+  String get marketBadgeNearby;
+
+  /// No description provided for @marketEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazel ma famma 7atta produit lehna'**
+  String get marketEmpty;
+
+  /// No description provided for @marketPickGovernorate.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ekhtar el wilaya'**
+  String get marketPickGovernorate;
+
+  /// No description provided for @productTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produit'**
+  String get productTitle;
+
+  /// No description provided for @productGone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produit hedha ma 3adech mawjoud'**
+  String get productGone;
+
+  /// No description provided for @productOnlyInLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Techri ken fel live mta3 el bayya3'**
+  String get productOnlyInLive;
+
+  /// No description provided for @profileFollowing.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Suivies'**
+  String get profileFollowing;
+
+  /// No description provided for @profileFollowingEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma tab3t 7atta bayya3'**
+  String get profileFollowingEmpty;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El 7ajet el msajlin'**
+  String get profileSaved;
 }
 
 class _AppLocalizationsDelegate

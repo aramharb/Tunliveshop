@@ -15,6 +15,7 @@ void main() {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
     await pumpApp(tester, db, signInAsSeller: false);
+    await openLives(tester);
     await tester.tap(find.byKey(const Key('live-l1')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('openLiveShop')));

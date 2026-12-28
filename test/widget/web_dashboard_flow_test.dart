@@ -30,6 +30,9 @@ void main() {
       authRedirect(seller, AppRoutes.discovery, web: true),
       AppRoutes.studio,
     );
+    for (final buyerPage in [AppRoutes.lives, AppRoutes.saved]) {
+      expect(authRedirect(seller, buyerPage, web: true), AppRoutes.studio);
+    }
     expect(authRedirect(seller, AppRoutes.login, web: true), AppRoutes.studio);
     expect(authRedirect(seller, AppRoutes.inventory, web: true), isNull);
     expect(authRedirect(null, AppRoutes.studio, web: true), AppRoutes.login);

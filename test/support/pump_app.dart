@@ -42,6 +42,12 @@ Future<void> pumpApp(
   }
 }
 
+/// Opens the buyer's Live tab, where the lives are listed.
+Future<void> openLives(WidgetTester tester) async {
+  await tester.tap(find.byKey(const Key('navLive')));
+  await tester.pumpAndSettle();
+}
+
 /// Scrolls the screen's main list until [finder] is built, then brings it
 /// fully on screen so a tap really hits it.
 Future<void> scrollTo(

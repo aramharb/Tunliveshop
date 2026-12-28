@@ -25,6 +25,7 @@ Future<void> _openLive(
   List<Override> overrides = const [],
 }) async {
   await pumpApp(tester, db, signInAsSeller: false, overrides: overrides);
+  await openLives(tester);
   await tester.tap(find.byKey(const Key('live-l1')));
   await tester.pumpAndSettle();
 }

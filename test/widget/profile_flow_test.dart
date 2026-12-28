@@ -34,6 +34,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Add a second address and make it the default.
+    await scrollTo(tester, find.byKey(const Key('addresses')));
     await tester.tap(find.byKey(const Key('addresses')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('address-a-b1-1')), findsOneWidget);

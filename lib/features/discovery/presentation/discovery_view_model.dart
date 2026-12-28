@@ -24,7 +24,7 @@ abstract class DiscoveryState with _$DiscoveryState {
 
 /// Search and filter across lives. Typing is debounced 300 ms and every
 /// filter goes to the server, one page at a time (FE-22). Kept alive so a
-/// saved search opened from Following is there when Discover shows.
+/// saved search opened from the saved page is there when Discover shows.
 @Riverpod(keepAlive: true)
 class DiscoveryViewModel extends _$DiscoveryViewModel {
   static const Duration debounce = Duration(milliseconds: 300);

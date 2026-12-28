@@ -11,8 +11,8 @@ import 'package:souk_live/l10n/gen/app_localizations.dart';
 /// Shell branch indexes (see the router).
 abstract final class Tabs {
   static const int home = 0;
-  static const int discover = 1;
-  static const int following = 2;
+  static const int lives = 1;
+  static const int discover = 2;
   static const int orders = 3;
   static const int profile = 4;
   static const int hub = 5;
@@ -20,12 +20,12 @@ abstract final class Tabs {
   static const int goLive = 7;
   static const int sales = 8;
 
-  static const List<int> buyer = [home, discover, following, orders, profile];
+  static const List<int> buyer = [home, lives, discover, orders, profile];
   static const List<int> seller = [hub, stock, goLive, sales, profile];
 }
 
-/// Bottom navigation per scope section 14. Buyers: Home, Discover, Following,
-/// Orders, Profile. Sellers: Hub, Stock, Go Live, Orders, Profile, and they
+/// Bottom navigation per scope section 14. Buyers: Accueil, Live, Lawwej,
+/// Commandes, Profil. Sellers: Hub, Stock, Go Live, Orders, Profile, and they
 /// can switch to the buyer bar to shop.
 class AppShell extends ConsumerWidget {
   const AppShell({required this.shell, super.key});
@@ -86,8 +86,13 @@ class AppShell extends ConsumerWidget {
           ]
         : [
             _dest(Icons.home_outlined, Icons.home, l10n.navHome),
+            _dest(
+              Icons.live_tv_outlined,
+              Icons.live_tv,
+              l10n.navLive,
+              key: const Key('navLive'),
+            ),
             _dest(Icons.search_outlined, Icons.search, l10n.navDiscover),
-            _dest(Icons.favorite_outline, Icons.favorite, l10n.navFollowing),
             ordersDest,
             _dest(Icons.person_outline, Icons.person, l10n.navProfile),
           ];
@@ -142,8 +147,10 @@ class AppShell extends ConsumerWidget {
   static NavigationDestination _dest(
     IconData icon,
     IconData selected,
-    String label,
-  ) => NavigationDestination(
+    String label, {
+    Key? key,
+  }) => NavigationDestination(
+    key: key,
     icon: Icon(icon),
     selectedIcon: Icon(selected),
     label: label,

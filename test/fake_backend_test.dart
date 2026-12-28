@@ -30,9 +30,9 @@ void main() {
 
   tearDown(() => db.dispose());
 
-  test('seed has 5 sellers, 20 articles and 3 lives', () {
-    expect(db.users.values.where((u) => u.isSeller), hasLength(5));
-    expect(db.items, hasLength(20));
+  test('seed has 6 sellers, 23 articles and 3 lives', () {
+    expect(db.users.values.where((u) => u.isSeller), hasLength(6));
+    expect(db.items, hasLength(23));
     expect(db.lives, hasLength(3));
   });
 
