@@ -13,6 +13,7 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/orders/domain/order_request.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -42,6 +43,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
     for (final g in Governorate.values) g: TextEditingController(),
   };
   final Set<String> _categories = {};
+  final Set<ItemCondition> _conditions = {};
   Governorate? _governorate;
   String? _logo;
   String? _cover;
@@ -83,6 +85,9 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       _categories
         ..clear()
         ..addAll(shop.categories);
+      _conditions
+        ..clear()
+        ..addAll(shop.conditions);
       _governorate = shop.governorate;
       _logo = shop.logoUrl;
       _cover = shop.coverUrl;
@@ -128,6 +133,7 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
       logoUrl: _logo,
       coverUrl: _cover,
       categories: Categories.all.where(_categories.contains).toList(),
+      conditions: ItemCondition.values.where(_conditions.contains).toList(),
       contactPhone: _phone.text,
       governorate: _governorate,
       city: _city.text,
@@ -232,6 +238,22 @@ class _ShopEditScreenState extends ConsumerState<ShopEditScreen> {
                     selected: _categories.contains(c),
                     onSelected: (on) => setState(
                       () => on ? _categories.add(c) : _categories.remove(c),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(l10n.shopConditions),
+            Wrap(
+              spacing: 6,
+              children: [
+                for (final c in ItemCondition.values)
+                  FilterChip(
+                    key: Key('shopCondition-${c.name}'),
+                    label: Text(conditionLabel(l10n, c)),
+                    selected: _conditions.contains(c),
+                    onSelected: (on) => setState(
+                      () => on ? _conditions.add(c) : _conditions.remove(c),
                     ),
                   ),
               ],

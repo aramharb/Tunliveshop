@@ -17,5 +17,23 @@ do $$ begin
     ('00000000-0000-0000-0000-00000000c501', 'sfax', 150000);
   raise exception 'fee above limit accepted';
 exception when check_violation then null; end $$;
+-- New or used: empty by default, one or both values, nothing else.
+do $$
+declare s constant uuid := '00000000-0000-0000-0000-00000000c501';
+begin
+  if (select conditions from public.shops where seller_id = s) <> '{}' then
+    raise exception 'conditions should start empty';
+  end if;
+  update public.shops set conditions = '{second_hand}' where seller_id = s;
+  update public.shops set conditions = '{brand_new,second_hand}' where seller_id = s;
+end $$;
+do $$ begin
+  update public.shops set conditions = '{broken}';
+  raise exception 'unknown condition accepted';
+exception when invalid_text_representation then null; end $$;
+do $$ begin
+  update public.shops set conditions = '{NULL}';
+  raise exception 'null condition accepted';
+exception when check_violation then null; end $$;
 select 'shops_test passed' as result;
 rollback;

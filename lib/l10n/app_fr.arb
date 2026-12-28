@@ -118,6 +118,7 @@
   "shopName": "Nom de la boutique",
   "shopDescription": "À propos de la boutique",
   "shopCategories": "Ce que tu vends",
+  "shopConditions": "Neuf ou occasion",
   "shopPhone": "Ton numéro",
   "shopCity": "Lieu (ville)",
   "shopDefaultFee": "Frais de livraison standard",

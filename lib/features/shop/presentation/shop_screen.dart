@@ -188,12 +188,17 @@ class _Details extends StatelessWidget {
               Text(l10n.sellerVerified),
             ],
           ),
-          if (shop.categories.isNotEmpty)
+          if (shop.categories.isNotEmpty || shop.conditions.isNotEmpty)
             Wrap(
               spacing: 6,
               children: [
                 for (final c in shop.categories)
                   Chip(label: Text(categoryLabel(l10n, c))),
+                for (final c in shop.conditions)
+                  Chip(
+                    key: Key('shopConditionChip-${c.name}'),
+                    label: Text(conditionLabel(l10n, c)),
+                  ),
               ],
             ),
           if (shop.description != null) Text(shop.description!),

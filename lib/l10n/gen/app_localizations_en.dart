@@ -384,6 +384,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopCategories => 'What you sell';
 
   @override
+  String get shopConditions => 'New or used';
+
+  @override
   String get shopPhone => 'Your number';
 
   @override

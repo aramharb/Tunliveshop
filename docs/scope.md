@@ -1,8 +1,9 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.3, 27 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.4, 28 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
-> the Arabic, French and English UI in 18.1). Written from the owner's
+> the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
+> choice in 2.2). Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -81,6 +82,7 @@ All purchases are paid in cash upon delivery.
 - Upload a shop logo and cover image.
 - Add a shop description.
 - Select shop categories.
+- Define whether the shop sells new or second-hand products, or both.
 - Configure shop contact information.
 - Configure shop location.
 - Define available delivery areas.
@@ -1141,3 +1143,4 @@ Asked for and approved by the owner on 22 Dec 2026.
 - v1.1, 22 Dec 2026: seller voice commands in French added (18.5, numbered 18.4 until 25 Dec).
 - v1.2, 25 Dec 2026: face mask for the seller added (18.4).
 - v1.3, 27 Dec 2026: Arabic, French and English UI added (18.1).
+- v1.4, 28 Dec 2026: new or second-hand choice for the whole shop added (2.2).

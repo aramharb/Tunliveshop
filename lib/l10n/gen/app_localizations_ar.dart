@@ -382,6 +382,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shopCategories => 'ماذا تبيع';
 
   @override
+  String get shopConditions => 'جديد أو مستعمل';
+
+  @override
   String get shopPhone => 'رقمك';
 
   @override

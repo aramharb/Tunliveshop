@@ -118,6 +118,7 @@
   "shopName": "Shop name",
   "shopDescription": "About the shop",
   "shopCategories": "What you sell",
+  "shopConditions": "New or used",
   "shopPhone": "Your number",
   "shopCity": "Location (city)",
   "shopDefaultFee": "Standard delivery fee",

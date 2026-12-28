@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'package:souk_live/features/profile/domain/tunisia.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 part 'shop.freezed.dart';
 part 'shop.g.dart';
@@ -19,6 +20,9 @@ abstract class Shop with _$Shop {
     String? logoUrl,
     String? coverUrl,
     @Default(<String>[]) List<String> categories,
+
+    /// New, used or both; empty when the seller has not said.
+    @Default(<ItemCondition>[]) List<ItemCondition> conditions,
 
     /// `+216XXXXXXXX`, shown to buyers on the shop page.
     String? contactPhone,

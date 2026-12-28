@@ -170,6 +170,7 @@
   "shopName": "Esm el boutique",
   "shopDescription": "3la el boutique",
   "shopCategories": "Chnowa tbi3",
+  "shopConditions": "Jdid oula mesta3mal",
   "shopPhone": "Noumrouk",
   "shopCity": "El blasa (mdina)",
   "shopDefaultFee": "Soum el livraison el 3adi",
@@ -243,7 +244,7 @@
     }
   },
   "conditionNew": "Jdid",
-  "conditionSecondHand": "Mosta3mel",
+  "conditionSecondHand": "Mesta3mal",
   "pinMissingActive": "produit mouch ma7loul",
   "ruleItemHasSales": "Ma tnajjemch tfasakh produit chrah 7ad, sakkru 5ir",
   "ruleInvalidItem": "Kammel el produit: esm, categorie, soum akther men 0 w 9addech mawjoud",

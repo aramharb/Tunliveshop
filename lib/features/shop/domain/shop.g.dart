@@ -17,6 +17,11 @@ _Shop _$ShopFromJson(Map<String, dynamic> json) => _Shop(
           ?.map((e) => e as String)
           .toList() ??
       const <String>[],
+  conditions:
+      (json['conditions'] as List<dynamic>?)
+          ?.map((e) => $enumDecode(_$ItemConditionEnumMap, e))
+          .toList() ??
+      const <ItemCondition>[],
   contactPhone: json['contactPhone'] as String?,
   governorate: $enumDecodeNullable(_$GovernorateEnumMap, json['governorate']),
   city: json['city'] as String?,
@@ -46,6 +51,9 @@ Map<String, dynamic> _$ShopToJson(_Shop instance) => <String, dynamic>{
   'logoUrl': instance.logoUrl,
   'coverUrl': instance.coverUrl,
   'categories': instance.categories,
+  'conditions': instance.conditions
+      .map((e) => _$ItemConditionEnumMap[e]!)
+      .toList(),
   'contactPhone': instance.contactPhone,
   'governorate': _$GovernorateEnumMap[instance.governorate],
   'city': instance.city,
@@ -60,6 +68,11 @@ Map<String, dynamic> _$ShopToJson(_Shop instance) => <String, dynamic>{
   'returnWindowDays': instance.returnWindowDays,
   'deliveryDays': instance.deliveryDays,
   'createdAt': instance.createdAt?.toIso8601String(),
+};
+
+const _$ItemConditionEnumMap = {
+  ItemCondition.brandNew: 'brandNew',
+  ItemCondition.secondHand: 'secondHand',
 };
 
 const _$GovernorateEnumMap = {

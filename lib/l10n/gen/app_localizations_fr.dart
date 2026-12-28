@@ -384,6 +384,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shopCategories => 'Ce que tu vends';
 
   @override
+  String get shopConditions => 'Neuf ou occasion';
+
+  @override
   String get shopPhone => 'Ton numéro';
 
   @override

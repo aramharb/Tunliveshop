@@ -807,6 +807,12 @@ abstract class AppLocalizations {
   /// **'Chnowa tbi3'**
   String get shopCategories;
 
+  /// No description provided for @shopConditions.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jdid oula mesta3mal'**
+  String get shopConditions;
+
   /// No description provided for @shopPhone.
   ///
   /// In aeb, this message translates to:
@@ -1086,7 +1092,7 @@ abstract class AppLocalizations {
   /// No description provided for @conditionSecondHand.
   ///
   /// In aeb, this message translates to:
-  /// **'Mosta3mel'**
+  /// **'Mesta3mal'**
   String get conditionSecondHand;
 
   /// No description provided for @pinMissingActive.

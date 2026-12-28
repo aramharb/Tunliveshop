@@ -28,7 +28,7 @@ erDiagram
 | `lives` | `id`, `seller_id`, `pinned_message_id` (chat), `title`, `description`, `category`, `tags[]` (max 10, lower case), `cover_path`, `status` (`scheduled`/`live`/`ended`/`cancelled`), `pinned_item_id`, `scheduled_at` (not in the past), `started_at`, `ended_at`, `viewer_count` |
 | `profile_contacts` | `user_id`, `phone` (`+216…`, owner only) |
 | `addresses` | `id`, `user_id`, `label`, `recipient_name`, `phone`, `second_phone`, `governorate` (24), `delegation`, `street`, `instructions`, `is_default` (one per user, kept by trigger) |
-| `shops` | `seller_id` (PK), `name`, `description`, `logo_path`, `cover_path`, `categories`, `contact_phone`, `governorate`, `city`, `default_delivery_fee_millimes`, policies |
+| `shops` | `seller_id` (PK), `name`, `description`, `logo_path`, `cover_path`, `categories`, `conditions` (`item_condition[]`: new, second-hand, both or empty), `contact_phone`, `governorate`, `city`, `default_delivery_fee_millimes`, policies |
 | `shop_delivery_fees` | `seller_id`, `governorate`, `fee_millimes` (`delivery_fee_for()` falls back to the default) |
 | `live_items` | `live_id`, `item_id`, `position` (presentation order), `pinned_at` |
 | `purchases` | `id` (client UUID, PK), `live_id`, `item_id`, `buyer_id`, `seller_id`, `price_millimes` (at the time of pressing), `position`, `status` (`reserved`/`backup`/`released`), `auction_id` (set for an auction win; the one-per-buyer rule covers Buy Now only), `order_id` (set while reserved), `created_at`, `released_at` |

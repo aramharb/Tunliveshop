@@ -118,6 +118,7 @@
   "shopName": "اسم المتجر",
   "shopDescription": "حول المتجر",
   "shopCategories": "ماذا تبيع",
+  "shopConditions": "جديد أو مستعمل",
   "shopPhone": "رقمك",
   "shopCity": "الموقع (المدينة)",
   "shopDefaultFee": "رسوم التوصيل العادية",

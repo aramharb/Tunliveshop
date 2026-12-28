@@ -385,6 +385,9 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get shopCategories => 'Chnowa tbi3';
 
   @override
+  String get shopConditions => 'Jdid oula mesta3mal';
+
+  @override
   String get shopPhone => 'Noumrouk';
 
   @override
@@ -529,7 +532,7 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get conditionNew => 'Jdid';
 
   @override
-  String get conditionSecondHand => 'Mosta3mel';
+  String get conditionSecondHand => 'Mesta3mal';
 
   @override
   String get pinMissingActive => 'produit mouch ma7loul';
