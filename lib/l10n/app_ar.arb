@@ -1036,7 +1036,7 @@
   "marketDiscover": "اكتشف",
   "marketLocal": "محلي",
   "marketMore": "المزيد",
-  "marketBadgeNew": "جديد",
+  "marketBadgeNew": "إعلان جديد",
   "marketBadgeNearby": "قريب منك",
   "marketEmpty": "لا توجد منتجات هنا بعد",
   "marketPickGovernorate": "اختر الولاية",
@@ -1045,5 +1045,6 @@
   "productOnlyInLive": "الشراء متاح فقط أثناء البث المباشر للبائع",
   "profileFollowing": "المتابَعون",
   "profileFollowingEmpty": "لا تتابع أي بائع بعد",
-  "profileSaved": "المحفوظات"
+  "profileSaved": "المحفوظات",
+  "priceFrom": "ابتداءً من {price}"
 }

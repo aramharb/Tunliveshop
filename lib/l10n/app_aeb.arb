@@ -2640,8 +2640,8 @@
   "marketDiscover": "Découvrir",
   "marketLocal": "Locale",
   "marketMore": "Plus",
-  "marketBadgeNew": "Jdid",
-  "marketBadgeNearby": "9rib menek",
+  "marketBadgeNew": "Annonce jdida",
+  "marketBadgeNearby": "9rib mennek",
   "marketEmpty": "Mazel ma famma 7atta produit lehna",
   "marketPickGovernorate": "Ekhtar el wilaya",
   "productTitle": "El produit",
@@ -2649,5 +2649,13 @@
   "productOnlyInLive": "Techri ken fel live mta3 el bayya3",
   "profileFollowing": "Suivies",
   "profileFollowingEmpty": "Mazelt ma tab3t 7atta bayya3",
-  "profileSaved": "El 7ajet el msajlin"
+  "profileSaved": "El 7ajet el msajlin",
+  "priceFrom": "Men {price}",
+  "@priceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
 }

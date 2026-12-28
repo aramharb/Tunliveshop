@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/core/ui/return_listener.dart';
 import 'package:souk_live/features/discovery/domain/product_feed.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/profile/presentation/profile_providers.dart';
@@ -38,6 +39,13 @@ abstract class MarketState with _$MarketState {
 class MarketViewModel extends _$MarketViewModel {
   int _generation = 0;
 
+  /// When the first page was last loaded; null until then.
+  DateTime? _loadedAt;
+
+  /// The quiet check under way, as its [_generation].
+  int? _checking;
+  bool _moreAfterCheck = false;
+
   @override
   MarketState build() {
     unawaited(Future.microtask(() => _load(reset: true)));
@@ -59,12 +67,56 @@ class MarketViewModel extends _$MarketViewModel {
   /// The next page while scrolling. After a failure it waits for [retry].
   Future<void> loadMore() async {
     if (state.loading || state.next == null || state.failure != null) return;
+    if (_checking == _generation) {
+      _moreAfterCheck = true;
+      return;
+    }
     await _load(reset: false);
   }
+
+  /// The buyer is back: an old list is loaded again behind the one shown, as
+  /// far as it went, then takes its place. If that fails, nothing changes.
+  Future<void> refreshIfStale() async {
+    final loadedAt = _loadedAt;
+    if (state.loading ||
+        _checking == _generation ||
+        loadedAt != null && _now().difference(loadedAt) < staleAfter) {
+      return;
+    }
+    final generation = _checking = ++_generation;
+    _moreAfterCheck = false;
+    final startedAt = _now();
+    final last = state.products.lastOrNull;
+    final products = <FeedProduct>[];
+    ProductFeedCursor? next;
+    do {
+      final result = await ref
+          .read(productFeedRepositoryProvider)
+          .load(state.filter, after: next);
+      // The buyer asked for something else meanwhile.
+      if (!ref.mounted || generation != _generation) return;
+      switch (result) {
+        case Ok(:final value):
+          products.addAll(value.products);
+          next = value.next;
+        case Err():
+          _checking = null;
+          if (_moreAfterCheck) await loadMore();
+          return;
+      }
+    } while (next != null && last != null && !feedReaches(next, last));
+    _checking = null;
+    _loadedAt = startedAt;
+    state = state.copyWith(products: products, next: next, failure: null);
+    if (_moreAfterCheck) await loadMore();
+  }
+
+  DateTime _now() => ref.read(appClockProvider)();
 
   Future<void> retry() => _load(reset: state.products.isEmpty);
 
   void _apply(ProductFeedFilter filter) {
+    _loadedAt = null;
     state = MarketState(filter: filter);
     unawaited(_load(reset: true));
   }
@@ -78,6 +130,7 @@ class MarketViewModel extends _$MarketViewModel {
         .load(state.filter, after: reset ? null : state.next);
     // A newer query started meanwhile: drop this answer.
     if (!ref.mounted || generation != _generation) return;
+    if (reset && result is Ok) _loadedAt = _now();
     state = switch (result) {
       Ok(:final value) => state.copyWith(
         products: reset

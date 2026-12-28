@@ -1,5 +1,6 @@
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
+import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/finance/domain/finance.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
@@ -130,6 +131,22 @@ String pinReadinessLabel(AppLocalizations l10n, SellerItem item) {
       .join(', ');
   return l10n.productMissing(missing);
 }
+
+/// The price as buyers see it in lists: "15 DT", or "Men 15 DT" for an
+/// auction, whose price is only where it starts.
+String buyerPriceLabel(
+  AppLocalizations l10n,
+  SellingMethod method,
+  int priceMillimes,
+) => switch (method) {
+  SellingMethod.fixedPrice => formatMillimesShort(priceMillimes),
+  // In a right-to-left sentence "15 DT" would turn into "DT 15": keep it as
+  // one left-to-right piece.
+  SellingMethod.auction when l10n.localeName == 'ar' => l10n.priceFrom(
+    '\u2066${formatMillimesShort(priceMillimes)}\u2069',
+  ),
+  SellingMethod.auction => l10n.priceFrom(formatMillimesShort(priceMillimes)),
+};
 
 String conditionLabel(AppLocalizations l10n, ItemCondition condition) =>
     switch (condition) {

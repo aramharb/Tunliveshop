@@ -6822,13 +6822,13 @@ abstract class AppLocalizations {
   /// No description provided for @marketBadgeNew.
   ///
   /// In aeb, this message translates to:
-  /// **'Jdid'**
+  /// **'Annonce jdida'**
   String get marketBadgeNew;
 
   /// No description provided for @marketBadgeNearby.
   ///
   /// In aeb, this message translates to:
-  /// **'9rib menek'**
+  /// **'9rib mennek'**
   String get marketBadgeNearby;
 
   /// No description provided for @marketEmpty.
@@ -6878,6 +6878,12 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'El 7ajet el msajlin'**
   String get profileSaved;
+
+  /// No description provided for @priceFrom.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Men {price}'**
+  String priceFrom(String price);
 }
 
 class _AppLocalizationsDelegate

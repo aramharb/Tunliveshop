@@ -6,10 +6,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
-import 'package:souk_live/core/money.dart';
+import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/domain/product_feed.dart';
 import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
-import 'package:souk_live/features/discovery/presentation/product_photo.dart';
+import 'package:souk_live/features/discovery/presentation/rotating_product_photo.dart';
+import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// A product of the Accueil: a square photo, then one line with the title
@@ -18,11 +19,15 @@ class MarketProductCard extends ConsumerWidget {
   const MarketProductCard({
     required this.product,
     required this.width,
+    required this.index,
     super.key,
   });
 
   final FeedProduct product;
   final double width;
+
+  /// Place in the grid; it sets when the photo changes.
+  final int index;
 
   static const double _side = 8;
   static const double _separator = 16;
@@ -57,7 +62,11 @@ class MarketProductCard extends ConsumerWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                ProductPhoto(url: product.photoUrl, width: width),
+                RotatingProductPhoto(
+                  urls: product.photoUrls,
+                  width: width,
+                  index: index,
+                ),
                 if (badge != null)
                   PositionedDirectional(
                     top: _side,
@@ -100,10 +109,18 @@ class MarketProductCard extends ConsumerWidget {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      formatMillimesShort(product.priceMillimes),
+                      buyerPriceLabel(
+                        l10n,
+                        product.sellingMethod,
+                        product.priceMillimes,
+                      ),
                       key: Key('productPrice-${product.id}'),
                       maxLines: 1,
-                      textDirection: TextDirection.ltr,
+                      // "Men" follows the language, a bare price does not.
+                      textDirection: switch (product.sellingMethod) {
+                        SellingMethod.fixedPrice => TextDirection.ltr,
+                        SellingMethod.auction => null,
+                      },
                       style: _style,
                     ),
                   ),

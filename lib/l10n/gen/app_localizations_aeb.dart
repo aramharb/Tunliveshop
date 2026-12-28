@@ -3904,10 +3904,10 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get marketMore => 'Plus';
 
   @override
-  String get marketBadgeNew => 'Jdid';
+  String get marketBadgeNew => 'Annonce jdida';
 
   @override
-  String get marketBadgeNearby => '9rib menek';
+  String get marketBadgeNearby => '9rib mennek';
 
   @override
   String get marketEmpty => 'Mazel ma famma 7atta produit lehna';
@@ -3932,4 +3932,9 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get profileSaved => 'El 7ajet el msajlin';
+
+  @override
+  String priceFrom(String price) {
+    return 'Men $price';
+  }
 }

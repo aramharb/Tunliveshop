@@ -7,34 +7,13 @@ import 'package:souk_live/app/app_language.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
-import 'package:souk_live/core/result.dart';
-import 'package:souk_live/features/discovery/data/fake_product_feed_repository.dart';
-import 'package:souk_live/features/discovery/data/product_feed_repository.dart';
 import 'package:souk_live/features/discovery/domain/product_feed.dart';
 import 'package:souk_live/features/messages/data/fake_message_repository.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 import '../support/pump_app.dart';
-
-/// Records every query, and fails while [offline].
-class _RecordingFeed implements ProductFeedRepository {
-  _RecordingFeed(FakeBackend db) : _inner = FakeProductFeedRepository(db);
-
-  final FakeProductFeedRepository _inner;
-  final List<(ProductFeedFilter, ProductFeedCursor?)> queries = [];
-  bool offline = false;
-
-  @override
-  Future<Result<ProductFeedPage>> load(
-    ProductFeedFilter filter, {
-    ProductFeedCursor? after,
-  }) async {
-    queries.add((filter, after));
-    if (offline) return const Err(NetworkFailure());
-    return _inner.load(filter, after: after);
-  }
-}
+import '../support/recording_feed.dart';
 
 Finder _key(String key) => find.byKey(Key(key));
 
@@ -54,7 +33,7 @@ Future<void> _back(WidgetTester tester) async {
 /// P4-14: the buyer's Accueil and the product page.
 void main() {
   late FakeBackend db;
-  late _RecordingFeed feed;
+  late RecordingFeed feed;
 
   Future<void> start(
     WidgetTester tester, {
@@ -75,7 +54,7 @@ void main() {
 
   setUp(() {
     db = FakeBackend(latency: Duration.zero);
-    feed = _RecordingFeed(db);
+    feed = RecordingFeed(db);
   });
 
   testWidgets('two square photos per row, edge to edge, with one label', (
@@ -90,7 +69,10 @@ void main() {
     expect(b.top, a.top);
     expect(a.height, greaterThan(a.width));
     expect(
-      find.descendant(of: _key('product-s5-1'), matching: find.text('Jdid')),
+      find.descendant(
+        of: _key('product-s5-1'),
+        matching: find.text('Annonce jdida'),
+      ),
       findsOneWidget,
     );
     // s6 is in the buyer's governorate, added 10 days ago.
@@ -98,7 +80,7 @@ void main() {
     expect(
       find.descendant(
         of: _key('product-s6-1'),
-        matching: find.text('9rib menek'),
+        matching: find.text('9rib mennek'),
       ),
       findsOneWidget,
     );
@@ -236,7 +218,7 @@ void main() {
       clock: () => DateTime(2026, 12, 28).add(Duration(seconds: ticks++)),
       latency: Duration.zero,
     );
-    feed = _RecordingFeed(db);
+    feed = RecordingFeed(db);
     await start(tester);
     expect(find.text('FripiLive'), findsOneWidget);
     await _tap(tester, 'marketMessages');

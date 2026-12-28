@@ -538,9 +538,14 @@ class LiveTile extends ConsumerWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: ListTile(
         key: Key('live-${live.id}'),
-        onTap: onAir
-            ? () => unawaited(context.push(AppRoutes.liveRoomFor(live.id)))
-            : null,
+        // A live that is not on air has no room: its seller's shop instead.
+        onTap: () => unawaited(
+          context.push(
+            onAir
+                ? AppRoutes.liveRoomFor(live.id)
+                : AppRoutes.shopFor(live.sellerId),
+          ),
+        ),
         leading: CircleAvatar(
           backgroundColor: onAir
               ? theme.colorScheme.primary
@@ -556,6 +561,8 @@ class LiveTile extends ConsumerWidget {
             l10n.sellerBy(seller),
             categoryLabel(l10n, live.category),
             if (onAir) l10n.viewerCount(live.viewerCount),
+            if (live.status == LiveStatus.ended) l10n.liveEnded,
+            if (live.status == LiveStatus.cancelled) l10n.liveCancelled,
           ].join(' · '),
         ),
         trailing: onAir

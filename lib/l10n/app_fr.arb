@@ -1036,7 +1036,7 @@
   "marketDiscover": "Découvrir",
   "marketLocal": "Locale",
   "marketMore": "Plus",
-  "marketBadgeNew": "Nouveau",
+  "marketBadgeNew": "Annonce récente",
   "marketBadgeNearby": "Près de toi",
   "marketEmpty": "Aucun produit ici pour le moment",
   "marketPickGovernorate": "Choisis le gouvernorat",
@@ -1045,5 +1045,6 @@
   "productOnlyInLive": "L'achat se fait seulement pendant le live du vendeur",
   "profileFollowing": "Suivis",
   "profileFollowingEmpty": "Tu ne suis encore aucun vendeur",
-  "profileSaved": "Enregistrés"
+  "profileSaved": "Enregistrés",
+  "priceFrom": "Dès {price}"
 }

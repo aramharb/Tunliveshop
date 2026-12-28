@@ -12,6 +12,8 @@ import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/core/ui/load_failed.dart';
+import 'package:souk_live/core/ui/return_listener.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/presentation/category_icon.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_screen.dart';
@@ -25,21 +27,29 @@ import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 part 'lives_screen.g.dart';
 
-/// Lives for the Live tab: on now first (most viewers), then upcoming.
-@riverpod
-Future<List<LiveSession>> homeLives(Ref ref) async {
+/// A failed load waits for the buyer, it is not repeated by itself.
+Duration? _noRetry(int count, Object error) => null;
+
+/// Lives for the Live tab: on now first (most viewers), then upcoming, and
+/// when they were loaded. Loading again keeps the old list until the new one
+/// is there, also when it fails.
+@Riverpod(retry: _noRetry)
+Future<({List<LiveSession> lives, DateTime loadedAt})> homeLives(
+  Ref ref,
+) async {
+  final loadedAt = ref.watch(appClockProvider)();
   final result = await ref
       .watch(liveRepositoryProvider)
       .search(const LiveFilter());
   return switch (result) {
-    Ok(:final value) => value.items,
-    Err() => const [],
+    Ok(:final value) => (lives: value.items, loadedAt: loadedAt),
+    Err(:final failure) => throw failure,
   };
 }
 
 /// Lives picked for the signed-in buyer, best first (P3-03); empty when
 /// signed out. The Live tab follows this order.
-@riverpod
+@Riverpod(retry: _noRetry)
 Future<List<Recommendation>> forYou(Ref ref) async {
   final me = ref.watch(currentUserProvider).value?.id;
   if (me == null) return const [];
@@ -48,17 +58,17 @@ Future<List<Recommendation>> forYou(Ref ref) async {
       .recommended(userId: me, limit: 50);
   return switch (result) {
     Ok(:final value) => value,
-    Err() => const [],
+    Err(:final failure) => throw failure,
   };
 }
 
-/// Seller ids for one home list (P3-02); empty when the server is away.
-@riverpod
+/// Seller ids for one home list (P3-02).
+@Riverpod(retry: _noRetry)
 Future<List<String>> homeSellers(Ref ref, HomeSellerKind kind) async {
   final result = await ref.watch(shopRepositoryProvider).homeSellers(kind);
   return switch (result) {
     Ok(:final value) => value,
-    Err() => const [],
+    Err(:final failure) => throw failure,
   };
 }
 
@@ -70,7 +80,7 @@ class LivesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final lives = ref.watch(homeLivesProvider);
-    final all = lives.value ?? const <LiveSession>[];
+    final all = lives.value?.lives ?? const <LiveSession>[];
     // Picked lives first, in the buyer's order (P3-03); the rest keep the
     // server's order (most viewers, then soonest).
     final picks = ref.watch(forYouProvider).value ?? const <Recommendation>[];
@@ -88,72 +98,102 @@ class LivesScreen extends ConsumerWidget {
     );
     return Scaffold(
       body: SafeArea(
-        child: lives.isLoading && all.isEmpty
-            ? const Center(child: CircularProgressIndicator())
-            : RefreshIndicator(
-                onRefresh: () {
-                  for (final kind in HomeSellerKind.values) {
-                    ref.invalidate(homeSellersProvider(kind));
-                  }
-                  ref.invalidate(forYouProvider);
-                  return ref.refresh(homeLivesProvider.future);
-                },
-                child: ListView(
-                  children: [
-                    const _SearchBar(),
-                    const _CategoryRow(),
-                    if (all.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.all(32),
-                        child: Center(child: Text(l10n.discoveryEmpty)),
-                      ),
-                    if (now.isNotEmpty)
-                      _Title(
-                        key: const Key('homeLiveNow'),
-                        text: l10n.homeLiveNow,
-                      ),
-                    // Two tall cards per row, like a short-video grid.
-                    for (var i = 0; i < now.length; i += 2)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.page,
+        child: ReturnListener(
+          onReturn: () {
+            final loadedAt = ref.read(homeLivesProvider).value?.loadedAt;
+            final now = ref.read(appClockProvider)();
+            if (loadedAt == null || now.difference(loadedAt) >= staleAfter) {
+              _reload(ref);
+            }
+          },
+          child: !lives.hasValue
+              ? lives.isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : LoadFailed(
+                        error: lives.error,
+                        onRetry: () => _reload(ref),
+                      )
+              : RefreshIndicator(
+                  onRefresh: () async {
+                    _reload(ref);
+                    try {
+                      await ref.read(homeLivesProvider.future);
+                    } on AppFailure catch (failure) {
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(content: Text(failureText(l10n, failure))),
+                        );
+                    }
+                  },
+                  child: ListView(
+                    children: [
+                      const _SearchBar(),
+                      const _CategoryRow(),
+                      if (all.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.all(32),
+                          child: Center(child: Text(l10n.discoveryEmpty)),
                         ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: LiveGridCard(
-                                live: now[i],
-                                reason: reasons[now[i].id],
+                      if (now.isNotEmpty)
+                        _Title(
+                          key: const Key('homeLiveNow'),
+                          text: l10n.homeLiveNow,
+                        ),
+                      // Two tall cards per row, like a short-video grid.
+                      for (var i = 0; i < now.length; i += 2)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.page,
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: LiveGridCard(
+                                  live: now[i],
+                                  reason: reasons[now[i].id],
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: i + 1 < now.length
-                                  ? LiveGridCard(
-                                      live: now[i + 1],
-                                      reason: reasons[now[i + 1].id],
-                                    )
-                                  : const SizedBox.shrink(),
-                            ),
-                          ],
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: i + 1 < now.length
+                                    ? LiveGridCard(
+                                        live: now[i + 1],
+                                        reason: reasons[now[i + 1].id],
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    if (soon.isNotEmpty)
-                      _Title(
-                        key: const Key('homeUpcoming'),
-                        text: l10n.homeUpcoming,
-                      ),
-                    for (final live in soon)
-                      _PickedTile(live: live, reason: reasons[live.id]),
-                    for (final kind in HomeSellerKind.values)
-                      _SellerRow(kind: kind),
-                    const SizedBox(height: 16),
-                  ],
+                      if (soon.isNotEmpty)
+                        _Title(
+                          key: const Key('homeUpcoming'),
+                          text: l10n.homeUpcoming,
+                        ),
+                      for (final live in soon)
+                        _PickedTile(live: live, reason: reasons[live.id]),
+                      for (final kind in HomeSellerKind.values)
+                        _SellerRow(kind: kind),
+                      const _SellersFailed(),
+                      const SizedBox(height: 16),
+                    ],
+                  ),
                 ),
-              ),
+        ),
       ),
     );
+  }
+
+  static void _reload(WidgetRef ref) {
+    for (final kind in HomeSellerKind.values) {
+      ref.invalidate(homeSellersProvider(kind));
+    }
+    ref
+      ..invalidate(forYouProvider)
+      ..invalidate(homeLivesProvider);
   }
 }
 
@@ -324,6 +364,31 @@ class _SellerRow extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Said once when a seller list did not load, instead of hiding it.
+class _SellersFailed extends ConsumerWidget {
+  const _SellersFailed();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final failed = [
+      for (final kind in HomeSellerKind.values)
+        if (ref.watch(homeSellersProvider(kind)) case final sellers
+            when !sellers.hasValue && sellers.hasError)
+          (kind, sellers),
+    ];
+    if (failed.isEmpty) return const SizedBox.shrink();
+    return LoadFailed(
+      error: failed.first.$2.error,
+      busy: failed.any((f) => f.$2.isLoading),
+      onRetry: () {
+        for (final (kind, _) in failed) {
+          ref.invalidate(homeSellersProvider(kind));
+        }
+      },
     );
   }
 }

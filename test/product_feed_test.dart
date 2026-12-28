@@ -105,6 +105,29 @@ void main() {
     expect(all.toSet(), hasLength(45));
   });
 
+  test('at most 5 photos, in the order of the seller; none is an empty '
+      'list', () async {
+    db.items['s5-1'] = db.items['s5-1']!.copyWith(
+      photoUrls: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+    );
+    final page = await load(const ProductFeedFilter(category: Categories.home));
+    List<String> photos(String id) =>
+        page.products.singleWhere((p) => p.id == id).photoUrls;
+    expect(photos('s5-1'), ['a', 'b', 'c', 'd', 'e']);
+    expect(photos('s5-2'), isEmpty);
+  });
+
+  test('the feed says which prices are only a start', () async {
+    db.items['s5-1'] = db.items['s5-1']!.copyWith(
+      sellingMethod: SellingMethod.auction,
+    );
+    final page = await load(const ProductFeedFilter(category: Categories.home));
+    expect(
+      [for (final p in page.products.take(2)) p.sellingMethod],
+      [SellingMethod.auction, SellingMethod.fixedPrice],
+    );
+  });
+
   test('one label: new for 7 days, else nearby, new wins', () {
     FeedBadge? badge(Duration age, Governorate? shop, Governorate? buyer) =>
         feedBadge(

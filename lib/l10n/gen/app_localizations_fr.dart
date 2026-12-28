@@ -3928,7 +3928,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get marketMore => 'Plus';
 
   @override
-  String get marketBadgeNew => 'Nouveau';
+  String get marketBadgeNew => 'Annonce récente';
 
   @override
   String get marketBadgeNearby => 'Près de toi';
@@ -3957,4 +3957,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileSaved => 'Enregistrés';
+
+  @override
+  String priceFrom(String price) {
+    return 'Dès $price';
+  }
 }

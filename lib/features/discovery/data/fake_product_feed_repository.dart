@@ -60,9 +60,10 @@ class FakeProductFeedRepository implements ProductFeedRepository {
     sellerId: item.sellerId,
     title: item.title,
     priceMillimes: item.priceMillimes,
+    sellingMethod: item.sellingMethod,
     // A product put straight in the fake backend has no date: it is old.
     createdAt: _db.itemCreatedAt[item.id] ?? DateTime(2000),
-    photoUrl: item.photoUrls.firstOrNull,
+    photoUrls: item.photoUrls.take(maxFeedPhotos).toList(),
     governorate: _db.shops[item.sellerId]?.governorate,
   );
 

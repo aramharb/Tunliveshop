@@ -13,7 +13,7 @@ insert into public.shops (seller_id, name, governorate) values
 -- Dates in the future keep these rows ahead of any other test data.
 insert into public.items
   (id, seller_id, title, category, price_millimes, stock, status, live_only, selling_method, photo_paths, created_at) values
-  ('00000000-0000-0000-0000-00000000f4a1', '00000000-0000-0000-0000-00000000f401', 'Fixed', 'feedcat', 10000, 3, 'active', false, 'fixed_price', '{a.jpg,b.jpg}', now() + interval '1 day'),
+  ('00000000-0000-0000-0000-00000000f4a1', '00000000-0000-0000-0000-00000000f401', 'Fixed', 'feedcat', 10000, 3, 'active', false, 'fixed_price', '{a.jpg,b.jpg,c.jpg,d.jpg,e.jpg,f.jpg,g.jpg}', now() + interval '1 day'),
   ('00000000-0000-0000-0000-00000000f4a2', '00000000-0000-0000-0000-00000000f401', 'Auction', 'feedcat', 5000, 1, 'active', false, 'auction', '{}', now() + interval '2 days'),
   ('00000000-0000-0000-0000-00000000f4a3', '00000000-0000-0000-0000-00000000f402', 'Other', 'feedother', 7000, 1, 'active', false, 'fixed_price', '{}', now() + interval '3 days'),
   ('00000000-0000-0000-0000-00000000f4b1', '00000000-0000-0000-0000-00000000f401', 'Draft', 'feedcat', 10000, 3, 'draft', false, 'fixed_price', '{}', now() + interval '4 days'),
@@ -41,7 +41,7 @@ declare
 begin
   if (select (array_agg(f.id order by f.n))[1:3]
       from public.product_feed() with ordinality
-        as f(id, seller_id, title, price_millimes, photo_path, created_at, governorate, n))
+        as f(id, seller_id, title, price_millimes, selling_method, photo_paths, created_at, governorate, n))
      <> array[a3, a2, a1] then
     raise exception 'newest first, only products on sale';
   end if;
@@ -53,7 +53,16 @@ begin
      or exists (select 1 from public.product_feed(p_governorate => 'tunis') where id in (a1, a2, a3)) then
     raise exception 'governorate';
   end if;
-  if (select photo_path from public.product_feed(p_category => 'feedcat') where id = a1) <> 'a.jpg'
+  -- The app shows an auction's price as a starting price.
+  if (select selling_method from public.product_feed(p_category => 'feedcat') where id = a1) <> 'fixed_price'
+     or (select selling_method from public.product_feed(p_category => 'feedcat') where id = a2) <> 'auction' then
+    raise exception 'selling method';
+  end if;
+  -- 7 photos: the first 5, in order. None: an empty list, not null.
+  if (select photo_paths from public.product_feed(p_category => 'feedcat') where id = a1)
+       is distinct from '{a.jpg,b.jpg,c.jpg,d.jpg,e.jpg}'::text[]
+     or (select photo_paths from public.product_feed(p_category => 'feedcat') where id = a2)
+       is distinct from '{}'::text[]
      or (select governorate from public.product_feed(p_category => 'feedcat') where id = a1) <> 'sfax' then
     raise exception 'card data';
   end if;

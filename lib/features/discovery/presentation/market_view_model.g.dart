@@ -93,7 +93,7 @@ final class MarketViewModelProvider
   }
 }
 
-String _$marketViewModelHash() => r'bdb344ef134caf26ccd7998c4d5cedeea5086bd4';
+String _$marketViewModelHash() => r'3f4945587b3c61d6872e225ec7a7fafdaa12dc9c';
 
 /// The product feed of the Accueil (scope 14): every filter is a new server
 /// query, one page at a time (FE-22).

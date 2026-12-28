@@ -21,7 +21,7 @@ create index items_feed_idx on public.items (created_at desc, id desc)
 -- Products on sale, newest first, 20 per page (one more row says there is a
 -- next page). The next page starts after the last product shown (p_before,
 -- p_before_id), so products added meanwhile never repeat a row. Only what a
--- card shows is sent. Runs under the caller's row-level security.
+-- card shows is sent, with at most 5 photos in the seller's order. Runs under the caller's row-level security.
 create function public.product_feed(
   p_category text default null,
   p_governorate public.governorate default null,
@@ -33,7 +33,8 @@ returns table (
   seller_id uuid,
   title text,
   price_millimes integer,
-  photo_path text,
+  selling_method public.selling_method,
+  photo_paths text[],
   created_at timestamptz,
   governorate public.governorate
 )
@@ -41,7 +42,7 @@ language sql
 stable
 security invoker
 as $$
-  select i.id, i.seller_id, i.title, i.price_millimes, i.photo_paths[1],
+  select i.id, i.seller_id, i.title, i.price_millimes, i.selling_method, i.photo_paths[1:5],
     i.created_at, s.governorate
   from public.items i
   join public.profiles p on p.id = i.seller_id and p.is_seller

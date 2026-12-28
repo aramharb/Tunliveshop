@@ -8,6 +8,7 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/core/media/photo_image.dart';
+import 'package:souk_live/core/ui/load_failed.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/features/social/presentation/social_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -35,16 +36,25 @@ class FollowedSellers extends ConsumerWidget {
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
-        if (ids.isEmpty)
+        if (!followed.hasValue && followed.hasError)
+          LoadFailed(
+            error: followed.error,
+            busy: followed.isLoading && !followed.retrying,
+            onRetry: () => ref.invalidate(followedSellersProvider),
+          )
+        else if (!followed.hasValue)
+          const Padding(
+            padding: EdgeInsets.all(16),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (ids.isEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-            child: followed.isLoading
-                ? null
-                : Text(
-                    l10n.profileFollowingEmpty,
-                    key: const Key('profileFollowingEmpty'),
-                    style: const TextStyle(color: AppTheme.muted),
-                  ),
+            child: Text(
+              l10n.profileFollowingEmpty,
+              key: const Key('profileFollowingEmpty'),
+              style: const TextStyle(color: AppTheme.muted),
+            ),
           )
         else
           SizedBox(
