@@ -12,6 +12,7 @@ import 'package:souk_live/l10n/gen/app_localizations.dart';
 String failureText(AppLocalizations l10n, AppFailure failure) =>
     switch (failure) {
       NetworkFailure() => l10n.networkError,
+      StockChangedFailure(:final stock) => l10n.itemStockChanged('$stock'),
       UnauthorizedFailure() => l10n.ruleNotOwner,
       StreamFailure() => l10n.liveFailed,
       UnknownFailure() => l10n.liveFailed,
@@ -87,6 +88,8 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.invalidAutoBid => l10n.ruleInvalidAutoBid,
         RuleCode.preBiddingOff => l10n.rulePreBiddingOff,
         RuleCode.accountFrozen => l10n.ruleAccountFrozen,
+        RuleCode.priceChanged => l10n.rulePriceChanged,
+        RuleCode.alreadyOrdered => l10n.ruleAlreadyOrdered,
       },
     };
 

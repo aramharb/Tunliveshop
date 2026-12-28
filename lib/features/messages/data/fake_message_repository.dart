@@ -1,8 +1,10 @@
 import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/messages/data/message_repository.dart';
 import 'package:souk_live/features/messages/domain/direct_message.dart';
 import 'package:souk_live/features/notifications/domain/app_notification.dart';
+import 'package:souk_live/features/offers/domain/price_offer.dart';
 import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
 
 /// Mock-mode messages, with the rules of `send_message`.
@@ -11,13 +13,14 @@ class FakeMessageRepository implements MessageRepository {
 
   final FakeBackend _db;
 
-  Conversation? _between(String a, String b) => _db.conversations.values
-      .where(
+  Iterable<Conversation> _allBetween(String a, String b) =>
+      _db.conversations.values.where(
         (c) =>
             (c.buyerId == a && c.sellerId == b) ||
             (c.buyerId == b && c.sellerId == a),
-      )
-      .firstOrNull;
+      );
+
+  Conversation? _between(String a, String b) => _allBetween(a, b).firstOrNull;
 
   @override
   Stream<List<Conversation>> watchConversations(String userId) => _db.watch(
@@ -31,10 +34,10 @@ class FakeMessageRepository implements MessageRepository {
   @override
   Stream<List<DirectMessage>> watchThread(String userId, String otherId) =>
       _db.watch(() {
-        final c = _between(userId, otherId);
-        if (c == null) return const <DirectMessage>[];
+        // Two sellers can have a thread each way; both are shown as one.
+        final ids = {for (final c in _allBetween(userId, otherId)) c.id};
         return _db.directMessages
-            .where((m) => m.conversationId == c.id)
+            .where((m) => ids.contains(m.conversationId))
             .toList();
       });
 
@@ -155,15 +158,18 @@ class FakeMessageRepository implements MessageRepository {
     required String userId,
     required String otherId,
   }) async {
-    final c = _between(userId, otherId);
-    if (c == null) return const Ok(null);
-    if (!c.unreadFor(userId)) return const Ok(null);
+    final unread = [
+      for (final c in _allBetween(userId, otherId))
+        if (c.unreadFor(userId)) c,
+    ];
+    if (unread.isEmpty) return const Ok(null);
     final now = _db.clock();
-    _db
-      ..conversations[c.id] = userId == c.buyerId
+    for (final c in unread) {
+      _db.conversations[c.id] = userId == c.buyerId
           ? c.copyWith(buyerReadAt: now)
-          : c.copyWith(sellerReadAt: now)
-      ..notify();
+          : c.copyWith(sellerReadAt: now);
+    }
+    _db.notify();
     return const Ok(null);
   }
 
@@ -213,4 +219,52 @@ class FakeMessageRepository implements MessageRepository {
     ));
     return const Ok(null);
   }
+}
+
+/// `post_offer_message()`: one step of an offer made outside a live, in the
+/// thread of its buyer and seller. No notification: the offer sends its own.
+/// Returns the conversation's id.
+String postFakeOfferMessage(
+  FakeBackend db,
+  PriceOffer offer, {
+  required String senderId,
+  required OfferEvent event,
+  required String messageId,
+}) {
+  final now = db.clock();
+  final body = formatMillimes(offer.agreedMillimes);
+  final conversation =
+      (db.conversations.values
+                  .where(
+                    (c) =>
+                        c.buyerId == offer.buyerId &&
+                        c.sellerId == offer.sellerId,
+                  )
+                  .firstOrNull ??
+              Conversation(
+                id: 'c-${db.conversations.length + 1}',
+                buyerId: offer.buyerId,
+                sellerId: offer.sellerId,
+                lastMessageAt: now,
+              ))
+          .copyWith(
+            lastMessageAt: now,
+            lastPreview: body,
+            buyerReadAt: senderId == offer.buyerId ? now : null,
+            sellerReadAt: senderId == offer.sellerId ? now : null,
+          );
+  db
+    ..conversations[conversation.id] = conversation
+    ..directMessages.add(
+      DirectMessage(
+        id: messageId,
+        conversationId: conversation.id,
+        senderId: senderId,
+        body: body,
+        createdAt: now,
+        offerId: offer.id,
+        offerEvent: event,
+      ),
+    );
+  return conversation.id;
 }

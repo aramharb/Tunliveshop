@@ -1,9 +1,10 @@
-// Seller discount codes (P3-07). One endpoint, three actions:
+// Seller discount codes (P3-07). One endpoint, four actions:
 //   { action: "create", couponId, code, kind: "percent" | "amount", value,
 //     minSubtotal, maxUses, oncePerBuyer, followersOnly, returningOnly,
 //     days }                                                     (seller)
 //   { action: "setActive", couponId, active }                     (seller)
 //   { action: "preview", orderId, code }                          (buyer)
+//   { action: "previewDirect", itemId, code }   (buyer, outside a live)
 // Every condition is checked in SQL; checkout applies the code again
 // (order-checkout), so the preview only informs the buyer.
 import { adminClient, callerId, corsHeaders, json } from "../_shared/http.ts";
@@ -46,6 +47,14 @@ Deno.serve(async (req) => {
       return callRule(admin, "preview_coupon", {
         p_buyer_id: userId,
         p_order_id: body.orderId,
+        p_code: body.code ?? "",
+      });
+    }
+    case "previewDirect": {
+      if (!body.itemId) return json({ error: "badRequest" }, 400);
+      return callRule(admin, "preview_coupon_direct", {
+        p_buyer_id: userId,
+        p_item_id: body.itemId,
         p_code: body.code ?? "",
       });
     }

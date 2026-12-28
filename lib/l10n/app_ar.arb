@@ -1045,5 +1045,20 @@
   "productOnlyInLive": "الشراء متاح فقط أثناء البث المباشر للبائع",
   "profileFollowing": "المتابَعون",
   "profileFollowingEmpty": "لا تتابع أي بائع بعد",
-  "profileSaved": "المحفوظات"
+  "profileSaved": "المحفوظات",
+  "productProposePrice": "اقترح سعرًا",
+  "offerCardTitle": "عرض سعر على {title}",
+  "offerCardAmount": "السعر المقترح: {amount}",
+  "offerCardWaiting": "في انتظار الرد",
+  "offerCardExpired": "انتهت صلاحية العرض",
+  "offerCardRejected": "تم رفض العرض",
+  "offerCardWithdrawn": "تم سحب العرض",
+  "offerFinishOrder": "أكمل الطلب",
+  "ordersOutsideLive": "خارج البث",
+  "checkoutPriceChanged": "تغيّر السعر، المجموع الجديد {total}. إذا كان مناسبًا لك، أكّد الطلب.",
+  "directFlashSale": "هذا المنتج الآن في عرض فلاش في البث",
+  "directOpenLive": "شاهد البث",
+  "rulePriceChanged": "تغيّر السعر، راجع السعر الجديد وأعد المحاولة",
+  "ruleAlreadyOrdered": "لديك طلب على هذا المنتج، انتظر تأكيد البائع",
+  "itemStockChanged": "تغيّرت الكمية: أصبحت {stock}. تحقق منها ثم احفظ من جديد."
 }

@@ -3906,4 +3906,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileSaved => 'المحفوظات';
+
+  @override
+  String get productProposePrice => 'اقترح سعرًا';
+
+  @override
+  String offerCardTitle(String title) {
+    return 'عرض سعر على $title';
+  }
+
+  @override
+  String offerCardAmount(String amount) {
+    return 'السعر المقترح: $amount';
+  }
+
+  @override
+  String get offerCardWaiting => 'في انتظار الرد';
+
+  @override
+  String get offerCardExpired => 'انتهت صلاحية العرض';
+
+  @override
+  String get offerCardRejected => 'تم رفض العرض';
+
+  @override
+  String get offerCardWithdrawn => 'تم سحب العرض';
+
+  @override
+  String get offerFinishOrder => 'أكمل الطلب';
+
+  @override
+  String get ordersOutsideLive => 'خارج البث';
+
+  @override
+  String checkoutPriceChanged(String total) {
+    return 'تغيّر السعر، المجموع الجديد $total. إذا كان مناسبًا لك، أكّد الطلب.';
+  }
+
+  @override
+  String get directFlashSale => 'هذا المنتج الآن في عرض فلاش في البث';
+
+  @override
+  String get directOpenLive => 'شاهد البث';
+
+  @override
+  String get rulePriceChanged => 'تغيّر السعر، راجع السعر الجديد وأعد المحاولة';
+
+  @override
+  String get ruleAlreadyOrdered =>
+      'لديك طلب على هذا المنتج، انتظر تأكيد البائع';
+
+  @override
+  String itemStockChanged(String stock) {
+    return 'تغيّرت الكمية: أصبحت $stock. تحقق منها ثم احفظ من جديد.';
+  }
 }

@@ -3957,4 +3957,60 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileSaved => 'Enregistrés';
+
+  @override
+  String get productProposePrice => 'Proposer un prix';
+
+  @override
+  String offerCardTitle(String title) {
+    return 'Proposition sur $title';
+  }
+
+  @override
+  String offerCardAmount(String amount) {
+    return 'Prix proposé : $amount';
+  }
+
+  @override
+  String get offerCardWaiting => 'En attente de réponse';
+
+  @override
+  String get offerCardExpired => 'Proposition expirée';
+
+  @override
+  String get offerCardRejected => 'Proposition refusée';
+
+  @override
+  String get offerCardWithdrawn => 'Proposition retirée';
+
+  @override
+  String get offerFinishOrder => 'Terminer la commande';
+
+  @override
+  String get ordersOutsideLive => 'Hors live';
+
+  @override
+  String checkoutPriceChanged(String total) {
+    return 'Le prix a changé : le nouveau total est $total. Si ça te va, confirme la commande.';
+  }
+
+  @override
+  String get directFlashSale =>
+      'Ce produit est en vente flash dans le live en ce moment';
+
+  @override
+  String get directOpenLive => 'Voir le live';
+
+  @override
+  String get rulePriceChanged =>
+      'Le prix a changé, regarde le nouveau et réessaie';
+
+  @override
+  String get ruleAlreadyOrdered =>
+      'Tu as déjà une commande pour ce produit, attends que le vendeur la confirme';
+
+  @override
+  String itemStockChanged(String stock) {
+    return 'La quantité a changé : il en reste $stock. Vérifie-la puis enregistre à nouveau.';
+  }
 }

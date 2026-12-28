@@ -12,6 +12,9 @@ import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/messages/domain/direct_message.dart';
 import 'package:souk_live/features/messages/presentation/message_providers.dart';
+import 'package:souk_live/features/offers/domain/price_offer.dart';
+import 'package:souk_live/features/offers/presentation/offer_card.dart';
+import 'package:souk_live/features/offers/presentation/offer_providers.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -176,6 +179,17 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
     final name = ref.watch(personNameProvider(widget.otherId)).value ?? '';
     final messages =
         ref.watch(threadProvider(widget.otherId)).value ?? const [];
+    final offers = {
+      for (final o
+          in ref.watch(directOffersProvider(widget.otherId)).value ??
+              const <PriceOffer>[])
+        o.id: o,
+    };
+    // Messages are oldest first, so the last step of each offer wins.
+    final latestStep = {
+      for (final m in messages)
+        ?m.offerId: m.id,
+    };
     final blocked = ref.watch(iBlockedProvider(widget.otherId)).value ?? false;
     final sellerId = _sellerId(me);
     // Opening the thread, and each new message while it is open, reads it.
@@ -242,6 +256,8 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                     message: m,
                     mine: m.senderId == me,
                     sellerId: sellerId,
+                    offer: offers[m.offerId],
+                    latestStep: latestStep[m.offerId] == m.id,
                   ),
               ],
             ),
@@ -313,11 +329,17 @@ class _Bubble extends StatelessWidget {
     required this.message,
     required this.mine,
     required this.sellerId,
+    required this.offer,
+    required this.latestStep,
   });
 
   final DirectMessage message;
   final bool mine;
   final String? sellerId;
+
+  /// The offer this message is a step of; null when its product is gone.
+  final PriceOffer? offer;
+  final bool latestStep;
 
   @override
   Widget build(BuildContext context) {
@@ -345,7 +367,17 @@ class _Bubble extends StatelessWidget {
             if (orderId != null) _OrderLabel(orderId: orderId),
             if (itemId != null && sellerId != null)
               _ItemLabel(sellerId: sellerId!, itemId: itemId),
-            Text(message.body),
+            switch ((message.offerEvent, offer)) {
+              (final event?, final offer?) => OfferCard(
+                offer: offer,
+                event: event,
+                latest: latestStep,
+              ),
+              (_?, null) => Text(
+                AppLocalizations.of(context).offerCardAmount(message.body),
+              ),
+              (null, _) => Text(message.body),
+            },
           ],
         ),
       ),

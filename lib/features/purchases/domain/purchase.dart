@@ -8,7 +8,8 @@ part 'purchase.g.dart';
 /// released: the seller passed this buyer over (did not confirm).
 enum PurchaseStatus { reserved, backup, released }
 
-/// One press of Buy Now in a live (scope 2.8, 3.6, 18.1).
+/// One press of Buy Now (scope 2.8, 3.6, 18.1), in a live or outside one
+/// (ADR 0021).
 ///
 /// [id] is generated on the phone so a retry never buys twice (FE-15).
 /// [position] is the order of pressing for this product in this live,
@@ -17,7 +18,9 @@ enum PurchaseStatus { reserved, backup, released }
 abstract class Purchase with _$Purchase {
   const factory Purchase({
     required String id,
-    required String liveId,
+
+    /// Null when bought outside a live; [position] is then always 1.
+    required String? liveId,
     required String itemId,
     required String buyerId,
     required String sellerId,

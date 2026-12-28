@@ -8,7 +8,7 @@ part of 'purchase.dart';
 
 _Purchase _$PurchaseFromJson(Map<String, dynamic> json) => _Purchase(
   id: json['id'] as String,
-  liveId: json['liveId'] as String,
+  liveId: json['liveId'] as String?,
   itemId: json['itemId'] as String,
   buyerId: json['buyerId'] as String,
   sellerId: json['sellerId'] as String,

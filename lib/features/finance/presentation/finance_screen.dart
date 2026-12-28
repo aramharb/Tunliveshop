@@ -13,6 +13,7 @@ import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/finance/domain/finance.dart';
 import 'package:souk_live/features/finance/presentation/finance_providers.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
+import 'package:souk_live/features/orders/presentation/order_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// The seller's money (scope 2.17): order values, cash in, expenses, refunds
@@ -37,7 +38,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
     final expenses = ref.watch(sellerExpensesProvider).value ?? const [];
     final now = ref.watch(appClockProvider)();
     final lives = <String, String>{
-      for (final o in orders) o.order.liveId: o.liveTitle,
+      for (final o in orders) o.order.liveKey: orderLiveTitle(l10n, o),
     };
     final liveId = lives.containsKey(_liveId) ? _liveId : null;
     final report = financeReport(

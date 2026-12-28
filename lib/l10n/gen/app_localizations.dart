@@ -6878,6 +6878,96 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'El 7ajet el msajlin'**
   String get profileSaved;
+
+  /// No description provided for @productProposePrice.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Proposi soum'**
+  String get productProposePrice;
+
+  /// No description provided for @offerCardTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Proposition 3la {title}'**
+  String offerCardTitle(String title);
+
+  /// No description provided for @offerCardAmount.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Essoum el mo9tra7: {amount}'**
+  String offerCardAmount(String amount);
+
+  /// No description provided for @offerCardWaiting.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Testanna fel jweb'**
+  String get offerCardWaiting;
+
+  /// No description provided for @offerCardExpired.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El proposition wfét'**
+  String get offerCardExpired;
+
+  /// No description provided for @offerCardRejected.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El proposition marfoudha'**
+  String get offerCardRejected;
+
+  /// No description provided for @offerCardWithdrawn.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El proposition tna77at'**
+  String get offerCardWithdrawn;
+
+  /// No description provided for @offerFinishOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kammel el commande'**
+  String get offerFinishOrder;
+
+  /// No description provided for @ordersOutsideLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Barra mel live'**
+  String get ordersOutsideLive;
+
+  /// No description provided for @checkoutPriceChanged.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Essoum tbaddel, el total el jdid {total}. Ken mrigel, akked el commande.'**
+  String checkoutPriceChanged(String total);
+
+  /// No description provided for @directFlashSale.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produit hedha tawa fi ta5fidh sari3 fel live'**
+  String get directFlashSale;
+
+  /// No description provided for @directOpenLive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chouf el live'**
+  String get directOpenLive;
+
+  /// No description provided for @rulePriceChanged.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Essoum tbaddel, chouf el jdid w 3awed'**
+  String get rulePriceChanged;
+
+  /// No description provided for @ruleAlreadyOrdered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3andek deja commande 3al produit hedha, stanna el bayya3 yconfirmiha'**
+  String get ruleAlreadyOrdered;
+
+  /// No description provided for @itemStockChanged.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El quantité tbadlet: tawa {stock}. Thabet fiha w 3awed sajjel.'**
+  String itemStockChanged(String stock);
 }
 
 class _AppLocalizationsDelegate

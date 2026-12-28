@@ -123,14 +123,17 @@ SellerAnalytics sellerAnalytics({
   final products = <String, Ranked>{};
   final liveBuyers = <String, Set<String>>{};
   for (final o in ahead) {
-    liveBuyers.putIfAbsent(o.order.liveId, () => {}).add(o.order.buyerId);
-    final l = byLive[o.order.liveId];
-    byLive[o.order.liveId] = Ranked(
-      key: o.order.liveId,
-      label: o.liveTitle,
-      valueMillimes: (l?.valueMillimes ?? 0) + o.subtotalMillimes,
-      count: (l?.count ?? 0) + o.lines.length,
-    );
+    // Orders made outside a live have no live to rank or viewers to convert.
+    if (o.order.liveId case final liveId?) {
+      liveBuyers.putIfAbsent(liveId, () => {}).add(o.order.buyerId);
+      final l = byLive[liveId];
+      byLive[liveId] = Ranked(
+        key: liveId,
+        label: o.liveTitle,
+        valueMillimes: (l?.valueMillimes ?? 0) + o.subtotalMillimes,
+        count: (l?.count ?? 0) + o.lines.length,
+      );
+    }
     for (final line in o.lines) {
       final cat = items[line.itemId]?.category ?? '';
       final c = categories[cat];

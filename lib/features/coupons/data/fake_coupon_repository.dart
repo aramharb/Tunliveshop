@@ -132,6 +132,29 @@ class FakeCouponRepository implements CouponRepository {
       Err(:final failure) => Err(failure),
     };
   }
+
+  @override
+  Future<Result<int>> previewDirect({
+    required String buyerId,
+    required String itemId,
+    required String code,
+  }) async {
+    await _db.delay();
+    final item = _db.items[itemId];
+    if (item == null) return const Err(RuleFailure(RuleCode.notFound));
+    return switch (checkFakeCouponFor(
+      _db,
+      buyerId: buyerId,
+      sellerId: item.sellerId,
+      subtotalMillimes: item.priceMillimes,
+      code: code,
+    )) {
+      Ok(value: final c) => Ok(
+        couponDiscount(c.kind, c.value, item.priceMillimes),
+      ),
+      Err(:final failure) => Err(failure),
+    };
+  }
 }
 
 /// The order's products, as `order_subtotal` in SQL.
@@ -169,9 +192,28 @@ Result<Coupon> checkFakeCoupon(
   if (order == null || order.buyerId != buyerId) {
     return const Err(RuleFailure(RuleCode.notFound));
   }
+  return checkFakeCouponFor(
+    db,
+    buyerId: buyerId,
+    sellerId: order.sellerId,
+    subtotalMillimes: fakeOrderSubtotal(db, orderId),
+    code: code,
+    exceptOrderId: orderId,
+  );
+}
+
+/// The same rules without an order, as `check_coupon_for`.
+Result<Coupon> checkFakeCouponFor(
+  FakeBackend db, {
+  required String buyerId,
+  required String sellerId,
+  required int subtotalMillimes,
+  required String code,
+  String? exceptOrderId,
+}) {
   final normalized = normalizeCouponCode(code);
   final coupon = db.coupons.values
-      .where((c) => c.sellerId == order.sellerId && c.code == normalized)
+      .where((c) => c.sellerId == sellerId && c.code == normalized)
       .firstOrNull;
   // Someone else's personal code answers like an unknown one.
   if (coupon == null ||
@@ -179,32 +221,32 @@ Result<Coupon> checkFakeCoupon(
       (coupon.buyerId != null && coupon.buyerId != buyerId)) {
     return const Err(RuleFailure(RuleCode.couponNotValid));
   }
-  if (fakeOrderSubtotal(db, orderId) < coupon.minSubtotalMillimes) {
+  if (subtotalMillimes < coupon.minSubtotalMillimes) {
     return const Err(RuleFailure(RuleCode.couponMinimum));
   }
   if (coupon.followersOnly &&
-      !(db.follows[buyerId]?.contains(order.sellerId) ?? false)) {
+      !(db.follows[buyerId]?.contains(sellerId) ?? false)) {
     return const Err(RuleFailure(RuleCode.couponFollowersOnly));
   }
   if (coupon.returningOnly &&
       !db.orders.values.any(
         (o) =>
             o.buyerId == buyerId &&
-            o.sellerId == order.sellerId &&
+            o.sellerId == sellerId &&
             o.status == OrderStatus.completed,
       )) {
     return const Err(RuleFailure(RuleCode.couponReturningOnly));
   }
   final usedUp =
       (coupon.maxUses != null &&
-          fakeCouponUses(db, coupon.id, exceptOrderId: orderId) >=
+          fakeCouponUses(db, coupon.id, exceptOrderId: exceptOrderId) >=
               coupon.maxUses!) ||
       (coupon.oncePerBuyer &&
           fakeCouponUses(
                 db,
                 coupon.id,
                 buyerId: buyerId,
-                exceptOrderId: orderId,
+                exceptOrderId: exceptOrderId,
               ) >
               0);
   if (usedUp) return const Err(RuleFailure(RuleCode.couponUsedUp));

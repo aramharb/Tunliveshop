@@ -41,6 +41,9 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   bool _liveOnly = false;
   List<String> _photos = [];
   SellerItem? _editing;
+
+  /// The stock the form shows as saved; a sale can change it meanwhile.
+  int? _loadedStock;
   bool _saving = false;
   bool _asDraft = false;
 
@@ -64,6 +67,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
           ? ''
           : millimesToInput(item.priceMillimes);
       _stock.text = '${item.stock}';
+      _loadedStock = item.stock;
       _category = item.category;
       _method = item.sellingMethod;
       _condition = item.condition;
@@ -115,7 +119,9 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       photoUrls: _photos,
       liveOnly: _liveOnly,
     );
-    final result = await ref.read(itemRepositoryProvider).saveItem(item);
+    final result = await ref
+        .read(itemRepositoryProvider)
+        .saveItem(item, loadedStock: _loadedStock);
     if (!mounted) return;
     setState(() => _saving = false);
     final l10n = AppLocalizations.of(context);
@@ -129,6 +135,12 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
         // The new product's id, for screens that add it somewhere (live shop).
         context.pop(value.id);
       case Err(:final failure):
+        if (failure case StockChangedFailure(:final stock)) {
+          setState(() {
+            _loadedStock = stock;
+            _stock.text = '$stock';
+          });
+        }
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(failureText(l10n, failure))));
     }

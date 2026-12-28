@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:souk_live/app/repositories.dart';
+import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
@@ -12,22 +14,15 @@ import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/offers/domain/price_offer.dart';
 import 'package:souk_live/features/offers/presentation/offer_providers.dart';
+import 'package:souk_live/features/orders/presentation/direct_refusal.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// The buyer offers a price on [item]. One id per confirmed offer, so a
-/// retry sends it once.
-Future<void> makeOfferFlow(
-  BuildContext context,
-  WidgetRef ref, {
-  required String liveId,
-  required SellerItem item,
-}) async {
-  final messenger = ScaffoldMessenger.of(context);
+/// Asks the buyer for a price on [item], in the allowed range.
+Future<int?> _askOffer(BuildContext context, SellerItem item) {
   final l10n = AppLocalizations.of(context);
-  final user = ref.read(authRepositoryProvider).currentUser;
   final price = item.priceMillimes;
-  final amount = await showDialog<int>(
+  return showDialog<int>(
     context: context,
     builder: (_) => PriceInputDialog(
       title: '${formatProductCode(item.code)} · ${item.title}',
@@ -45,6 +40,50 @@ Future<void> makeOfferFlow(
       check: (v) => checkOffer(priceMillimes: price, amountMillimes: v),
     ),
   );
+}
+
+/// "Proposi soum" on [item] outside a live (ADR 0021): asks for the price,
+/// sends the offer, then opens the thread with the seller, where it goes on.
+Future<void> proposePriceFlow(
+  BuildContext context,
+  WidgetRef ref, {
+  required SellerItem item,
+}) async {
+  final user = ref.read(authRepositoryProvider).currentUser;
+  final amount = await _askOffer(context, item);
+  if (amount == null || user == null || !context.mounted) return;
+  final result = await ref
+      .read(offerRepositoryProvider)
+      .makeDirect(
+        offerId: const Uuid().v4(),
+        buyerId: user.id,
+        itemId: item.id,
+        amountMillimes: amount,
+        expectedPriceMillimes: item.priceMillimes,
+      );
+  if (!context.mounted) return;
+  switch (result) {
+    case Ok():
+      unawaited(context.push(AppRoutes.threadWith(item.sellerId)));
+    case Err(:final failure):
+      // Shows the new price, or that the last piece is gone.
+      ref.invalidate(itemProvider(item.id));
+      await showDirectRefusal(context, ref, failure, sellerId: item.sellerId);
+  }
+}
+
+/// The buyer offers a price on [item] in a live. One id per confirmed offer,
+/// so a retry sends it once.
+Future<void> makeOfferFlow(
+  BuildContext context,
+  WidgetRef ref, {
+  required String liveId,
+  required SellerItem item,
+}) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final l10n = AppLocalizations.of(context);
+  final user = ref.read(authRepositoryProvider).currentUser;
+  final amount = await _askOffer(context, item);
   if (amount == null || user == null) return;
   final result = await ref
       .read(offerRepositoryProvider)
@@ -85,9 +124,15 @@ Future<void> answerOffer(
         answer: answer,
         counterMillimes: counterMillimes,
       );
-  if (result case Err(:final failure)) {
+  if (result case Err(:final failure)
+      when offer.liveId == null && context.mounted) {
+    await showDirectRefusal(context, ref, failure, sellerId: offer.sellerId);
+  } else if (result case Err(:final failure)) {
     messenger.showSnackBar(SnackBar(content: Text(failureText(l10n, failure))));
-  } else if (result case Ok(value: PriceOffer(status: OfferStatus.accepted))) {
+  } else if (result case Ok(
+    value: PriceOffer(status: OfferStatus.accepted, liveId: _?),
+  )) {
+    // Outside a live the card in the thread says it.
     messenger.showSnackBar(
       SnackBar(
         content: Text(l10n.offerAccepted(formatMillimes(offer.agreedMillimes))),

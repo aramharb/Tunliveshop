@@ -40,7 +40,9 @@ keys exist.
   (`trust_settings`, `account_restrictions`, reservation limits, `rate_hits`,
   `fraud_flags`, `audit_log`, `restriction_appeals`, `my_trust`, P3-12), and
   automatic bids (`auto_bids`, `set_auto_bid`, `resolve_auto_bids`, P4-01), and the
-  product feed of the buyer's Accueil (`product_feed`, P4-14).
+  product feed of the buyer's Accueil (`product_feed`, P4-14), and buying and
+  price offers outside a live (`buy_direct`, `make_direct_offer`,
+  `preview_coupon_direct`, a null `live_id`, offer steps in `messages`, ADR 0021).
 
   Trust work for the owner (SQL editor):
   `select * from fraud_flags where not reviewed order by created_at desc;`,
@@ -59,12 +61,12 @@ keys exist.
   `select * from seller_applications where status = 'pending';` then
   `select review_seller_application('<id>', true);` to approve, or
   `select review_seller_application('<id>', false, 'reason shown to the user');`.
-- `functions/`: Edge Functions (Deno). `buy-now`, `purchase-pass`, `order-checkout`, `order-confirm`, `order-cancel`, `order-advance`, `order-receipt`, `order-settle`, `order-line-cancel`, `order-shipment`, `settlement-record`, `order-request`, `order-request-answer`, `seller-application`, `review`, `live-pin`,
+- `functions/`: Edge Functions (Deno). `buy-now`, `buy-direct`, `purchase-pass`, `order-checkout`, `order-confirm`, `order-cancel`, `order-advance`, `order-receipt`, `order-settle`, `order-line-cancel`, `order-shipment`, `settlement-record`, `order-request`, `order-request-answer`, `seller-application`, `review`, `live-pin`,
   `auction`, `livekit-token` and `livekit-webhook` are written; `r2-upload-url` and
   `notify` return 501 until their services exist.
 - `tests/`: SQL checks for a local Postgres 16. `tests/run.sh` creates a fresh
   database, applies `00_local_auth_stub.sql` and every migration in order, then runs
-  each `*_test.sql` (set `PGHOST`, `PGPORT`, `PGUSER` as for psql). CI runs it on
+  each `*_test.sql` and `direct_sales_race.sh`, two buyers at once (set `PGHOST`, `PGPORT`, `PGUSER` as for psql). CI runs it on
   every push, with `deno check` on each Edge Function (job `backend`).
 - `config.toml`: Supabase CLI settings; secrets are read from the environment.
 

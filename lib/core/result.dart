@@ -32,6 +32,13 @@ final class StreamFailure extends AppFailure {
   final String reason;
 }
 
+/// A product form was opened before a sale: the stock is now [stock], and
+/// nothing was saved (ADR 0021, stock edits).
+final class StockChangedFailure extends AppFailure {
+  const StockChangedFailure(this.stock);
+  final int stock;
+}
+
 /// A business rule refused the action. [code] is stable and maps to an
 /// Arabizi message in the UI (never show raw codes to users).
 final class RuleFailure extends AppFailure {
@@ -229,6 +236,14 @@ enum RuleCode {
   /// Account safety: the account was reported as hacked, so its shop, lives,
   /// orders and messages wait for the owner's check.
   accountFrozen,
+
+  /// Outside a live (ADR 0021): the price or the total went up since the
+  /// buyer saw it. Nothing is held; show the new one to confirm.
+  priceChanged,
+
+  /// Outside a live (ADR 0021): the buyer already has this product in an
+  /// order the seller has not confirmed.
+  alreadyOrdered,
 }
 
 final class UnknownFailure extends AppFailure {

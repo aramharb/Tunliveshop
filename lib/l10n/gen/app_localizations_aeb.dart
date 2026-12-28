@@ -3932,4 +3932,59 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get profileSaved => 'El 7ajet el msajlin';
+
+  @override
+  String get productProposePrice => 'Proposi soum';
+
+  @override
+  String offerCardTitle(String title) {
+    return 'Proposition 3la $title';
+  }
+
+  @override
+  String offerCardAmount(String amount) {
+    return 'Essoum el mo9tra7: $amount';
+  }
+
+  @override
+  String get offerCardWaiting => 'Testanna fel jweb';
+
+  @override
+  String get offerCardExpired => 'El proposition wfét';
+
+  @override
+  String get offerCardRejected => 'El proposition marfoudha';
+
+  @override
+  String get offerCardWithdrawn => 'El proposition tna77at';
+
+  @override
+  String get offerFinishOrder => 'Kammel el commande';
+
+  @override
+  String get ordersOutsideLive => 'Barra mel live';
+
+  @override
+  String checkoutPriceChanged(String total) {
+    return 'Essoum tbaddel, el total el jdid $total. Ken mrigel, akked el commande.';
+  }
+
+  @override
+  String get directFlashSale =>
+      'El produit hedha tawa fi ta5fidh sari3 fel live';
+
+  @override
+  String get directOpenLive => 'Chouf el live';
+
+  @override
+  String get rulePriceChanged => 'Essoum tbaddel, chouf el jdid w 3awed';
+
+  @override
+  String get ruleAlreadyOrdered =>
+      '3andek deja commande 3al produit hedha, stanna el bayya3 yconfirmiha';
+
+  @override
+  String itemStockChanged(String stock) {
+    return 'El quantité tbadlet: tawa $stock. Thabet fiha w 3awed sajjel.';
+  }
 }

@@ -96,7 +96,12 @@ class OrderDetailsScreen extends ConsumerWidget {
                 ? l10n.orderBuyer(summary.buyerName)
                 : l10n.orderSeller(summary.sellerName),
           ),
-          Text(l10n.orderFromLive(summary.liveTitle)),
+          Text(
+            order.liveId == null
+                ? l10n.ordersOutsideLive
+                : l10n.orderFromLive(summary.liveTitle),
+            key: const Key('orderSource'),
+          ),
           // Write to the other side about this order (P3-04).
           Align(
             alignment: AlignmentDirectional.centerStart,

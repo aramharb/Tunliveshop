@@ -280,7 +280,7 @@ class _GroupedOrders extends StatelessWidget {
           children: [
             ListTile(
               title: Text(
-                byLive ? first.liveTitle : first.buyerName,
+                byLive ? orderLiveTitle(l10n, first) : first.buyerName,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               subtitle: Text(
@@ -292,7 +292,7 @@ class _GroupedOrders extends StatelessWidget {
                 key: Key('order-${o.order.id}'),
                 title: Text(
                   '${formatOrderNumber(o.order.number)} · '
-                  '${byLive ? o.buyerName : o.liveTitle}',
+                  '${byLive ? o.buyerName : orderLiveTitle(l10n, o)}',
                   overflow: TextOverflow.ellipsis,
                 ),
                 subtitle: Text(

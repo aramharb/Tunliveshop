@@ -1,4 +1,5 @@
 import 'package:souk_live/core/result.dart';
+import 'package:souk_live/features/offers/domain/price_offer.dart';
 
 /// Longest message, in characters (P3-04).
 const int maxMessageLength = 1000;
@@ -54,7 +55,9 @@ class Conversation {
 }
 
 /// A private message; may point at one of the seller's products or at an
-/// order between the two.
+/// order between the two. With [offerEvent] it is a step of a price offer
+/// made outside a live (ADR 0021): [body] is then only the amount, and the
+/// app draws a card. [offerId] is null once the product was deleted.
 class DirectMessage {
   const DirectMessage({
     required this.id,
@@ -64,6 +67,8 @@ class DirectMessage {
     required this.createdAt,
     this.itemId,
     this.orderId,
+    this.offerId,
+    this.offerEvent,
   });
 
   final String id;
@@ -73,6 +78,8 @@ class DirectMessage {
   final DateTime createdAt;
   final String? itemId;
   final String? orderId;
+  final String? offerId;
+  final OfferEvent? offerEvent;
 }
 
 /// [RuleCode.invalidMessage] for an empty or too long text; same check as

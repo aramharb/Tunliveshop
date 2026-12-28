@@ -7,13 +7,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/app/theme/app_spacing.dart';
-import 'package:souk_live/core/money.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/messages/presentation/order_confirmation_message.dart';
 import 'package:souk_live/features/messages/presentation/thread_screen.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/domain/order_package.dart';
+import 'package:souk_live/features/orders/presentation/checkout_widgets.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/features/orders/presentation/order_widgets.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
@@ -86,7 +86,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     final l10n = AppLocalizations.of(context);
     final order = ref.watch(orderProvider(widget.orderId)).value;
     final addresses = ref.watch(myAddressesProvider).value ?? const [];
-    final chosen = _chosen(addresses);
+    final chosen = chosenAddress(addresses, _addressId);
     final shop = order == null
         ? null
         : ref.watch(shopProvider(order.order.sellerId)).value;
@@ -127,120 +127,30 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 ),
                 OrderLines(order: order),
                 const SizedBox(height: 16),
-                Text(
-                  l10n.checkoutAddress,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                RadioGroup<String>(
-                  groupValue: chosen?.id,
+                CheckoutAddressPicker(
+                  addresses: addresses,
+                  chosen: chosen,
                   onChanged: (id) => setState(() => _addressId = id),
-                  child: Column(
-                    children: [
-                      for (final a in addresses)
-                        RadioListTile<String>(
-                          key: Key('address-${a.id}'),
-                          value: a.id,
-                          contentPadding: EdgeInsets.zero,
-                          title: Text(a.recipientName),
-                          subtitle: Text(
-                            '${a.street}, ${a.delegation}, '
-                            '${a.governorate.label}\n${a.phone}',
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                TextButton.icon(
-                  key: const Key('checkoutAddAddress'),
-                  icon: const Icon(Icons.add_location_alt_outlined),
-                  label: Text(l10n.checkoutAddAddress),
-                  onPressed: () => unawaited(
+                  onAdd: () => unawaited(
                     context.push(AppRoutes.checkoutAddressFor(widget.orderId)),
                   ),
                 ),
                 const Divider(),
                 AppSpacing.fieldGap,
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        key: const Key('checkoutCoupon'),
-                        controller: _couponText,
-                        enabled: _coupon == null,
-                        textCapitalization: TextCapitalization.characters,
-                        decoration: InputDecoration(
-                          labelText: l10n.checkoutCouponLabel,
-                          prefixIcon: const Icon(Icons.local_offer_outlined),
-                          errorText: _couponError,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    if (_coupon == null)
-                      TextButton(
-                        key: const Key('checkoutCouponApply'),
-                        onPressed: () => unawaited(_applyCoupon()),
-                        child: Text(l10n.checkoutCouponApply),
-                      )
-                    else
-                      IconButton(
-                        key: const Key('checkoutCouponRemove'),
-                        tooltip: l10n.checkoutCouponRemove,
-                        icon: const Icon(Icons.close),
-                        onPressed: _removeCoupon,
-                      ),
-                  ],
+                CheckoutCouponField(
+                  controller: _couponText,
+                  applied: _coupon,
+                  discountMillimes: _discount,
+                  error: _couponError,
+                  onApply: () => unawaited(_applyCoupon()),
+                  onRemove: _removeCoupon,
                 ),
-                if (_coupon case final code?)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.discount_outlined),
-                    title: Text(l10n.orderDiscount(code)),
-                    trailing: Text(
-                      formatMillimes(-_discount),
-                      key: const Key('checkoutDiscount'),
-                    ),
-                  ),
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.local_shipping_outlined),
-                  title: Text(l10n.checkoutDeliveryOption),
-                  trailing: Text(
-                    fee == null ? '—' : formatMillimes(fee),
-                    key: const Key('checkoutFee'),
-                  ),
-                  subtitle: lead == null
-                      ? null
-                      : Text(
-                          l10n.checkoutJoinsPackage(
-                            formatOrderNumber(lead.number),
-                          ),
-                          key: const Key('checkoutPackage'),
-                        ),
+                CheckoutTotals(
+                  subtotalMillimes: order.subtotalMillimes,
+                  discountMillimes: _discount,
+                  feeMillimes: fee,
+                  packageLead: lead,
                 ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.checkoutCashTotal,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    Text(
-                      formatMillimes(
-                        codTotal(
-                          order.subtotalMillimes,
-                          fee ?? 0,
-                          discountMillimes: _discount,
-                        ),
-                      ),
-                      key: const Key('checkoutTotal'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(l10n.checkoutCashNote),
                 AppSpacing.actionGap,
                 FilledButton(
                   key: const Key('confirmOrder'),
@@ -255,13 +165,6 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
               ],
             ),
     );
-  }
-
-  DeliveryAddress? _chosen(List<DeliveryAddress> addresses) {
-    if (addresses.isEmpty) return null;
-    return addresses.where((a) => a.id == _addressId).firstOrNull ??
-        addresses.where((a) => a.isDefault).firstOrNull ??
-        addresses.first;
   }
 
   Future<void> _confirm(DeliveryAddress address) async {

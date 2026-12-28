@@ -48,6 +48,7 @@ import 'package:souk_live/features/following/presentation/saved_screen.dart';
 import 'package:souk_live/features/discovery/presentation/lives_screen.dart';
 import 'package:souk_live/features/discovery/presentation/market_screen.dart';
 import 'package:souk_live/features/discovery/presentation/product_screen.dart';
+import 'package:souk_live/features/orders/presentation/direct_checkout_screen.dart';
 import 'package:souk_live/features/orders/presentation/my_orders_screen.dart';
 import 'package:souk_live/features/orders/presentation/order_details_screen.dart';
 import 'package:souk_live/features/orders/presentation/seller_orders_screen.dart';
@@ -93,6 +94,9 @@ abstract final class AppRoutes {
   static const String editAddress = '/profile/addresses/:addressId';
   static const String liveRoom = '/live/:liveId';
   static const String checkout = '/checkout/:orderId';
+
+  /// Buying one product outside a live (ADR 0021).
+  static const String directCheckout = '/buy/:itemId';
   static const String myOrders = '/orders';
   static const String order = '/orders/:orderId';
   static const String prepareLive = '/seller/prepare/:liveId';
@@ -108,6 +112,9 @@ abstract final class AppRoutes {
 
   static String liveRoomFor(String liveId) => '/live/$liveId';
   static String checkoutFor(String orderId) => '/checkout/$orderId';
+  static String directCheckoutFor(String itemId) => '/buy/$itemId';
+  static String directCheckoutAddressFor(String itemId) =>
+      '/buy/$itemId/address';
   static String orderFor(String orderId) => '/orders/$orderId';
   static String reviewFor(String orderId) => '/orders/$orderId/review';
   static String newRequestFor(String orderId, {required bool report}) =>
@@ -444,6 +451,17 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.checkout,
         builder: (context, state) =>
             CheckoutScreen(orderId: state.pathParameters['orderId']!),
+        routes: [
+          GoRoute(
+            path: 'address',
+            builder: (context, state) => const AddressFormScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.directCheckout,
+        builder: (context, state) =>
+            DirectCheckoutScreen(itemId: state.pathParameters['itemId']!),
         routes: [
           GoRoute(
             path: 'address',

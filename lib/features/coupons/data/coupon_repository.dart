@@ -42,4 +42,12 @@ abstract interface class CouponRepository {
     required String orderId,
     required String code,
   });
+
+  /// The same for one product bought outside a live, at its current price
+  /// (ADR 0021).
+  Future<Result<int>> previewDirect({
+    required String buyerId,
+    required String itemId,
+    required String code,
+  });
 }

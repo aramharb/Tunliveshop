@@ -11,7 +11,13 @@ abstract interface class ItemRepository {
   /// Creates the product when [item]'s id is new (the code is assigned here,
   /// whatever the caller sent) or updates it (the code never changes).
   /// Checked with `validateItem`; only the owner may update.
-  Future<Result<SellerItem>> saveItem(SellerItem item);
+  ///
+  /// Products sell at any hour (ADR 0021), so an edit passes [loadedStock],
+  /// the stock the form was opened with. Unless the seller changed it, the
+  /// stock is left as it is now; if they did and it moved meanwhile, nothing
+  /// is saved and the answer is [StockChangedFailure]. The real update sends
+  /// `stock` only when changed, with `stock = loadedStock` as a condition.
+  Future<Result<SellerItem>> saveItem(SellerItem item, {int? loadedStock});
 
   /// Copies a product as a new draft with a new code and full stock.
   Future<Result<SellerItem>> duplicateItem({

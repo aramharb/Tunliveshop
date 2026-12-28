@@ -2649,5 +2649,48 @@
   "productOnlyInLive": "Techri ken fel live mta3 el bayya3",
   "profileFollowing": "Suivies",
   "profileFollowingEmpty": "Mazelt ma tab3t 7atta bayya3",
-  "profileSaved": "El 7ajet el msajlin"
+  "profileSaved": "El 7ajet el msajlin",
+  "productProposePrice": "Proposi soum",
+  "offerCardTitle": "Proposition 3la {title}",
+  "@offerCardTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "offerCardAmount": "Essoum el mo9tra7: {amount}",
+  "@offerCardAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offerCardWaiting": "Testanna fel jweb",
+  "offerCardExpired": "El proposition wfét",
+  "offerCardRejected": "El proposition marfoudha",
+  "offerCardWithdrawn": "El proposition tna77at",
+  "offerFinishOrder": "Kammel el commande",
+  "ordersOutsideLive": "Barra mel live",
+  "checkoutPriceChanged": "Essoum tbaddel, el total el jdid {total}. Ken mrigel, akked el commande.",
+  "@checkoutPriceChanged": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "directFlashSale": "El produit hedha tawa fi ta5fidh sari3 fel live",
+  "directOpenLive": "Chouf el live",
+  "rulePriceChanged": "Essoum tbaddel, chouf el jdid w 3awed",
+  "ruleAlreadyOrdered": "3andek deja commande 3al produit hedha, stanna el bayya3 yconfirmiha",
+  "itemStockChanged": "El quantité tbadlet: tawa {stock}. Thabet fiha w 3awed sajjel.",
+  "@itemStockChanged": {
+    "placeholders": {
+      "stock": {
+        "type": "String"
+      }
+    }
+  }
 }

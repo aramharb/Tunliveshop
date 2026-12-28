@@ -94,13 +94,15 @@ const _onTheWay = {
   OrderStatus.deliveryFailed,
 };
 
-/// True when [o] was made in [from, to) and, with [liveId], in that live.
+/// True when [o] was made in [from, to) and, with [liveId], in that live
+/// ([outsideLives]: in no live).
 bool _inRange(OrderSummary o, DateTime? from, DateTime? to, String? liveId) =>
     (from == null || !o.order.createdAt.isBefore(from)) &&
     (to == null || o.order.createdAt.isBefore(to)) &&
-    (liveId == null || o.order.liveId == liveId);
+    (liveId == null || o.order.liveKey == liveId);
 
-/// Adds up [orders] made in [from, to) (one live with [liveId]) and the
+/// Adds up [orders] made in [from, to) (one live with [liveId], those made
+/// outside a live with [outsideLives], all of them when null) and the
 /// [expenses] paid in the same range. Expenses belong to no live, so a live
 /// filter leaves them out.
 FinanceReport financeReport({

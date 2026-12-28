@@ -255,6 +255,7 @@ String notificationText(AppLocalizations l10n, AppNotification n) =>
 String? notificationTarget(AppNotification n) {
   final live = n.data['live_id'];
   final order = n.data['order_id'];
+  final from = n.data['from_id'];
   final toSeller = n.data['to_seller'] == true;
   return switch (n.kind) {
     NotificationKind.offerAnswered when toSeller && live is String =>
@@ -266,6 +267,12 @@ String? notificationTarget(AppNotification n) {
     NotificationKind.auctionWon when live is String => AppRoutes.liveRoomFor(
       live,
     ),
+    // Outside a live (ADR 0021): the order, or the thread with the offer.
+    NotificationKind.purchaseConfirmed when order is String =>
+      AppRoutes.orderFor(order),
+    NotificationKind.offerReceived ||
+    NotificationKind.offerAnswered when live == null && from is String =>
+      AppRoutes.threadWith(from),
     NotificationKind.orderUpdate ||
     NotificationKind.requestUpdate when toSeller => AppRoutes.sellerOrders,
     NotificationKind.orderUpdate || NotificationKind.requestUpdate
@@ -277,8 +284,8 @@ String? notificationTarget(AppNotification n) {
         when live is String =>
       AppRoutes.sellerLiveFor(live),
     NotificationKind.applicationReviewed => AppRoutes.sellerApplication,
-    NotificationKind.messageReceived when n.data['from_id'] is String =>
-      AppRoutes.threadWith(n.data['from_id']! as String),
+    NotificationKind.messageReceived when from is String =>
+      AppRoutes.threadWith(from),
     NotificationKind.liveScheduled || NotificationKind.liveReminder
         when n.data['seller_id'] is String =>
       AppRoutes.shopFor(n.data['seller_id']! as String),

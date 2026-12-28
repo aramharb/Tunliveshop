@@ -7,22 +7,28 @@ part 'price_offer.freezed.dart';
 /// How long an offer stays open (`expires_at` on the server).
 const Duration offerLifetime = Duration(hours: 24);
 
-/// Open offers a buyer may have at once, in lives on air.
+/// Open offers a buyer may have at once, in lives on air and outside them.
 const int maxOpenOffers = 10;
 
 enum OfferStatus { pending, countered, accepted, rejected, withdrawn }
 
+/// One step of an offer made outside a live, shown as a card in the thread
+/// between the buyer and the seller (ADR 0021).
+enum OfferEvent { made, countered, accepted, rejected, withdrawn }
+
 /// What a seller or a buyer does with an offer.
 enum OfferAnswer { accept, reject, counter, withdraw }
 
-/// A buyer's price offer on a fixed-price product during a live
-/// (scope 2.10, 3.5). The server checks every rule (`make_offer`,
-/// `answer_offer`).
+/// A buyer's price offer on a fixed-price product, during a live or outside
+/// one (scope 2.10, 3.5, ADR 0021). The server checks every rule
+/// (`make_offer`, `make_direct_offer`, `answer_offer`).
 @freezed
 abstract class PriceOffer with _$PriceOffer {
   const factory PriceOffer({
     required String id,
-    required String liveId,
+
+    /// Null when made outside a live: its steps are then in the messages.
+    required String? liveId,
     required String itemId,
     required String buyerId,
     required String sellerId,
@@ -42,8 +48,9 @@ abstract class PriceOffer with _$PriceOffer {
 
   const PriceOffer._();
 
-  /// Waiting for an answer and not past 24 hours. The live must also be on
-  /// air; the screens that show offers are only there while it is.
+  /// Waiting for an answer and not past 24 hours. An offer made in a live
+  /// also needs it on air; the screens that show those are only there while
+  /// it is.
   bool isOpenAt(DateTime now) =>
       (status == OfferStatus.pending || status == OfferStatus.countered) &&
       now.isBefore(expiresAt);

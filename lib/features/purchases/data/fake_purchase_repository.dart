@@ -115,6 +115,11 @@ class FakePurchaseRepository implements PurchaseRepository {
     if (_inProgress(purchase)) {
       return const Err(RuleFailure(RuleCode.wrongOrderStatus));
     }
+    // Alone in its order: the seller cancels the order instead (ADR 0021).
+    if (purchase.liveId == null &&
+        (_db.orders[purchase.orderId]?.acceptsLines ?? false)) {
+      return const Err(RuleFailure(RuleCode.lastLine));
+    }
     releaseFakePurchase(_db, purchaseId);
     _db.notify();
     return const Ok(null);
@@ -134,6 +139,7 @@ class FakePurchaseRepository implements PurchaseRepository {
             .where(
               (p) =>
                   p.sellerId == sellerId &&
+                  p.liveId != null &&
                   p.status != PurchaseStatus.released &&
                   !_inProgress(p),
             )
@@ -177,11 +183,11 @@ void releaseFakePurchase(FakeBackend db, String purchaseId) {
   }
 }
 
-/// Like `notify_purchase`: the buyer now holds the product.
-/// Tells the buyer a piece is held for them (`notify_purchase`).
+/// Tells the buyer a piece is held for them (`notify_purchase`). Outside a
+/// live it points at the order.
 void notifyFakeHeld(FakeBackend db, Purchase p) =>
     db.notifyUser(p.buyerId, NotificationKind.purchaseConfirmed, {
-      'live_id': p.liveId,
+      if (p.liveId != null) 'live_id': p.liveId else 'order_id': p.orderId,
       'item_id': p.itemId,
       'amount_millimes': p.priceMillimes,
     });

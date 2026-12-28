@@ -1045,5 +1045,20 @@
   "productOnlyInLive": "L'achat se fait seulement pendant le live du vendeur",
   "profileFollowing": "Suivis",
   "profileFollowingEmpty": "Tu ne suis encore aucun vendeur",
-  "profileSaved": "Enregistrés"
+  "profileSaved": "Enregistrés",
+  "productProposePrice": "Proposer un prix",
+  "offerCardTitle": "Proposition sur {title}",
+  "offerCardAmount": "Prix proposé : {amount}",
+  "offerCardWaiting": "En attente de réponse",
+  "offerCardExpired": "Proposition expirée",
+  "offerCardRejected": "Proposition refusée",
+  "offerCardWithdrawn": "Proposition retirée",
+  "offerFinishOrder": "Terminer la commande",
+  "ordersOutsideLive": "Hors live",
+  "checkoutPriceChanged": "Le prix a changé : le nouveau total est {total}. Si ça te va, confirme la commande.",
+  "directFlashSale": "Ce produit est en vente flash dans le live en ce moment",
+  "directOpenLive": "Voir le live",
+  "rulePriceChanged": "Le prix a changé, regarde le nouveau et réessaie",
+  "ruleAlreadyOrdered": "Tu as déjà une commande pour ce produit, attends que le vendeur la confirme",
+  "itemStockChanged": "La quantité a changé : il en reste {stock}. Vérifie-la puis enregistre à nouveau."
 }

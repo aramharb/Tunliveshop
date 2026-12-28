@@ -46,6 +46,10 @@ enum OrderStatus {
   returned,
 }
 
+/// Stands for "outside a live" where orders are grouped or filtered by live
+/// id. Live ids are UUIDs, so it is never one.
+const String outsideLives = 'outside-lives';
+
 /// Where the cash on delivery stands, apart from the order status (scope 11).
 enum CashStatus {
   /// Nothing to collect yet: the order is not confirmed.
@@ -65,7 +69,8 @@ enum SettlementStatus { none, awaiting, settled }
 enum CashCollector { seller, courier }
 
 /// One buyer's purchases from one live, grouped into one order and one
-/// package (scope 3.8, section 10). Lines are the buyer's reserved
+/// package (scope 3.8, section 10), or one purchase made outside a live
+/// (ADR 0021). Lines are the buyer's reserved
 /// purchases: a backup in the line of 3 is not theirs yet.
 @freezed
 abstract class Order with _$Order {
@@ -74,7 +79,9 @@ abstract class Order with _$Order {
 
     /// Shown as FRP-10248.
     required int number,
-    required String liveId,
+
+    /// Null for an order made outside a live.
+    required String? liveId,
     required String sellerId,
     required String buyerId,
     required DateTime createdAt,
@@ -136,6 +143,9 @@ abstract class Order with _$Order {
   }) = _Order;
 
   const Order._();
+
+  /// The live this order counts for, or [outsideLives].
+  String get liveKey => liveId ?? outsideLives;
 
   /// Not finished: shown under the buyer's active orders.
   bool get isActive => switch (status) {
@@ -365,10 +375,12 @@ const Duration orderConfirmWindow = Duration(hours: 24);
 
 /// When an open order expires: [orderConfirmWindow] after its live ended,
 /// or after the order was made if that is later (a backup who got the
-/// product after the live gets a full window). Null while the live is on or
-/// when the order is not open.
+/// product after the live gets a full window) or if there is no live. Null
+/// while the live is on or when the order is not open.
 DateTime? orderConfirmBy(Order order, DateTime? liveEndedAt) {
-  if (order.status != OrderStatus.open || liveEndedAt == null) return null;
+  if (order.status != OrderStatus.open) return null;
+  if (order.liveId == null) return order.createdAt.add(orderConfirmWindow);
+  if (liveEndedAt == null) return null;
   final from = order.createdAt.isAfter(liveEndedAt)
       ? order.createdAt
       : liveEndedAt;
@@ -517,13 +529,14 @@ List<OrderLine> orderLines(
       ),
 ];
 
-/// Seller view: orders grouped by live, newest live first.
+/// Seller view: orders grouped by live, the group with the newest order
+/// first. Orders made outside a live are one group, [outsideLives].
 Map<String, List<OrderSummary>> ordersByLive(List<OrderSummary> orders) {
   final byLive = <String, List<OrderSummary>>{};
   for (final o in [
     ...orders,
   ]..sort((a, b) => b.order.createdAt.compareTo(a.order.createdAt))) {
-    (byLive[o.order.liveId] ??= []).add(o);
+    (byLive[o.order.liveKey] ??= []).add(o);
   }
   return byLive;
 }

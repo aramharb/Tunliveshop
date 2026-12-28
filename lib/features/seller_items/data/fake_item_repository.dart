@@ -30,7 +30,10 @@ class FakeItemRepository implements ItemRepository {
       1;
 
   @override
-  Future<Result<SellerItem>> saveItem(SellerItem item) async {
+  Future<Result<SellerItem>> saveItem(
+    SellerItem item, {
+    int? loadedStock,
+  }) async {
     await _db.delay();
     final seller = _db.users[item.sellerId];
     if (seller == null || !seller.isSeller) {
@@ -52,7 +55,16 @@ class FakeItemRepository implements ItemRepository {
     }
     final checked = validateItem(item);
     if (checked is! Ok<SellerItem>) return checked;
+    var stock = item.stock;
+    if (existing != null && loadedStock != null) {
+      if (item.stock == loadedStock) {
+        stock = existing.stock;
+      } else if (existing.stock != loadedStock) {
+        return Err(StockChangedFailure(existing.stock));
+      }
+    }
     final saved = checked.value.copyWith(
+      stock: stock,
       code: existing?.code ?? _nextCode(item.sellerId),
       soldCount: existing?.soldCount ?? 0,
     );
@@ -127,7 +139,10 @@ class FakeItemRepository implements ItemRepository {
   }) async {
     final found = _own(sellerId, itemId);
     if (found is! Ok<SellerItem>) return found;
-    return saveItem(found.value.copyWith(status: status));
+    return saveItem(
+      found.value.copyWith(status: status),
+      loadedStock: found.value.stock,
+    );
   }
 
   @override

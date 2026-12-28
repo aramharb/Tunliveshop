@@ -190,6 +190,10 @@ class _AmountRow extends StatelessWidget {
   );
 }
 
+/// The live an order comes from, or that it was made outside one.
+String orderLiveTitle(AppLocalizations l10n, OrderSummary o) =>
+    o.order.liveId == null ? l10n.ordersOutsideLive : o.liveTitle;
+
 /// Arabizi label for an order status.
 String orderStatusLabel(AppLocalizations l10n, OrderStatus status) =>
     switch (status) {

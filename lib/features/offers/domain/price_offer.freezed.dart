@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PriceOffer {
 
- String get id; String get liveId; String get itemId; String get buyerId; String get sellerId; int get regularPriceMillimes; int get amountMillimes; OfferStatus get status; DateTime get createdAt; DateTime get expiresAt;/// The seller's price when [status] is countered.
+ String get id;/// Null when made outside a live: its steps are then in the messages.
+ String? get liveId; String get itemId; String get buyerId; String get sellerId; int get regularPriceMillimes; int get amountMillimes; OfferStatus get status; DateTime get createdAt; DateTime get expiresAt;/// The seller's price when [status] is countered.
  int? get counterMillimes;/// The piece held for the buyer once accepted.
  String? get purchaseId; DateTime? get answeredAt;
 /// Create a copy of PriceOffer
@@ -53,7 +54,7 @@ abstract mixin class $PriceOfferCopyWith<$Res>  {
   factory $PriceOfferCopyWith(PriceOffer value, $Res Function(PriceOffer) _then) = _$PriceOfferCopyWithImpl;
 @useResult
 $Res call({
- String id, String liveId, String itemId, String buyerId, String sellerId, int regularPriceMillimes, int amountMillimes, OfferStatus status, DateTime createdAt, DateTime expiresAt, int? counterMillimes, String? purchaseId, DateTime? answeredAt
+ String id, String? liveId, String itemId, String buyerId, String sellerId, int regularPriceMillimes, int amountMillimes, OfferStatus status, DateTime createdAt, DateTime expiresAt, int? counterMillimes, String? purchaseId, DateTime? answeredAt
 });
 
 
@@ -70,11 +71,11 @@ class _$PriceOfferCopyWithImpl<$Res>
 
 /// Create a copy of PriceOffer
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? liveId = null,Object? itemId = null,Object? buyerId = null,Object? sellerId = null,Object? regularPriceMillimes = null,Object? amountMillimes = null,Object? status = null,Object? createdAt = null,Object? expiresAt = null,Object? counterMillimes = freezed,Object? purchaseId = freezed,Object? answeredAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? liveId = freezed,Object? itemId = null,Object? buyerId = null,Object? sellerId = null,Object? regularPriceMillimes = null,Object? amountMillimes = null,Object? status = null,Object? createdAt = null,Object? expiresAt = null,Object? counterMillimes = freezed,Object? purchaseId = freezed,Object? answeredAt = freezed,}) {
   return _then(PriceOffer(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
-as String,itemId: null == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
+as String,liveId: freezed == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
+as String?,itemId: null == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
 as String,buyerId: null == buyerId ? _self.buyerId : buyerId // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,regularPriceMillimes: null == regularPriceMillimes ? _self.regularPriceMillimes : regularPriceMillimes // ignore: cast_nullable_to_non_nullable
@@ -170,7 +171,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String buyerId,  String sellerId,  int regularPriceMillimes,  int amountMillimes,  OfferStatus status,  DateTime createdAt,  DateTime expiresAt,  int? counterMillimes,  String? purchaseId,  DateTime? answeredAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? liveId,  String itemId,  String buyerId,  String sellerId,  int regularPriceMillimes,  int amountMillimes,  OfferStatus status,  DateTime createdAt,  DateTime expiresAt,  int? counterMillimes,  String? purchaseId,  DateTime? answeredAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PriceOffer() when $default != null:
 return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,_that.regularPriceMillimes,_that.amountMillimes,_that.status,_that.createdAt,_that.expiresAt,_that.counterMillimes,_that.purchaseId,_that.answeredAt);case _:
@@ -191,7 +192,7 @@ return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String liveId,  String itemId,  String buyerId,  String sellerId,  int regularPriceMillimes,  int amountMillimes,  OfferStatus status,  DateTime createdAt,  DateTime expiresAt,  int? counterMillimes,  String? purchaseId,  DateTime? answeredAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? liveId,  String itemId,  String buyerId,  String sellerId,  int regularPriceMillimes,  int amountMillimes,  OfferStatus status,  DateTime createdAt,  DateTime expiresAt,  int? counterMillimes,  String? purchaseId,  DateTime? answeredAt)  $default,) {final _that = this;
 switch (_that) {
 case _PriceOffer():
 return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,_that.regularPriceMillimes,_that.amountMillimes,_that.status,_that.createdAt,_that.expiresAt,_that.counterMillimes,_that.purchaseId,_that.answeredAt);case _:
@@ -211,7 +212,7 @@ return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String liveId,  String itemId,  String buyerId,  String sellerId,  int regularPriceMillimes,  int amountMillimes,  OfferStatus status,  DateTime createdAt,  DateTime expiresAt,  int? counterMillimes,  String? purchaseId,  DateTime? answeredAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? liveId,  String itemId,  String buyerId,  String sellerId,  int regularPriceMillimes,  int amountMillimes,  OfferStatus status,  DateTime createdAt,  DateTime expiresAt,  int? counterMillimes,  String? purchaseId,  DateTime? answeredAt)?  $default,) {final _that = this;
 switch (_that) {
 case _PriceOffer() when $default != null:
 return $default(_that.id,_that.liveId,_that.itemId,_that.buyerId,_that.sellerId,_that.regularPriceMillimes,_that.amountMillimes,_that.status,_that.createdAt,_that.expiresAt,_that.counterMillimes,_that.purchaseId,_that.answeredAt);case _:
@@ -230,7 +231,8 @@ class _PriceOffer extends PriceOffer {
   
 
 @override final  String id;
-@override final  String liveId;
+/// Null when made outside a live: its steps are then in the messages.
+@override final  String? liveId;
 @override final  String itemId;
 @override final  String buyerId;
 @override final  String sellerId;
@@ -277,7 +279,7 @@ abstract mixin class _$PriceOfferCopyWith<$Res> implements $PriceOfferCopyWith<$
   factory _$PriceOfferCopyWith(_PriceOffer value, $Res Function(_PriceOffer) _then) = __$PriceOfferCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String liveId, String itemId, String buyerId, String sellerId, int regularPriceMillimes, int amountMillimes, OfferStatus status, DateTime createdAt, DateTime expiresAt, int? counterMillimes, String? purchaseId, DateTime? answeredAt
+ String id, String? liveId, String itemId, String buyerId, String sellerId, int regularPriceMillimes, int amountMillimes, OfferStatus status, DateTime createdAt, DateTime expiresAt, int? counterMillimes, String? purchaseId, DateTime? answeredAt
 });
 
 
@@ -294,11 +296,11 @@ class __$PriceOfferCopyWithImpl<$Res>
 
 /// Create a copy of PriceOffer
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? liveId = null,Object? itemId = null,Object? buyerId = null,Object? sellerId = null,Object? regularPriceMillimes = null,Object? amountMillimes = null,Object? status = null,Object? createdAt = null,Object? expiresAt = null,Object? counterMillimes = freezed,Object? purchaseId = freezed,Object? answeredAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? liveId = freezed,Object? itemId = null,Object? buyerId = null,Object? sellerId = null,Object? regularPriceMillimes = null,Object? amountMillimes = null,Object? status = null,Object? createdAt = null,Object? expiresAt = null,Object? counterMillimes = freezed,Object? purchaseId = freezed,Object? answeredAt = freezed,}) {
   return _then(_PriceOffer(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
-as String,itemId: null == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
+as String,liveId: freezed == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
+as String?,itemId: null == itemId ? _self.itemId : itemId // ignore: cast_nullable_to_non_nullable
 as String,buyerId: null == buyerId ? _self.buyerId : buyerId // ignore: cast_nullable_to_non_nullable
 as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,regularPriceMillimes: null == regularPriceMillimes ? _self.regularPriceMillimes : regularPriceMillimes // ignore: cast_nullable_to_non_nullable

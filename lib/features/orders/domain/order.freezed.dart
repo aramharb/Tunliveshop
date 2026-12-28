@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$Order {
 
  String get id;/// Shown as FRP-10248.
- int get number; String get liveId; String get sellerId; String get buyerId; DateTime get createdAt; OrderStatus get status;/// Where the package goes, copied from the buyer's address at checkout
+ int get number;/// Null for an order made outside a live.
+ String? get liveId; String get sellerId; String get buyerId; DateTime get createdAt; OrderStatus get status;/// Where the package goes, copied from the buyer's address at checkout
 /// (P1-11), so a later change of address book does not move it.
  OrderDelivery? get delivery;/// The shop's fee for [delivery]'s governorate, set at checkout.
  int? get deliveryFeeMillimes; DateTime? get checkedOutAt;/// The subtotal the buyer confirmed. When products are added or passed
@@ -71,7 +72,7 @@ abstract mixin class $OrderCopyWith<$Res>  {
   factory $OrderCopyWith(Order value, $Res Function(Order) _then) = _$OrderCopyWithImpl;
 @useResult
 $Res call({
- String id, int number, String liveId, String sellerId, String buyerId, DateTime createdAt, OrderStatus status, OrderDelivery? delivery, int? deliveryFeeMillimes, DateTime? checkedOutAt, int? confirmedSubtotalMillimes, DateTime? sellerConfirmedAt, DateTime? closedAt, String? cancelReason, CashStatus cashStatus, int? cashCollectedMillimes, CashCollector? cashCollectedBy, SettlementStatus settlementStatus, DateTime? settledAt, String? statusNote, DateTime? deliveredAt, DateTime? completedAt, String? carrier, String? trackingNumber, int packageCount, String? settlementId, String? packageLeadId, String? couponId, String? couponCode, DiscountKind? couponKind, int? couponValue
+ String id, int number, String? liveId, String sellerId, String buyerId, DateTime createdAt, OrderStatus status, OrderDelivery? delivery, int? deliveryFeeMillimes, DateTime? checkedOutAt, int? confirmedSubtotalMillimes, DateTime? sellerConfirmedAt, DateTime? closedAt, String? cancelReason, CashStatus cashStatus, int? cashCollectedMillimes, CashCollector? cashCollectedBy, SettlementStatus settlementStatus, DateTime? settledAt, String? statusNote, DateTime? deliveredAt, DateTime? completedAt, String? carrier, String? trackingNumber, int packageCount, String? settlementId, String? packageLeadId, String? couponId, String? couponCode, DiscountKind? couponKind, int? couponValue
 });
 
 
@@ -88,12 +89,12 @@ class _$OrderCopyWithImpl<$Res>
 
 /// Create a copy of Order
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? number = null,Object? liveId = null,Object? sellerId = null,Object? buyerId = null,Object? createdAt = null,Object? status = null,Object? delivery = freezed,Object? deliveryFeeMillimes = freezed,Object? checkedOutAt = freezed,Object? confirmedSubtotalMillimes = freezed,Object? sellerConfirmedAt = freezed,Object? closedAt = freezed,Object? cancelReason = freezed,Object? cashStatus = null,Object? cashCollectedMillimes = freezed,Object? cashCollectedBy = freezed,Object? settlementStatus = null,Object? settledAt = freezed,Object? statusNote = freezed,Object? deliveredAt = freezed,Object? completedAt = freezed,Object? carrier = freezed,Object? trackingNumber = freezed,Object? packageCount = null,Object? settlementId = freezed,Object? packageLeadId = freezed,Object? couponId = freezed,Object? couponCode = freezed,Object? couponKind = freezed,Object? couponValue = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? number = null,Object? liveId = freezed,Object? sellerId = null,Object? buyerId = null,Object? createdAt = null,Object? status = null,Object? delivery = freezed,Object? deliveryFeeMillimes = freezed,Object? checkedOutAt = freezed,Object? confirmedSubtotalMillimes = freezed,Object? sellerConfirmedAt = freezed,Object? closedAt = freezed,Object? cancelReason = freezed,Object? cashStatus = null,Object? cashCollectedMillimes = freezed,Object? cashCollectedBy = freezed,Object? settlementStatus = null,Object? settledAt = freezed,Object? statusNote = freezed,Object? deliveredAt = freezed,Object? completedAt = freezed,Object? carrier = freezed,Object? trackingNumber = freezed,Object? packageCount = null,Object? settlementId = freezed,Object? packageLeadId = freezed,Object? couponId = freezed,Object? couponCode = freezed,Object? couponKind = freezed,Object? couponValue = freezed,}) {
   return _then(Order(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
-as int,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
-as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as int,liveId: freezed == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
+as String?,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,buyerId: null == buyerId ? _self.buyerId : buyerId // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -218,7 +219,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int number,  String liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes,  DateTime? sellerConfirmedAt,  DateTime? closedAt,  String? cancelReason,  CashStatus cashStatus,  int? cashCollectedMillimes,  CashCollector? cashCollectedBy,  SettlementStatus settlementStatus,  DateTime? settledAt,  String? statusNote,  DateTime? deliveredAt,  DateTime? completedAt,  String? carrier,  String? trackingNumber,  int packageCount,  String? settlementId,  String? packageLeadId,  String? couponId,  String? couponCode,  DiscountKind? couponKind,  int? couponValue)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int number,  String? liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes,  DateTime? sellerConfirmedAt,  DateTime? closedAt,  String? cancelReason,  CashStatus cashStatus,  int? cashCollectedMillimes,  CashCollector? cashCollectedBy,  SettlementStatus settlementStatus,  DateTime? settledAt,  String? statusNote,  DateTime? deliveredAt,  DateTime? completedAt,  String? carrier,  String? trackingNumber,  int packageCount,  String? settlementId,  String? packageLeadId,  String? couponId,  String? couponCode,  DiscountKind? couponKind,  int? couponValue)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Order() when $default != null:
 return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,_that.createdAt,_that.status,_that.delivery,_that.deliveryFeeMillimes,_that.checkedOutAt,_that.confirmedSubtotalMillimes,_that.sellerConfirmedAt,_that.closedAt,_that.cancelReason,_that.cashStatus,_that.cashCollectedMillimes,_that.cashCollectedBy,_that.settlementStatus,_that.settledAt,_that.statusNote,_that.deliveredAt,_that.completedAt,_that.carrier,_that.trackingNumber,_that.packageCount,_that.settlementId,_that.packageLeadId,_that.couponId,_that.couponCode,_that.couponKind,_that.couponValue);case _:
@@ -239,7 +240,7 @@ return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int number,  String liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes,  DateTime? sellerConfirmedAt,  DateTime? closedAt,  String? cancelReason,  CashStatus cashStatus,  int? cashCollectedMillimes,  CashCollector? cashCollectedBy,  SettlementStatus settlementStatus,  DateTime? settledAt,  String? statusNote,  DateTime? deliveredAt,  DateTime? completedAt,  String? carrier,  String? trackingNumber,  int packageCount,  String? settlementId,  String? packageLeadId,  String? couponId,  String? couponCode,  DiscountKind? couponKind,  int? couponValue)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int number,  String? liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes,  DateTime? sellerConfirmedAt,  DateTime? closedAt,  String? cancelReason,  CashStatus cashStatus,  int? cashCollectedMillimes,  CashCollector? cashCollectedBy,  SettlementStatus settlementStatus,  DateTime? settledAt,  String? statusNote,  DateTime? deliveredAt,  DateTime? completedAt,  String? carrier,  String? trackingNumber,  int packageCount,  String? settlementId,  String? packageLeadId,  String? couponId,  String? couponCode,  DiscountKind? couponKind,  int? couponValue)  $default,) {final _that = this;
 switch (_that) {
 case _Order():
 return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,_that.createdAt,_that.status,_that.delivery,_that.deliveryFeeMillimes,_that.checkedOutAt,_that.confirmedSubtotalMillimes,_that.sellerConfirmedAt,_that.closedAt,_that.cancelReason,_that.cashStatus,_that.cashCollectedMillimes,_that.cashCollectedBy,_that.settlementStatus,_that.settledAt,_that.statusNote,_that.deliveredAt,_that.completedAt,_that.carrier,_that.trackingNumber,_that.packageCount,_that.settlementId,_that.packageLeadId,_that.couponId,_that.couponCode,_that.couponKind,_that.couponValue);case _:
@@ -259,7 +260,7 @@ return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int number,  String liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes,  DateTime? sellerConfirmedAt,  DateTime? closedAt,  String? cancelReason,  CashStatus cashStatus,  int? cashCollectedMillimes,  CashCollector? cashCollectedBy,  SettlementStatus settlementStatus,  DateTime? settledAt,  String? statusNote,  DateTime? deliveredAt,  DateTime? completedAt,  String? carrier,  String? trackingNumber,  int packageCount,  String? settlementId,  String? packageLeadId,  String? couponId,  String? couponCode,  DiscountKind? couponKind,  int? couponValue)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int number,  String? liveId,  String sellerId,  String buyerId,  DateTime createdAt,  OrderStatus status,  OrderDelivery? delivery,  int? deliveryFeeMillimes,  DateTime? checkedOutAt,  int? confirmedSubtotalMillimes,  DateTime? sellerConfirmedAt,  DateTime? closedAt,  String? cancelReason,  CashStatus cashStatus,  int? cashCollectedMillimes,  CashCollector? cashCollectedBy,  SettlementStatus settlementStatus,  DateTime? settledAt,  String? statusNote,  DateTime? deliveredAt,  DateTime? completedAt,  String? carrier,  String? trackingNumber,  int packageCount,  String? settlementId,  String? packageLeadId,  String? couponId,  String? couponCode,  DiscountKind? couponKind,  int? couponValue)?  $default,) {final _that = this;
 switch (_that) {
 case _Order() when $default != null:
 return $default(_that.id,_that.number,_that.liveId,_that.sellerId,_that.buyerId,_that.createdAt,_that.status,_that.delivery,_that.deliveryFeeMillimes,_that.checkedOutAt,_that.confirmedSubtotalMillimes,_that.sellerConfirmedAt,_that.closedAt,_that.cancelReason,_that.cashStatus,_that.cashCollectedMillimes,_that.cashCollectedBy,_that.settlementStatus,_that.settledAt,_that.statusNote,_that.deliveredAt,_that.completedAt,_that.carrier,_that.trackingNumber,_that.packageCount,_that.settlementId,_that.packageLeadId,_that.couponId,_that.couponCode,_that.couponKind,_that.couponValue);case _:
@@ -280,7 +281,8 @@ class _Order extends Order {
 @override final  String id;
 /// Shown as FRP-10248.
 @override final  int number;
-@override final  String liveId;
+/// Null for an order made outside a live.
+@override final  String? liveId;
 @override final  String sellerId;
 @override final  String buyerId;
 @override final  DateTime createdAt;
@@ -361,7 +363,7 @@ abstract mixin class _$OrderCopyWith<$Res> implements $OrderCopyWith<$Res> {
   factory _$OrderCopyWith(_Order value, $Res Function(_Order) _then) = __$OrderCopyWithImpl;
 @override @useResult
 $Res call({
- String id, int number, String liveId, String sellerId, String buyerId, DateTime createdAt, OrderStatus status, OrderDelivery? delivery, int? deliveryFeeMillimes, DateTime? checkedOutAt, int? confirmedSubtotalMillimes, DateTime? sellerConfirmedAt, DateTime? closedAt, String? cancelReason, CashStatus cashStatus, int? cashCollectedMillimes, CashCollector? cashCollectedBy, SettlementStatus settlementStatus, DateTime? settledAt, String? statusNote, DateTime? deliveredAt, DateTime? completedAt, String? carrier, String? trackingNumber, int packageCount, String? settlementId, String? packageLeadId, String? couponId, String? couponCode, DiscountKind? couponKind, int? couponValue
+ String id, int number, String? liveId, String sellerId, String buyerId, DateTime createdAt, OrderStatus status, OrderDelivery? delivery, int? deliveryFeeMillimes, DateTime? checkedOutAt, int? confirmedSubtotalMillimes, DateTime? sellerConfirmedAt, DateTime? closedAt, String? cancelReason, CashStatus cashStatus, int? cashCollectedMillimes, CashCollector? cashCollectedBy, SettlementStatus settlementStatus, DateTime? settledAt, String? statusNote, DateTime? deliveredAt, DateTime? completedAt, String? carrier, String? trackingNumber, int packageCount, String? settlementId, String? packageLeadId, String? couponId, String? couponCode, DiscountKind? couponKind, int? couponValue
 });
 
 
@@ -378,12 +380,12 @@ class __$OrderCopyWithImpl<$Res>
 
 /// Create a copy of Order
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? number = null,Object? liveId = null,Object? sellerId = null,Object? buyerId = null,Object? createdAt = null,Object? status = null,Object? delivery = freezed,Object? deliveryFeeMillimes = freezed,Object? checkedOutAt = freezed,Object? confirmedSubtotalMillimes = freezed,Object? sellerConfirmedAt = freezed,Object? closedAt = freezed,Object? cancelReason = freezed,Object? cashStatus = null,Object? cashCollectedMillimes = freezed,Object? cashCollectedBy = freezed,Object? settlementStatus = null,Object? settledAt = freezed,Object? statusNote = freezed,Object? deliveredAt = freezed,Object? completedAt = freezed,Object? carrier = freezed,Object? trackingNumber = freezed,Object? packageCount = null,Object? settlementId = freezed,Object? packageLeadId = freezed,Object? couponId = freezed,Object? couponCode = freezed,Object? couponKind = freezed,Object? couponValue = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? number = null,Object? liveId = freezed,Object? sellerId = null,Object? buyerId = null,Object? createdAt = null,Object? status = null,Object? delivery = freezed,Object? deliveryFeeMillimes = freezed,Object? checkedOutAt = freezed,Object? confirmedSubtotalMillimes = freezed,Object? sellerConfirmedAt = freezed,Object? closedAt = freezed,Object? cancelReason = freezed,Object? cashStatus = null,Object? cashCollectedMillimes = freezed,Object? cashCollectedBy = freezed,Object? settlementStatus = null,Object? settledAt = freezed,Object? statusNote = freezed,Object? deliveredAt = freezed,Object? completedAt = freezed,Object? carrier = freezed,Object? trackingNumber = freezed,Object? packageCount = null,Object? settlementId = freezed,Object? packageLeadId = freezed,Object? couponId = freezed,Object? couponCode = freezed,Object? couponKind = freezed,Object? couponValue = freezed,}) {
   return _then(_Order(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
-as int,liveId: null == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
-as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as int,liveId: freezed == liveId ? _self.liveId : liveId // ignore: cast_nullable_to_non_nullable
+as String?,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
 as String,buyerId: null == buyerId ? _self.buyerId : buyerId // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable

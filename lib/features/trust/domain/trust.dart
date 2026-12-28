@@ -133,12 +133,22 @@ int openReservations(
           o.status != OrderStatus.awaitingSeller)
         o.liveId,
   };
+  // Outside a live each purchase has its own order (ADR 0021).
+  final settledOrders = {
+    for (final o in orders)
+      if (o.liveId == null &&
+          o.status != OrderStatus.open &&
+          o.status != OrderStatus.awaitingSeller)
+        o.id,
+  };
   return purchases
       .where(
         (p) =>
             p.buyerId == buyerId &&
             p.status != PurchaseStatus.released &&
-            !settled.contains(p.liveId),
+            (p.liveId == null
+                ? !settledOrders.contains(p.orderId)
+                : !settled.contains(p.liveId)),
       )
       .length;
 }

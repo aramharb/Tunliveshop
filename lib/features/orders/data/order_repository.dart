@@ -4,7 +4,8 @@ import 'package:souk_live/features/orders/domain/order_request.dart';
 
 /// Orders (scope 3.8, 2.15). An order is created by the server the first
 /// time a buyer gets a reserved product in a live; every later reservation
-/// of that buyer in that live joins it, auction wins included.
+/// of that buyer in that live joins it, auction wins included. Outside a
+/// live each purchase is its own order (ADR 0021).
 abstract interface class OrderRepository {
   /// The buyer's active order in one live, with its running total; null
   /// before the first reservation and once it expired or was cancelled.
@@ -36,6 +37,25 @@ abstract interface class OrderRepository {
     required String orderId,
     required String buyerId,
     required String addressId,
+    String? couponCode,
+  });
+
+  /// "Echri taw" outside a live (ADR 0021): holds one piece and sends the
+  /// order in one step; a refusal holds nothing. [purchaseId] is made when
+  /// the confirm page opens and kept until an answer comes, so a double tap
+  /// or a lost answer gives the same order. The buyer sends the price and
+  /// the total they saw: [RuleCode.priceChanged] when the price differs or
+  /// the total went up. Also refused with [RuleCode.notForSale] (own product,
+  /// auction, live only, not on sale), [RuleCode.blocked],
+  /// [RuleCode.flashSaleRunning], [RuleCode.alreadyOrdered] and
+  /// [RuleCode.soldOut].
+  Future<Result<OrderSummary>> buyDirect({
+    required String purchaseId,
+    required String buyerId,
+    required String itemId,
+    required String addressId,
+    required int expectedPriceMillimes,
+    required int expectedTotalMillimes,
     String? couponCode,
   });
 

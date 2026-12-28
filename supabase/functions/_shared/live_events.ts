@@ -47,6 +47,17 @@ export async function publishItem(
   });
 }
 
+/** A sale outside a live: the seller's lives on air show the new stock. */
+export async function publishItemToLives(
+  admin: SupabaseClient,
+  sellerId: string,
+  itemId: string,
+): Promise<void> {
+  const { data } = await admin.from("lives").select("id")
+    .eq("seller_id", sellerId).eq("status", "live");
+  for (const live of data ?? []) await publishItem(admin, live.id, itemId);
+}
+
 /** The line of buyers of one product (up to 3), each as its own event. */
 export async function publishPurchasesOf(
   admin: SupabaseClient,

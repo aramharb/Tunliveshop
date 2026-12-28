@@ -8,6 +8,8 @@ import 'package:souk_live/features/orders/data/order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/orders/domain/order_package.dart';
 import 'package:souk_live/features/orders/domain/order_request.dart';
+import 'package:souk_live/features/profile/domain/delivery_address.dart';
+import 'package:souk_live/features/purchases/data/fake_direct_sales.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
@@ -97,38 +99,132 @@ class FakeOrderRepository implements OrderRepository {
           return Err(failure);
       }
     }
+    putFakeOrder(
+      _db,
+      actorId: buyerId,
+      _checkedOut(order, address, coupon, summary.single.subtotalMillimes),
+    );
+    _db.notify();
+    return Ok(_summaries().singleWhere((o) => o.order.id == orderId));
+  }
+
+  /// [order] as sent at checkout: address, fee, package and coupon.
+  Order _checkedOut(
+    Order order,
+    DeliveryAddress address,
+    Coupon? coupon,
+    int subtotalMillimes,
+  ) {
     final shop =
         _db.shops[order.sellerId] ?? Shop(sellerId: order.sellerId, name: '');
     final delivery = OrderDelivery.fromAddress(address);
     // Joins the package of an order to the same address (P4-05).
     final lead = packageLeadFor(order, delivery, _db.orders.values);
+    return order.copyWith(
+      status: OrderStatus.awaitingSeller,
+      delivery: delivery,
+      packageLeadId: lead?.id,
+      carrier: lead?.carrier ?? order.carrier,
+      trackingNumber: lead?.trackingNumber ?? order.trackingNumber,
+      packageCount: lead?.packageCount ?? order.packageCount,
+      deliveryFeeMillimes: lead != null
+          ? 0
+          : checkoutFee(shop, address.governorate, subtotalMillimes),
+      checkedOutAt: _db.clock(),
+      confirmedSubtotalMillimes: subtotalMillimes,
+      couponId: coupon?.id,
+      couponCode: coupon?.code,
+      couponKind: coupon?.kind,
+      couponValue: coupon?.value,
+    );
+  }
+
+  @override
+  Future<Result<OrderSummary>> buyDirect({
+    required String purchaseId,
+    required String buyerId,
+    required String itemId,
+    required String addressId,
+    required int expectedPriceMillimes,
+    required int expectedTotalMillimes,
+    String? couponCode,
+  }) async {
+    await _db.delay();
+    // From here on nothing waits, so this is one transaction. Everything is
+    // checked before anything is written, in the order of `buy_direct`.
+    syncFakeOrders(_db);
+    if (_db.purchases[purchaseId] case final existing?) {
+      if (existing.buyerId != buyerId) {
+        return const Err(RuleFailure(RuleCode.notOwner));
+      }
+      final sent = _summaries()
+          .where((o) => o.order.id == existing.orderId)
+          .firstOrNull;
+      return sent == null
+          ? const Err(RuleFailure(RuleCode.notFound))
+          : Ok(sent);
+    }
+    final item = _db.items[itemId];
+    if (item == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (fakeDirectSaleRefusal(_db, item, buyerId) case final code?) {
+      return Err(RuleFailure(code));
+    }
+    final price = item.priceMillimes;
+    if (price != expectedPriceMillimes) {
+      return const Err(RuleFailure(RuleCode.priceChanged));
+    }
+    if (fakeReservationRefusal(_db, buyerId) case final code?) {
+      return Err(RuleFailure(code));
+    }
+    final address = _db.addresses[addressId];
+    if (address == null || address.userId != buyerId) {
+      return const Err(RuleFailure(RuleCode.notFound));
+    }
+    Coupon? coupon;
+    if (couponCode != null && couponCode.trim().isNotEmpty) {
+      switch (checkFakeCouponFor(
+        _db,
+        buyerId: buyerId,
+        sellerId: item.sellerId,
+        subtotalMillimes: price,
+        code: couponCode,
+      )) {
+        case Ok(:final value):
+          coupon = value;
+        case Err(:final failure):
+          return Err(failure);
+      }
+    }
+    final draft = newFakeOrder(
+      _db,
+      liveId: null,
+      sellerId: item.sellerId,
+      buyerId: buyerId,
+    );
+    final total = codTotal(
+      price,
+      _checkedOut(draft, address, coupon, price).deliveryFeeMillimes!,
+      discountMillimes: couponDiscount(coupon?.kind, coupon?.value, price),
+    );
+    if (total > expectedTotalMillimes) {
+      return const Err(RuleFailure(RuleCode.priceChanged));
+    }
+
+    final held = holdFakeDirect(
+      _db,
+      purchaseId: purchaseId,
+      item: item,
+      buyerId: buyerId,
+      priceMillimes: price,
+    );
+    notifyFakeHeld(_db, held.purchase);
     putFakeOrder(
       _db,
       actorId: buyerId,
-      order.copyWith(
-        status: OrderStatus.awaitingSeller,
-        delivery: delivery,
-        packageLeadId: lead?.id,
-        carrier: lead?.carrier ?? order.carrier,
-        trackingNumber: lead?.trackingNumber ?? order.trackingNumber,
-        packageCount: lead?.packageCount ?? order.packageCount,
-        deliveryFeeMillimes: lead != null
-            ? 0
-            : checkoutFee(
-                shop,
-                address.governorate,
-                summary.single.subtotalMillimes,
-              ),
-        checkedOutAt: _db.clock(),
-        confirmedSubtotalMillimes: summary.single.subtotalMillimes,
-        couponId: coupon?.id,
-        couponCode: coupon?.code,
-        couponKind: coupon?.kind,
-        couponValue: coupon?.value,
-      ),
+      _checkedOut(held.order, address, coupon, price),
     );
     _db.notify();
-    return Ok(_summaries().singleWhere((o) => o.order.id == orderId));
+    return Ok(_summaries().singleWhere((o) => o.order.id == held.order.id));
   }
 
   @override
@@ -886,7 +982,10 @@ void syncFakeOrders(FakeBackend db) {
   final now = db.clock();
   for (final order in db.orders.values.toList()) {
     final by = orderConfirmBy(order, db.lives[order.liveId]?.endedAt);
-    if (by != null && !now.isBefore(by)) {
+    // The orders of a frozen account wait for the owner's check.
+    final frozen =
+        fakeFrozenRefusal(db, [order.buyerId, order.sellerId]) != null;
+    if (by != null && !now.isBefore(by) && !frozen) {
       closeFakeOrder(db, order.copyWith(status: OrderStatus.expired));
     }
     final delivered = order.deliveredAt;
@@ -902,6 +1001,8 @@ void syncFakeOrders(FakeBackend db) {
           .toList()
         ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
   for (final p in reserved) {
+    // Outside a live each purchase is made with its own order.
+    if (p.liveId == null) continue;
     // One active order per buyer and live; a closed one is never reused.
     final active = db.orders.values.where(
       (o) => o.liveId == p.liveId && o.buyerId == p.buyerId && o.acceptsLines,
@@ -912,18 +1013,14 @@ void syncFakeOrders(FakeBackend db) {
     } else if (p.orderId != null && db.orders.containsKey(p.orderId)) {
       continue; // already a line of a closed order
     } else {
-      id = 'o-${10001 + db.orders.length}';
-      putFakeOrder(
+      final order = newFakeOrder(
         db,
-        Order(
-          id: id,
-          number: 10001 + db.orders.length,
-          liveId: p.liveId,
-          sellerId: p.sellerId,
-          buyerId: p.buyerId,
-          createdAt: now,
-        ),
+        liveId: p.liveId,
+        sellerId: p.sellerId,
+        buyerId: p.buyerId,
       );
+      id = order.id;
+      putFakeOrder(db, order);
     }
     if (p.orderId != id) db.purchases[p.id] = p.copyWith(orderId: id);
   }
@@ -941,6 +1038,21 @@ void syncFakeOrders(FakeBackend db) {
     putFakeOrder(db, reopenIfChanged(db.orders[key]!, subtotal));
   }
 }
+
+/// A new open order with the next number, not stored yet.
+Order newFakeOrder(
+  FakeBackend db, {
+  required String? liveId,
+  required String sellerId,
+  required String buyerId,
+}) => Order(
+  id: 'o-${10001 + db.orders.length}',
+  number: 10001 + db.orders.length,
+  liveId: liveId,
+  sellerId: sellerId,
+  buyerId: buyerId,
+  createdAt: db.clock(),
+);
 
 /// Writes [order] as the server's triggers would: the cash follows the
 /// status, and a new status lands in the history with [actorId].
