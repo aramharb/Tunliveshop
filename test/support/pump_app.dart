@@ -9,6 +9,8 @@ import 'package:souk_live/core/env/app_env.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
+import 'package:souk_live/features/discovery/presentation/live_feed_view_model.dart';
+import 'package:souk_live/features/discovery/presentation/lives_screen.dart';
 
 /// Starts the whole app in mock mode over [db] with a tall phone-sized
 /// screen, and signs in with the dev button when [signInAsSeller] is set.
@@ -48,6 +50,19 @@ Future<void> openLives(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Opens the Live tab and swipes its feed until the live [liveId] plays
+/// there (the live room in place of the old grid card).
+Future<void> openLiveRoom(WidgetTester tester, {String liveId = 'l1'}) async {
+  await openLives(tester);
+  final room = find.byKey(ValueKey('feedRoom-$liveId'));
+  for (var i = 0; i < 10 && room.evaluate().isEmpty; i++) {
+    final feed = find.byKey(const Key('liveFeed'));
+    await tester.fling(feed, Offset(0, -tester.getSize(feed).height / 2), 800);
+    await tester.pumpAndSettle();
+  }
+  expect(room, findsOneWidget);
+}
+
 /// Scrolls the screen's main list until [finder] is built, then brings it
 /// fully on screen so a tap really hits it.
 Future<void> scrollTo(
@@ -77,3 +92,11 @@ Future<void> closeBuyChat(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('closeBuyChat')));
   await tester.pumpAndSettle();
 }
+
+/// The ids of the lives in the Live tab's feed, in order.
+List<String> feedIds(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(LivesScreen)))
+        .read(liveFeedViewModelProvider)
+        .lives
+        .map((l) => l.id)
+        .toList();

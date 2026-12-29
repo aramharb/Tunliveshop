@@ -1288,6 +1288,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeUpcoming => 'À venir';
 
   @override
+  String get feedMore => 'À venir et vendeurs';
+
+  @override
+  String get feedEnd => 'Il n\'y a plus d\'autres lives pour le moment';
+
+  @override
   String get followingEmpty =>
       'Tu ne suis encore aucune boutique. Cherche des boutiques que tu aimes.';
 

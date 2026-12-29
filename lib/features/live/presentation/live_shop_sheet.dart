@@ -30,6 +30,7 @@ Future<void> showLiveShop(
   required String liveId,
   required bool asSeller,
 }) => showModalBottomSheet<void>(
+  useRootNavigator: true,
   context: context,
   isScrollControlled: true,
   showDragHandle: true,

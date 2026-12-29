@@ -48,6 +48,8 @@ class FakeLiveStreamService implements LiveStreamService {
   bool micMuted = false;
   bool frontCamera;
   bool _disposed = false;
+  Timer? _joinTimer;
+  Completer<void>? _joinDone;
 
   @override
   Stream<LiveConnectionState> get states => _states.stream;
@@ -96,7 +98,12 @@ class FakeLiveStreamService implements LiveStreamService {
       await _mask.setOn(on: await faceMaskOn ?? false);
       if (useCamera) await _onCamera(_openCamera);
     }
-    await Future<void>.delayed(connectDelay);
+    // A timer that dispose cancels, so leaving before the join ends leaves
+    // nothing running.
+    final joined = Completer<void>();
+    _joinTimer = Timer(connectDelay, joined.complete);
+    _joinDone = joined;
+    await joined.future;
     if (_disposed) return;
     _quality.value = LinkQuality.excellent;
     _emit(const LiveOnAir());
@@ -197,6 +204,9 @@ class FakeLiveStreamService implements LiveStreamService {
   @override
   Future<void> dispose() async {
     _disposed = true;
+    _joinTimer?.cancel();
+    final joining = _joinDone;
+    if (joining != null && !joining.isCompleted) joining.complete();
     _video.value = null;
     await _onCamera(_closeCamera);
     await _states.close();

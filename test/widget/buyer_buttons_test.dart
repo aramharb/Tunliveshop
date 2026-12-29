@@ -142,6 +142,10 @@ void main() {
           except: (button) =>
               _isCurrentTab(tester, button) ||
               name == 'Accueil' && button.startsWith('marketDiscover ') ||
+              name == 'Live' && button.startsWith('feedCategory-all ') ||
+              // The heart floats up and is gone once things settle;
+              // chat_flow_test checks that it counts.
+              name == 'Live' && button.startsWith('react-heart ') ||
               // The open tab, and the share sheet of the phone.
               name == 'a shop page' && button.startsWith('shopPage [') ||
               name == 'about a shop' && button.startsWith('shopPage [') ||

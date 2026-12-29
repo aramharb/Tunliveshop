@@ -106,6 +106,6 @@ void main() {
     await tester.tap(find.byKey(const Key('navLive')));
     await tester.pumpAndSettle();
     expect(find.text('Hub'), findsNothing);
-    expect(find.text('Sbadri jdod w mosta3mlin, soum mezyen'), findsOneWidget);
+    expect(find.byKey(const Key('liveFeed')), findsOneWidget);
   });
 }

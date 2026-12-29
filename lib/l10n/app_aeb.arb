@@ -641,6 +641,14 @@
   "navGoLive": "Go Live",
   "homeLiveNow": "Live taw",
   "homeUpcoming": "Jeyin",
+  "feedMore": "Jeyin w el bayya3a",
+  "@feedMore": {
+    "description": "Live tab: button and sheet with the upcoming lives and the seller lists"
+  },
+  "feedEnd": "Ma 3adech lives okhrin taw",
+  "@feedEnd": {
+    "description": "Live tab: last page after the last live of the swipe feed"
+  },
   "followingEmpty": "Mazelt ma tab3t 7atta boutique. Lawwej 3la boutiquet t7ebha.",
   "switchToBuying": "Echri",
   "switchToSelling": "Arja3 lel Seller Hub",

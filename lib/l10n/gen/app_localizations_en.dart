@@ -1281,6 +1281,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeUpcoming => 'Upcoming';
 
   @override
+  String get feedMore => 'Upcoming and sellers';
+
+  @override
+  String get feedEnd => 'No more lives right now';
+
+  @override
   String get followingEmpty =>
       'You don\'t follow any shops yet. Find shops you like.';
 

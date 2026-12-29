@@ -1284,6 +1284,12 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get homeUpcoming => 'Jeyin';
 
   @override
+  String get feedMore => 'Jeyin w el bayya3a';
+
+  @override
+  String get feedEnd => 'Ma 3adech lives okhrin taw';
+
+  @override
   String get followingEmpty =>
       'Mazelt ma tab3t 7atta boutique. Lawwej 3la boutiquet t7ebha.';
 

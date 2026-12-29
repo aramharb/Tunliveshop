@@ -130,8 +130,7 @@ void main() {
       signInAsSeller: false,
       overrides: [shareServiceProvider.overrideWithValue(share)],
     );
-    await openLives(tester);
-    await tester.tap(find.byKey(const Key('live-l1')));
+    await openLiveRoom(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('shareLive')).first);
     await tester.pumpAndSettle();

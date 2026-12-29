@@ -50,9 +50,22 @@ const double _railTop = 64;
 /// comments bottom left, then the product on show and the two big buttons.
 /// A winner shows big in the middle.
 class LiveRoomScreen extends ConsumerStatefulWidget {
-  const LiveRoomScreen({required this.liveId, super.key});
+  const LiveRoomScreen({
+    required this.liveId,
+    this.embedded = false,
+    this.topInset = 0,
+    super.key,
+  });
 
   final String liveId;
+
+  /// Shown as one page of the Live tab's swipe feed instead of a page of its
+  /// own: no leave button, since a swipe moves on.
+  final bool embedded;
+
+  /// Room left free at the top for what the feed shows over the video (its
+  /// filter bar); the video itself still fills the screen.
+  final double topInset;
 
   @override
   ConsumerState<LiveRoomScreen> createState() => _LiveRoomScreenState();
@@ -82,7 +95,19 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
         ? const LiveEnded()
         : connection ?? const LiveConnecting();
     final theme = Theme.of(context);
-    final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
+    // In the Live tab the app's bar already makes room for the keyboard, so
+    // the screen's own insets are read too.
+    final typing =
+        MediaQuery.viewInsetsOf(context).bottom > 0 ||
+        (widget.embedded && View.of(context).viewInsets.bottom > 0);
+    final rail = _SideRail(
+      live: live,
+      muted: _muted,
+      onMuted: _setMuted,
+      chatHidden: _chatHidden,
+      onChatHidden: (v) => setState(() => _chatHidden = v),
+      canLeave: !widget.embedded,
+    );
     // Messages float above the product card, never over the big buttons.
     return Theme(
       data: theme.copyWith(
@@ -93,114 +118,151 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
       ),
       child: Scaffold(
         backgroundColor: LiveRoomStyle.of(context).backdrop,
-        body: Stack(
-          fit: StackFit.expand,
-          children: [
-            RepaintBoundary(child: LiveVideoView(liveId: liveId)),
-            const _Shade(),
-            if (!ended) ReactionLayer(liveId: liveId),
-            if (!ended) ViewerHeartbeat(liveId: liveId),
-            SafeArea(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _TopBar(live: live, state: state),
-                  if (state is! LiveOnAir)
-                    Center(child: LiveStateBanner(state: state)),
-                  if (!ended) _GiveawayRow(liveId: liveId),
-                  // The comments, the product and the buttons sit at the
-                  // bottom; on a short screen (or with the keyboard up) the
-                  // top of that part scrolls instead of overflowing.
-                  Expanded(
-                    child: ended
-                        ? const SizedBox.shrink()
-                        : SingleChildScrollView(
-                            reverse: true,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
+        body: MediaQuery(
+          data: _withTopInset(MediaQuery.of(context)),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              RepaintBoundary(child: LiveVideoView(liveId: liveId)),
+              const _Shade(),
+              if (!ended) ReactionLayer(liveId: liveId),
+              if (!ended) ViewerHeartbeat(liveId: liveId),
+              SafeArea(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _TopBar(
+                      live: live,
+                      state: state,
+                      canLeave: !widget.embedded,
+                    ),
+                    if (state is! LiveOnAir)
+                      Center(child: LiveStateBanner(state: state)),
+                    if (!ended) _GiveawayRow(liveId: liveId),
+                    // The comments, the product and the buttons sit at the
+                    // bottom; on a short screen (or with the keyboard up) the
+                    // top of that part scrolls instead of overflowing.
+                    Expanded(
+                      child: ended
+                          ? const SizedBox.shrink()
+                          : LayoutBuilder(
+                              builder: (context, box) => SingleChildScrollView(
+                                reverse: true,
+                                // In the feed an up or down swipe moves to
+                                // another live: what does not fit is cut at
+                                // the top instead of scrolling.
+                                physics: widget.embedded
+                                    ? const NeverScrollableScrollPhysics()
+                                    : null,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.stretch,
-                                        children: [
-                                          FlashSalePanel(
-                                            liveId: liveId,
-                                            asSeller: false,
-                                          ),
-                                          PollCard(
-                                            liveId: liveId,
-                                            asSeller: false,
-                                          ),
-                                          BuyerOffersPanel(liveId: liveId),
-                                          ViewerNotices(liveId: liveId),
-                                          if (!_chatHidden)
-                                            SizedBox(
-                                              height: 168,
-                                              child: LiveChatList(
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.stretch,
+                                            children: [
+                                              FlashSalePanel(
                                                 liveId: liveId,
                                                 asSeller: false,
+                                              ),
+                                              PollCard(
+                                                liveId: liveId,
+                                                asSeller: false,
+                                              ),
+                                              BuyerOffersPanel(liveId: liveId),
+                                              ViewerNotices(liveId: liveId),
+                                              if (!_chatHidden)
+                                                SizedBox(
+                                                  height: 168,
+                                                  child: LiveChatList(
+                                                    liveId: liveId,
+                                                    asSeller: false,
+                                                    onVideo: true,
+                                                  ),
+                                                ),
+                                              ChatInput(
+                                                liveId: liveId,
                                                 onVideo: true,
                                               ),
-                                            ),
-                                          ChatInput(
-                                            liveId: liveId,
-                                            onVideo: true,
+                                            ],
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                        // In the feed the bar on top takes
+                                        // the room's top, so the right-side
+                                        // buttons sit beside the comments and
+                                        // shrink on a short screen instead of
+                                        // covering the product card.
+                                        if (widget.embedded && !typing)
+                                          ConstrainedBox(
+                                            constraints: BoxConstraints(
+                                              maxHeight: box.maxHeight * 0.6,
+                                            ),
+                                            child: FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              alignment: Alignment.bottomCenter,
+                                              child: rail,
+                                            ),
+                                          ),
+                                      ],
                                     ),
+                                    // While typing a comment, the product
+                                    // card makes room for the keyboard.
+                                    if (!typing) _ItemOnShow(liveId: liveId),
                                   ],
                                 ),
-                                // While typing a comment, the product
-                                // card makes room for the keyboard.
-                                if (!typing) _ItemOnShow(liveId: liveId),
-                              ],
+                              ),
                             ),
-                          ),
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-            // The right-side buttons sit near the top, a short gap under the
-            // seller header (owner, 18 Dec). Hidden while typing so they never
-            // cover the comment box.
-            if (!ended && !typing)
-              SafeArea(
-                child: Align(
-                  alignment: AlignmentDirectional.topEnd,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: _railTop),
-                    child: _SideRail(
-                      live: live,
-                      muted: _muted,
-                      onMuted: _setMuted,
-                      chatHidden: _chatHidden,
-                      onChatHidden: (v) => setState(() => _chatHidden = v),
+              // The right-side buttons sit near the top, a short gap under the
+              // seller header (owner, 18 Dec). Hidden while typing so they never
+              // cover the comment box.
+              if (!ended && !typing && !widget.embedded)
+                SafeArea(
+                  child: Align(
+                    alignment: AlignmentDirectional.topEnd,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: _railTop),
+                      child: rail,
                     ),
                   ),
                 ),
-              ),
-            // The winner shows big in the middle, over everything, and lets
-            // taps through.
-            if (!ended)
-              Center(
-                child: FractionallySizedBox(
-                  heightFactor: 0.4,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: LiveWinnerOverlay(liveId: liveId),
+              // The winner shows big in the middle, over everything, and lets
+              // taps through.
+              if (!ended)
+                Center(
+                  child: FractionallySizedBox(
+                    heightFactor: 0.4,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: LiveWinnerOverlay(liveId: liveId),
+                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
+
+  /// Moves the safe area down by [LiveRoomScreen.topInset], so the seller
+  /// header and the buttons start under the feed's bar.
+  MediaQueryData _withTopInset(MediaQueryData data) => widget.topInset <= 0
+      ? data
+      : data.copyWith(
+          padding: data.padding.copyWith(
+            top: data.padding.top + widget.topInset,
+          ),
+        );
 }
 
 /// Darkens the top and the bottom of the video so the white text reads.
@@ -228,10 +290,15 @@ class _Shade extends StatelessWidget {
 // ---------------------------------------------------------------- top bar --
 
 class _TopBar extends ConsumerWidget {
-  const _TopBar({required this.live, required this.state});
+  const _TopBar({
+    required this.live,
+    required this.state,
+    required this.canLeave,
+  });
 
   final LiveSession? live;
   final LiveConnectionState state;
+  final bool canLeave;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -248,13 +315,15 @@ class _TopBar extends ConsumerWidget {
           ),
           if (current != null && state is! LiveEnded)
             _ViewerPill(liveId: current.id),
-          const SizedBox(width: 8),
-          _RoundButton(
-            key: const Key('liveLeave'),
-            tooltip: l10n.liveLeave,
-            icon: Icons.keyboard_arrow_down,
-            onPressed: () => context.pop(),
-          ),
+          if (canLeave) ...[
+            const SizedBox(width: 8),
+            _RoundButton(
+              key: const Key('liveLeave'),
+              tooltip: l10n.liveLeave,
+              icon: Icons.keyboard_arrow_down,
+              onPressed: () => context.pop(),
+            ),
+          ],
         ],
       ),
     );
@@ -567,6 +636,7 @@ class _SideRail extends ConsumerWidget {
     required this.onMuted,
     required this.chatHidden,
     required this.onChatHidden,
+    required this.canLeave,
   });
 
   final LiveSession? live;
@@ -574,6 +644,7 @@ class _SideRail extends ConsumerWidget {
   final ValueChanged<bool> onMuted;
   final bool chatHidden;
   final ValueChanged<bool> onChatHidden;
+  final bool canLeave;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -664,8 +735,12 @@ class _SideRail extends ConsumerWidget {
                   ),
             onTap: () => unawaited(
               showModalBottomSheet<void>(
+                useRootNavigator: true,
                 context: context,
                 showDragHandle: true,
+                // Tall enough for the order on a small phone.
+                isScrollControlled: true,
+                useSafeArea: true,
                 builder: (_) => _WalletSheet(liveId: current.id),
               ),
             ),
@@ -706,6 +781,7 @@ class _SideRail extends ConsumerWidget {
     bool chatHidden,
     ValueChanged<bool> onChatHidden,
   ) => showModalBottomSheet<void>(
+    useRootNavigator: true,
     context: context,
     showDragHandle: true,
     builder: (sheet) {
@@ -725,15 +801,16 @@ class _SideRail extends ConsumerWidget {
                 Navigator.of(sheet).pop();
               },
             ),
-            ListTile(
-              key: const Key('liveLeaveFromSettings'),
-              leading: const Icon(Icons.logout),
-              title: Text(l10n.liveLeave),
-              onTap: () {
-                Navigator.of(sheet).pop();
-                context.pop();
-              },
-            ),
+            if (canLeave)
+              ListTile(
+                key: const Key('liveLeaveFromSettings'),
+                leading: const Icon(Icons.logout),
+                title: Text(l10n.liveLeave),
+                onTap: () {
+                  Navigator.of(sheet).pop();
+                  context.pop();
+                },
+              ),
           ],
         ),
       );
@@ -1087,8 +1164,12 @@ class _BuyerActionsState extends ConsumerState<_BuyerActions> {
           style: st.mainButton(Theme.of(context).textTheme.labelLarge),
           onPressed: () => unawaited(
             showModalBottomSheet<void>(
+              useRootNavigator: true,
               context: context,
               showDragHandle: true,
+              // Tall enough for the order on a small phone.
+              isScrollControlled: true,
+              useSafeArea: true,
               builder: (_) => _WalletSheet(liveId: widget.liveId),
             ),
           ),
@@ -1626,6 +1707,7 @@ class _AuctionButtonsState extends ConsumerState<_AuctionButtons> {
                 ? null
                 : () => unawaited(
                     showModalBottomSheet<void>(
+                      useRootNavigator: true,
                       context: context,
                       isScrollControlled: true,
                       showDragHandle: true,

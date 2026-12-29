@@ -1014,8 +1014,12 @@ A buyer must understand that winning an auction creates a purchase commitment, s
     after the other by itself.
   - **Shop page:** each seller's page shows their products like Accueil: photos that
     change by themselves and the price on each one. A product opens the same product page.
-  - **Live:** the lives on now and coming up, the categories and the seller lists
-    (the former Home).
+  - **Live (owner, 29 Dec 2026):** the lives on air, one per screen, swiped up for the
+    next one like short videos; the live on screen plays in place. A bar over the top
+    holds the search, the category groups and subcategories, the filter sheet (tags,
+    governorate, seller rating, Buy Now or auction, price), the filters in use and the
+    messages. The upcoming lives and the seller lists open from a button in that bar,
+    and from the last page after the last live.
   - **Lawwej:** search and filters (unchanged).
   - **Profil:** lists every seller the buyer follows ("Suivies") and opens the saved
     page (followed sellers' lives, saved lives, products and searches). There is no
@@ -1195,3 +1199,5 @@ Asked for by the owner on 28 Dec 2026.
 - v1.8, 28 Dec 2026: buying ("Echri taw") and price offers ("Proposi soum", sent as a
   private message) outside a live, and the seller's shop page shown like Accueil
   (2.10, 3.5, 3.6, 3.8, 14).
+- v1.10, 29 Dec 2026: the Live tab is a swipe feed of lives on air with a filter bar on
+  top; upcoming lives and sellers open from that bar (14, 3.2).

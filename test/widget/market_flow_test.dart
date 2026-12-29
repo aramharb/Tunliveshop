@@ -254,7 +254,7 @@ void main() {
     }
     await _tap(tester, 'marketMenu');
     await _tap(tester, 'menuShortcut-${AppRoutes.lives}');
-    expect(_key('homeLiveNow'), findsOneWidget);
+    expect(_key('liveFeed'), findsOneWidget);
   });
 
   testWidgets('Vendre: a buyer applies, a seller goes back to selling', (

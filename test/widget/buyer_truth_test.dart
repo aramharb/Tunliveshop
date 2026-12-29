@@ -352,7 +352,7 @@ void main() {
   ) async {
     await start(tester);
     await tap(tester, 'navLive');
-    expect(_key('live-l1'), findsWidgets);
+    expect(feedIds(tester), contains('l1'));
     final asked = lives.searches;
 
     await tester.tap(find.text('Accueil'));
@@ -366,7 +366,7 @@ void main() {
     now = now.add(const Duration(seconds: 61));
     await tap(tester, 'navLive');
     expect(lives.searches, greaterThan(asked));
-    expect(_key('live-l1'), findsNothing);
+    expect(feedIds(tester), isNot(contains('l1')));
 
     // Offline: the list stays.
     await tester.tap(find.text('Accueil'));
@@ -374,7 +374,7 @@ void main() {
     net.down = true;
     now = now.add(const Duration(minutes: 2));
     await tap(tester, 'navLive');
-    expect(_key('live-l2'), findsWidgets);
+    expect(feedIds(tester), contains('l2'));
     expect(_key('loadRetry'), findsNothing);
   });
 
@@ -401,7 +401,7 @@ void main() {
       net.down = false;
       await tap(tester, 'loadRetry');
       expect(_key('loadRetry'), findsNothing);
-      expect(_key('live-l1'), findsWidgets);
+      expect(feedIds(tester), contains('l1'));
     });
 
     testWidgets('Suivies', (tester) async {
@@ -435,11 +435,14 @@ void main() {
     db.follows['b1'] = {'s4'};
     await start(tester);
     await tap(tester, 'navLive');
+    // Upcoming lives open from the button in the feed's top bar.
+    await tap(tester, 'feedMore');
     await reach(tester, 'live-l3');
     await tap(tester, 'live-l3');
     expect(_key('shopPage'), findsOneWidget);
     await back(tester);
-    // The bookmark inside still works.
+    // Back is the sheet again; the bookmark inside the card still works.
+    expect(_key('upcomingAndSellers'), findsOneWidget);
     await tap(tester, 'bookmark-l3');
     expect(db.bookmarks.single.liveId, 'l3');
     expect(_key('shopPage'), findsNothing);

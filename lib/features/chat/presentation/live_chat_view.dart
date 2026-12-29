@@ -81,6 +81,7 @@ class _LiveChatListState extends ConsumerState<LiveChatList> {
   Future<void> _actions(ChatMessage message) async {
     final l10n = AppLocalizations.of(context);
     final action = await showModalBottomSheet<String>(
+      useRootNavigator: true,
       context: context,
       builder: (context) => SafeArea(
         child: Column(

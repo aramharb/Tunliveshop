@@ -17,8 +17,7 @@ void main() {
     await pumpApp(tester, db, signInAsSeller: false);
 
     // Live l1 belongs to Sabbat Sami (s2).
-    await openLives(tester);
-    await tester.tap(find.byKey(const Key('live-l1')));
+    await openLiveRoom(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('openShop')));
     await tester.pumpAndSettle();

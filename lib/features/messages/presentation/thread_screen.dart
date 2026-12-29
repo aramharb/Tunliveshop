@@ -31,6 +31,7 @@ Future<void> showThreadSheet(
   String? itemId,
   String? orderId,
 }) => showModalBottomSheet<void>(
+  useRootNavigator: true,
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
@@ -144,6 +145,7 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
 
   Future<void> _pickItem(String sellerId) async {
     final picked = await showModalBottomSheet<String>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (context) => _ItemPicker(sellerId: sellerId),

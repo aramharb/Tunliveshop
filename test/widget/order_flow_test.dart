@@ -16,8 +16,7 @@ void main() {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
     await pumpApp(tester, db, signInAsSeller: false);
-    await openLives(tester);
-    await tester.tap(find.byKey(const Key('live-l1')));
+    await openLiveRoom(tester);
     await tester.pumpAndSettle();
     expect(find.byTooltip('1 produit · 120.000 DT'), findsNothing);
 
@@ -192,14 +191,11 @@ void main() {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
     await pumpApp(tester, db, signInAsSeller: false);
-    await openLives(tester);
-    await tester.tap(find.byKey(const Key('live-l1')));
+    await openLiveRoom(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('buyNow')));
     await tester.pumpAndSettle();
     await closeBuyChat(tester);
-    await tester.tap(find.byKey(const Key('liveLeave')));
-    await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 

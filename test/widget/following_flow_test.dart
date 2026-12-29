@@ -24,8 +24,7 @@ void main() {
     expect(find.byKey(const Key('followingDiscover')), findsNothing);
 
     // Live l1 belongs to Sabbat Sami (s2).
-    await openLives(tester);
-    await tester.tap(find.byKey(const Key('live-l1')));
+    await openLiveRoom(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('shareLive')));
     await tester.pump();

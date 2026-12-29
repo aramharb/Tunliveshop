@@ -66,8 +66,7 @@ void main() {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
     await pumpApp(tester, db, signInAsSeller: false);
-    await openLives(tester);
-    await tester.tap(find.byKey(const Key('live-l1')));
+    await openLiveRoom(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('buyNow')));
     await tester.pumpAndSettle();
@@ -98,6 +97,8 @@ void main() {
     await tester.tap(find.byKey(const Key('closeBuyChat')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('confirmOrder')), findsNothing);
+    // Back in the Live tab the room joins the live again.
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets(
@@ -106,8 +107,7 @@ void main() {
       final db = FakeBackend(latency: Duration.zero);
       addTearDown(db.dispose);
       await pumpApp(tester, db, signInAsSeller: false);
-      await openLives(tester);
-      await tester.tap(find.byKey(const Key('live-l1')));
+      await openLiveRoom(tester);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('buyNow')), findsOneWidget);
       expect(

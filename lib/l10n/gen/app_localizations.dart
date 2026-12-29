@@ -2127,6 +2127,18 @@ abstract class AppLocalizations {
   /// **'Jeyin'**
   String get homeUpcoming;
 
+  /// Live tab: button and sheet with the upcoming lives and the seller lists
+  ///
+  /// In aeb, this message translates to:
+  /// **'Jeyin w el bayya3a'**
+  String get feedMore;
+
+  /// Live tab: last page after the last live of the swipe feed
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma 3adech lives okhrin taw'**
+  String get feedEnd;
+
   /// No description provided for @followingEmpty.
   ///
   /// In aeb, this message translates to:

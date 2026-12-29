@@ -33,8 +33,7 @@ void main() {
     db.pinned['l1'] = 's2-4';
 
     await pumpApp(tester, db, signInAsSeller: false);
-    await openLives(tester);
-    await tester.tap(find.byKey(const Key('live-l1')));
+    await openLiveRoom(tester);
     await tester.pumpAndSettle();
     // "Maximum" opens my own bid and the automatic bid.
     await tester.tap(find.byKey(const Key('liveMaxBid')));

@@ -27,17 +27,20 @@ void main() {
     ]);
     // Accueil shows products, no lives.
     expect(find.byKey(const Key('product-s5-1')), findsOneWidget);
-    expect(find.byKey(const Key('homeLiveNow')), findsNothing);
+    expect(find.byKey(const Key('liveFeed')), findsNothing);
 
     await tester.tap(find.text('Live'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('homeSearch')), findsOneWidget);
+    expect(find.byKey(const Key('feedSearch')), findsOneWidget);
     expect(find.byKey(const Key('homeMessages')), findsOneWidget);
     expect(find.byKey(const Key('homeCategories')), findsOneWidget);
-    expect(find.byKey(const Key('homeLiveNow')), findsOneWidget);
-    expect(find.byKey(const Key('live-l1')), findsOneWidget);
-    await scrollTo(tester, find.byKey(const Key('homeUpcoming')));
+    expect(find.byKey(const Key('liveFeed')), findsOneWidget);
+    expect(find.byKey(const Key('feedLive-l1')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('feedMore')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('homeUpcoming')), findsOneWidget);
+    await tester.tapAt(const Offset(20, 40));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Lawwej'));
     await tester.pumpAndSettle();
@@ -92,7 +95,7 @@ void main() {
       'Profil',
     ]);
     await openLives(tester);
-    expect(find.byKey(const Key('homeLiveNow')), findsOneWidget);
+    expect(find.byKey(const Key('liveFeed')), findsOneWidget);
 
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();

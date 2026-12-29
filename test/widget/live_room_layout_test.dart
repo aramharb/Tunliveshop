@@ -25,8 +25,22 @@ Future<void> _openLive(
   List<Override> overrides = const [],
 }) async {
   await pumpApp(tester, db, signInAsSeller: false, overrides: overrides);
-  await openLives(tester);
-  await tester.tap(find.byKey(const Key('live-l1')));
+  // The full-screen room, opened from Discover (the Live tab's feed shows
+  // it without the leave button).
+  await tester.tap(find.text('Lawwej'));
+  await tester.pumpAndSettle();
+  final card = find.byKey(const Key('live-l1'));
+  await tester.scrollUntilVisible(
+    card,
+    200,
+    scrollable: find
+        .descendant(
+          of: find.byKey(const Key('discoveryResults')),
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  await tester.tap(card);
   await tester.pumpAndSettle();
 }
 

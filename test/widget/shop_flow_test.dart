@@ -43,8 +43,7 @@ Future<List<ItemCondition>> _selected(WidgetTester tester) async {
 
 Future<void> _openShopFromLive(WidgetTester tester) async {
   // Seed live l1 belongs to Sabbat Sami (s2), who has a shop.
-  await openLives(tester);
-  await tester.tap(find.byKey(const Key('live-l1')));
+  await openLiveRoom(tester);
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('openShop')));
   await tester.pumpAndSettle();

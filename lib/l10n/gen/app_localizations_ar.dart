@@ -1274,6 +1274,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeUpcoming => 'قريبًا';
 
   @override
+  String get feedMore => 'القادمة والبائعون';
+
+  @override
+  String get feedEnd => 'لا يوجد بث مباشر آخر حاليًا';
+
+  @override
   String get followingEmpty => 'لا تتابع أي متجر بعد. ابحث عن متاجر تعجبك.';
 
   @override
