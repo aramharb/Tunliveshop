@@ -4239,4 +4239,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String priceFrom(String price) {
     return 'Dès $price';
   }
+
+  @override
+  String get forYouTitle => 'Pour toi';
+
+  @override
+  String get forYouHint => 'D\'après ce que tu cherches et ce que tu ouvres';
+
+  @override
+  String get clearHistoryTile =>
+      'Effacer mes recherches et ce que j\'ai ouvert';
+
+  @override
+  String get clearHistoryHint => 'Sert à choisir « Pour toi »';
+
+  @override
+  String get clearHistoryConfirm =>
+      'Tout effacer ? « Pour toi » repartira de zéro.';
+
+  @override
+  String get clearHistoryDone => 'C\'est effacé';
 }

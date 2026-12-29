@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:souk_live/features/discovery/domain/browsing.dart';
 import 'package:souk_live/core/fake/fake_seed.dart';
 import 'package:souk_live/features/messages/domain/direct_message.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
@@ -140,6 +141,10 @@ class FakeBackend {
   final Map<String, Set<String>> follows = {};
   final List<Bookmark> bookmarks = [];
   final Map<String, SavedSearch> savedSearches = {};
+
+  /// Buyers' searches and opened products, lives and shops, newest last
+  /// (`browsing_events`).
+  final List<BrowseEvent> browsing = [];
 
   /// Notifications, oldest first, and preferences by user (P2-10).
   final List<AppNotification> notifications = [];

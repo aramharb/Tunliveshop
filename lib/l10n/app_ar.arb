@@ -1081,5 +1081,11 @@
   "rulePriceChanged": "تغيّر السعر، راجع السعر الجديد وأعد المحاولة",
   "ruleAlreadyOrdered": "لديك طلب على هذا المنتج، انتظر تأكيد البائع",
   "itemStockChanged": "تغيّرت الكمية: أصبحت {stock}. تحقق منها ثم احفظ من جديد.",
-  "priceFrom": "ابتداءً من {price}"
+  "priceFrom": "ابتداءً من {price}",
+  "forYouTitle": "لك أنت",
+  "forYouHint": "حسب ما تبحث عنه وما تفتحه",
+  "clearHistoryTile": "امسح عمليات البحث وما فتحته",
+  "clearHistoryHint": "يُستعمل لاختيار «لك أنت»",
+  "clearHistoryConfirm": "مسح الكل؟ ستبدأ «لك أنت» من جديد.",
+  "clearHistoryDone": "تم المسح"
 }

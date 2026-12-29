@@ -10,6 +10,9 @@ import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/core/ui/return_listener.dart';
+import 'package:souk_live/features/discovery/domain/product_feed.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_strip.dart';
 import 'package:souk_live/features/discovery/presentation/market_sheets.dart';
 import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
 import 'package:souk_live/features/discovery/presentation/product_feed_slivers.dart';
@@ -24,9 +27,10 @@ class MarketScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     body: ReturnListener(
-      onReturn: () => unawaited(
-        ref.read(marketViewModelProvider.notifier).refreshIfStale(),
-      ),
+      onReturn: () {
+        unawaited(ref.read(marketViewModelProvider.notifier).refreshIfStale());
+        ref.invalidate(forYouProductsProvider);
+      },
       child: const SafeArea(
         bottom: false,
         child: Column(
@@ -260,6 +264,7 @@ class _Feed extends ConsumerWidget {
     final feed = ref.read(marketViewModelProvider.notifier);
     return RefreshIndicator(
       onRefresh: () async {
+        ref.invalidate(forYouProductsProvider);
         await feed.refresh();
         if (!context.mounted) return;
         showRefreshFailure(context, ref.read(marketViewModelProvider));
@@ -275,11 +280,17 @@ class _Feed extends ConsumerWidget {
           // Another filter starts again from the top.
           key: ValueKey(state.filter),
           physics: const AlwaysScrollableScrollPhysics(),
-          slivers: productFeedSlivers(
-            state: state,
-            onRetry: () => unawaited(feed.retry()),
-            emptyText: AppLocalizations.of(context).marketEmpty,
-          ),
+          slivers: [
+            // Picks from the buyer's searches and views, only on the
+            // unfiltered Accueil (P4-20).
+            if (state.filter == const ProductFeedFilter())
+              const SliverToBoxAdapter(child: ForYouStrip()),
+            ...productFeedSlivers(
+              state: state,
+              onRetry: () => unawaited(feed.retry()),
+              emptyText: AppLocalizations.of(context).marketEmpty,
+            ),
+          ],
         ),
       ),
     );

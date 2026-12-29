@@ -1,5 +1,6 @@
 import 'package:souk_live/core/catalog/categories.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/features/discovery/domain/browsing.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
@@ -40,6 +41,14 @@ List<Recommendation> fakeRecommendations(
       ],
     for (final l in db.lives.values)
       if (followed.contains(l.sellerId)) l.category,
+    // What the buyer searched for and opened lately (owner, 29 Dec 2026).
+    ...interestProfile(
+      now: now,
+      signals: [
+        for (final e in db.browsing)
+          if (e.userId == userId) signalOf(e),
+      ],
+    ).topCategories(),
   };
   final followedCategories = {
     for (final id in followed) ...?db.shops[id]?.categories.map(groupOf),

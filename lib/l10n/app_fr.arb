@@ -1081,5 +1081,11 @@
   "rulePriceChanged": "Le prix a changé, regarde le nouveau et réessaie",
   "ruleAlreadyOrdered": "Tu as déjà une commande pour ce produit, attends que le vendeur la confirme",
   "itemStockChanged": "La quantité a changé : il en reste {stock}. Vérifie-la puis enregistre à nouveau.",
-  "priceFrom": "Dès {price}"
+  "priceFrom": "Dès {price}",
+  "forYouTitle": "Pour toi",
+  "forYouHint": "D'après ce que tu cherches et ce que tu ouvres",
+  "clearHistoryTile": "Effacer mes recherches et ce que j'ai ouvert",
+  "clearHistoryHint": "Sert à choisir « Pour toi »",
+  "clearHistoryConfirm": "Tout effacer ? « Pour toi » repartira de zéro.",
+  "clearHistoryDone": "C'est effacé"
 }

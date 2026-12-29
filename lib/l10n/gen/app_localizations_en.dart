@@ -4217,4 +4217,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String priceFrom(String price) {
     return 'From $price';
   }
+
+  @override
+  String get forYouTitle => 'For you';
+
+  @override
+  String get forYouHint => 'Based on what you search for and open';
+
+  @override
+  String get clearHistoryTile => 'Clear my searches and what I opened';
+
+  @override
+  String get clearHistoryHint => 'Used to pick \"For you\"';
+
+  @override
+  String get clearHistoryConfirm =>
+      'Clear everything? \"For you\" will start over.';
+
+  @override
+  String get clearHistoryDone => 'Cleared';
 }

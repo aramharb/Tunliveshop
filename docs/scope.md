@@ -1,6 +1,6 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.12, 29 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.13, 29 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
 > choice in 2.2; v1.5 changes the buyer navigation in 14; v1.6 adds product tags
@@ -1213,3 +1213,9 @@ Asked for by the owner on 28 Dec 2026.
   screen and the controls float over it (top bar, viewer, timer and connection pills,
   side column, comments in a see-through box, product and buttons at the bottom); every
   buyer feature stays, with no seller controls (14).
+- v1.13, 29 Dec 2026: the app keeps each buyer's own searches and the products, lives
+  and shops they open (90 days, at most 300 steps, never shown to anyone else, a
+  "Fasakh" in the profile clears it). The Accueil starts with a "Lik inti" row of
+  products picked from it (category, tags, size, seller, words searched, price,
+  newness), and the Live tab order also uses it; a new buyer gets the best sellers'
+  newest products (3.2, 4.4, 14).

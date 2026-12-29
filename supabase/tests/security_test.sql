@@ -24,7 +24,10 @@ begin
                           -- P4-07: counts only for the live's seller.
                           'interested_count',
                           -- Account safety: freezes auth.uid() only.
-                          'report_hacked_account');
+                          'report_hacked_account',
+                          -- P4-20: the caller's own history only.
+                          'record_browse', 'clear_browsing_history',
+                          'for_you_products');
   if bad is not null then raise exception 'callable by authenticated: %', bad; end if;
 
   select string_agg(p.proname, ', ' order by p.proname) into bad
@@ -45,6 +48,13 @@ begin
   if has_table_privilege('authenticated', 'public.orders', 'insert')
      or has_table_privilege('authenticated', 'public.orders', 'update') then
     raise exception 'orders writable by the app';
+  end if;
+
+  -- A buyer's history is written only through record_browse (P4-20).
+  if has_table_privilege('authenticated', 'public.browsing_events', 'insert')
+     or has_table_privilege('authenticated', 'public.browsing_events', 'update')
+     or has_table_privilege('authenticated', 'public.browsing_events', 'delete') then
+    raise exception 'browsing_events writable by the app';
   end if;
 end $$;
 \echo security ok

@@ -8,6 +8,7 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/features/discovery/domain/product_feed.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 import 'package:souk_live/features/messages/data/fake_message_repository.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -47,6 +48,8 @@ void main() {
       signInAsSeller: asSeller,
       overrides: [
         productFeedRepositoryProvider.overrideWithValue(feed),
+        // These tests look at the grid alone; "Lik inti" has its own.
+        forYouProductsProvider.overrideWith((ref) async => const []),
         ...overrides,
       ],
     );

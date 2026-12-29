@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 import 'package:souk_live/features/discovery/presentation/market_product_card.dart';
 import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
 import 'package:souk_live/features/discovery/presentation/product_photo.dart';
@@ -120,8 +121,13 @@ void main() {
     return seen;
   }
 
-  Future<void> start(WidgetTester tester) =>
-      pumpApp(tester, db, signInAsSeller: false);
+  Future<void> start(WidgetTester tester) => pumpApp(
+    tester,
+    db,
+    signInAsSeller: false,
+    // The grid alone; "Lik inti" has its own tests.
+    overrides: [forYouProductsProvider.overrideWith((ref) async => const [])],
+  );
 
   testWidgets('1, 2, 3, then 1 again', (tester) async {
     await start(tester);

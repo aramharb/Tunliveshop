@@ -2771,5 +2771,14 @@
         "type": "String"
       }
     }
+  },
+  "forYouTitle": "Lik inti",
+  "forYouHint": "3la 7sab chnouwa tlawwej w chnouwa t7ell",
+  "clearHistoryTile": "Fassa5 chnouwa lawwajt w chnouwa 7allit",
+  "clearHistoryHint": "Nesta3mlouh bech nekhtarou lik \"Lik inti\"",
+  "clearHistoryConfirm": "Tfassa5 kol chay? \"Lik inti\" yebda men jdid.",
+  "clearHistoryDone": "Tfassa5",
+  "@forYouTitle": {
+    "description": "Title of the row of products picked from the buyer's searches and views (P4-20)"
   }
 }

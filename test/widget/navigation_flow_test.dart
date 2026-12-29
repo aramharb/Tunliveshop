@@ -100,6 +100,7 @@ void main() {
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('profileFollowing')), findsOneWidget);
+    await scrollTo(tester, find.byKey(const Key('switchToSelling')));
     await tester.tap(find.byKey(const Key('switchToSelling')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('sellerBar')), findsOneWidget);

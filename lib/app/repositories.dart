@@ -11,6 +11,8 @@ import 'package:souk_live/features/auth/data/fake_auth_repository.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/discovery/data/fake_live_repository.dart';
 import 'package:souk_live/features/discovery/data/fake_product_feed_repository.dart';
+import 'package:souk_live/features/discovery/data/browsing_repository.dart';
+import 'package:souk_live/features/discovery/data/fake_browsing_repository.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
 import 'package:souk_live/features/discovery/data/product_feed_repository.dart';
 import 'package:souk_live/features/finance/data/fake_finance_repository.dart';
@@ -79,6 +81,13 @@ ItemRepository itemRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
 @Riverpod(keepAlive: true)
 LiveRepository liveRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
     ? FakeLiveRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// Each buyer's own searches and views, and "Lik inti" (P4-20).
+@Riverpod(keepAlive: true)
+BrowsingRepository browsingRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeBrowsingRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// Products on sale for the buyer's Accueil (P4-14).

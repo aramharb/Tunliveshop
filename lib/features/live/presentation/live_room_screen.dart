@@ -39,6 +39,8 @@ import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/features/social/presentation/social_providers.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
+import 'package:souk_live/features/discovery/domain/browsing.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 
 /// Buyer view of a live (owner, 29 Dec 2026): it looks like the seller's.
 /// The video fills the whole screen and everything floats over it: the top
@@ -75,6 +77,13 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
   bool _muted = false;
 
   String get liveId => widget.liveId;
+
+  @override
+  void initState() {
+    super.initState();
+    // Watching a live feeds "Lik inti" (P4-20).
+    recordBrowseFrom(ref, BrowseKind.live, liveId: liveId);
+  }
 
   void _setMuted(bool muted) {
     setState(() => _muted = muted);

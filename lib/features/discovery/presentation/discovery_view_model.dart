@@ -8,6 +8,7 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/label_index.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/domain/text_match.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
@@ -62,6 +63,8 @@ class DiscoveryViewModel extends _$DiscoveryViewModel {
   /// are kept.
   void change(LiveFilter Function(LiveFilter filter) edit) {
     state = state.copyWith(filter: edit(state.filter).copyWith(page: 1));
+    // What the buyer looks for feeds "Lik inti" (P4-20).
+    recordSearch(ref, state.filter);
     unawaited(refresh());
   }
 

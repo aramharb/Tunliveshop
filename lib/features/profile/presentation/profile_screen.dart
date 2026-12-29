@@ -12,6 +12,10 @@ import 'package:souk_live/app/router.dart';
 import 'package:souk_live/core/env/app_env.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/media/photo_image.dart';
+import 'package:souk_live/core/result.dart';
+import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
+import 'package:souk_live/features/discovery/presentation/lives_screen.dart';
 import 'package:souk_live/features/following/presentation/followed_sellers.dart';
 import 'package:souk_live/features/messages/presentation/message_providers.dart';
 import 'package:souk_live/features/notifications/presentation/notification_providers.dart';
@@ -74,6 +78,14 @@ class ProfileScreen extends ConsumerWidget {
               title: Text(l10n.profileSaved),
               onTap: () => unawaited(context.push(AppRoutes.saved)),
             ),
+            if (user != null)
+              ListTile(
+                key: const Key('clearHistory'),
+                leading: const Icon(Icons.history),
+                title: Text(l10n.clearHistoryTile),
+                subtitle: Text(l10n.clearHistoryHint),
+                onTap: () => unawaited(_clearHistory(context, ref, user.id)),
+              ),
           ],
           ListTile(
             key: const Key('editProfile'),
@@ -185,4 +197,48 @@ class ProfileScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Asks, then deletes the buyer's searches and views (P4-20): "Lik inti"
+/// and the Live order then start again from bookmarks, purchases and
+/// followed sellers.
+Future<void> _clearHistory(
+  BuildContext context,
+  WidgetRef ref,
+  String userId,
+) async {
+  final l10n = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      key: const Key('clearHistoryDialog'),
+      content: Text(l10n.clearHistoryConfirm),
+      actions: [
+        TextButton(
+          key: const Key('clearHistoryCancel'),
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          key: const Key('clearHistoryConfirm'),
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(l10n.delete),
+        ),
+      ],
+    ),
+  );
+  if (yes != true) return;
+  final result = await ref
+      .read(browsingRepositoryProvider)
+      .clear(userId: userId);
+  if (result case Err(:final failure)) {
+    if (!context.mounted) return;
+    messenger.showSnackBar(SnackBar(content: Text(failureText(l10n, failure))));
+    return;
+  }
+  ref
+    ..invalidate(forYouProductsProvider)
+    ..invalidate(forYouProvider);
+  messenger.showSnackBar(SnackBar(content: Text(l10n.clearHistoryDone)));
 }

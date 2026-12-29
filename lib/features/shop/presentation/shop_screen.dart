@@ -24,6 +24,8 @@ import 'package:souk_live/features/shop/presentation/shop_product_ticket.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
+import 'package:souk_live/features/discovery/domain/browsing.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 
 /// Public shop page (scope 2.2, 3.3, 14): who the seller is and their lives,
 /// then two tabs: the products, one ticket each, and everything about the
@@ -81,6 +83,13 @@ class _ShopBodyState extends ConsumerState<_ShopBody> {
   final ScrollController _scroll = ScrollController();
   final GlobalKey _top = GlobalKey();
   bool _about = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Opening a shop feeds "Lik inti" (P4-20).
+    recordBrowseFrom(ref, BrowseKind.shop, sellerId: widget.sellerId);
+  }
 
   @override
   void dispose() {

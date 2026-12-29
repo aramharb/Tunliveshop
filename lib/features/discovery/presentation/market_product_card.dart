@@ -20,6 +20,7 @@ class MarketProductCard extends ConsumerWidget {
     required this.product,
     required this.width,
     required this.index,
+    this.keyPrefix = 'product',
     super.key,
   });
 
@@ -28,6 +29,10 @@ class MarketProductCard extends ConsumerWidget {
 
   /// Place in the grid; it sets when the photo changes.
   final int index;
+
+  /// Start of the keys of the card and its price, so that a product shown
+  /// both in "Lik inti" and in the grid has keys of its own in each.
+  final String keyPrefix;
 
   static const double _side = 8;
   static const double _separator = 16;
@@ -54,7 +59,7 @@ class MarketProductCard extends ConsumerWidget {
       buyerGovernorate: ref.watch(buyerGovernorateProvider),
     );
     return InkWell(
-      key: Key('product-${product.id}'),
+      key: Key('$keyPrefix-${product.id}'),
       onTap: () => unawaited(context.push(AppRoutes.productFor(product.id))),
       child: Column(
         children: [
@@ -114,7 +119,7 @@ class MarketProductCard extends ConsumerWidget {
                         product.sellingMethod,
                         product.priceMillimes,
                       ),
-                      key: Key('productPrice-${product.id}'),
+                      key: Key('${keyPrefix}Price-${product.id}'),
                       maxLines: 1,
                       // "Men" follows the language, a bare price does not.
                       textDirection: switch (product.sellingMethod) {

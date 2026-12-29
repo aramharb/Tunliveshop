@@ -4186,4 +4186,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String priceFrom(String price) {
     return 'ابتداءً من $price';
   }
+
+  @override
+  String get forYouTitle => 'لك أنت';
+
+  @override
+  String get forYouHint => 'حسب ما تبحث عنه وما تفتحه';
+
+  @override
+  String get clearHistoryTile => 'امسح عمليات البحث وما فتحته';
+
+  @override
+  String get clearHistoryHint => 'يُستعمل لاختيار «لك أنت»';
+
+  @override
+  String get clearHistoryConfirm => 'مسح الكل؟ ستبدأ «لك أنت» من جديد.';
+
+  @override
+  String get clearHistoryDone => 'تم المسح';
 }

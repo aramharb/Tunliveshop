@@ -173,6 +173,59 @@ final class LiveRepositoryProvider
 
 String _$liveRepositoryHash() => r'30196402ddadd77c44ecd13a208782847f5b31a8';
 
+/// Each buyer's own searches and views, and "Lik inti" (P4-20).
+
+@ProviderFor(browsingRepository)
+final browsingRepositoryProvider = BrowsingRepositoryProvider._();
+
+/// Each buyer's own searches and views, and "Lik inti" (P4-20).
+
+final class BrowsingRepositoryProvider
+    extends
+        $FunctionalProvider<
+          BrowsingRepository,
+          BrowsingRepository,
+          BrowsingRepository
+        >
+    with $Provider<BrowsingRepository> {
+  /// Each buyer's own searches and views, and "Lik inti" (P4-20).
+  BrowsingRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'browsingRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$browsingRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<BrowsingRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  BrowsingRepository create(Ref ref) {
+    return browsingRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BrowsingRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BrowsingRepository>(value),
+    );
+  }
+}
+
+String _$browsingRepositoryHash() =>
+    r'7017d160e60bcc76cf4b152d7a76e007710a3b38';
+
 /// Products on sale for the buyer's Accueil (P4-14).
 
 @ProviderFor(productFeedRepository)

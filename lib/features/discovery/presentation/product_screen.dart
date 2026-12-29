@@ -23,6 +23,8 @@ import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
+import 'package:souk_live/features/discovery/domain/browsing.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 
 /// One product, opened from the Accueil or a shop page (scope 14). A
 /// fixed-price product is bought, or gets a price offer, from here; an
@@ -41,6 +43,8 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
   @override
   void initState() {
     super.initState();
+    // Opening a product feeds "Lik inti" (P4-20).
+    recordBrowseFrom(ref, BrowseKind.product, itemId: widget.itemId);
     // Another page under this one may hold an older copy.
     if (ref.read(itemProvider(widget.itemId).exists)) {
       scheduleMicrotask(() {

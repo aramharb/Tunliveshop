@@ -45,11 +45,7 @@ class FakeProductFeedRepository implements ProductFeedRepository {
     );
   }
 
-  bool _onSale(SellerItem item) =>
-      item.status == ItemStatus.active &&
-      item.stock > 0 &&
-      !item.liveOnly &&
-      (_db.users[item.sellerId]?.isSeller ?? false);
+  bool _onSale(SellerItem item) => fakeOnSale(_db, item);
 
   bool _matches(SellerItem item, ProductFeedFilter filter) =>
       (filter.sellerId == null || item.sellerId == filter.sellerId) &&
@@ -58,23 +54,7 @@ class FakeProductFeedRepository implements ProductFeedRepository {
       (filter.governorate == null ||
           _db.shops[item.sellerId]?.governorate == filter.governorate);
 
-  FeedProduct _toFeed(SellerItem item) => FeedProduct(
-    id: item.id,
-    sellerId: item.sellerId,
-    title: item.title,
-    priceMillimes: item.priceMillimes,
-    sellingMethod: item.sellingMethod,
-    // A product put straight in the fake backend has no date: it is old.
-    createdAt: _db.itemCreatedAt[item.id] ?? DateTime(2000),
-    photoUrls: item.photoUrls.take(maxFeedPhotos).toList(),
-    governorate: _db.shops[item.sellerId]?.governorate,
-    code: item.code,
-    category: item.category,
-    size: item.size,
-    color: item.color,
-    condition: item.condition,
-    description: item.description,
-  );
+  FeedProduct _toFeed(SellerItem item) => fakeFeedProduct(_db, item);
 
   /// Newest first, then the highest id first.
   static int _compare(DateTime atA, String idA, DateTime atB, String idB) {
@@ -82,3 +62,29 @@ class FakeProductFeedRepository implements ProductFeedRepository {
     return byDate != 0 ? byDate : idB.compareTo(idA);
   }
 }
+
+/// On sale outside a live: active, in stock, not live-only, from a seller.
+bool fakeOnSale(FakeBackend db, SellerItem item) =>
+    item.status == ItemStatus.active &&
+    item.stock > 0 &&
+    !item.liveOnly &&
+    (db.users[item.sellerId]?.isSeller ?? false);
+
+/// [item] as the feed sends it.
+FeedProduct fakeFeedProduct(FakeBackend db, SellerItem item) => FeedProduct(
+  id: item.id,
+  sellerId: item.sellerId,
+  title: item.title,
+  priceMillimes: item.priceMillimes,
+  sellingMethod: item.sellingMethod,
+  // A product put straight in the fake backend has no date: it is old.
+  createdAt: db.itemCreatedAt[item.id] ?? DateTime(2000),
+  photoUrls: item.photoUrls.take(maxFeedPhotos).toList(),
+  governorate: db.shops[item.sellerId]?.governorate,
+  code: item.code,
+  category: item.category,
+  size: item.size,
+  color: item.color,
+  condition: item.condition,
+  description: item.description,
+);

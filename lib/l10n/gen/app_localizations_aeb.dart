@@ -4213,4 +4213,23 @@ class AppLocalizationsAeb extends AppLocalizations {
   String priceFrom(String price) {
     return 'Men $price';
   }
+
+  @override
+  String get forYouTitle => 'Lik inti';
+
+  @override
+  String get forYouHint => '3la 7sab chnouwa tlawwej w chnouwa t7ell';
+
+  @override
+  String get clearHistoryTile => 'Fassa5 chnouwa lawwajt w chnouwa 7allit';
+
+  @override
+  String get clearHistoryHint => 'Nesta3mlouh bech nekhtarou lik \"Lik inti\"';
+
+  @override
+  String get clearHistoryConfirm =>
+      'Tfassa5 kol chay? \"Lik inti\" yebda men jdid.';
+
+  @override
+  String get clearHistoryDone => 'Tfassa5';
 }

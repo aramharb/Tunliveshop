@@ -7094,6 +7094,42 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Men {price}'**
   String priceFrom(String price);
+
+  /// Title of the row of products picked from the buyer's searches and views (P4-20)
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lik inti'**
+  String get forYouTitle;
+
+  /// No description provided for @forYouHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'3la 7sab chnouwa tlawwej w chnouwa t7ell'**
+  String get forYouHint;
+
+  /// No description provided for @clearHistoryTile.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Fassa5 chnouwa lawwajt w chnouwa 7allit'**
+  String get clearHistoryTile;
+
+  /// No description provided for @clearHistoryHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nesta3mlouh bech nekhtarou lik \"Lik inti\"'**
+  String get clearHistoryHint;
+
+  /// No description provided for @clearHistoryConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tfassa5 kol chay? \"Lik inti\" yebda men jdid.'**
+  String get clearHistoryConfirm;
+
+  /// No description provided for @clearHistoryDone.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tfassa5'**
+  String get clearHistoryDone;
 }
 
 class _AppLocalizationsDelegate

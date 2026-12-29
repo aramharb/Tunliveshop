@@ -9,6 +9,7 @@ import 'package:souk_live/core/ui/label_index.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/discovery/domain/text_match.dart';
+import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 import 'package:souk_live/features/discovery/presentation/lives_screen.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 
@@ -75,6 +76,8 @@ class LiveFeedViewModel extends _$LiveFeedViewModel {
       filter: next,
       filterGeneration: state.filterGeneration + 1,
     );
+    // What the buyer looks for feeds "Lik inti" (P4-20).
+    recordSearch(ref, next);
     unawaited(refresh());
   }
 

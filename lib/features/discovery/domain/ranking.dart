@@ -147,8 +147,9 @@ typedef Recommendation = ({
 /// `recommended_lives` in SQL: followed seller 30, a category the buyer
 /// bought, bookmarked or follows 20, a seller with shop categories like a
 /// followed one 10, a new shop 8, on air 10, viewers up to 10, and 0.3 x the
-/// seller's score. Categories are compared by group: buying a dress brings
-/// every clothes live. The caller's own lives and lives more than 7 days away
+/// seller's score. Interests also hold the strongest categories the buyer
+/// searched for or opened lately (`forYouLiveCategories`). Categories are
+/// compared by group: buying a dress brings every clothes live. The caller's own lives and lives more than 7 days away
 /// are left out.
 List<Recommendation> recommendLives({
   required String userId,

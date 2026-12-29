@@ -1081,5 +1081,11 @@
   "rulePriceChanged": "The price changed, check the new one and try again",
   "ruleAlreadyOrdered": "You already have an order for this item, wait for the seller to confirm it",
   "itemStockChanged": "The quantity changed: it is now {stock}. Check it and save again.",
-  "priceFrom": "From {price}"
+  "priceFrom": "From {price}",
+  "forYouTitle": "For you",
+  "forYouHint": "Based on what you search for and open",
+  "clearHistoryTile": "Clear my searches and what I opened",
+  "clearHistoryHint": "Used to pick \"For you\"",
+  "clearHistoryConfirm": "Clear everything? \"For you\" will start over.",
+  "clearHistoryDone": "Cleared"
 }

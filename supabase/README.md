@@ -44,7 +44,10 @@ keys exist.
   `search_lives` with tags and per-word label ids, scope 18.6), the product feed of
   the buyer's Accueil and of a shop page (`product_feed`, P4-14, P4-16), and buying and price offers outside a
   live (`buy_direct`, `make_direct_offer`, `preview_coupon_direct`, a null `live_id`,
-  offer steps in `messages`, ADR 0021).
+  offer steps in `messages`, ADR 0021), and each buyer's own searches and views
+  with the products picked from them (`browsing_events`, `record_browse`,
+  `for_you_products`, `clear_browsing_history`, history in `recommended_lives`,
+  P4-20).
 
   Trust work for the owner (SQL editor):
   `select * from fraud_flags where not reviewed order by created_at desc;`,
