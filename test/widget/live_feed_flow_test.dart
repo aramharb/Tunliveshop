@@ -54,6 +54,52 @@ void main() {
     expect(rooms, findsOneWidget);
   });
 
+  testWidgets('the room looks like the seller\'s and a swipe over its '
+      'comments, side column or product still moves the feed', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await pumpApp(tester, db, signInAsSeller: false);
+    await openLives(tester);
+    final ids = feedIds(tester);
+
+    // The comments sit in their see-through box, beside the side column.
+    expect(find.byKey(const Key('liveChatBox')), findsOneWidget);
+    expect(find.byKey(const Key('openLiveShop')), findsOneWidget);
+    expect(find.byKey(const Key('liveSound')), findsOneWidget);
+
+    Future<void> swipeFrom(String key) async {
+      final at = tester.getCenter(find.byKey(Key(key)));
+      await tester.flingFrom(at, const Offset(0, -300), 800);
+      await tester.pumpAndSettle();
+    }
+
+    await swipeFrom('liveChatBox');
+    expect(find.byKey(ValueKey('feedRoom-${ids[1]}')), findsOneWidget);
+    await tester.flingFrom(
+      tester.getCenter(find.byKey(const Key('liveWallet'))),
+      const Offset(0, 300),
+      800,
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(ValueKey('feedRoom-${ids[0]}')), findsOneWidget);
+    await swipeFrom('liveDock');
+    expect(find.byKey(ValueKey('feedRoom-${ids[1]}')), findsOneWidget);
+  });
+
+  testWidgets('on a short phone the room fits in the feed', (tester) async {
+    final db = FakeBackend(latency: Duration.zero);
+    addTearDown(db.dispose);
+    await pumpApp(tester, db, signInAsSeller: false);
+    tester.view.physicalSize = const Size(1080, 1680);
+    await tester.pumpAndSettle();
+    await openLives(tester);
+    // Nothing overflows (that would fail the test); the buttons stay on
+    // screen above the app's bar.
+    final buy = tester.getRect(find.byKey(const Key('liveDock')));
+    expect(buy.bottom, lessThan(560));
+    expect(find.byKey(const Key('chatInput')), findsOneWidget);
+  });
+
   testWidgets('categories, filter sheet and search narrow the feed', (
     tester,
   ) async {

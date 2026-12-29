@@ -9,6 +9,7 @@ import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/live/domain/broadcast.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/face_mask_providers.dart';
+import 'package:souk_live/features/live/presentation/live_overlay.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
@@ -21,7 +22,6 @@ class OnAirStats extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final quality = ref.watch(liveStreamServiceProvider(live.id)).quality;
     return Wrap(
       spacing: 6,
       runSpacing: 6,
@@ -39,18 +39,32 @@ class OnAirStats extends ConsumerWidget {
           label: Text(l10n.openLiveStats),
           onPressed: () => unawaited(showLiveStats(context, live.id)),
         ),
-        ValueListenableBuilder<LinkQuality>(
-          valueListenable: quality,
-          builder: (context, value, _) => Tooltip(
-            message: linkQualityLabel(l10n, value),
-            child: Chip(
-              key: const Key('linkQuality'),
-              avatar: Icon(_qualityIcon(value), size: 18),
-              label: Text(linkQualityLabel(l10n, value)),
-            ),
-          ),
-        ),
+        LinkQualityChip(liveId: live.id),
       ],
+    );
+  }
+}
+
+/// How good this phone's own connection to the live is.
+class LinkQualityChip extends ConsumerWidget {
+  const LinkQualityChip({required this.liveId, super.key});
+
+  final String liveId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final quality = ref.watch(liveStreamServiceProvider(liveId)).quality;
+    return ValueListenableBuilder<LinkQuality>(
+      valueListenable: quality,
+      builder: (context, value, _) => Tooltip(
+        message: linkQualityLabel(l10n, value),
+        child: Chip(
+          key: const Key('linkQuality'),
+          avatar: Icon(_qualityIcon(value), size: 18),
+          label: Text(linkQualityLabel(l10n, value)),
+        ),
+      ),
     );
   }
 
@@ -109,7 +123,7 @@ class _ElapsedChipState extends State<ElapsedChip> {
 class BroadcastControlsBar extends ConsumerWidget {
   const BroadcastControlsBar({required this.liveId, super.key});
 
-  static const double buttonSize = 44;
+  static const double buttonSize = LiveControlsPill.buttonSize;
 
   final String liveId;
 
@@ -145,68 +159,50 @@ class BroadcastControlsBar extends ConsumerWidget {
     final maskSupported = ref.watch(faceMaskSupportedProvider).value ?? false;
     final st = LiveRoomStyle.of(context);
     // White when the state is not the usual one (mic off, camera off, mask on).
-    final style = IconButton.styleFrom(
-      foregroundColor: st.text,
-      disabledForegroundColor: st.textMuted,
-      fixedSize: const Size.square(buttonSize),
-      minimumSize: const Size.square(buttonSize),
-      padding: EdgeInsets.zero,
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-    );
-    final selected = style.copyWith(
-      backgroundColor: WidgetStatePropertyAll(st.actionFill),
-      foregroundColor: WidgetStatePropertyAll(st.onActionFill),
-    );
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      decoration: BoxDecoration(
-        color: st.dock,
-        borderRadius: BorderRadius.circular(st.railRadius),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
+    final style = LiveControlsPill.buttonStyle(st);
+    final selected = LiveControlsPill.buttonStyle(st, selected: true);
+    return LiveControlsPill(
+      children: [
+        IconButton(
+          key: const Key('toggleMic'),
+          tooltip: controls.micOn ? l10n.micOff : l10n.micOn,
+          isSelected: !controls.micOn,
+          style: controls.micOn ? style : selected,
+          icon: Icon(controls.micOn ? Icons.mic : Icons.mic_off),
+          onPressed: () => unawaited(notifier.toggleMic()),
+        ),
+        IconButton(
+          key: const Key('toggleCamera'),
+          tooltip: controls.cameraOn ? l10n.cameraOff : l10n.cameraOn,
+          isSelected: !controls.cameraOn,
+          style: controls.cameraOn ? style : selected,
+          icon: Icon(controls.cameraOn ? Icons.videocam : Icons.videocam_off),
+          onPressed: () => unawaited(notifier.toggleCamera()),
+        ),
+        IconButton(
+          key: const Key('switchCamera'),
+          tooltip: l10n.switchCamera,
+          style: style,
+          icon: const Icon(Icons.cameraswitch),
+          onPressed: controls.cameraOn
+              ? () => unawaited(notifier.switchCamera())
+              : null,
+        ),
+        if (maskSupported)
           IconButton(
-            key: const Key('toggleMic'),
-            tooltip: controls.micOn ? l10n.micOff : l10n.micOn,
-            isSelected: !controls.micOn,
-            style: controls.micOn ? style : selected,
-            icon: Icon(controls.micOn ? Icons.mic : Icons.mic_off),
-            onPressed: () => unawaited(notifier.toggleMic()),
+            key: const Key('toggleFaceMask'),
+            tooltip: controls.faceMaskOn ? l10n.faceMaskOff : l10n.faceMaskOn,
+            isSelected: controls.faceMaskOn,
+            style: controls.faceMaskOn ? selected : style,
+            icon: const Icon(Icons.theater_comedy),
+            onPressed: () async {
+              if (controls.faceMaskOn && !await _confirmMaskOff(context)) {
+                return;
+              }
+              if (context.mounted) await notifier.toggleFaceMask();
+            },
           ),
-          IconButton(
-            key: const Key('toggleCamera'),
-            tooltip: controls.cameraOn ? l10n.cameraOff : l10n.cameraOn,
-            isSelected: !controls.cameraOn,
-            style: controls.cameraOn ? style : selected,
-            icon: Icon(controls.cameraOn ? Icons.videocam : Icons.videocam_off),
-            onPressed: () => unawaited(notifier.toggleCamera()),
-          ),
-          IconButton(
-            key: const Key('switchCamera'),
-            tooltip: l10n.switchCamera,
-            style: style,
-            icon: const Icon(Icons.cameraswitch),
-            onPressed: controls.cameraOn
-                ? () => unawaited(notifier.switchCamera())
-                : null,
-          ),
-          if (maskSupported)
-            IconButton(
-              key: const Key('toggleFaceMask'),
-              tooltip: controls.faceMaskOn ? l10n.faceMaskOff : l10n.faceMaskOn,
-              isSelected: controls.faceMaskOn,
-              style: controls.faceMaskOn ? selected : style,
-              icon: const Icon(Icons.theater_comedy),
-              onPressed: () async {
-                if (controls.faceMaskOn && !await _confirmMaskOff(context)) {
-                  return;
-                }
-                if (context.mounted) await notifier.toggleFaceMask();
-              },
-            ),
-        ],
-      ),
+      ],
     );
   }
 }

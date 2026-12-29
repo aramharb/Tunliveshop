@@ -27,13 +27,13 @@ void main() {
         matching: find.byType(Text),
       ),
     );
-    expect(viewers().data, '128');
+    expect(viewers().data, '128 ytfarrjou');
 
     // Online: a change arrives at once.
     now = now.add(const Duration(seconds: 1));
     db.addLive(db.lives['l1']!.copyWith(viewerCount: 140));
     await tester.pumpAndSettle();
-    expect(viewers().data, '140');
+    expect(viewers().data, '140 ytfarrjou');
 
     final service = ProviderScope.containerOf(
       tester.element(find.byType(LiveRoomScreen)),
@@ -44,10 +44,10 @@ void main() {
     db.addLive(db.lives['l1']!.copyWith(viewerCount: 300));
     await tester.pumpAndSettle();
     // The event was lost on the dropped connection.
-    expect(viewers().data, '140');
+    expect(viewers().data, '140 ytfarrjou');
 
     service.simulate(state: const LiveOnAir());
     await tester.pumpAndSettle();
-    expect(viewers().data, '300');
+    expect(viewers().data, '300 ytfarrjou');
   });
 }

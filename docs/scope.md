@@ -1,6 +1,6 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.11, 29 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.12, 29 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
 > choice in 2.2; v1.5 changes the buyer navigation in 14; v1.6 adds product tags
@@ -1209,3 +1209,7 @@ Asked for by the owner on 28 Dec 2026.
   top; upcoming lives and sellers open from that bar (14, 3.2).
 - v1.11, 29 Dec 2026: the seller's stock and the buyer's shop page show each product as a
   ticket; edit and delete on each stock ticket, delete asks first (2.3, 14).
+- v1.12, 29 Dec 2026: the buyer's live room looks like the seller's: the video fills the
+  screen and the controls float over it (top bar, viewer, timer and connection pills,
+  side column, comments in a see-through box, product and buttons at the bottom); every
+  buyer feature stays, with no seller controls (14).

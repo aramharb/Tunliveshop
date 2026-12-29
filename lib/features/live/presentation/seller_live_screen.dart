@@ -23,6 +23,7 @@ import 'package:souk_live/features/live/domain/live_connection_state.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/presentation/broadcast_controls.dart';
 import 'package:souk_live/features/live/presentation/face_mask_status.dart';
+import 'package:souk_live/features/live/presentation/live_overlay.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/live/domain/live_shop.dart';
 import 'package:souk_live/features/live/presentation/live_room_screen.dart';
@@ -163,26 +164,6 @@ class _SellerLayerState extends ConsumerState<_SellerLayer> {
 
   void _open(_SellerPanel? panel) => setState(() => _panel = panel);
 
-  /// The cards, chips, sheets and messages of the live, see-through over the
-  /// video. Sheets opened from here (live shop, numbers) take it with them.
-  static ThemeData _overVideo(ThemeData theme, LiveRoomStyle st) =>
-      theme.copyWith(
-        // Chips paint this under their own colour.
-        canvasColor: Colors.transparent,
-        colorScheme: theme.colorScheme.copyWith(tertiaryContainer: st.dock),
-        cardTheme: theme.cardTheme.copyWith(color: st.dock),
-        chipTheme: theme.chipTheme.copyWith(backgroundColor: st.dock),
-        bottomSheetTheme: theme.bottomSheetTheme.copyWith(
-          backgroundColor: st.panel,
-          modalBackgroundColor: st.panel,
-        ),
-        // Messages float above the product and the comment box.
-        snackBarTheme: theme.snackBarTheme.copyWith(
-          behavior: SnackBarBehavior.floating,
-          insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 140),
-        ),
-      );
-
   @override
   Widget build(BuildContext context) {
     final live = ref.watch(liveProvider(liveId)).value;
@@ -200,7 +181,7 @@ class _SellerLayerState extends ConsumerState<_SellerLayer> {
     ref.watch(livePurchasesProvider(liveId).select((_) => null));
 
     final st = LiveRoomStyle.of(context);
-    final theme = _overVideo(Theme.of(context), st);
+    final theme = liveOverVideoTheme(Theme.of(context), st);
     final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
     final state = onAir
         ? connection ?? const LiveConnecting()
@@ -219,7 +200,7 @@ class _SellerLayerState extends ConsumerState<_SellerLayer> {
             fit: StackFit.expand,
             children: [
               if (!cameraOn) const CameraOffNotice(),
-              const _Shade(),
+              const LiveShade(),
               if (onAir) ReactionLayer(liveId: liveId),
               if (onAir && connection is LiveReconnecting)
                 const ReconnectMessage(),
@@ -245,21 +226,7 @@ class _SellerLayerState extends ConsumerState<_SellerLayer> {
                                     padding: const EdgeInsetsDirectional.only(
                                       start: 12,
                                     ),
-                                    // Low chips, so the video stays clear.
-                                    child: Theme(
-                                      data: theme.copyWith(
-                                        materialTapTargetSize:
-                                            MaterialTapTargetSize.shrinkWrap,
-                                        chipTheme: theme.chipTheme.copyWith(
-                                          labelStyle: theme.chipTheme.labelStyle
-                                              ?.merge(st.meta),
-                                          labelPadding:
-                                              const EdgeInsets.symmetric(
-                                                horizontal: 3,
-                                              ),
-                                          padding: const EdgeInsets.all(4),
-                                        ),
-                                      ),
+                                    child: LiveLowChips(
                                       child: OnAirStats(live: live),
                                     ),
                                   ),
@@ -331,28 +298,6 @@ class _SellerLayerState extends ConsumerState<_SellerLayer> {
   }
 }
 
-/// Darkens the top and the bottom of the video so the white text reads.
-class _Shade extends StatelessWidget {
-  const _Shade();
-
-  @override
-  Widget build(BuildContext context) {
-    final st = LiveRoomStyle.of(context);
-    return IgnorePointer(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: const [0, 0.18, 0.5, 1],
-            colors: [...st.scrimTop, ...st.scrimBottom],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// Back, the live's title, the "live" badge and "end the live".
 class _SellerTopBar extends StatelessWidget {
   const _SellerTopBar({
@@ -396,22 +341,7 @@ class _SellerTopBar extends StatelessWidget {
           Expanded(
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
-                decoration: ShapeDecoration(
-                  color: st.dock,
-                  shape: const StadiumBorder(),
-                ),
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: st.headline.copyWith(color: st.text),
-                ),
-              ),
+              child: LiveTitlePill(title: title),
             ),
           ),
           if (state is LiveOnAir)
@@ -553,105 +483,41 @@ class _SellerRail extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final waiting = _waitingOffers(ref, liveId);
     return SizedBox(
-      width: 68,
+      width: LiveRailButton.railWidth,
       child: SingleChildScrollView(
         padding: const EdgeInsets.only(top: 6, bottom: 8),
         child: Column(
           children: [
             if (onAir)
-              _SellerRailButton(
+              LiveRailButton(
                 key: const Key('openLiveShop'),
-                icon: Icons.storefront,
+                icon: const Icon(Icons.storefront),
                 label: l10n.liveShopLabel,
                 onTap: () => unawaited(
                   showLiveShop(context, liveId: liveId, asSeller: true),
                 ),
               ),
-            _SellerRailButton(
+            LiveRailButton(
               key: const Key('tab-buyers'),
-              icon: Icons.receipt_long_outlined,
+              icon: const Icon(Icons.receipt_long_outlined),
               label: l10n.buyersPanelTitle,
               onTap: () => onOpen(_SellerPanel.buyers),
             ),
-            _SellerRailButton(
+            LiveRailButton(
               key: const Key('tab-offers'),
-              icon: Icons.local_offer_outlined,
+              icon: const Icon(Icons.local_offer_outlined),
               label: l10n.sellerOffersTab,
-              badge: waiting,
+              badge: waiting > 0 ? '$waiting' : null,
               onTap: () => onOpen(_SellerPanel.offers),
             ),
-            _SellerRailButton(
+            LiveRailButton(
               key: const Key('tab-audience'),
-              icon: Icons.groups_outlined,
+              icon: const Icon(Icons.groups_outlined),
               label: l10n.audienceTab,
               onTap: () => onOpen(_SellerPanel.audience),
             ),
             if (onAir) BroadcastControlsBar(liveId: liveId),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SellerRailButton extends StatelessWidget {
-  const _SellerRailButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.badge = 0,
-    super.key,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  /// Shown on the icon when above zero.
-  final int badge;
-
-  @override
-  Widget build(BuildContext context) {
-    final st = LiveRoomStyle.of(context);
-    return Semantics(
-      button: true,
-      label: badge == 0 ? label : '$label ($badge)',
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
-        child: Material(
-          color: st.dock,
-          borderRadius: BorderRadius.circular(st.cardRadius),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(st.cardRadius),
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-              child: Column(
-                children: [
-                  Badge(
-                    isLabelVisible: badge > 0,
-                    label: Text('$badge'),
-                    child: Icon(icon, size: 22, color: st.text),
-                  ),
-                  const SizedBox(height: 2),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      style: st.railLabel.copyWith(
-                        color: st.text,
-                        shadows: st.textShadow,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
         ),
       ),
     );

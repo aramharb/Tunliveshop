@@ -23,6 +23,8 @@ import 'package:souk_live/features/live/domain/live_giveaway.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/live/domain/live_shop.dart';
 import 'package:souk_live/features/live/presentation/buy_now_action.dart';
+import 'package:souk_live/features/live/presentation/broadcast_controls.dart';
+import 'package:souk_live/features/live/presentation/live_overlay.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/live/presentation/live_shop_sheet.dart';
 import 'package:souk_live/features/live/presentation/live_video_view.dart';
@@ -38,17 +40,13 @@ import 'package:souk_live/features/social/presentation/social_providers.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// The right-side buttons: width, icon size, and how far from the top of the
-/// screen they start (under the seller header, with a short gap).
-const double _railWidth = 64;
-const double _railIcon = 22;
-const double _railTop = 64;
-
-/// Buyer view of a live (2026-12-17 layout, after the owner's reference
-/// picture): the seller and Follow top left, viewers and leave top right,
-/// the giveaway slots under them, the buttons down the right side, the
-/// comments bottom left, then the product on show and the two big buttons.
-/// A winner shows big in the middle.
+/// Buyer view of a live (owner, 29 Dec 2026): it looks like the seller's.
+/// The video fills the whole screen and everything floats over it: the top
+/// bar (back, the seller and Follow, the live badge), the viewers, timer and
+/// connection pills, the giveaway slots, the side column (shop, my order,
+/// share, then sound and settings), the comments in a see-through box with
+/// the comment box under it, and the product on show with the buyer's
+/// buttons at the bottom. A winner shows big in the middle.
 class LiveRoomScreen extends ConsumerStatefulWidget {
   const LiveRoomScreen({
     required this.liveId,
@@ -60,7 +58,8 @@ class LiveRoomScreen extends ConsumerStatefulWidget {
   final String liveId;
 
   /// Shown as one page of the Live tab's swipe feed instead of a page of its
-  /// own: no leave button, since a swipe moves on.
+  /// own: no back button, since a swipe moves on, and nothing over the video
+  /// scrolls, so an up or down swipe anywhere moves to another live.
   final bool embedded;
 
   /// Room left free at the top for what the feed shows over the video (its
@@ -94,37 +93,27 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
     final state = ended
         ? const LiveEnded()
         : connection ?? const LiveConnecting();
-    final theme = Theme.of(context);
+    final st = LiveRoomStyle.of(context);
     // In the Live tab the app's bar already makes room for the keyboard, so
     // the screen's own insets are read too.
     final typing =
         MediaQuery.viewInsetsOf(context).bottom > 0 ||
         (widget.embedded && View.of(context).viewInsets.bottom > 0);
-    final rail = _SideRail(
-      live: live,
-      muted: _muted,
-      onMuted: _setMuted,
-      chatHidden: _chatHidden,
-      onChatHidden: (v) => setState(() => _chatHidden = v),
-      canLeave: !widget.embedded,
-    );
+    final noScroll = widget.embedded
+        ? const NeverScrollableScrollPhysics()
+        : null;
     // Messages float above the product card, never over the big buttons.
     return Theme(
-      data: theme.copyWith(
-        snackBarTheme: theme.snackBarTheme.copyWith(
-          behavior: SnackBarBehavior.floating,
-          insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 230),
-        ),
-      ),
+      data: liveOverVideoTheme(Theme.of(context), st, snackBottom: 230),
       child: Scaffold(
-        backgroundColor: LiveRoomStyle.of(context).backdrop,
+        backgroundColor: st.backdrop,
         body: MediaQuery(
           data: _withTopInset(MediaQuery.of(context)),
           child: Stack(
             fit: StackFit.expand,
             children: [
               RepaintBoundary(child: LiveVideoView(liveId: liveId)),
-              const _Shade(),
+              const LiveShade(),
               if (!ended) ReactionLayer(liveId: liveId),
               if (!ended) ViewerHeartbeat(liveId: liveId),
               SafeArea(
@@ -136,105 +125,66 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
                       state: state,
                       canLeave: !widget.embedded,
                     ),
-                    if (state is! LiveOnAir)
-                      Center(child: LiveStateBanner(state: state)),
-                    if (!ended) _GiveawayRow(liveId: liveId),
-                    // The comments, the product and the buttons sit at the
-                    // bottom; on a short screen (or with the keyboard up) the
-                    // top of that part scrolls instead of overflowing.
                     Expanded(
-                      child: ended
-                          ? const SizedBox.shrink()
-                          : LayoutBuilder(
-                              builder: (context, box) => SingleChildScrollView(
-                                reverse: true,
-                                // In the feed an up or down swipe moves to
-                                // another live: what does not fit is cut at
-                                // the top instead of scrolling.
-                                physics: widget.embedded
-                                    ? const NeverScrollableScrollPhysics()
-                                    : null,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.stretch,
-                                            children: [
-                                              FlashSalePanel(
-                                                liveId: liveId,
-                                                asSeller: false,
-                                              ),
-                                              PollCard(
-                                                liveId: liveId,
-                                                asSeller: false,
-                                              ),
-                                              BuyerOffersPanel(liveId: liveId),
-                                              ViewerNotices(liveId: liveId),
-                                              if (!_chatHidden)
-                                                SizedBox(
-                                                  height: 168,
-                                                  child: LiveChatList(
-                                                    liveId: liveId,
-                                                    asSeller: false,
-                                                    onVideo: true,
-                                                  ),
-                                                ),
-                                              ChatInput(
-                                                liveId: liveId,
-                                                onVideo: true,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        // In the feed the bar on top takes
-                                        // the room's top, so the right-side
-                                        // buttons sit beside the comments and
-                                        // shrink on a short screen instead of
-                                        // covering the product card.
-                                        if (widget.embedded && !typing)
-                                          ConstrainedBox(
-                                            constraints: BoxConstraints(
-                                              maxHeight: box.maxHeight * 0.6,
-                                            ),
-                                            child: FittedBox(
-                                              fit: BoxFit.scaleDown,
-                                              alignment: Alignment.bottomCenter,
-                                              child: rail,
-                                            ),
-                                          ),
-                                      ],
+                      child: LayoutBuilder(
+                        builder: (context, box) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: _OverVideo(
+                                      live: live,
+                                      state: state,
+                                      chatHidden: _chatHidden,
+                                      physics: noScroll,
                                     ),
-                                    // While typing a comment, the product
-                                    // card makes room for the keyboard.
-                                    if (!typing) _ItemOnShow(liveId: liveId),
-                                  ],
-                                ),
+                                  ),
+                                  // Hidden, not removed, while typing: a sheet
+                                  // opened from here still needs it.
+                                  if (!ended)
+                                    Visibility(
+                                      visible: !typing,
+                                      maintainState: true,
+                                      child: _SideRail(
+                                        live: live,
+                                        muted: _muted,
+                                        onMuted: _setMuted,
+                                        chatHidden: _chatHidden,
+                                        onChatHidden: (v) =>
+                                            setState(() => _chatHidden = v),
+                                        canLeave: !widget.embedded,
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
+                            // While typing a comment, the product card makes
+                            // room for the keyboard. On a short screen it
+                            // shrinks a little, never cut and never scrolled.
+                            if (!ended && !typing)
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxHeight: box.maxHeight * 0.6,
+                                ),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.bottomCenter,
+                                  child: SizedBox(
+                                    width: box.maxWidth,
+                                    child: _ItemOnShow(liveId: liveId),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
                     ),
                   ],
                 ),
               ),
-              // The right-side buttons sit near the top, a short gap under the
-              // seller header (owner, 18 Dec). Hidden while typing so they never
-              // cover the comment box.
-              if (!ended && !typing && !widget.embedded)
-                SafeArea(
-                  child: Align(
-                    alignment: AlignmentDirectional.topEnd,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: _railTop),
-                      child: rail,
-                    ),
-                  ),
-                ),
               // The winner shows big in the middle, over everything, and lets
               // taps through.
               if (!ended)
@@ -265,21 +215,96 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
         );
 }
 
-/// Darkens the top and the bottom of the video so the white text reads.
-class _Shade extends StatelessWidget {
-  const _Shade();
+/// The left of the room, over the video: the pills and the giveaway slots at
+/// the top, then the live's panels, the comments and the comment box at the
+/// bottom. On a short screen the top is cut (or scrolls, outside the feed)
+/// instead of overflowing.
+class _OverVideo extends StatelessWidget {
+  const _OverVideo({
+    required this.live,
+    required this.state,
+    required this.chatHidden,
+    required this.physics,
+  });
+
+  final LiveSession? live;
+  final LiveConnectionState state;
+  final bool chatHidden;
+  final ScrollPhysics? physics;
 
   @override
   Widget build(BuildContext context) {
+    final current = live;
+    final ended = state is LiveEnded;
     final st = LiveRoomStyle.of(context);
-    return IgnorePointer(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: const [0, 0.18, 0.5, 1],
-            colors: [...st.scrimTop, ...st.scrimBottom],
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        reverse: true,
+        physics: physics,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (current != null && !ended)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 12),
+                      child: LiveLowChips(child: _BuyerStats(live: current)),
+                    ),
+                  if (state is! LiveOnAir)
+                    Center(child: LiveStateBanner(state: state)),
+                  if (current != null && !ended)
+                    _GiveawayRow(liveId: current.id),
+                ],
+              ),
+              if (current != null && !ended)
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FlashSalePanel(liveId: current.id, asSeller: false),
+                    PollCard(liveId: current.id, asSeller: false),
+                    BuyerOffersPanel(liveId: current.id),
+                    ViewerNotices(liveId: current.id),
+                    if (!chatHidden)
+                      Container(
+                        key: const Key('liveChatBox'),
+                        height: (box.maxHeight * 0.45).clamp(72, 260),
+                        margin: const EdgeInsetsDirectional.only(
+                          start: 12,
+                          top: 4,
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          color: st.dock,
+                          borderRadius: BorderRadius.circular(st.panelRadius),
+                        ),
+                        child: LiveChatList(
+                          liveId: current.id,
+                          asSeller: false,
+                          onVideo: true,
+                          scrollable: physics == null,
+                        ),
+                      ),
+                    Container(
+                      margin: const EdgeInsetsDirectional.only(
+                        start: 12,
+                        top: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: st.dock,
+                        borderRadius: BorderRadius.circular(st.railRadius),
+                      ),
+                      child: ChatInput(liveId: current.id, onVideo: true),
+                    ),
+                  ],
+                ),
+            ],
           ),
         ),
       ),
@@ -287,8 +312,45 @@ class _Shade extends StatelessWidget {
   }
 }
 
+/// Viewers, time on air and this phone's connection, like the seller's
+/// pills. The viewer count greys while the synced state may be behind.
+class _BuyerStats extends ConsumerWidget {
+  const _BuyerStats({required this.live});
+
+  final LiveSession live;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final synced = ref.watch(liveSyncProvider(live.id)).value;
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        if (synced != null)
+          Semantics(
+            label: l10n.liveViewers(synced.viewerCount),
+            excludeSemantics: true,
+            child: Opacity(
+              key: const Key('syncedViewers'),
+              opacity: synced.stale ? 0.5 : 1,
+              child: Chip(
+                avatar: const Icon(Icons.visibility, size: 18),
+                label: Text(l10n.viewerCount(synced.viewerCount)),
+              ),
+            ),
+          ),
+        if (live.startedAt case final startedAt?)
+          ElapsedChip(key: const Key('liveElapsed'), since: startedAt),
+        LinkQualityChip(liveId: live.id),
+      ],
+    );
+  }
+}
+
 // ---------------------------------------------------------------- top bar --
 
+/// Back (outside the feed), the seller and Follow, then the live badge.
 class _TopBar extends ConsumerWidget {
   const _TopBar({
     required this.live,
@@ -303,25 +365,41 @@ class _TopBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final st = LiveRoomStyle.of(context);
     final current = live;
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 8, 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Row(
         children: [
-          Expanded(
-            child: current == null
-                ? const SizedBox.shrink()
-                : _SellerHeader(sellerId: current.sellerId),
-          ),
-          if (current != null && state is! LiveEnded)
-            _ViewerPill(liveId: current.id),
           if (canLeave) ...[
-            const SizedBox(width: 8),
-            _RoundButton(
+            IconButton(
               key: const Key('liveLeave'),
               tooltip: l10n.liveLeave,
-              icon: Icons.keyboard_arrow_down,
+              style: IconButton.styleFrom(
+                backgroundColor: st.dock,
+                foregroundColor: st.text,
+              ),
+              icon: const BackButtonIcon(),
               onPressed: () => context.pop(),
+            ),
+            const SizedBox(width: 8),
+          ],
+          Expanded(
+            child: current == null
+                ? const SizedBox(height: 48)
+                : Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: _SellerHeader(sellerId: current.sellerId),
+                  ),
+          ),
+          if (state is LiveOnAir) ...[
+            const SizedBox(width: 6),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 100),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: LiveStateBanner(state: state),
+              ),
             ),
           ],
         ],
@@ -330,8 +408,8 @@ class _TopBar extends ConsumerWidget {
   }
 }
 
-/// Shop picture, name, rating and usual delivery days, then Follow. The
-/// name opens the shop.
+/// Shop picture, name, rating and usual delivery days in a dark pill, then
+/// Follow. The name opens the shop.
 class _SellerHeader extends ConsumerWidget {
   const _SellerHeader({required this.sellerId});
 
@@ -350,136 +428,92 @@ class _SellerHeader extends ConsumerWidget {
       color: st.textMuted,
       shadows: st.textShadow,
     );
-    return Row(
-      children: [
-        Flexible(
-          child: GestureDetector(
-            key: const Key('openShop'),
-            behavior: HitTestBehavior.opaque,
-            onTap: () => unawaited(context.push(AppRoutes.shopFor(sellerId))),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  radius: 21,
-                  backgroundColor: st.actionFill,
-                  foregroundColor: st.onActionFill,
-                  backgroundImage: logo,
-                  child: logo == null
-                      ? Text(
-                          name.isEmpty ? '?' : name.characters.first,
-                          style: st.avatarLetter,
-                        )
-                      : null,
-                ),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        name,
-                        key: const Key('liveSellerName'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: st.sellerName.copyWith(
-                          color: st.text,
-                          shadows: st.textShadow,
-                        ),
-                      ),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: AlignmentDirectional.centerStart,
-                        child: Row(
-                          key: const Key('liveSellerMeta'),
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (rating != null) ...[
-                              Icon(Icons.star, size: 14, color: st.text),
-                              const SizedBox(width: 2),
-                              Text(
-                                rating.toStringAsFixed(1),
-                                key: const Key('liveSellerRating'),
-                                style: meta,
-                              ),
-                            ],
-                            if (rating != null && days != null)
-                              Text(' · ', style: meta),
-                            if (days != null) ...[
-                              Icon(
-                                Icons.local_shipping,
-                                size: 14,
-                                color: st.textMuted,
-                              ),
-                              const SizedBox(width: 3),
-                              Text(
-                                l10n.deliveryDaysShort(days),
-                                key: const Key('liveDeliveryDays'),
-                                style: meta,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ],
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 6, 4),
+      decoration: ShapeDecoration(color: st.dock, shape: const StadiumBorder()),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: GestureDetector(
+              key: const Key('openShop'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => unawaited(context.push(AppRoutes.shopFor(sellerId))),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircleAvatar(
+                    radius: 18,
+                    backgroundColor: st.actionFill,
+                    foregroundColor: st.onActionFill,
+                    backgroundImage: logo,
+                    child: logo == null
+                        ? Text(
+                            name.isEmpty ? '?' : name.characters.first,
+                            style: st.avatarLetter,
+                          )
+                        : null,
                   ),
-                ),
-              ],
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          name,
+                          key: const Key('liveSellerName'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: st.sellerName.copyWith(
+                            color: st.text,
+                            shadows: st.textShadow,
+                          ),
+                        ),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Row(
+                            key: const Key('liveSellerMeta'),
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (rating != null) ...[
+                                Icon(Icons.star, size: 14, color: st.text),
+                                const SizedBox(width: 2),
+                                Text(
+                                  rating.toStringAsFixed(1),
+                                  key: const Key('liveSellerRating'),
+                                  style: meta,
+                                ),
+                              ],
+                              if (rating != null && days != null)
+                                Text(' · ', style: meta),
+                              if (days != null) ...[
+                                Icon(
+                                  Icons.local_shipping,
+                                  size: 14,
+                                  color: st.textMuted,
+                                ),
+                                const SizedBox(width: 3),
+                                Text(
+                                  l10n.deliveryDaysShort(days),
+                                  key: const Key('liveDeliveryDays'),
+                                  style: meta,
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(width: 8),
-        FollowPill(sellerId: sellerId),
-      ],
-    );
-  }
-}
-
-/// Red signal and the viewer count, greyed while the synced state may be
-/// behind.
-class _ViewerPill extends ConsumerWidget {
-  const _ViewerPill({required this.liveId});
-
-  final String liveId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(liveSyncProvider(liveId)).value;
-    if (state == null) return const SizedBox.shrink();
-    final l10n = AppLocalizations.of(context);
-    final st = LiveRoomStyle.of(context);
-    return Semantics(
-      label: l10n.liveViewers(state.viewerCount),
-      child: Opacity(
-        key: const Key('syncedViewers'),
-        opacity: state.stale ? 0.5 : 1,
-        child: Container(
-          height: 40,
-          padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 12, 4),
-          decoration: ShapeDecoration(
-            color: st.glass,
-            shape: const StadiumBorder(),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: st.accent,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(Icons.bar_chart, size: 20, color: st.text),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                '${state.viewerCount}',
-                style: st.count.copyWith(color: st.text),
-              ),
-            ],
-          ),
-        ),
+          const SizedBox(width: 8),
+          FollowPill(sellerId: sellerId),
+        ],
       ),
     );
   }
@@ -500,7 +534,7 @@ class _GiveawayRow extends ConsumerWidget {
     if (teaser == null) return const SizedBox.shrink();
     // Leaves room on the right for the side buttons.
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 8 + _railWidth, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 8, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -626,9 +660,10 @@ class _GiveawayCard extends StatelessWidget {
 
 // -------------------------------------------------------------- side rail --
 
-/// The column down the right side: sound and settings in one tall box,
-/// then share (with its count), my order in this live, and the live shop
-/// (with its product count).
+/// The side column, like the seller's: the live shop (with its product
+/// count), my order in this live, share (with its count), then sound and
+/// settings in one tall box. It shrinks on a short screen instead of
+/// scrolling, so a swipe over it still moves the feed.
 class _SideRail extends ConsumerWidget {
   const _SideRail({
     required this.live,
@@ -650,7 +685,9 @@ class _SideRail extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final current = live;
-    if (current == null) return const SizedBox(width: _railWidth);
+    if (current == null) {
+      return const SizedBox(width: LiveRailButton.railWidth);
+    }
     final shares = ref.watch(liveShareCountProvider(current.id)).value ?? 0;
     final order = ref.watch(myOrderInLiveProvider(current.id)).value;
     final items = ref.watch(sellerItemsProvider(current.sellerId)).value;
@@ -661,117 +698,100 @@ class _SideRail extends ConsumerWidget {
       ref.watch(shopProvider(current.sellerId)).value?.logoUrl,
     );
     final st = LiveRoomStyle.of(context);
-    // Kept small (owner, 18 Dec).
     return SizedBox(
-      width: _railWidth,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 40,
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            decoration: BoxDecoration(
-              color: st.glass,
-              borderRadius: BorderRadius.circular(st.railRadius),
-            ),
+      width: LiveRailButton.railWidth,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.topCenter,
+        child: SizedBox(
+          width: LiveRailButton.railWidth,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 8),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                IconButton(
-                  key: const Key('liveSound'),
-                  tooltip: muted ? l10n.liveSoundOn : l10n.liveSoundOff,
-                  color: st.text,
-                  iconSize: _railIcon,
-                  visualDensity: VisualDensity.compact,
-                  isSelected: muted,
-                  icon: const Icon(Icons.volume_up),
-                  selectedIcon: const Icon(Icons.volume_off),
-                  onPressed: () => onMuted(!muted),
-                ),
-                SizedBox(
-                  width: 20,
-                  child: Divider(color: st.hairline, height: 8),
-                ),
-                IconButton(
-                  key: const Key('liveSettings'),
-                  tooltip: l10n.liveSettings,
-                  color: st.text,
-                  iconSize: _railIcon,
-                  visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.settings),
-                  onPressed: () => unawaited(
-                    _openSettings(context, chatHidden, onChatHidden),
+                LiveRailButton(
+                  key: const Key('openLiveShop'),
+                  icon: logo == null
+                      ? const Icon(Icons.storefront)
+                      : Container(
+                          width: 26,
+                          height: 26,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(6),
+                            image: DecorationImage(
+                              image: logo,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                  label: l10n.liveShopLabel,
+                  badge: '$products',
+                  onTap: () => unawaited(
+                    showLiveShop(context, liveId: current.id, asSeller: false),
                   ),
+                ),
+                LiveRailButton(
+                  key: const Key('liveWallet'),
+                  icon: const Icon(Icons.account_balance_wallet_outlined),
+                  label: l10n.liveWalletLabel,
+                  badge: order == null ? null : '${order.itemCount}',
+                  tooltip: order == null
+                      ? l10n.liveWalletTitle
+                      : l10n.orderRunning(
+                          order.itemCount,
+                          formatMillimes(order.subtotalMillimes),
+                        ),
+                  onTap: () => unawaited(
+                    showModalBottomSheet<void>(
+                      useRootNavigator: true,
+                      context: context,
+                      showDragHandle: true,
+                      // Tall enough for the order on a small phone.
+                      isScrollControlled: true,
+                      useSafeArea: true,
+                      builder: (_) => _WalletSheet(liveId: current.id),
+                    ),
+                  ),
+                ),
+                LiveRailButton(
+                  key: const Key('shareLive'),
+                  icon: const Icon(Icons.ios_share),
+                  label: l10n.liveShareLabel,
+                  badge: shares > 0 ? '$shares' : null,
+                  onTap: () => shareLiveLink(
+                    ref,
+                    l10n,
+                    liveId: current.id,
+                    name: current.title,
+                  ),
+                ),
+                LiveControlsPill(
+                  children: [
+                    IconButton(
+                      key: const Key('liveSound'),
+                      tooltip: muted ? l10n.liveSoundOn : l10n.liveSoundOff,
+                      style: LiveControlsPill.buttonStyle(st, selected: muted),
+                      isSelected: muted,
+                      icon: const Icon(Icons.volume_up),
+                      selectedIcon: const Icon(Icons.volume_off),
+                      onPressed: () => onMuted(!muted),
+                    ),
+                    IconButton(
+                      key: const Key('liveSettings'),
+                      tooltip: l10n.liveSettings,
+                      style: LiveControlsPill.buttonStyle(st),
+                      icon: const Icon(Icons.settings),
+                      onPressed: () => unawaited(
+                        _openSettings(context, chatHidden, onChatHidden),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 6),
-          _RailButton(
-            key: const Key('shareLive'),
-            icon: Icon(Icons.ios_share, color: st.text, size: _railIcon),
-            label: l10n.liveShareLabel,
-            badge: shares > 0 ? '$shares' : null,
-            onTap: () => shareLiveLink(
-              ref,
-              l10n,
-              liveId: current.id,
-              name: current.title,
-            ),
-          ),
-          _RailButton(
-            key: const Key('liveWallet'),
-            icon: Icon(
-              Icons.account_balance_wallet_outlined,
-              color: st.text,
-              size: _railIcon,
-            ),
-            label: l10n.liveWalletLabel,
-            badge: order == null ? null : '${order.itemCount}',
-            tooltip: order == null
-                ? l10n.liveWalletTitle
-                : l10n.orderRunning(
-                    order.itemCount,
-                    formatMillimes(order.subtotalMillimes),
-                  ),
-            onTap: () => unawaited(
-              showModalBottomSheet<void>(
-                useRootNavigator: true,
-                context: context,
-                showDragHandle: true,
-                // Tall enough for the order on a small phone.
-                isScrollControlled: true,
-                useSafeArea: true,
-                builder: (_) => _WalletSheet(liveId: current.id),
-              ),
-            ),
-          ),
-          _RailButton(
-            key: const Key('openLiveShop'),
-            icon: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: st.actionFill,
-                borderRadius: BorderRadius.circular(st.cardRadius),
-                image: logo == null
-                    ? null
-                    : DecorationImage(image: logo, fit: BoxFit.cover),
-              ),
-              child: logo == null
-                  ? Icon(
-                      Icons.storefront,
-                      color: st.onActionFill,
-                      size: _railIcon,
-                    )
-                  : null,
-            ),
-            label: l10n.liveShopLabel,
-            badge: '$products',
-            onTap: () => unawaited(
-              showLiveShop(context, liveId: current.id, asSeller: false),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -816,80 +836,6 @@ class _SideRail extends ConsumerWidget {
       );
     },
   );
-}
-
-class _RailButton extends StatelessWidget {
-  const _RailButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.badge,
-    this.tooltip,
-    super.key,
-  });
-
-  final Widget icon;
-  final String label;
-  final String? badge;
-  final String? tooltip;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final st = LiveRoomStyle.of(context);
-    final child = InkWell(
-      onTap: onTap,
-      customBorder: const StadiumBorder(),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Padding(padding: const EdgeInsets.all(2), child: icon),
-                if (badge case final b?)
-                  PositionedDirectional(
-                    top: -6,
-                    end: -10,
-                    child: Container(
-                      constraints: const BoxConstraints(minWidth: 18),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 5,
-                        vertical: 1,
-                      ),
-                      decoration: ShapeDecoration(
-                        color: st.actionFill,
-                        shape: const StadiumBorder(),
-                      ),
-                      child: Text(
-                        b,
-                        textAlign: TextAlign.center,
-                        style: st.tiny.copyWith(color: st.onActionFill),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.visible,
-              softWrap: false,
-              style: st.railLabel.copyWith(
-                color: st.text,
-                shadows: st.textShadow,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-    return tooltip == null
-        ? Semantics(button: true, label: label, child: child)
-        : Tooltip(message: tooltip, child: child);
-  }
 }
 
 /// "Commandeti": the buyer's running order in this live, or what buying
@@ -946,31 +892,6 @@ class _WalletSheet extends ConsumerWidget {
       ),
     );
   }
-}
-
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({
-    required this.icon,
-    required this.tooltip,
-    required this.onPressed,
-    super.key,
-  });
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: tooltip,
-    style: IconButton.styleFrom(
-      backgroundColor: LiveRoomStyle.of(context).glass,
-      foregroundColor: LiveRoomStyle.of(context).text,
-      fixedSize: const Size(40, 40),
-    ),
-    icon: Icon(icon, size: 26),
-    onPressed: onPressed,
-  );
 }
 
 // ----------------------------------------------------- the product on show --

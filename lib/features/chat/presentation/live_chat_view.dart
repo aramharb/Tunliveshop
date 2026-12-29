@@ -26,12 +26,17 @@ class LiveChatList extends ConsumerStatefulWidget {
     required this.liveId,
     required this.asSeller,
     this.onVideo = false,
+    this.scrollable = true,
     super.key,
   });
 
   final String liveId;
   final bool asSeller;
   final bool onVideo;
+
+  /// False in the Live tab's swipe feed: an up or down swipe over the
+  /// comments moves to another live, and the newest lines stay in view.
+  final bool scrollable;
 
   @override
   ConsumerState<LiveChatList> createState() => _LiveChatListState();
@@ -208,6 +213,9 @@ class _LiveChatListState extends ConsumerState<LiveChatList> {
                   key: const Key('chatList'),
                   // Newest at the bottom, next to the input.
                   reverse: true,
+                  physics: widget.scrollable
+                      ? null
+                      : const NeverScrollableScrollPhysics(),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   itemCount: lines.length,
                   itemBuilder: (context, i) {
