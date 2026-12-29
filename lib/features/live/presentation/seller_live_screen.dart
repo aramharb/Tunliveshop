@@ -278,7 +278,9 @@ class _SellerLayerState extends ConsumerState<_SellerLayer> {
                                           ),
                                       child: FaceMaskStatus(
                                         state: stream.faceMask,
-                                        onNoFace: stream.confirmNoFace,
+                                        reason: () => stream.faceMaskFailure,
+                                        onRetry: () =>
+                                            stream.setFaceMask(on: true),
                                       ),
                                     ),
                                   ),

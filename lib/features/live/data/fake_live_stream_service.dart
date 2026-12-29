@@ -73,9 +73,12 @@ class FakeLiveStreamService implements LiveStreamService {
     LiveConnectionState? state,
     LinkQuality? quality,
     FaceMaskState? faceMask,
+    String? faceMaskFailure,
   }) {
     final mask = _mask;
-    if (faceMask != null && mask is FakeFaceMask) mask.simulate(faceMask);
+    if (faceMask != null && mask is FakeFaceMask) {
+      mask.simulate(faceMask, failure: faceMaskFailure);
+    }
     if (state != null) _emit(state);
     if (quality != null && !_disposed) _quality.value = quality;
   }
@@ -189,7 +192,7 @@ class FakeLiveStreamService implements LiveStreamService {
   }
 
   @override
-  Future<void> confirmNoFace() => _mask.confirmNoFace();
+  String? get faceMaskFailure => _mask.failure;
 
   @override
   Future<void> sendEvent(String topic, List<int> payload) async {}

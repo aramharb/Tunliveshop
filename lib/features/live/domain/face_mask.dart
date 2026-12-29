@@ -11,20 +11,18 @@ enum FaceMaskState {
   /// Every face found is covered.
   masked,
 
-  /// No face found for a moment: the whole picture is blurred.
-  blurred,
-
-  /// The seller said no face is in the picture, and none is found.
+  /// Nobody found: only faces are covered, so the picture shows as it is
+  /// (owner, 29 Dec 2026).
   noFace,
 
-  /// The mask broke: the picture is black, never the real face.
+  /// The mask stopped: the picture stays on the last masked one, or black,
+  /// never the real face.
   failed;
 
   /// Reads the native side's word. An unknown one counts as [failed].
   static FaceMaskState fromWire(Object? value) => switch (value) {
     'off' => off,
     'masked' => masked,
-    'blurred' => blurred,
     'noFace' => noFace,
     _ => failed,
   };

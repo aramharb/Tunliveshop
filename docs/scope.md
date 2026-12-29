@@ -1,12 +1,12 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.8, 28 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.9, 29 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
 > choice in 2.2; v1.5 changes the buyer navigation in 14; v1.6 adds product tags
 > and subcategories in 18.6; v1.7 makes the photos of Accueil change by themselves,
 > 14; v1.8 adds buying and price offers outside a live in 2.10, 3.5, 3.6, 3.8
-> and 14). Written from the owner's
+> and 14; v1.9 makes the face mask cover only the face in 18.4). Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -1143,8 +1143,10 @@ Asked by the owner on 23 and 25 Dec 2026.
 
 - A seller can cover only their face with a cartoon face that follows the head, before
   and during a live. Hair, clothes, hands, products and the room stay real.
-- It is free and runs on the seller's phone. While it is on, a picture that could not
-  be masked is blurred or black, never the real one.
+- It is free and runs on the seller's phone. The mask covers only the face, never the
+  whole picture (owner, 29 Dec 2026). When no face is found, the picture shows as it
+  is and the seller sees a warning. If the mask stops, the picture stays paused on the
+  last masked one (or black if there is none), the seller sees why, and can try again.
 - Android first. On iPhone the button stays hidden until its native part is built.
 
 ## 18.5. Seller voice commands (added 22 Dec 2026, v1.1)
@@ -1195,3 +1197,6 @@ Asked for by the owner on 28 Dec 2026.
 - v1.8, 28 Dec 2026: buying ("Echri taw") and price offers ("Proposi soum", sent as a
   private message) outside a live, and the seller's shop page shown like Accueil
   (2.10, 3.5, 3.6, 3.8, 14).
+- v1.9, 29 Dec 2026: the face mask covers only the face; no more blurred or black
+  whole picture when no face is found, and a stopped mask pauses on the last masked
+  picture with its reason and a retry (18.4).

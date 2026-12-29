@@ -831,13 +831,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get faceMaskOffConfirm => 'سيرى الجميع وجهك. هل أنت متأكد؟';
 
   @override
-  String get faceMaskLost => 'لم نعد نرى وجهك، فأخفينا الصورة كلها';
+  String get faceMaskNoFace => 'لا أرى وجهك، قد يظهر';
 
   @override
-  String get faceMaskNoFace => 'وجهي ليس في الصورة';
-
-  @override
-  String get faceMaskFailed => 'توقف القناع، فأوقفنا الكاميرا حتى لا يظهر وجهك';
+  String get faceMaskFailed => 'توقف القناع، فأوقفنا الصورة حتى لا يظهر وجهك';
 
   @override
   String get linkExcellent => 'اتصال ممتاز';
