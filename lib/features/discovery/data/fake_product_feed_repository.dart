@@ -68,6 +68,12 @@ class FakeProductFeedRepository implements ProductFeedRepository {
     createdAt: _db.itemCreatedAt[item.id] ?? DateTime(2000),
     photoUrls: item.photoUrls.take(maxFeedPhotos).toList(),
     governorate: _db.shops[item.sellerId]?.governorate,
+    code: item.code,
+    category: item.category,
+    size: item.size,
+    color: item.color,
+    condition: item.condition,
+    description: item.description,
   );
 
   /// Newest first, then the highest id first.

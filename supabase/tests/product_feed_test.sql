@@ -41,7 +41,8 @@ declare
 begin
   if (select (array_agg(f.id order by f.n))[1:3]
       from public.product_feed() with ordinality
-        as f(id, seller_id, title, price_millimes, selling_method, photo_paths, created_at, governorate, n))
+        as f(id, seller_id, title, price_millimes, selling_method, photo_paths, created_at, governorate,
+          code, category, size, color, condition, description, n))
      <> array[a3, a2, a1] then
     raise exception 'newest first, only products on sale';
   end if;

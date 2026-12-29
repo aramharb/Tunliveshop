@@ -563,6 +563,24 @@ class AppLocalizationsAeb extends AppLocalizations {
   String get inventoryLowStock => '9rib youfa';
 
   @override
+  String get inventoryAvailable => 'Mawjoud';
+
+  @override
+  String get inventoryReserved => 'M7joz';
+
+  @override
+  String get inventorySold => 'Mabi3';
+
+  @override
+  String itemDeleteTitle(String code) {
+    return 'Nfasakh $code?';
+  }
+
+  @override
+  String get itemDeleteBody =>
+      'El produit yetna77a men el stock w men el boutique. Ma tnajjemch traja3ou.';
+
+  @override
   String get stockFilterInStock => 'Mawjoud';
 
   @override

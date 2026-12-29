@@ -1,6 +1,6 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.8, 28 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.11, 29 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
 > choice in 2.2; v1.5 changes the buyer navigation in 14; v1.6 adds product tags
@@ -126,6 +126,9 @@ All purchases are paid in cash upon delivery.
 - Search products by name or code.
 - Filter products by category, stock and selling method.
 - Monitor available, reserved and sold quantities.
+- Show each product of the stock as a ticket with all its data, its available,
+  reserved and sold counts, and edit and delete on it; delete asks first
+  (owner, 29 Dec 2026).
 - Receive low-stock notifications.
 - Automatically mark unavailable products as sold out.
 - Release unsold reserved stock after the live session.
@@ -1012,8 +1015,11 @@ A buyer must understand that winning an auction creates a purchase commitment, s
     "Echri taw" and "Proposi soum" (3.6, 3.5), also when there is no live. Auction
     products are still sold only in a live. A product with several photos shows them one
     after the other by itself.
-  - **Shop page:** each seller's page shows their products like Accueil: photos that
-    change by themselves and the price on each one. A product opens the same product page.
+  - **Shop page (owner, 29 Dec 2026):** each seller's page shows their products one
+    per row as tickets, in the same container as the seller's stock: photos that change
+    by themselves, the code, the name, the price, the category, size, colour,
+    condition and description, and "Echri taw" and the bookmark for a fixed-price
+    product. Never the seller's counts. A product opens the same product page.
   - **Live (owner, 29 Dec 2026):** the lives on air, one per screen, swiped up for the
     next one like short videos; the live on screen plays in place. A bar over the top
     holds the search, the category groups and subcategories, the filter sheet (tags,
@@ -1201,3 +1207,5 @@ Asked for by the owner on 28 Dec 2026.
   (2.10, 3.5, 3.6, 3.8, 14).
 - v1.10, 29 Dec 2026: the Live tab is a swipe feed of lives on air with a filter bar on
   top; upcoming lives and sellers open from that bar (14, 3.2).
+- v1.11, 29 Dec 2026: the seller's stock and the buyer's shop page show each product as a
+  ticket; edit and delete on each stock ticket, delete asks first (2.3, 14).

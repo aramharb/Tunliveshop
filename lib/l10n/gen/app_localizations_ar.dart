@@ -560,6 +560,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get inventoryLowStock => 'على وشك النفاد';
 
   @override
+  String get inventoryAvailable => 'متوفر';
+
+  @override
+  String get inventoryReserved => 'محجوز';
+
+  @override
+  String get inventorySold => 'مباع';
+
+  @override
+  String itemDeleteTitle(String code) {
+    return 'حذف $code؟';
+  }
+
+  @override
+  String get itemDeleteBody =>
+      'سيُحذف المنتج من المخزون ومن المتجر. لا يمكن التراجع عن ذلك.';
+
+  @override
   String get stockFilterInStock => 'متوفر';
 
   @override

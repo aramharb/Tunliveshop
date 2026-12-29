@@ -939,6 +939,36 @@ abstract class AppLocalizations {
   /// **'9rib youfa'**
   String get inventoryLowStock;
 
+  /// No description provided for @inventoryAvailable.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mawjoud'**
+  String get inventoryAvailable;
+
+  /// No description provided for @inventoryReserved.
+  ///
+  /// In aeb, this message translates to:
+  /// **'M7joz'**
+  String get inventoryReserved;
+
+  /// No description provided for @inventorySold.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mabi3'**
+  String get inventorySold;
+
+  /// No description provided for @itemDeleteTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Nfasakh {code}?'**
+  String itemDeleteTitle(String code);
+
+  /// No description provided for @itemDeleteBody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El produit yetna77a men el stock w men el boutique. Ma tnajjemch traja3ou.'**
+  String get itemDeleteBody;
+
   /// No description provided for @stockFilterInStock.
   ///
   /// In aeb, this message translates to:

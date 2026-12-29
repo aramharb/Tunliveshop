@@ -219,6 +219,18 @@
   },
   "inventorySoldOut": "Wfa",
   "inventoryLowStock": "9rib youfa",
+  "inventoryAvailable": "Mawjoud",
+  "inventoryReserved": "M7joz",
+  "inventorySold": "Mabi3",
+  "itemDeleteTitle": "Nfasakh {code}?",
+  "@itemDeleteTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "itemDeleteBody": "El produit yetna77a men el stock w men el boutique. Ma tnajjemch traja3ou.",
   "stockFilterInStock": "Mawjoud",
   "itemStatusDraft": "Brouillon",
   "itemStatusActive": "Ma7loul",

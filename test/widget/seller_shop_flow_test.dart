@@ -81,22 +81,31 @@ void main() {
   void thirtyProducts() {
     final base = db.items['s2-1']!;
     for (var i = 10; i < 36; i++) {
-      db.items['x$i'] = base.copyWith(id: 'x$i', title: 'Sbadri $i');
+      db.items['x$i'] = base.copyWith(id: 'x$i', code: i, title: 'Sbadri $i');
       db.itemCreatedAt['x$i'] = db.clock();
     }
   }
 
   group('shop page', () {
-    testWidgets('30 products, two per row: more on scroll, only of this '
-        'seller', (tester) async {
+    testWidgets('30 products, one ticket per row: more on scroll, only of '
+        'this seller', (tester) async {
       thirtyProducts();
       await start(tester, AppRoutes.shopFor('s2'));
+      final first = tester.getRect(_key('product-x35'));
+      // The whole width of the page, one under the other.
+      expect(first.width, 360);
+      await tester.drag(shopList(), Offset(0, -first.height));
+      await tester.pumpAndSettle();
       final a = tester.getRect(_key('product-x35'));
       final b = tester.getRect(_key('product-x34'));
-      expect(a.top, b.top);
-      expect(b.right, 360);
+      expect(b.left, a.left);
+      expect(b.top, greaterThanOrEqualTo(a.bottom));
+      expect(
+        find.descendant(of: _key('product-x35'), matching: find.text('#035')),
+        findsOneWidget,
+      );
       // High on the page, even with the wide letters of the test font.
-      expect(a.top, lessThan(600));
+      expect(first.top, lessThan(600));
       expect(feed.queries, hasLength(1));
       expect(find.text('120 DT'), findsWidgets);
 
@@ -131,6 +140,7 @@ void main() {
       expect(find.text('Men 15 DT'), findsOneWidget);
       expect(_key('product-s2-1'), findsNothing);
       expect(_key('product-s2-2'), findsNothing);
+      await scrollTo(tester, _key('product-s2-4'));
       await _tap(tester, 'product-s2-4');
       expect(_key('productPage'), findsOneWidget);
       expect(find.text('Sabbat 3ers dhahbi'), findsOneWidget);
@@ -152,8 +162,12 @@ void main() {
         final card = _key('product-s2-1');
         for (final path in paths) {
           File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
-          final context = tester.element(card);
-          final width = tester.getSize(card).width;
+          final photo = find.descendant(
+            of: card,
+            matching: find.byType(ProductPhoto),
+          );
+          final context = tester.element(photo.first);
+          final width = tester.getSize(photo.first).width;
           await precacheImage(
             ProductPhoto.imageFor(context, path, width)!,
             context,

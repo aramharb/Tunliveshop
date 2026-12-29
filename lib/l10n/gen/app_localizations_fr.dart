@@ -562,6 +562,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get inventoryLowStock => 'Bientôt épuisé';
 
   @override
+  String get inventoryAvailable => 'Disponible';
+
+  @override
+  String get inventoryReserved => 'Réservé';
+
+  @override
+  String get inventorySold => 'Vendu';
+
+  @override
+  String itemDeleteTitle(String code) {
+    return 'Supprimer $code ?';
+  }
+
+  @override
+  String get itemDeleteBody =>
+      'Le produit sera retiré du stock et de la boutique. Impossible d’annuler.';
+
+  @override
   String get stockFilterInStock => 'En stock';
 
   @override

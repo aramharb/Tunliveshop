@@ -20,12 +20,14 @@ import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/reviews/presentation/review_providers.dart';
 import 'package:souk_live/features/reviews/presentation/review_widgets.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
+import 'package:souk_live/features/shop/presentation/shop_product_ticket.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
 import 'package:souk_live/features/social/presentation/social_widgets.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Public shop page (scope 2.2, 3.3, 14): who the seller is and their lives,
-/// then two tabs: the products like Accueil, and everything about the shop.
+/// then two tabs: the products, one ticket each, and everything about the
+/// shop.
 /// The products never end while scrolling, so the rest is not under them.
 class ShopScreen extends ConsumerWidget {
   const ShopScreen({required this.sellerId, super.key});
@@ -172,6 +174,8 @@ class _ShopBodyState extends ConsumerState<_ShopBody> {
                     state: state,
                     onRetry: () => unawaited(feed.retry()),
                     emptyText: l10n.shopNoProducts,
+                    ticket: (product, i) =>
+                        ShopProductTicket(product: product, index: i),
                   ),
                 SliverPadding(
                   padding: EdgeInsets.only(

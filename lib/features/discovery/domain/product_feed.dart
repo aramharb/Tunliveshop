@@ -11,7 +11,8 @@ const int newProductDays = 7;
 /// The feed sends at most this many photos per product.
 const int maxFeedPhotos = 5;
 
-/// A product as a card of the Accueil shows it (scope 14). For an auction,
+/// A product as a card of the Accueil or a ticket of a shop page shows it
+/// (scope 14). For an auction,
 /// [priceMillimes] is the starting price.
 @freezed
 abstract class FeedProduct with _$FeedProduct {
@@ -28,6 +29,15 @@ abstract class FeedProduct with _$FeedProduct {
 
     /// Where the seller's shop is; null when the seller has not said.
     Governorate? governorate,
+
+    /// The details a buyer sees on a shop page ticket (owner, 29 Dec 2026).
+    /// Null when the seller did not give them.
+    int? code,
+    String? category,
+    String? size,
+    String? color,
+    ItemCondition? condition,
+    String? description,
   }) = _FeedProduct;
 }
 

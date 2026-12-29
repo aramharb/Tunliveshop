@@ -562,6 +562,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventoryLowStock => 'Low stock';
 
   @override
+  String get inventoryAvailable => 'Available';
+
+  @override
+  String get inventoryReserved => 'Reserved';
+
+  @override
+  String get inventorySold => 'Sold';
+
+  @override
+  String itemDeleteTitle(String code) {
+    return 'Delete $code?';
+  }
+
+  @override
+  String get itemDeleteBody =>
+      'The product leaves your stock and your shop. This cannot be undone.';
+
+  @override
   String get stockFilterInStock => 'In stock';
 
   @override

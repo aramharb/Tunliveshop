@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/discovery/domain/product_feed.dart';
 import 'package:souk_live/features/discovery/presentation/market_product_card.dart';
 import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
@@ -13,12 +14,14 @@ const double _gap = 4;
 /// The next page is asked for this many pixels before the end.
 const double feedLoadAhead = 600;
 
-/// A product feed (Accueil, shop page): the grid of cards and what comes
-/// under it, or loading, empty and error with a retry.
+/// A product feed (Accueil, shop page): the grid of cards, or one [ticket]
+/// per row when given, and what comes under it, or loading, empty and error
+/// with a retry.
 List<Widget> productFeedSlivers({
   required MarketState state,
   required VoidCallback onRetry,
   required String emptyText,
+  Widget Function(FeedProduct product, int index)? ticket,
 }) {
   final products = state.products;
   if (products.isEmpty) {
@@ -43,24 +46,30 @@ List<Widget> productFeedSlivers({
     ];
   }
   return [
-    SliverLayoutBuilder(
-      builder: (context, constraints) {
-        final all = constraints.crossAxisExtent;
-        // Two per row on a phone, more on a tablet.
-        final columns = max(2, all ~/ 300);
-        final width = (all - _gap * (columns - 1)) / columns;
-        return SliverGrid.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: columns,
-            crossAxisSpacing: _gap,
-            mainAxisExtent: MarketProductCard.heightFor(context, width),
-          ),
-          itemCount: products.length,
-          itemBuilder: (context, i) =>
-              MarketProductCard(product: products[i], width: width, index: i),
-        );
-      },
-    ),
+    if (ticket != null)
+      SliverList.builder(
+        itemCount: products.length,
+        itemBuilder: (context, i) => ticket(products[i], i),
+      )
+    else
+      SliverLayoutBuilder(
+        builder: (context, constraints) {
+          final all = constraints.crossAxisExtent;
+          // Two per row on a phone, more on a tablet.
+          final columns = max(2, all ~/ 300);
+          final width = (all - _gap * (columns - 1)) / columns;
+          return SliverGrid.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              crossAxisSpacing: _gap,
+              mainAxisExtent: MarketProductCard.heightFor(context, width),
+            ),
+            itemCount: products.length,
+            itemBuilder: (context, i) =>
+                MarketProductCard(product: products[i], width: width, index: i),
+          );
+        },
+      ),
     SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.all(16),
