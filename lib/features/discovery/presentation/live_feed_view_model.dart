@@ -10,7 +10,9 @@ import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/discovery/domain/text_match.dart';
 import 'package:souk_live/features/discovery/presentation/lives_screen.dart';
+import 'package:souk_live/features/discovery/presentation/near_buyer.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
 
 part 'live_feed_view_model.freezed.dart';
 part 'live_feed_view_model.g.dart';
@@ -43,7 +45,8 @@ abstract class LiveFeedState with _$LiveFeedState {
 /// server, one page at a time, like Discover (FE-22). Without a search the
 /// buyer's picks come first (P3-03), then the server's order (most viewers).
 @Riverpod(keepAlive: true)
-class LiveFeedViewModel extends _$LiveFeedViewModel {
+class LiveFeedViewModel extends _$LiveFeedViewModel
+    with NearBuyer<LiveFeedState> {
   static const Duration debounce = Duration(milliseconds: 300);
 
   Timer? _debounce;
@@ -52,8 +55,23 @@ class LiveFeedViewModel extends _$LiveFeedViewModel {
   @override
   LiveFeedState build() {
     ref.onDispose(() => _debounce?.cancel());
-    Future.microtask(refresh);
+    startNearBuyer();
     return const LiveFeedState();
+  }
+
+  @override
+  Governorate? get shownGovernorate => state.filter.governorate;
+
+  @override
+  Future<void> reload() => refresh();
+
+  @override
+  void putGovernorate(Governorate? governorate) {
+    if (governorate == state.filter.governorate) return;
+    state = state.copyWith(
+      filter: state.filter.copyWith(governorate: governorate, page: 1),
+      filterGeneration: state.filterGeneration + 1,
+    );
   }
 
   void setQuery(String query) {
@@ -69,8 +87,10 @@ class LiveFeedViewModel extends _$LiveFeedViewModel {
 
   /// Edits the filter and loads the feed again from its first live.
   void change(LiveFilter Function(LiveFilter filter) edit) {
-    final next = edit(state.filter).copyWith(page: 1);
+    var next = edit(state.filter).copyWith(page: 1);
+    if (next.governorate != state.filter.governorate) governorateChosen();
     if (next == state.filter) return;
+    next = next.copyWith(governorate: startingGovernorate(next.governorate));
     state = state.copyWith(
       filter: next,
       filterGeneration: state.filterGeneration + 1,
@@ -81,6 +101,7 @@ class LiveFeedViewModel extends _$LiveFeedViewModel {
   /// A whole new filter (from the filter sheet).
   void applyFilter(LiveFilter filter) {
     _debounce?.cancel();
+    governorateChosen();
     change((_) => filter);
   }
 
@@ -115,12 +136,20 @@ class LiveFeedViewModel extends _$LiveFeedViewModel {
           filter.copyWith(status: LiveStatus.live, page: page),
           labels: labels,
         );
-    // Picks only reorder the plain feed, never a search's answers.
-    final picks = reset && !hasSearch(filter)
+    // Picks only reorder the plain feed, never a search's answers. The
+    // buyer's own governorate, put there by the app, is not a search.
+    final searched = isDefaultGovernorate
+        ? filter.copyWith(governorate: null)
+        : filter;
+    final picks = reset && !hasSearch(searched)
         ? await _picks()
         : const <Recommendation>[];
     // A newer load started meanwhile: drop this answer.
     if (!ref.mounted || generation != _generation) return;
+    if (result case Ok(:final value)
+        when reset && value.items.isEmpty && widenDefault()) {
+      return _load(reset: true);
+    }
     switch (result) {
       case Ok(:final value):
         final rank = {for (final (i, r) in picks.indexed) r.liveId: i};

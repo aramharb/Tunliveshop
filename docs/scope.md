@@ -1,6 +1,6 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.12, 29 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.13, 29 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
 > choice in 2.2; v1.5 changes the buyer navigation in 14; v1.6 adds product tags
@@ -1027,6 +1027,11 @@ A buyer must understand that winning an auction creates a purchase commitment, s
     messages. The upcoming lives and the seller lists open from a button in that bar,
     and from the last page after the last live.
   - **Lawwej:** search and filters (unchanged).
+  - **Location default (owner, 29 Dec 2026):** Accueil, Live and Lawwej open on the
+    governorate of the buyer's default delivery address, and follow it when it changes.
+    A governorate the buyer picks, or "Kol el wilayet", then stays on that screen.
+    Without an address they open on every governorate, and when nothing at all is found
+    near the buyer they show every governorate instead of an empty page.
   - **Profil:** lists every seller the buyer follows ("Suivies") and opens the saved
     page (followed sellers' lives, saved lives, products and searches). There is no
     Following tab any more.
@@ -1213,3 +1218,5 @@ Asked for by the owner on 28 Dec 2026.
   screen and the controls float over it (top bar, viewer, timer and connection pills,
   side column, comments in a see-through box, product and buttons at the bottom); every
   buyer feature stays, with no seller controls (14).
+- v1.13, 29 Dec 2026: the location filter of Accueil, Live and Lawwej starts on the
+  governorate of the buyer's default address (14).

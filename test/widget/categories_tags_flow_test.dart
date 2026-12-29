@@ -53,6 +53,7 @@ Future<FakeBackend> _start(
   await pumpApp(
     tester,
     db,
+    nearBuyer: false,
     signInAsSeller: asSeller,
     overrides: [
       savedLanguageProvider.overrideWithValue(language),

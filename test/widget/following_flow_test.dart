@@ -18,6 +18,7 @@ void main() {
     await pumpApp(
       tester,
       db,
+      nearBuyer: false,
       signInAsSeller: false,
       overrides: [shareServiceProvider.overrideWithValue(share)],
     );

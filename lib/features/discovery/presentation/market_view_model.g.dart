@@ -90,7 +90,7 @@ final class MarketViewModelProvider
   }
 }
 
-String _$marketViewModelHash() => r'0d39bff8c1266c8058fb9f0646f002bb7052dfa4';
+String _$marketViewModelHash() => r'91d74912b51dd049949d6564f6d2f97a007e1335';
 
 /// The product feed of the Accueil (scope 14).
 

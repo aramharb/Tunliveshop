@@ -141,7 +141,7 @@ void main() {
           // Already there: the picked tab of the bar and the picked pill.
           except: (button) =>
               _isCurrentTab(tester, button) ||
-              name == 'Accueil' && button.startsWith('marketDiscover ') ||
+              name == 'Accueil' && button.startsWith('marketLocal ') ||
               name == 'Live' && button.startsWith('feedCategory-all ') ||
               // The heart floats up and is gone once things settle;
               // chat_flow_test checks that it counts.

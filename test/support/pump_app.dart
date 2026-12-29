@@ -11,13 +11,17 @@ import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/discovery/presentation/live_feed_view_model.dart';
 import 'package:souk_live/features/discovery/presentation/lives_screen.dart';
+import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
 
 /// Starts the whole app in mock mode over [db] with a tall phone-sized
 /// screen, and signs in with the dev button when [signInAsSeller] is set.
+/// With [nearBuyer] off the lists open on every governorate, as for a buyer
+/// without an address.
 Future<void> pumpApp(
   WidgetTester tester,
   FakeBackend db, {
   bool? signInAsSeller,
+  bool nearBuyer = true,
   List<Override> overrides = const [],
 }) async {
   tester.view
@@ -30,6 +34,7 @@ Future<void> pumpApp(
         appEnvProvider.overrideWithValue(const AppEnv(mode: AppMode.mock)),
         fakeBackendProvider.overrideWithValue(db),
         useDeviceCameraProvider.overrideWithValue(false),
+        if (!nearBuyer) buyerGovernorateProvider.overrideWithValue(null),
         ...overrides,
       ],
       child: const SoukLiveApp(),

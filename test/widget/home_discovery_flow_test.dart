@@ -14,7 +14,7 @@ void main() {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
     db.follows['b2'] = {'s2'};
-    await pumpApp(tester, db, signInAsSeller: false);
+    await pumpApp(tester, db, signInAsSeller: false, nearBuyer: false);
     await openLives(tester);
 
     // Dar Zina (s5) opened this week; Sabbat Sami (s2) has a follower.

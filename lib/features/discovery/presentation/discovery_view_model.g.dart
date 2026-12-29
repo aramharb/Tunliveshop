@@ -54,7 +54,7 @@ final class DiscoveryViewModelProvider
 }
 
 String _$discoveryViewModelHash() =>
-    r'806e97e228a0ee9cd5dfe00cb970c5c444d449f5';
+    r'9e725b176866b6a87c5968ed69e517ff1813fced';
 
 /// Search and filter across lives and products, two lists that load and
 /// fail on their own. Typing is debounced 300 ms and every

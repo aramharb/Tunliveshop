@@ -121,7 +121,7 @@ void main() {
   }
 
   Future<void> start(WidgetTester tester) =>
-      pumpApp(tester, db, signInAsSeller: false);
+      pumpApp(tester, db, signInAsSeller: false, nearBuyer: false);
 
   testWidgets('1, 2, 3, then 1 again', (tester) async {
     await start(tester);

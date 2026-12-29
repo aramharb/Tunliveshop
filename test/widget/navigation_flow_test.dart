@@ -17,7 +17,7 @@ void main() {
   ) async {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
-    await pumpApp(tester, db, signInAsSeller: false);
+    await pumpApp(tester, db, signInAsSeller: false, nearBuyer: false);
     expect(_labels(tester), [
       'Accueil',
       'Live',
