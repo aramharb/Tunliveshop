@@ -6,7 +6,7 @@ import 'package:souk_live/features/discovery/presentation/for_you_providers.dart
 import 'package:souk_live/features/discovery/presentation/market_product_card.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// "Lik inti" at the top of the Accueil (P4-20): a row of products picked
+/// "Lik inti" at the top of the Accueil (P4-21): a row of products picked
 /// from the buyer's searches and views, swiped sideways. Hidden while it
 /// first loads, when it fails and when nothing is on sale for them, so the
 /// feed under it always shows.

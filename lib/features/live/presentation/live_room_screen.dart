@@ -81,7 +81,7 @@ class _LiveRoomScreenState extends ConsumerState<LiveRoomScreen> {
   @override
   void initState() {
     super.initState();
-    // Watching a live feeds "Lik inti" (P4-20).
+    // Watching a live feeds "Lik inti" (P4-21).
     recordBrowseFrom(ref, BrowseKind.live, liveId: liveId);
   }
 

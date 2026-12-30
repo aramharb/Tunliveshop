@@ -12,7 +12,7 @@ import 'package:souk_live/features/discovery/domain/product_feed.dart';
 
 part 'for_you_providers.g.dart';
 
-/// "Lik inti" on the Accueil (P4-20): products picked from the buyer's
+/// "Lik inti" on the Accueil (P4-21): products picked from the buyer's
 /// searches, views, bookmarks, purchases and followed sellers.
 @Riverpod(retry: _noRetry)
 Future<List<FeedProduct>> forYouProducts(Ref ref) async {

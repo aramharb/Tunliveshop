@@ -173,12 +173,12 @@ final class LiveRepositoryProvider
 
 String _$liveRepositoryHash() => r'30196402ddadd77c44ecd13a208782847f5b31a8';
 
-/// Each buyer's own searches and views, and "Lik inti" (P4-20).
+/// Each buyer's own searches and views, and "Lik inti" (P4-21).
 
 @ProviderFor(browsingRepository)
 final browsingRepositoryProvider = BrowsingRepositoryProvider._();
 
-/// Each buyer's own searches and views, and "Lik inti" (P4-20).
+/// Each buyer's own searches and views, and "Lik inti" (P4-21).
 
 final class BrowsingRepositoryProvider
     extends
@@ -188,7 +188,7 @@ final class BrowsingRepositoryProvider
           BrowsingRepository
         >
     with $Provider<BrowsingRepository> {
-  /// Each buyer's own searches and views, and "Lik inti" (P4-20).
+  /// Each buyer's own searches and views, and "Lik inti" (P4-21).
   BrowsingRepositoryProvider._()
     : super(
         from: null,

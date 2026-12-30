@@ -111,6 +111,9 @@ void main() {
         ...overrides,
       ],
     );
+    // Every governorate, not only the buyer's.
+    await tester.tap(_key('marketDiscover'));
+    await tester.pumpAndSettle();
     // A small phone.
     tester.view.physicalSize = const Size(1080, 1920);
     await tester.pumpAndSettle();

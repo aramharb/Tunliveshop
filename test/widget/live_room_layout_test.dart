@@ -25,7 +25,13 @@ Future<void> _openLive(
   FakeBackend db, {
   List<Override> overrides = const [],
 }) async {
-  await pumpApp(tester, db, signInAsSeller: false, overrides: overrides);
+  await pumpApp(
+    tester,
+    db,
+    signInAsSeller: false,
+    nearBuyer: false,
+    overrides: overrides,
+  );
   // The full-screen room, opened from Discover (the Live tab's feed shows
   // it without the leave button).
   await tester.tap(find.text('Lawwej'));

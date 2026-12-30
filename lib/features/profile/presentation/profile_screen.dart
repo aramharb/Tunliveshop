@@ -199,7 +199,7 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
-/// Asks, then deletes the buyer's searches and views (P4-20): "Lik inti"
+/// Asks, then deletes the buyer's searches and views (P4-21): "Lik inti"
 /// and the Live order then start again from bookmarks, purchases and
 /// followed sellers.
 Future<void> _clearHistory(

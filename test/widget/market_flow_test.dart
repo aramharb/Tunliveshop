@@ -53,6 +53,10 @@ void main() {
         ...overrides,
       ],
     );
+    if (asSeller) return;
+    // Every governorate: near_buyer_flow_test checks where the lists open.
+    feed.queries.clear();
+    await _tap(tester, 'marketDiscover');
   }
 
   setUp(() {

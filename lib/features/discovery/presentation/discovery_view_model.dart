@@ -9,7 +9,9 @@ import 'package:souk_live/core/ui/label_index.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/domain/text_match.dart';
 import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
+import 'package:souk_live/features/discovery/presentation/near_buyer.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 part 'discovery_view_model.freezed.dart';
@@ -37,7 +39,8 @@ abstract class DiscoveryState with _$DiscoveryState {
 /// filter goes to the server, one page at a time (FE-22). Kept alive so a
 /// saved search opened from the saved page is there when Discover shows.
 @Riverpod(keepAlive: true)
-class DiscoveryViewModel extends _$DiscoveryViewModel {
+class DiscoveryViewModel extends _$DiscoveryViewModel
+    with NearBuyer<DiscoveryState> {
   static const Duration debounce = Duration(milliseconds: 300);
 
   Timer? _debounce;
@@ -47,8 +50,22 @@ class DiscoveryViewModel extends _$DiscoveryViewModel {
   @override
   DiscoveryState build() {
     ref.onDispose(() => _debounce?.cancel());
-    Future.microtask(refresh);
+    startNearBuyer();
     return const DiscoveryState();
+  }
+
+  @override
+  Governorate? get shownGovernorate => state.filter.governorate;
+
+  @override
+  Future<void> reload() => refresh();
+
+  @override
+  void putGovernorate(Governorate? governorate) {
+    if (governorate == state.filter.governorate) return;
+    state = state.copyWith(
+      filter: state.filter.copyWith(governorate: governorate, page: 1),
+    );
   }
 
   void setQuery(String query) {
@@ -62,8 +79,12 @@ class DiscoveryViewModel extends _$DiscoveryViewModel {
   /// Edits the current filter and searches again. Words still being typed
   /// are kept.
   void change(LiveFilter Function(LiveFilter filter) edit) {
-    state = state.copyWith(filter: edit(state.filter).copyWith(page: 1));
-    // What the buyer looks for feeds "Lik inti" (P4-20).
+    final next = edit(state.filter).copyWith(page: 1);
+    if (next.governorate != state.filter.governorate) governorateChosen();
+    state = state.copyWith(
+      filter: next.copyWith(governorate: startingGovernorate(next.governorate)),
+    );
+    // What the buyer looks for feeds "Lik inti" (P4-21).
     recordSearch(ref, state.filter);
     unawaited(refresh());
   }
@@ -71,11 +92,26 @@ class DiscoveryViewModel extends _$DiscoveryViewModel {
   /// Opens a saved search (P3-01).
   void applyFilter(LiveFilter filter) {
     _debounce?.cancel();
+    governorateChosen();
     change((_) => filter);
   }
 
-  Future<void> refresh() =>
-      Future.wait([_loadLives(reset: true), _loadProducts(reset: true)]);
+  Future<void> refresh() async {
+    final lives = _livesGeneration + 1;
+    final products = _productsGeneration + 1;
+    await Future.wait([_loadLives(reset: true), _loadProducts(reset: true)]);
+    // Something newer was asked meanwhile, or one of the lists failed.
+    if (!ref.mounted ||
+        lives != _livesGeneration ||
+        products != _productsGeneration ||
+        state.failure != null ||
+        state.productsFailure != null) {
+      return;
+    }
+    if (state.lives.isEmpty && state.products.isEmpty && widenDefault()) {
+      await refresh();
+    }
+  }
 
   Future<void> loadMore() async {
     if (state.loading || state.nextPage == null) return;

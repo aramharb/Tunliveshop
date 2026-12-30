@@ -10,7 +10,7 @@ import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/social/domain/social.dart';
 
-/// P4-20: each buyer's own searches and views, and "Lik inti" picked from
+/// P4-21: each buyer's own searches and views, and "Lik inti" picked from
 /// them. Same rules as `record_browse` and `for_you_products` in SQL.
 void main() {
   var now = DateTime(2026, 12, 29, 20);

@@ -14,7 +14,7 @@ void main() {
     final db = FakeBackend(latency: Duration.zero);
     addTearDown(db.dispose);
     final id = await deliveredOrder(db);
-    await pumpApp(tester, db, signInAsSeller: false);
+    await pumpApp(tester, db, signInAsSeller: false, nearBuyer: false);
 
     await tester.tap(find.text('Commandes'));
     await tester.pumpAndSettle();

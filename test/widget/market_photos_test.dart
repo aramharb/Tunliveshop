@@ -125,6 +125,7 @@ void main() {
     tester,
     db,
     signInAsSeller: false,
+    nearBuyer: false,
     // The grid alone; "Lik inti" has its own tests.
     overrides: [forYouProductsProvider.overrideWith((ref) async => const [])],
   );

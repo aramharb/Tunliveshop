@@ -7,6 +7,7 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/return_listener.dart';
 import 'package:souk_live/features/discovery/domain/product_feed.dart';
+import 'package:souk_live/features/discovery/presentation/near_buyer.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/profile/presentation/profile_providers.dart';
 
@@ -35,19 +36,50 @@ abstract class MarketState with _$MarketState {
 
 /// The product feed of the Accueil (scope 14).
 @riverpod
-class MarketViewModel extends _$MarketViewModel with ProductFeedPager {
+class MarketViewModel extends _$MarketViewModel
+    with ProductFeedPager, NearBuyer<MarketState> {
   @override
-  MarketState build() => open();
+  MarketState build() {
+    startNearBuyer();
+    return const MarketState();
+  }
+
+  @override
+  Governorate? get shownGovernorate => state.filter.governorate;
+
+  @override
+  void putGovernorate(Governorate? governorate) {
+    if (governorate == state.filter.governorate) return;
+    _loadedAt = null;
+    state = MarketState(
+      filter: state.filter.copyWith(governorate: governorate),
+    );
+  }
+
+  @override
+  Future<void> reload() => _load(reset: true);
 
   /// Découvrir: everything, newest first.
-  void showAll() => _apply(const ProductFeedFilter());
+  void showAll() {
+    governorateChosen();
+    _apply(const ProductFeedFilter());
+  }
 
   /// Locale: the products of one governorate, in the category already picked.
-  void showGovernorate(Governorate governorate) =>
-      _apply(state.filter.copyWith(governorate: governorate));
+  void showGovernorate(Governorate governorate) {
+    governorateChosen();
+    _apply(state.filter.copyWith(governorate: governorate));
+  }
 
-  void setCategory(String? category) =>
-      _apply(state.filter.copyWith(category: category));
+  void setCategory(String? category) => _apply(
+    state.filter.copyWith(
+      category: category,
+      governorate: startingGovernorate(state.filter.governorate),
+    ),
+  );
+
+  @override
+  bool widenEmpty() => widenDefault();
 }
 
 /// Loads a product feed (Accueil, shop page): every filter is a new server
@@ -68,6 +100,10 @@ mixin ProductFeedPager on AnyNotifier<MarketState, MarketState> {
     unawaited(Future.microtask(() => _load(reset: true)));
     return MarketState(filter: filter);
   }
+
+  /// Whether an empty first page changed the filter and is loaded again.
+  @protected
+  bool widenEmpty() => false;
 
   Future<void> refresh() => _load(reset: true);
 
@@ -137,6 +173,10 @@ mixin ProductFeedPager on AnyNotifier<MarketState, MarketState> {
         .load(state.filter, after: reset ? null : state.next);
     // A newer query started meanwhile: drop this answer.
     if (!ref.mounted || generation != _generation) return;
+    if (result case Ok(:final value)
+        when reset && value.products.isEmpty && widenEmpty()) {
+      return _load(reset: true);
+    }
     if (reset && result is Ok) _loadedAt = _now();
     state = switch (result) {
       Ok(:final value) => state.copyWith(

@@ -7095,7 +7095,7 @@ abstract class AppLocalizations {
   /// **'Men {price}'**
   String priceFrom(String price);
 
-  /// Title of the row of products picked from the buyer's searches and views (P4-20)
+  /// Title of the row of products picked from the buyer's searches and views (P4-21)
   ///
   /// In aeb, this message translates to:
   /// **'Lik inti'**

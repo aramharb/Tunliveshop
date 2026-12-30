@@ -1,4 +1,4 @@
--- P4-20: "Lik inti" from each buyer's searches and opened products, lives
+-- P4-21: "Lik inti" from each buyer's searches and opened products, lives
 -- and shops (owner, 29 Dec 2026; scope 3.2 and 4.4).
 --
 -- Each buyer's history is theirs alone: they read only their own rows, add

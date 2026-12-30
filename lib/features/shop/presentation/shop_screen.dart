@@ -87,7 +87,7 @@ class _ShopBodyState extends ConsumerState<_ShopBody> {
   @override
   void initState() {
     super.initState();
-    // Opening a shop feeds "Lik inti" (P4-20).
+    // Opening a shop feeds "Lik inti" (P4-21).
     recordBrowseFrom(ref, BrowseKind.shop, sellerId: widget.sellerId);
   }
 

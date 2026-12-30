@@ -53,7 +53,7 @@ final class LiveFeedViewModelProvider
   }
 }
 
-String _$liveFeedViewModelHash() => r'54e1ce2da65ed007d7ec6c62b748182542c67a05';
+String _$liveFeedViewModelHash() => r'cd3ce3b9b0497aaf07a0824f448a8112853445af';
 
 /// The Live tab's swipe feed: lives on air, one per screen, narrowed by the
 /// top bar's search, category and filter sheet. Every filter goes to the

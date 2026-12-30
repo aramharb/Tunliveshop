@@ -83,7 +83,7 @@ LiveRepository liveRepository(Ref ref) => ref.watch(appEnvProvider).usesFakeData
     ? FakeLiveRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
-/// Each buyer's own searches and views, and "Lik inti" (P4-20).
+/// Each buyer's own searches and views, and "Lik inti" (P4-21).
 @Riverpod(keepAlive: true)
 BrowsingRepository browsingRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData

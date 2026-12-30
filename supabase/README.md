@@ -47,7 +47,7 @@ keys exist.
   offer steps in `messages`, ADR 0021), and each buyer's own searches and views
   with the products picked from them (`browsing_events`, `record_browse`,
   `for_you_products`, `clear_browsing_history`, history in `recommended_lives`,
-  P4-20).
+  P4-21).
 
   Trust work for the owner (SQL editor):
   `select * from fraud_flags where not reviewed order by created_at desc;`,

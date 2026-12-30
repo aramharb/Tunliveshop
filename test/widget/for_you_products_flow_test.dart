@@ -15,7 +15,7 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.pumpAndSettle();
 }
 
-/// P4-20: "Lik inti" on the Accueil, the steps it learns from, and
+/// P4-21: "Lik inti" on the Accueil, the steps it learns from, and
 /// clearing them from the profile.
 void main() {
   late FakeBackend db;
@@ -29,7 +29,7 @@ void main() {
 
   testWidgets('a new buyer sees "Lik inti" above the grid', (tester) async {
     addTearDown(db.dispose);
-    await pumpApp(tester, db, signInAsSeller: false);
+    await pumpApp(tester, db, signInAsSeller: false, nearBuyer: false);
     expect(_key('forYouStrip'), findsOneWidget);
     expect(find.text('Lik inti'), findsOneWidget);
     expect(_key('forYouProduct-s5-1'), findsOneWidget);
@@ -41,17 +41,22 @@ void main() {
     );
   });
 
-  testWidgets('a filter hides the row', (tester) async {
+  testWidgets('a category hides the row; the governorate alone keeps it', (
+    tester,
+  ) async {
     addTearDown(db.dispose);
+    // The Accueil opens on the buyer's own governorate (P4-20).
     await pumpApp(tester, db, signInAsSeller: false);
-    await _tap(tester, 'marketLocal');
+    expect(_key('forYouStrip'), findsOneWidget);
+    await _tap(tester, 'marketMore');
+    await _tap(tester, 'marketCategory-dar');
     expect(_key('forYouStrip'), findsNothing);
   });
 
   testWidgets('opening a product from the row is kept, and the row then '
       'follows it', (tester) async {
     addTearDown(db.dispose);
-    await pumpApp(tester, db, signInAsSeller: false);
+    await pumpApp(tester, db, signInAsSeller: false, nearBuyer: false);
     await _tap(tester, 'forYouProduct-s5-1');
     final step = history().single;
     expect(step.kind, BrowseKind.product);
@@ -99,7 +104,7 @@ void main() {
         query: 'sbadri',
       ),
     );
-    await pumpApp(tester, db, signInAsSeller: false);
+    await pumpApp(tester, db, signInAsSeller: false, nearBuyer: false);
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
 

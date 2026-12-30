@@ -25,7 +25,7 @@ begin
                           'interested_count',
                           -- Account safety: freezes auth.uid() only.
                           'report_hacked_account',
-                          -- P4-20: the caller's own history only.
+                          -- P4-21: the caller's own history only.
                           'record_browse', 'clear_browsing_history',
                           'for_you_products');
   if bad is not null then raise exception 'callable by authenticated: %', bad; end if;
@@ -50,7 +50,7 @@ begin
     raise exception 'orders writable by the app';
   end if;
 
-  -- A buyer's history is written only through record_browse (P4-20).
+  -- A buyer's history is written only through record_browse (P4-21).
   if has_table_privilege('authenticated', 'public.browsing_events', 'insert')
      or has_table_privilege('authenticated', 'public.browsing_events', 'update')
      or has_table_privilege('authenticated', 'public.browsing_events', 'delete') then

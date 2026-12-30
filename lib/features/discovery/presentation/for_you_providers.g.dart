@@ -8,13 +8,13 @@ part of 'for_you_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// "Lik inti" on the Accueil (P4-20): products picked from the buyer's
+/// "Lik inti" on the Accueil (P4-21): products picked from the buyer's
 /// searches, views, bookmarks, purchases and followed sellers.
 
 @ProviderFor(forYouProducts)
 final forYouProductsProvider = ForYouProductsProvider._();
 
-/// "Lik inti" on the Accueil (P4-20): products picked from the buyer's
+/// "Lik inti" on the Accueil (P4-21): products picked from the buyer's
 /// searches, views, bookmarks, purchases and followed sellers.
 
 final class ForYouProductsProvider
@@ -27,7 +27,7 @@ final class ForYouProductsProvider
     with
         $FutureModifier<List<FeedProduct>>,
         $FutureProvider<List<FeedProduct>> {
-  /// "Lik inti" on the Accueil (P4-20): products picked from the buyer's
+  /// "Lik inti" on the Accueil (P4-21): products picked from the buyer's
   /// searches, views, bookmarks, purchases and followed sellers.
   ForYouProductsProvider._()
     : super(

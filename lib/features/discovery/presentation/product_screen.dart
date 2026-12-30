@@ -43,7 +43,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
   @override
   void initState() {
     super.initState();
-    // Opening a product feeds "Lik inti" (P4-20).
+    // Opening a product feeds "Lik inti" (P4-21).
     recordBrowseFrom(ref, BrowseKind.product, itemId: widget.itemId);
     // Another page under this one may hold an older copy.
     if (ref.read(itemProvider(widget.itemId).exists)) {

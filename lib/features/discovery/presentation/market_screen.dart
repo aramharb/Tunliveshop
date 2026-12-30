@@ -10,7 +10,6 @@ import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/core/ui/return_listener.dart';
-import 'package:souk_live/features/discovery/domain/product_feed.dart';
 import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 import 'package:souk_live/features/discovery/presentation/for_you_strip.dart';
 import 'package:souk_live/features/discovery/presentation/market_sheets.dart';
@@ -281,9 +280,10 @@ class _Feed extends ConsumerWidget {
           key: ValueKey(state.filter),
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            // Picks from the buyer's searches and views, only on the
-            // unfiltered Accueil (P4-20).
-            if (state.filter == const ProductFeedFilter())
+            // Picks from the buyer's searches and views, on the Accueil
+            // with no category picked; the governorate alone keeps it, as
+            // the Accueil opens on the buyer's own (P4-21).
+            if (state.filter.category == null && state.filter.sellerId == null)
               const SliverToBoxAdapter(child: ForYouStrip()),
             ...productFeedSlivers(
               state: state,

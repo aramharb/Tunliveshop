@@ -1,4 +1,4 @@
--- P4-20: each buyer's history and "Lik inti" picked from it.
+-- P4-21: each buyer's history and "Lik inti" picked from it.
 begin;
 insert into auth.users (id) values
   ('00000000-0000-0000-0000-00000000f401'), ('00000000-0000-0000-0000-00000000f402'),
