@@ -91,3 +91,4 @@ flowchart LR
 | [0019](adr/0019-voice-commands.md) | Seller voice commands |
 | [0020](adr/0020-seller-face-mask.md) | Seller face mask |
 | [0021](adr/0021-direct-sales.md) | Buying and price offers outside a live (method and defaults: owner can change) |
+| [0022](adr/0022-buyer-mini-boutique.md) | Mini boutique for buyers (method and defaults: owner can change) |

@@ -1,12 +1,13 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.14, 30 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.15, 31 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
 > choice in 2.2; v1.5 changes the buyer navigation in 14; v1.6 adds product tags
 > and subcategories in 18.6; v1.7 makes the photos of Accueil change by themselves,
 > 14; v1.8 adds buying and price offers outside a live in 2.10, 3.5, 3.6, 3.8
-> and 14; v1.9 makes the face mask cover only the face in 18.4). Written from the owner's
+> and 14; v1.9 makes the face mask cover only the face in 18.4; v1.15 adds the buyer's mini boutique
+> in 18.7). Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -1032,6 +1033,8 @@ A buyer must understand that winning an auction creates a purchase commitment, s
     A governorate the buyer picks, or "Kol el wilayet", then stays on that screen.
     Without an address they open on every governorate, and when nothing at all is found
     near the buyer they show every governorate instead of an empty page.
+  - **Mini boutique (owner, 31 Dec 2026):** a buyer opens theirs from the profile; see
+    18.7 for what it holds and where its items show.
   - **Profil:** lists every seller the buyer follows ("Suivies") and opens the saved
     page (followed sellers' lives, saved lives, products and searches). There is no
     Following tab any more.
@@ -1193,6 +1196,25 @@ Asked for by the owner on 28 Dec 2026.
 - Buyers filter by product name, description, category and tag, and see the matching
   products as well as the lives.
 
+## 18.7. Mini boutique for buyers (added 31 Dec 2026, v1.15)
+
+Asked for by the owner on 31 Dec 2026.
+
+- A buyer who is not a seller puts items up for sale in a personal mini boutique, from a
+  button in the profile ("Habat haja lel bi3"), without a seller application.
+- At most 5 items on sale at once per buyer. A category is required on every item.
+- The account stays a buyer: no lives, no auctions, no seller studio.
+- Any other buyer finds these items in Lawwej. On the Accueil, a buyer's item shows to
+  someone only when its category is one they pick or searched for, or as a
+  recommendation ("Lik inti").
+- Sellers' products always come first. Buyers' items come after them, ordered by the
+  loyalty points (3.13) of the buyer who listed them, most points first. The number of
+  points is never shown to others.
+- Items show as tickets, like a marketplace.
+- Team default, until the owner says otherwise: the buyer who sells handles the order,
+  the delivery and the cash as a seller does (3.6, 3.8), and price offers work the same
+  way (2.10).
+
 # 19. Changing this file
 
 1. The owner asks for the change.
@@ -1231,3 +1253,5 @@ Asked for by the owner on 28 Dec 2026.
   products picked from it (category, tags, size, seller, words searched, price,
   newness), and the Live tab order also uses it; a new buyer gets the best sellers'
   newest products (3.2, 4.4, 14).
+- v1.15, 31 Dec 2026: mini boutique for buyers: up to 5 items, no application, no lives,
+  always below sellers' products and ordered by the buyer's points (18.7, 14).
