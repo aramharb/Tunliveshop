@@ -26,6 +26,8 @@ import 'package:souk_live/features/social/domain/social.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
 import 'package:souk_live/features/trust/domain/account_freeze.dart';
 import 'package:souk_live/features/trust/domain/trust.dart';
+import 'package:souk_live/core/fake/fake_admin_demo.dart';
+import 'package:souk_live/features/score/domain/score.dart';
 
 /// In-memory stand-in for Supabase in mock mode. All fake repositories share
 /// one instance, so a buyer's Buy Now shows up on the seller's screen.
@@ -36,8 +38,13 @@ class FakeBackend {
     DateTime Function()? clock,
     this.latency = const Duration(milliseconds: 150),
     bool seed = true,
+
+    /// Adds the admin account and examples to manage (scope 18.7). Off in
+    /// the tests that count users or orders.
+    bool adminDemo = false,
   }) : clock = clock ?? DateTime.now {
     if (seed) _seed(FakeSeed(this.clock()));
+    if (seed && adminDemo) seedAdminDemo(this);
   }
 
   final DateTime Function() clock;
@@ -124,6 +131,12 @@ class FakeBackend {
   /// Buyer requests on orders, by id (P2-06).
   final Map<String, OrderRequest> orderRequests = {};
   final List<RequestMessage> requestMessages = [];
+
+  /// Scores (scope 18.7): the admin's point lines, the buyers' reports of
+  /// sellers by id, and the closed seller profiles with their reason.
+  final List<ScoreEntry> scoreAdjustments = [];
+  final Map<String, SellerReport> sellerReports = {};
+  final Map<String, String> closedSellers = {};
 
   /// Reviews by id (P3-05) and reports sent to the owner.
   final Map<String, Review> reviews = {};

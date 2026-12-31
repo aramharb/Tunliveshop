@@ -247,6 +247,16 @@ enum RuleCode {
 
   /// Mini boutique (ADR 0022): a buyer already has 5 items on sale.
   buyerItemLimit,
+
+  /// Scores (scope 18.7): only an admin may do this.
+  notAdmin,
+
+  /// Scores (scope 18.7): the seller's profile is closed, so no live, no new
+  /// product and no new order.
+  sellerClosed,
+
+  /// Scores (scope 18.7): the buyer already has an open report on this seller.
+  alreadyReported,
 }
 
 final class UnknownFailure extends AppFailure {

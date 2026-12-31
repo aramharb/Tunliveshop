@@ -10,6 +10,9 @@ abstract class AppUser with _$AppUser {
     required String id,
     required String displayName,
     @Default(false) bool isSeller,
+
+    /// May open the admin screen (scope 18.7). Mock and dev builds only.
+    @Default(false) bool isAdmin,
     String? city,
     String? avatarUrl,
 
