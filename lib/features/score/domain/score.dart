@@ -53,13 +53,12 @@ bool isDeliveredStatus(OrderStatus status) =>
 /// The buyer did not answer or did not finish the purchase: the order
 /// expired before they checked out, they refused the package, or the
 /// delivery failed. An order that expired after checkout waited for the
-/// seller, so it is not the buyer's fault.
+/// seller, so it is not the buyer's fault. A return after the delivery is not
+/// one either: that order counts for nothing.
 bool isBuyerFailure(Order order) => switch (order.status) {
   OrderStatus.expired => order.checkedOutAt == null,
-  OrderStatus.refused ||
-  OrderStatus.deliveryFailed ||
-  OrderStatus.returning ||
-  OrderStatus.returned => true,
+  OrderStatus.refused || OrderStatus.deliveryFailed => true,
+  OrderStatus.returning || OrderStatus.returned => order.deliveredAt == null,
   _ => false,
 };
 
@@ -199,6 +198,7 @@ class ProfileScore {
     required this.sellerPoints,
     required this.ratingsCount,
     required this.averageStars,
+    required this.isSeller,
     required this.closed,
     this.closedReason,
   });
@@ -214,6 +214,9 @@ class ProfileScore {
   final double? sellerPoints;
   final int ratingsCount;
   final double? averageStars;
+
+  /// Sells through an approved shop: only these can be reported or closed.
+  final bool isSeller;
   final bool closed;
   final String? closedReason;
 }

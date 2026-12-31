@@ -8,7 +8,8 @@
   (`check_direct_sale`, rule 1: "or no longer a seller").
 
 "Seller" means `profiles.is_seller`. "Buyer item" means an item whose owner is not a seller.
-"On sale" means `status = 'active' and stock > 0`.
+"On sale" means `status = 'active' and stock > 0`. "Points" means the buyer score of scope
+18.7, which replaced loyalty points for this ranking on 31 Dec 2026, before release.
 
 ## Options
 
@@ -63,13 +64,15 @@ A frozen account cannot list (existing trigger `items_frozen`).
 | `items` policies | Unchanged; the trigger holds the rules |
 | `lives` policies "own lives insert" and "own lives update" | **Add `and is_seller(auth.uid())`**. Today they check only the owner, so a buyer calling the API can create a live |
 | `livekit-token` | Publish and control rights also need `profiles.is_seller`, else `notOwner` |
-| `buyer_points(uuid)` returns integer | New, internal: `coalesce(sum(points), 0)` from `loyalty_points`. Security definer, revoked from `public, anon, authenticated`, because an answer to the app would show the number |
+| `buyer_points(uuid)` returns integer | New, internal: the buyer score, added up from the person's `orders`: +10 for `delivered` or `completed`; -10 for `refused`, `delivery_failed`, `returning` or `returned` never delivered (no `delivered_at`), or `expired` with no `checked_out_at`; 0 otherwise. It can be negative. Same rules as `buyerPointsFor` in `lib/features/score/domain/score.dart`. The admin's adjustments (18.7) are not in it: they have no table until the backend decision. Security definer, revoked from `public, anon, authenticated`, because an answer to the app would show the number |
 | `product_feed`, `search_products` | Become security definer with `search_path = public`, to read points, freezes and only the caller's own `browsing_events`. Revoked from `public, anon`, granted to `authenticated`. They never return points |
 
 ### Exact order
 
 `(is_seller desc, points desc, created_at desc, id desc)`, with points = 0 for every seller
 product. So sellers stay newest first as today, and buyers follow by points, then newest.
+A score below zero comes last among buyers, and still after every seller: `is_seller` is
+compared first.
 
 | List | Which buyer items | Order and pages |
 |---|---|---|
@@ -98,7 +101,7 @@ The result gains `from_buyer boolean`.
 | Between two pages | Effect |
 |---|---|
 | The last card's owner gains points | Some items come again; the app drops ids already shown |
-| They lose points (a return) | Some items may be skipped until the next refresh |
+| They lose points (a refusal, a return) | Some items may be skipped until the next refresh |
 | Another person's points change | Their items may come again (dropped) or be missed until a refresh |
 | The last card is sold or deleted | No effect: the cursor does not read the item |
 | Its owner becomes a seller | The cursor stays in the buyers' tier, so no page goes back to sellers |
@@ -192,8 +195,9 @@ Only the number stays private.
 5. Accueil: hidden without a search; shown when its category is picked, or it or its group was
    searched; hidden again after "Fassa5". Hidden in "Lik inti" without history, shown with it.
 6. 25 seller and 25 buyer items: sellers above on every page of both lists, and in "Lik inti",
-   with each sort and filter. 500 points above 100; equal points, newest first. Points
-   changed between pages: no id twice, sellers never under buyers.
+   with each sort and filter. Points for every order status. 50 points above 10, 0 above
+   -10, everyone below zero; equal points, newest first. Points changed between pages, up
+   and down: no id twice, sellers never under buyers.
 7. No result holds points; the app cannot call `buyer_points`; anon calls neither list.
 8. A buyer cannot insert a live or get a publish token (check the function), nor open the studio.
 9. Frozen buyer: cannot list, items gone from the lists, buying refused.
@@ -202,8 +206,8 @@ Only the number stays private.
 ## Consequences
 
 - No new service or cost. One extra column, five functions replaced, three added.
-- `buyer_points` adds up a few rows per person. At 10x (thousands of buyer items), keep the
-  total in a private table updated by a trigger on `loyalty_points`; the lists do not change.
-- **Risk (O-9):** anyone can now sell, so two accounts can fake sales between them to earn
-  points and climb. Recommended later: rank only on points earned from approved sellers.
+- `buyer_points` adds up a person's orders (index `orders_buyer_idx`). At 10x (thousands of buyer items), keep the
+  total in a private table updated by a trigger on `orders`; the lists do not change.
+- **Risk (O-9):** anyone can now sell, so two accounts can fake sales between them: each
+  order marked delivered gives +10, whatever its price. Recommended later: rank only on points earned from approved sellers.
 - Buyers who sell are not identity-checked, unlike sellers. Reports and freezes still apply.

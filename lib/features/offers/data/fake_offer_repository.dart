@@ -14,6 +14,7 @@ import 'package:souk_live/features/orders/data/fake_order_repository.dart';
 import 'package:souk_live/features/purchases/data/fake_direct_sales.dart';
 import 'package:souk_live/features/purchases/data/fake_purchase_repository.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 /// Mock-mode price offers with the rules of `make_offer`,
@@ -83,6 +84,9 @@ class FakeOfferRepository implements OfferRepository {
     }
     final live = _db.lives[liveId];
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (fakeClosedRefusal(_db, live.sellerId) case final code?) {
+      return Err(RuleFailure(code));
+    }
     if (live.status != LiveStatus.live) {
       return const Err(RuleFailure(RuleCode.liveNotOn));
     }
@@ -290,6 +294,9 @@ class FakeOfferRepository implements OfferRepository {
         event = OfferEvent.accepted;
       case OfferAnswer.counter:
         if (blocked) return const Err(RuleFailure(RuleCode.blocked));
+        if (fakeClosedRefusal(_db, offer.sellerId) case final code?) {
+          return Err(RuleFailure(code));
+        }
         if (checkCounter(offer, counterMillimes ?? 0) case Err(
           :final failure,
         )) {

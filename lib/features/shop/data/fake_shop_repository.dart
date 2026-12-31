@@ -3,6 +3,7 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/discovery/data/fake_ranking.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
 import 'package:souk_live/features/shop/data/shop_repository.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/shop/domain/shop_rules.dart';
@@ -60,6 +61,7 @@ class FakeShopRepository implements ShopRepository {
     final scored = <(String, num)>[];
     for (final shop in _db.shops.values) {
       if (_db.users[shop.sellerId]?.isSeller != true) continue;
+      if (fakeIsClosed(_db, shop.sellerId)) continue;
       final num score;
       switch (kind) {
         case HomeSellerKind.popular:

@@ -2,6 +2,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/fake/fake_backend.dart';
+import 'package:souk_live/features/admin/data/admin_repository.dart';
+import 'package:souk_live/features/admin/data/fake_admin_repository.dart';
 import 'package:souk_live/features/auctions/data/auction_repository.dart';
 import 'package:souk_live/features/auctions/data/fake_auction_repository.dart';
 import 'package:souk_live/features/chat/data/chat_repository.dart';
@@ -20,6 +22,8 @@ import 'package:souk_live/features/finance/data/finance_repository.dart';
 import 'package:souk_live/features/notifications/data/fake_notification_repository.dart';
 import 'package:souk_live/features/reviews/data/fake_review_repository.dart';
 import 'package:souk_live/features/reviews/data/review_repository.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
+import 'package:souk_live/features/score/data/score_repository.dart';
 import 'package:souk_live/features/social/data/fake_social_repository.dart';
 import 'package:souk_live/features/social/data/social_repository.dart';
 import 'package:souk_live/features/notifications/data/notification_repository.dart';
@@ -63,7 +67,7 @@ Never _realBackendMissing() => throw UnimplementedError(
 
 @Riverpod(keepAlive: true)
 FakeBackend fakeBackend(Ref ref) {
-  final backend = FakeBackend();
+  final backend = FakeBackend(adminDemo: true);
   ref.onDispose(backend.dispose);
   return backend;
 }
@@ -136,6 +140,20 @@ OrderRepository orderRepository(Ref ref) =>
 ReviewRepository reviewRepository(Ref ref) =>
     ref.watch(appEnvProvider).usesFakeData
     ? FakeReviewRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// Public points and money figures, and reports of sellers (scope 18.7).
+@Riverpod(keepAlive: true)
+ScoreRepository scoreRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeScoreRepository(ref.watch(fakeBackendProvider))
+    : _realBackendMissing();
+
+/// The admin screen, mock and dev builds only (scope 18.7).
+@Riverpod(keepAlive: true)
+AdminRepository adminRepository(Ref ref) =>
+    ref.watch(appEnvProvider).usesFakeData
+    ? FakeAdminRepository(ref.watch(fakeBackendProvider))
     : _realBackendMissing();
 
 /// Private messages, blocks and reports (P3-04).

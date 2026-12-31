@@ -9,6 +9,7 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/shopping_mode.dart';
 import 'package:souk_live/app/web_dashboard.dart';
 import 'package:souk_live/app/router.dart';
+import 'package:souk_live/app/theme/app_spacing.dart';
 import 'package:souk_live/core/env/app_env.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/media/photo_image.dart';
@@ -22,6 +23,7 @@ import 'package:souk_live/features/messages/presentation/message_providers.dart'
 import 'package:souk_live/features/notifications/presentation/notification_providers.dart';
 import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
+import 'package:souk_live/features/score/presentation/profile_figures.dart';
 import 'package:souk_live/features/seller_application/domain/seller_application.dart';
 import 'package:souk_live/features/seller_application/presentation/seller_application_providers.dart';
 import 'package:souk_live/features/trust/presentation/trust_providers.dart';
@@ -71,6 +73,23 @@ class ProfileScreen extends ConsumerWidget {
                   ?user.city,
                 ].join(' · '),
               ),
+            ),
+          if (user != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.page,
+                0,
+                AppSpacing.page,
+                8,
+              ),
+              child: ProfileFigures(userId: user.id),
+            ),
+          if (env.adminEnabled && (user?.isAdmin ?? false))
+            ListTile(
+              key: const Key('admin'),
+              leading: const Icon(Icons.admin_panel_settings_outlined),
+              title: Text(l10n.adminTitle),
+              onTap: () => unawaited(context.push(AppRoutes.admin)),
             ),
           if (user != null && !user.isSeller) const _BoutiqueTile(),
           if (buying) ...[

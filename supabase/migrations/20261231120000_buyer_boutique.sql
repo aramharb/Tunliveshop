@@ -2,7 +2,7 @@
 -- of items whose owner is not a seller; "on sale" is active with stock.
 --   * items_buyer_rules: what a buyer may list, and at most 5 on sale;
 --   * product_feed, search_products, for_you_products: sellers first, then
---     buyer items by their owner's loyalty points, which are never returned;
+--     buyer items by their owner's buyer score (18.7), which is never returned;
 --   * buying, offers and messages work with someone who has no shop;
 --   * lives stay for sellers only.
 -- The same rules are in lib/features/seller_items and lib/features/discovery.
@@ -261,10 +261,16 @@ end;
 $$;
 
 -- ---------------------------------------------------------------------------
--- Lists: sellers first, then buyers by points
+-- Lists: sellers first, then buyers by score
 -- ---------------------------------------------------------------------------
--- A person's loyalty points, only for the order of the lists. Never callable
--- from the app: the number is private.
+-- A person's buyer score (scope 18.7), only for the order of the lists: +10 per
+-- delivered order, -10 per order they did not finish. An order that expired
+-- after checkout waited for the seller, and one returned after its delivery is
+-- not the buyer's fault, so neither counts. It can be negative. Same rules as buyerPointsFor in lib/features/score/domain/score.dart.
+-- The admin's adjustments are missing: they have no table yet, the backend of
+-- 18.7 waits for a decision. Add them here when it exists.
+-- Read from the orders, so a status that changes back needs no correction
+-- (index: orders_buyer_idx). Internal: never callable from the app.
 create function public.buyer_points(p_user uuid)
 returns integer
 language sql
@@ -272,7 +278,14 @@ stable
 security definer
 set search_path = public
 as $$
-  select coalesce(sum(points), 0)::integer from loyalty_points where user_id = p_user;
+  select coalesce(sum(case
+    when status in ('delivered', 'completed') then 10
+    when status = 'expired' and checked_out_at is null then -10
+    when status in ('refused', 'delivery_failed') then -10
+    when status in ('returning', 'returned') and delivered_at is null then -10
+    else 0
+  end), 0)::integer
+  from orders where buyer_id = p_user;
 $$;
 revoke all on function public.buyer_points(uuid) from public, anon, authenticated;
 

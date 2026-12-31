@@ -2798,5 +2798,92 @@
         "type": "String"
       }
     }
+  },
+  "loginDevAdmin": "Odkhol ka admin (test)",
+  "scoreBuyer": "Score chari: {points}",
+  "scoreSeller": "Points bayya3: {points}",
+  "moneyBought": "Chra b {amount}",
+  "moneySold": "Be3 b {amount}",
+  "sellerClosedBadge": "Boutique msakkra",
+  "ruleSellerClosed": "El boutique msakkra: ma famech live, bi3 wala commande jdida",
+  "reportSeller": "Signali el bayya3",
+  "reportSellerAlready": "Deja signalit el bayya3 hedha, el equipe tchouf fih",
+  "reportSellerNote": "Chnowa sar? (ikhtiyari)",
+  "reportReasonWrongProduct": "Produit ghalet",
+  "reportReasonAbusive": "Kalem khayeb",
+  "reportReasonNeverDelivered": "El commande ma wsoltch",
+  "reportReasonHarassment": "Y9alla9 fiya",
+  "adminTitle": "Admin",
+  "adminForbidden": "Lel admin bark",
+  "adminSearchHint": "Lawej 3la 7ad...",
+  "adminFilterBuyers": "Charin",
+  "adminFilterSellers": "Bayya3a",
+  "adminFilterClosed": "Msakkrin",
+  "adminNobody": "Ma l9ina 7ad",
+  "adminOpenReports": "Signalet: {count}",
+  "adminReports": "Signalet ({open} ma7loulin men {total})",
+  "adminOrdersBought": "Commandet elli chrahom",
+  "adminOrdersSold": "Commandet elli be3hom",
+  "adminLedgerOrder": "Commande",
+  "adminLedgerRating": "Ta9yim",
+  "adminLedgerInfo": "ma ybaddelch el score",
+  "adminAssign": "Zid walla na99es points",
+  "adminPointsField": "9addech men point (1 l {max})",
+  "adminReason": "El sbab",
+  "adminClose": "Sakker el boutique",
+  "adminCloseConfirm": "El bayya3 ma 3adch ynajem ya3mel live, yhabet produit wala ye5ou commande jdida. El live elli yemchi yetsakker. El commandet el ma7loulin yetkamlou 3adi.",
+  "adminReopen": "7ell el boutique",
+  "adminReopenConfirm": "El bayya3 yarja3 ya3mel lives w ybi3 kima 9bal.",
+  "@scoreBuyer": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "@scoreSeller": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "@moneyBought": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@moneySold": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminOpenReports": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminReports": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminPointsField": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
   }
 }

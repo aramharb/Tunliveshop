@@ -44,13 +44,17 @@ returns text language sql as $$
     pg_temp.id(p_item), pg_temp.id(p_user), 'Zzbout ' || p_item, p_category, p_stock, p_status,
     p_governorate)
 $$;
--- Points come from orders, so each entry needs one of its own.
-create function pg_temp.give_points(p_user text, p_points integer) returns void language sql as $$
-  with o as (
-    insert into public.orders (live_id, seller_id, buyer_id, status, closed_at, cancel_reason)
-    values (null, pg_temp.id('ab01'), pg_temp.id(p_user), 'cancelled', now(), 'test') returning id)
-  insert into public.loyalty_points (user_id, order_id, seller_id, kind, points)
-  select pg_temp.id(p_user), o.id, pg_temp.id('ab01'), 'earned', p_points from o
+-- Orders of a buyer in one status, which is where the buyer score comes from.
+create function pg_temp.give_orders(p_user text, p_status text, p_count integer default 1,
+  p_checked_out boolean default true) returns void language sql as $$
+  insert into public.orders (live_id, seller_id, buyer_id, status, checked_out_at, closed_at, cancel_reason,
+    recipient_name, phone, governorate, delegation, street, delivery_fee_millimes, seller_confirmed_at,
+    delivered_at, cash_status, cash_collected_millimes, cash_collected_by)
+  select null, pg_temp.id('ab01'), pg_temp.id(p_user), p_status::public.order_status,
+    case when p_checked_out then now() end, now(), 'test', 'P', '+21622123450', 'ariana', 'A', 'N', 7000, now(),
+    case when done then now() end, case when done then 'collected' else 'none' end::public.cash_status,
+    case when done then 20000 end, case when done then 'seller' end::public.cash_collector
+  from generate_series(1, p_count), (select p_status in ('delivered', 'completed') as done) d
 $$;
 
 -- ab01 seller with a shop; ab02 to ab09 buyers.
@@ -188,7 +192,8 @@ begin
   perform pg_temp.ok((select status = 'delivered' and cash_collected_millimes = 27000
     from public.orders where id = o.id), 'cash recorded');
   perform public.confirm_receipt(o.id, r);
-  perform pg_temp.ok(public.buyer_points(r) > 0, 'points for the one who bought');
+  perform pg_temp.ok(public.buyer_points(r) = 10, 'points for the one who bought');
+  perform pg_temp.ok(public.buyer_points(b) = 0, 'none for the one who sold');
 
   -- A shop writes to a buyer about the buyer's item: the shop buys here.
   m := public.send_message(gen_random_uuid(), shop, b, 'B9addech?', item);
@@ -267,13 +272,54 @@ do $$ begin
   perform pg_temp.ok(not exists (select 1 from public.product_feed() where from_buyer), 'old search');
 end $$;
 
--- 6: 25 seller items and 25 buyer items (5 people), in a category of its own.
--- Points: ab04 500, ab05 100, ab06 100, ab07 0, ab08 reversed to 0.
+-- 6: the buyer score, for every status, as in score.dart.
 select pg_temp.sign_in(null);
-delete from public.loyalty_points;
+delete from public.orders;
 delete from public.browsing_events;
-select pg_temp.give_points('ab04', 300), pg_temp.give_points('ab04', 200),
-  pg_temp.give_points('ab05', 100), pg_temp.give_points('ab06', 100), pg_temp.give_points('ab01', 9000);
+do $$
+declare s text; checked boolean; want integer;
+begin
+  perform pg_temp.ok(public.buyer_points(pg_temp.id('ab09')) = 0, 'no orders');
+  foreach s in array enum_range(null::public.order_status)::text[] loop
+    foreach checked in array array[true, false] loop
+      -- Not possible without a checkout.
+      continue when not checked and s in ('awaiting_seller', 'confirmed');
+      want := case when s in ('delivered', 'completed') then 10
+        when s in ('refused', 'delivery_failed', 'returning', 'returned') then -10
+        when s = 'expired' and not checked then -10
+        when s in ('open', 'awaiting_seller', 'confirmed', 'expired', 'cancelled', 'preparing', 'ready',
+          'shipped', 'out_for_delivery') then 0 end;
+      perform pg_temp.give_orders('ab09', s, 1, checked);
+      perform pg_temp.ok(public.buyer_points(pg_temp.id('ab09')) = want, format('%s, checked out %s', s, checked));
+      delete from public.orders;
+    end loop;
+  end loop;
+  -- Returned after its delivery: not the buyer's fault, the order counts for nothing.
+  foreach s in array array['returning', 'returned'] loop
+    perform pg_temp.give_orders('ab09', s);
+    update public.orders set delivered_at = now() where buyer_id = pg_temp.id('ab09');
+    perform pg_temp.ok(public.buyer_points(pg_temp.id('ab09')) = 0, s || ' after delivery');
+    delete from public.orders;
+  end loop;
+  -- They add up, below zero too. Loyalty points and other people's orders do not count.
+  perform pg_temp.give_orders('ab09', 'refused', 3);
+  perform pg_temp.give_orders('ab09', 'delivered');
+  perform pg_temp.give_orders('ab08', 'delivered');
+  insert into public.loyalty_points (user_id, order_id, seller_id, kind, points)
+  select buyer_id, id, seller_id, 'earned', 5000 from public.orders
+  where buyer_id = pg_temp.id('ab09') and status = 'delivered';
+  perform pg_temp.ok(public.buyer_points(pg_temp.id('ab09')) = -20, 'sum below zero');
+  delete from public.orders;
+end $$;
+
+-- 25 seller items and 25 buyer items (5 people), in a category of its own.
+-- Scores: ab04 50, ab05 10, ab06 20 - 10 = 10, ab07 0, ab08 -10. The seller
+-- has 600, which changes nothing.
+select pg_temp.give_orders('ab04', 'delivered', 3), pg_temp.give_orders('ab04', 'completed', 2),
+  pg_temp.give_orders('ab05', 'delivered'), pg_temp.give_orders('ab06', 'delivered', 2),
+  pg_temp.give_orders('ab06', 'refused'), pg_temp.give_orders('ab07', 'cancelled'),
+  pg_temp.give_orders('ab07', 'expired'), pg_temp.give_orders('ab08', 'expired', 1, false),
+  pg_temp.give_orders('ab01', 'delivered', 60);
 insert into public.items (id, seller_id, title, category, price_millimes, stock, tags, created_at)
 select pg_temp.id('ac' || lpad(n::text, 2, '0')), pg_temp.id('ab01'), 'Zzmany', 'zzmany.a', 1000 * n, 1,
   '{coton}', now() - interval '30 days' - make_interval(mins => n)
@@ -286,7 +332,8 @@ from generate_series(4, 8) p, generate_series(1, 5) n;
 -- One page like the app: 20 shown, the 21st means "more", and the cursor is
 -- made of what the last card shows.
 create type pg_temp.walk as (ids uuid[], tiers boolean[]);
-create function pg_temp.walk(p_category text, p_points_after integer default null) returns pg_temp.walk
+-- p_status: the last card's owner gets p_count such orders after page 2.
+create function pg_temp.walk(p_category text, p_status text default null, p_count integer default 1) returns pg_temp.walk
 language plpgsql as $$
 declare
   w pg_temp.walk; r record; n integer; page integer := 0;
@@ -302,16 +349,35 @@ begin
       c_at := r.created_at; c_id := r.id; c_buyer := r.from_buyer; c_seller := r.seller_id;
     end loop;
     page := page + 1;
-    if page = 2 and p_points_after is not null then
-      -- The last card's owner earns points between two pages.
-      insert into public.loyalty_points (user_id, order_id, seller_id, kind, points)
-      select c_seller, o.id, pg_temp.id('ab01'), 'earned', p_points_after
-      from public.orders o where not exists (
-        select 1 from public.loyalty_points l where l.order_id = o.id and l.kind = 'earned') limit 1;
+    if page = 2 and p_status is not null then
+      perform pg_temp.give_orders(right(c_seller::text, 4), p_status, p_count);
     end if;
     exit when n < 21 or page > 5;
   end loop;
   return w;
+end;
+$$;
+-- The expected order, with the scores of ab04 to ab08.
+create function pg_temp.want(p_scores integer[]) returns uuid[] language sql as $$
+  select array_agg(i.id order by p.is_seller desc,
+    p_scores[right(i.seller_id::text, 1)::integer - 3] desc, i.created_at desc, i.id desc)
+  from public.items i join public.profiles p on p.id = i.seller_id where i.category = 'zzmany.a'
+$$;
+-- Every card as the cursor: exactly the next 21 come. Then the search pages.
+create function pg_temp.check_pages(p_want uuid[], p_what text) returns void language plpgsql as $$
+declare c record; got uuid[] := '{}'; n integer;
+begin
+  for c in select i.*, not p.is_seller as from_buyer, k from unnest(p_want) with ordinality u(id, k)
+      join public.items i on i.id = u.id join public.profiles p on p.id = i.seller_id loop
+    perform pg_temp.ok(array(select f.id from public.product_feed('zzmany', p_before => c.created_at,
+        p_before_id => c.id, p_before_buyer => c.from_buyer, p_before_seller => c.seller_id)
+        with ordinality f order by f.ordinality) = p_want[c.k + 1:c.k + 21], p_what || ': feed after card ' || c.k);
+  end loop;
+  for n in 1..3 loop
+    got := got || array(select s.id from public.search_products('zzmany', p_page => n) with ordinality s
+      order by s.ordinality limit 20);
+  end loop;
+  perform pg_temp.ok(got = p_want, p_what || ': search');
 end;
 $$;
 do $$
@@ -319,16 +385,15 @@ declare
   w pg_temp.walk; want uuid[]; got uuid[]; n integer;
 begin
   perform pg_temp.sign_in('ab09');
-  -- Sellers newest first; then 500 points, then the two with 100 mixed by
-  -- date, then the two with none.
-  select array_agg(i.id order by p.is_seller desc,
-      case i.seller_id when pg_temp.id('ab04') then 500 when pg_temp.id('ab05') then 100
-        when pg_temp.id('ab06') then 100 else 0 end desc, i.created_at desc, i.id desc) into want
-  from public.items i join public.profiles p on p.id = i.seller_id where i.category = 'zzmany.a';
+  -- Sellers newest first; then 50 points, then the two with 10 mixed by
+  -- date, then none, then below zero.
+  want := pg_temp.want('{50,10,10,0,-10}');
   w := pg_temp.walk('zzmany');
   perform pg_temp.ok(w.ids = want and cardinality(w.ids) = 50, 'feed order over 3 pages');
   perform pg_temp.ok(w.ids[26] = pg_temp.id('ad45') and w.ids[31] = pg_temp.id('ad65')
-    and w.ids[32] = pg_temp.id('ad55'), '500 above 100, equal points newest first');
+    and w.ids[32] = pg_temp.id('ad55'), '50 above 10, equal points newest first');
+  perform pg_temp.ok(w.ids[41] = pg_temp.id('ad75') and w.ids[46] = pg_temp.id('ad85'), 'zero above negative');
+  perform pg_temp.check_pages(want, 'mixed scores');
 
   -- Search: the same order on the pages, with each filter.
   got := '{}';
@@ -365,9 +430,15 @@ begin
 
   -- Points that change between two pages. Up: rows may come again (the app
   -- drops them), none is lost, and no seller comes back under a buyer.
-  w := pg_temp.walk('zzmany', 50000);
+  w := pg_temp.walk('zzmany', 'delivered', 6);
+  perform pg_temp.ok(cardinality(w.ids) > 50, 'the points moved the cursor');
   perform pg_temp.ok((select count(distinct x) from unnest(w.ids) x) = 50
     and not exists (select 1 from generate_subscripts(w.tiers, 1) k where w.tiers[k] and not w.tiers[k + 1]), 'points up');
+  -- Down, below everyone: some may be missed until a refresh, none comes
+  -- again, and no seller comes back.
+  w := pg_temp.walk('zzmany', 'refused', 20);
+  perform pg_temp.ok((select count(*) = count(distinct x) and count(*) between 40 and 49 from unnest(w.ids) x)
+    and not exists (select 1 from generate_subscripts(w.tiers, 1) k where w.tiers[k] and not w.tiers[k + 1]), 'points down');
   -- The last card was sold and its owner is a seller now: still buyers only.
   select * into w from pg_temp.walk('zzmany');
   perform pg_temp.sign_in(null);
@@ -380,6 +451,31 @@ begin
       p_before_seller => (select seller_id from public.items where id = w.ids[40]))), 'cursor keeps its tier');
   perform pg_temp.sign_in(null);
   update public.profiles set is_seller = false where id = (select seller_id from public.items where id = w.ids[40]);
+end $$;
+
+-- Everyone below zero, ab05 and ab07 equal: still after the sellers, the
+-- least negative first, on every page.
+select pg_temp.sign_in(null);
+delete from public.orders;
+-- The person switched off above gets their items back.
+update public.items set stock = 1, status = 'active' where category = 'zzmany.a';
+select pg_temp.give_orders('ab04', 'returned', 3), pg_temp.give_orders('ab05', 'delivery_failed', 2),
+  pg_temp.give_orders('ab06', 'refused', 1), pg_temp.give_orders('ab07', 'expired', 2, false),
+  pg_temp.give_orders('ab08', 'returning', 11);
+select pg_temp.sign_in('ab09');
+do $$
+declare want uuid[] := pg_temp.want('{-30,-20,-10,-20,-110}');
+begin
+  perform pg_temp.ok(cardinality(want) = 50 and want[26] = pg_temp.id('ad65') and want[31] = pg_temp.id('ad75')
+    and want[32] = pg_temp.id('ad55') and want[41] = pg_temp.id('ad45') and want[46] = pg_temp.id('ad85'), 'what is expected');
+  perform pg_temp.ok((pg_temp.walk('zzmany')).ids = want, 'negative scores: 3 pages');
+  perform pg_temp.check_pages(want, 'negative scores');
+  perform public.record_browse('search', p_category => 'zzmany');
+  perform pg_temp.ok(array(select f.id from public.for_you_products(3) with ordinality f where f.ordinality > 3
+      order by f.ordinality) = want[26:28] || want[31:32]
+    and array(select from_buyer from public.for_you_products(3)) = array[false, false, false, true, true, true, true, true],
+    'negative scores: for you');
+  perform public.clear_browsing_history();
 end $$;
 
 -- 7: points stay private.

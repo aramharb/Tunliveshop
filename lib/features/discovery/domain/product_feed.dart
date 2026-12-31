@@ -60,9 +60,9 @@ abstract class ProductFeedFilter with _$ProductFeedFilter {
 /// Where the next page starts: right after this product. A position instead
 /// of a page number, so products added while scrolling repeat nothing.
 ///
-/// Buyers' items come after every seller's product, ordered by the points of
-/// their owner (ADR 0022). The points never leave the server: it works them
-/// out again from [sellerId], so a page can repeat a product when they change.
+/// Buyers' items come after every seller's product, ordered by the score of
+/// their owner (scope 18.8). The server works it out again from [sellerId], so
+/// a page can repeat a product when a score changes.
 @freezed
 abstract class ProductFeedCursor with _$ProductFeedCursor {
   const factory ProductFeedCursor({

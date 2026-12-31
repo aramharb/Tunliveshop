@@ -167,7 +167,7 @@ class DiscoveryViewModel extends _$DiscoveryViewModel
     if (!ref.mounted || generation != _productsGeneration) return;
     state = switch (result) {
       Ok(:final value) => state.copyWith(
-        // A buyer's points can move their items between two pages (ADR 0022).
+        // A new buyer score can move their items between two pages (ADR 0022).
         products: reset
             ? value.items
             : withoutRepeats(state.products, value.items, (i) => i.id),

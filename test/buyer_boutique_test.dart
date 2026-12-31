@@ -26,6 +26,7 @@ import 'package:souk_live/features/offers/domain/price_offer.dart';
 import 'package:souk_live/features/orders/data/fake_order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
+import 'package:souk_live/features/score/domain/score.dart';
 import 'package:souk_live/features/seller_application/data/fake_seller_application_repository.dart';
 import 'package:souk_live/features/seller_application/domain/seller_application.dart';
 import 'package:souk_live/features/seller_items/data/fake_item_repository.dart';
@@ -78,12 +79,11 @@ void main() {
     db.itemCreatedAt[id] = now.subtract(Duration(minutes: minutesAgo));
   }
 
-  void points(String user, int n) => db.loyaltyPoints.add(
-    LoyaltyEntry(
+  /// Moves the buyer score of [user] (scope 18.7), as an admin does.
+  void points(String user, int n) => db.scoreAdjustments.add(
+    ScoreEntry(
       userId: user,
-      orderId: 'o-$user-${db.loyaltyPoints.length}',
-      sellerId: 's1',
-      kind: n < 0 ? LoyaltyEntryKind.reversed : LoyaltyEntryKind.earned,
+      kind: ScoreKind.adminAdjustment,
       points: n,
       createdAt: now,
     ),
@@ -445,6 +445,36 @@ void main() {
     expect(later, contains('b3-2'));
   });
 
+  test('ordered by the buyer score: delivered, none, then failed', () async {
+    put('new', 'b2');
+    put('failed', 'b3', minutesAgo: -5);
+    put('good', 'b4', minutesAgo: 60);
+    void order(String buyer, OrderStatus status) {
+      final o = newFakeOrder(db, liveId: null, sellerId: 's1', buyerId: buyer);
+      db.orders[o.id] = o.copyWith(status: status);
+    }
+
+    order('b4', OrderStatus.completed);
+    order('b3', OrderStatus.refused);
+    // Loyalty points no longer count.
+    db.loyaltyPoints.add(
+      LoyaltyEntry(
+        userId: 'b3',
+        orderId: 'x',
+        sellerId: 's1',
+        kind: LoyaltyEntryKind.earned,
+        points: 900,
+        createdAt: now,
+      ),
+    );
+    const expected = ['good', 'new', 'failed'];
+    expect(await lawwej(const LiveFilter(query: 'zzchay')), expected);
+    await search(category: 'ktob');
+    final feed = await accueil(const ProductFeedFilter(category: 'ktob'));
+    expect(feed, expected);
+    expect((await likInti()).where(expected.contains), expected);
+  });
+
   group('many sellers and buyers', () {
     setUp(() {
       for (var i = 0; i < 25; i++) {
@@ -465,7 +495,7 @@ void main() {
       expect(ids, hasLength(50));
       expect(ids.take(25), everyElement(startsWith('s-')));
       final owners = [for (final id in ids.skip(25)) id.substring(2, 4)];
-      // 500 points, then 100 each mixed by date, then none.
+      // A score of 500, then 100 each mixed by date, then none.
       expect(owners.take(6), everyElement('b4'));
       expect(owners.skip(6).take(13).toSet(), {'b2', 'b3'});
       expect(ids.skip(25 + 6).take(3), ['b-b2-00', 'b-b3-01', 'b-b2-04']);

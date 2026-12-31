@@ -4275,4 +4275,127 @@ class AppLocalizationsFr extends AppLocalizations {
   String miniShopOnSale(String count, String max) {
     return '$count/$max en vente';
   }
+
+  @override
+  String get loginDevAdmin => 'Se connecter en admin (test)';
+
+  @override
+  String scoreBuyer(String points) {
+    return 'Score acheteur : $points';
+  }
+
+  @override
+  String scoreSeller(String points) {
+    return 'Points vendeur : $points';
+  }
+
+  @override
+  String moneyBought(String amount) {
+    return 'Achats : $amount';
+  }
+
+  @override
+  String moneySold(String amount) {
+    return 'Ventes : $amount';
+  }
+
+  @override
+  String get sellerClosedBadge => 'Boutique fermée';
+
+  @override
+  String get ruleSellerClosed =>
+      'Boutique fermée : pas de live, de vente ni de nouvelle commande';
+
+  @override
+  String get reportSeller => 'Signaler le vendeur';
+
+  @override
+  String get reportSellerAlready =>
+      'Tu as déjà signalé ce vendeur, l\'équipe s\'en occupe';
+
+  @override
+  String get reportSellerNote => 'Que s\'est-il passé ? (facultatif)';
+
+  @override
+  String get reportReasonWrongProduct => 'Mauvais produit';
+
+  @override
+  String get reportReasonAbusive => 'Propos injurieux';
+
+  @override
+  String get reportReasonNeverDelivered => 'Commande jamais reçue';
+
+  @override
+  String get reportReasonHarassment => 'Harcèlement';
+
+  @override
+  String get adminTitle => 'Admin';
+
+  @override
+  String get adminForbidden => 'Réservé à l\'admin';
+
+  @override
+  String get adminSearchHint => 'Chercher une personne...';
+
+  @override
+  String get adminFilterBuyers => 'Acheteurs';
+
+  @override
+  String get adminFilterSellers => 'Vendeurs';
+
+  @override
+  String get adminFilterClosed => 'Fermés';
+
+  @override
+  String get adminNobody => 'Personne trouvé';
+
+  @override
+  String adminOpenReports(int count) {
+    return 'Signalements : $count';
+  }
+
+  @override
+  String adminReports(int open, int total) {
+    return 'Signalements ($open ouverts sur $total)';
+  }
+
+  @override
+  String get adminOrdersBought => 'Commandes passées';
+
+  @override
+  String get adminOrdersSold => 'Commandes vendues';
+
+  @override
+  String get adminLedgerOrder => 'Commande';
+
+  @override
+  String get adminLedgerRating => 'Avis';
+
+  @override
+  String get adminLedgerInfo => 'ne change pas le score';
+
+  @override
+  String get adminAssign => 'Ajouter ou retirer des points';
+
+  @override
+  String adminPointsField(int max) {
+    return 'Nombre de points (1 à $max)';
+  }
+
+  @override
+  String get adminReason => 'Raison';
+
+  @override
+  String get adminClose => 'Fermer la boutique';
+
+  @override
+  String get adminCloseConfirm =>
+      'Le vendeur ne pourra plus faire de live, publier de produit ni recevoir de nouvelle commande. Son live en cours s\'arrête. Les commandes ouvertes continuent normalement.';
+
+  @override
+  String get adminReopen => 'Rouvrir la boutique';
+
+  @override
+  String get adminReopenConfirm =>
+      'Le vendeur pourra refaire des lives et vendre comme avant.';
 }

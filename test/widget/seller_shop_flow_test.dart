@@ -74,8 +74,10 @@ void main() {
     await open(tester, route);
   }
 
-  Finder shopList() =>
-      find.descendant(of: _key('shopPage'), matching: find.byType(Scrollable));
+  /// The page itself, not the line of figures that scrolls sideways.
+  Finder shopList() => find
+      .descendant(of: _key('shopPage'), matching: find.byType(Scrollable))
+      .first;
 
   /// 30 products for s2: 20 on the first page.
   void thirtyProducts() {

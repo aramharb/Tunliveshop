@@ -5,6 +5,8 @@ import 'package:souk_live/features/discovery/data/product_feed_repository.dart';
 import 'package:souk_live/features/discovery/domain/browsing.dart';
 import 'package:souk_live/features/discovery/domain/product_feed.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
+import 'package:souk_live/features/score/domain/score.dart';
 import 'package:souk_live/features/seller_items/domain/inventory.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
@@ -72,16 +74,16 @@ class FakeProductFeedRepository implements ProductFeedRepository {
     sellerId: p.sellerId,
   );
 
-  /// Sellers first, then the buyers with the most points now, then newest,
+  /// Sellers first, then the buyers with the highest score now, then newest,
   /// then the highest id.
   int _compare(ProductFeedCursor a, ProductFeedCursor b) {
     if (a.fromBuyer != b.fromBuyer) return a.fromBuyer ? 1 : -1;
     if (a.fromBuyer) {
-      final byPoints = fakeBuyerPoints(
+      final byScore = fakeBuyerScore(
         _db,
         b.sellerId!,
-      ).compareTo(fakeBuyerPoints(_db, a.sellerId!));
-      if (byPoints != 0) return byPoints;
+      ).compareTo(fakeBuyerScore(_db, a.sellerId!));
+      if (byScore != 0) return byScore;
     }
     final byDate = b.createdAt.compareTo(a.createdAt);
     return byDate != 0 ? byDate : b.id.compareTo(a.id);
@@ -93,11 +95,10 @@ class FakeProductFeedRepository implements ProductFeedRepository {
 bool fakeFromBuyer(FakeBackend db, SellerItem item) =>
     !(db.users[item.sellerId]?.isSeller ?? false);
 
-/// `buyer_points()`: the loyalty points in hand. Orders the items of buyers;
-/// never shown to others.
-int fakeBuyerPoints(FakeBackend db, String userId) => db.loyaltyPoints
-    .where((e) => e.userId == userId)
-    .fold(0, (sum, e) => sum + e.points);
+/// The buyer score of scope 18.7, which orders the items of buyers (18.8). It
+/// can be negative.
+int fakeBuyerScore(FakeBackend db, String userId) =>
+    ledgerTotal(fakeBuyerLedger(db, userId));
 
 /// `items.created_at`. A product put straight in the fake backend has no
 /// date: it is old.
@@ -111,10 +112,11 @@ Governorate? fakeGovernorate(FakeBackend db, SellerItem item) =>
     : db.shops[item.sellerId]?.governorate;
 
 /// In the lists outside a live: active, in stock and not live-only. The items
-/// of a frozen buyer are left out.
+/// of a frozen buyer and of a closed seller are left out.
 bool fakeOnSale(FakeBackend db, SellerItem item) =>
     isOnSale(item) &&
     !item.liveOnly &&
+    !fakeIsClosed(db, item.sellerId) &&
     !(fakeFromBuyer(db, item) && fakeIsFrozen(db, item.sellerId));
 
 /// [item] as the feed sends it.

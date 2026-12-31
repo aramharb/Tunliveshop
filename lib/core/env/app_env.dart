@@ -58,6 +58,9 @@ class AppEnv {
   /// The dev login (pick buyer or seller) never exists in store builds.
   bool get devLoginEnabled => mode != AppMode.prod;
 
+  /// The admin screen (scope 18.7) never exists in store builds either.
+  bool get adminEnabled => mode != AppMode.prod;
+
   /// True when the real services have all the keys they need.
   bool get hasRealKeys =>
       supabaseUrl.isNotEmpty &&

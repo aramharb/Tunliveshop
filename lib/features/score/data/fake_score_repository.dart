@@ -76,7 +76,8 @@ ProfileScore fakeProfileScore(FakeBackend db, String userId) {
     ),
     ratingsCount: rating.count,
     averageStars: rating.average,
-    closed: db.closedSellers.containsKey(userId),
+    isSeller: db.users[userId]?.isSeller ?? false,
+    closed: fakeIsClosed(db, userId),
     closedReason: db.closedSellers[userId],
   );
 }
@@ -84,7 +85,10 @@ ProfileScore fakeProfileScore(FakeBackend db, String userId) {
 /// A closed seller cannot go live, add products or take new orders. Their
 /// open orders still go on (scope 18.7).
 RuleCode? fakeClosedRefusal(FakeBackend db, String sellerId) =>
-    db.closedSellers.containsKey(sellerId) ? RuleCode.sellerClosed : null;
+    fakeIsClosed(db, sellerId) ? RuleCode.sellerClosed : null;
+
+bool fakeIsClosed(FakeBackend db, String sellerId) =>
+    db.closedSellers.containsKey(sellerId);
 
 bool _hasOpenReport(FakeBackend db, String reporterId, String sellerId) =>
     db.sellerReports.values.any(

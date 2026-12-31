@@ -11,6 +11,9 @@ abstract final class FakeIds {
   static const String devSeller = 's1';
   static const String devBuyer = 'b1';
 
+  /// Exists only with the admin examples (`seedAdminDemo`).
+  static const String devAdmin = 'admin1';
+
   /// Fake buyers that press Buy during a simulated live.
   static const List<String> simulatedBuyers = ['b2', 'b3', 'b4', 'b5'];
 }

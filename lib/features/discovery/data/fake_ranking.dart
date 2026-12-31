@@ -3,6 +3,7 @@ import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/features/discovery/domain/browsing.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 
 /// Mock-mode `seller_stats`. Fake users have no sign-up date, so every
@@ -69,7 +70,7 @@ List<Recommendation> fakeRecommendations(
   return recommendLives(
     userId: userId,
     now: now,
-    lives: db.lives.values,
+    lives: db.lives.values.where((l) => !fakeIsClosed(db, l.sellerId)),
     followed: followed,
     interests: interests,
     similarSellers: similar,

@@ -17,6 +17,7 @@ import 'package:souk_live/features/live/domain/live_plan.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
@@ -43,6 +44,7 @@ class FakeLiveRepository implements LiveRepository {
           live.status == LiveStatus.cancelled) {
         return false;
       }
+      if (fakeIsClosed(_db, live.sellerId)) return false;
       if (filter.status != null && live.status != filter.status) return false;
       if (filter.sellerId != null && live.sellerId != filter.sellerId) {
         return false;
@@ -103,19 +105,19 @@ class FakeLiveRepository implements LiveRepository {
               _itemMatchesWords(i, words, labels),
         )
         .toList();
-    // Sellers first, the last one added on top. Then the buyers (ADR 0022):
-    // the most points, then the newest.
+    // Sellers first, the last one added on top. Then the buyers (scope 18.8):
+    // the highest buyer score, then the newest.
     final sorted = matches.reversed.indexed.toList()
       ..sort((x, y) {
         final (a, b) = (x.$2, y.$2);
         final fromBuyer = fakeFromBuyer(_db, a);
         if (fromBuyer != fakeFromBuyer(_db, b)) return fromBuyer ? 1 : -1;
         if (fromBuyer) {
-          final byPoints = fakeBuyerPoints(
+          final byScore = fakeBuyerScore(
             _db,
             b.sellerId,
-          ).compareTo(fakeBuyerPoints(_db, a.sellerId));
-          if (byPoints != 0) return byPoints;
+          ).compareTo(fakeBuyerScore(_db, a.sellerId));
+          if (byScore != 0) return byScore;
           final byDate = fakeAddedAt(_db, b).compareTo(fakeAddedAt(_db, a));
           if (byDate != 0) return byDate;
         }
@@ -243,6 +245,9 @@ class FakeLiveRepository implements LiveRepository {
     if (fakeFrozenRefusal(_db, [sellerId]) case final code?) {
       return Err(RuleFailure(code));
     }
+    if (fakeClosedRefusal(_db, sellerId) case final code?) {
+      return Err(RuleFailure(code));
+    }
     final checked = validateLivePlan(
       LiveSession(
         id: _uuid.v4(),
@@ -331,6 +336,9 @@ class FakeLiveRepository implements LiveRepository {
     final live = _db.lives[liveId];
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
     if (fakeFrozenRefusal(_db, [live.sellerId]) case final code?) {
+      return Err(RuleFailure(code));
+    }
+    if (fakeClosedRefusal(_db, live.sellerId) case final code?) {
       return Err(RuleFailure(code));
     }
     if (live.status != LiveStatus.scheduled) {
@@ -511,7 +519,9 @@ void announceFakeLive(FakeBackend db, LiveSession live) {
 void sendFakeLiveReminders(FakeBackend db) {
   final now = db.clock();
   for (final live in db.lives.values.toList()) {
-    if (db.liveRemindersSent.contains(live.id) || !liveReminderDue(live, now)) {
+    if (db.liveRemindersSent.contains(live.id) ||
+        fakeIsClosed(db, live.sellerId) ||
+        !liveReminderDue(live, now)) {
       continue;
     }
     db.liveRemindersSent.add(live.id);

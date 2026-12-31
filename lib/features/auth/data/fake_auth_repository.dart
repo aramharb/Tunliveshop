@@ -17,9 +17,14 @@ class FakeAuthRepository implements AuthRepository {
   Stream<AppUser?> watchUser() => _db.watch(() => currentUser);
 
   @override
-  Future<Result<AppUser>> signInDev({required bool asSeller}) async {
+  Future<Result<AppUser>> signInDev({required bool asSeller}) =>
+      _signIn(asSeller ? FakeIds.devSeller : FakeIds.devBuyer);
+
+  @override
+  Future<Result<AppUser>> signInDevAdmin() => _signIn(FakeIds.devAdmin);
+
+  Future<Result<AppUser>> _signIn(String id) async {
     await _db.delay();
-    final id = asSeller ? FakeIds.devSeller : FakeIds.devBuyer;
     final user = _db.users[id];
     if (user == null) return const Err(RuleFailure(RuleCode.notFound));
     _db

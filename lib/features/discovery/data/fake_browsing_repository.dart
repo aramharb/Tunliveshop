@@ -254,7 +254,7 @@ List<String> fakeForYou(FakeBackend db, String userId, {int limit = 20}) {
         candidates: candidates(fromBuyers: true),
         profile: profile,
         justSeen: justSeen,
-        points: (id) => fakeBuyerPoints(db, id),
+        points: (id) => fakeBuyerScore(db, id),
       ),
     ])
       p.id,

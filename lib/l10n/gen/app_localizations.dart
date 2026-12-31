@@ -7160,6 +7160,216 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'{count}/{max} lel bi3'**
   String miniShopOnSale(String count, String max);
+
+  /// No description provided for @loginDevAdmin.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Odkhol ka admin (test)'**
+  String get loginDevAdmin;
+
+  /// No description provided for @scoreBuyer.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Score chari: {points}'**
+  String scoreBuyer(String points);
+
+  /// No description provided for @scoreSeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Points bayya3: {points}'**
+  String scoreSeller(String points);
+
+  /// No description provided for @moneyBought.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chra b {amount}'**
+  String moneyBought(String amount);
+
+  /// No description provided for @moneySold.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Be3 b {amount}'**
+  String moneySold(String amount);
+
+  /// No description provided for @sellerClosedBadge.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Boutique msakkra'**
+  String get sellerClosedBadge;
+
+  /// No description provided for @ruleSellerClosed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El boutique msakkra: ma famech live, bi3 wala commande jdida'**
+  String get ruleSellerClosed;
+
+  /// No description provided for @reportSeller.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Signali el bayya3'**
+  String get reportSeller;
+
+  /// No description provided for @reportSellerAlready.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Deja signalit el bayya3 hedha, el equipe tchouf fih'**
+  String get reportSellerAlready;
+
+  /// No description provided for @reportSellerNote.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Chnowa sar? (ikhtiyari)'**
+  String get reportSellerNote;
+
+  /// No description provided for @reportReasonWrongProduct.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Produit ghalet'**
+  String get reportReasonWrongProduct;
+
+  /// No description provided for @reportReasonAbusive.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Kalem khayeb'**
+  String get reportReasonAbusive;
+
+  /// No description provided for @reportReasonNeverDelivered.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El commande ma wsoltch'**
+  String get reportReasonNeverDelivered;
+
+  /// No description provided for @reportReasonHarassment.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Y9alla9 fiya'**
+  String get reportReasonHarassment;
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Admin'**
+  String get adminTitle;
+
+  /// No description provided for @adminForbidden.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lel admin bark'**
+  String get adminForbidden;
+
+  /// No description provided for @adminSearchHint.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lawej 3la 7ad...'**
+  String get adminSearchHint;
+
+  /// No description provided for @adminFilterBuyers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Charin'**
+  String get adminFilterBuyers;
+
+  /// No description provided for @adminFilterSellers.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Bayya3a'**
+  String get adminFilterSellers;
+
+  /// No description provided for @adminFilterClosed.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Msakkrin'**
+  String get adminFilterClosed;
+
+  /// No description provided for @adminNobody.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ma l9ina 7ad'**
+  String get adminNobody;
+
+  /// No description provided for @adminOpenReports.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Signalet: {count}'**
+  String adminOpenReports(int count);
+
+  /// No description provided for @adminReports.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Signalet ({open} ma7loulin men {total})'**
+  String adminReports(int open, int total);
+
+  /// No description provided for @adminOrdersBought.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandet elli chrahom'**
+  String get adminOrdersBought;
+
+  /// No description provided for @adminOrdersSold.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commandet elli be3hom'**
+  String get adminOrdersSold;
+
+  /// No description provided for @adminLedgerOrder.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Commande'**
+  String get adminLedgerOrder;
+
+  /// No description provided for @adminLedgerRating.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Ta9yim'**
+  String get adminLedgerRating;
+
+  /// No description provided for @adminLedgerInfo.
+  ///
+  /// In aeb, this message translates to:
+  /// **'ma ybaddelch el score'**
+  String get adminLedgerInfo;
+
+  /// No description provided for @adminAssign.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Zid walla na99es points'**
+  String get adminAssign;
+
+  /// No description provided for @adminPointsField.
+  ///
+  /// In aeb, this message translates to:
+  /// **'9addech men point (1 l {max})'**
+  String adminPointsField(int max);
+
+  /// No description provided for @adminReason.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El sbab'**
+  String get adminReason;
+
+  /// No description provided for @adminClose.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Sakker el boutique'**
+  String get adminClose;
+
+  /// No description provided for @adminCloseConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El bayya3 ma 3adch ynajem ya3mel live, yhabet produit wala ye5ou commande jdida. El live elli yemchi yetsakker. El commandet el ma7loulin yetkamlou 3adi.'**
+  String get adminCloseConfirm;
+
+  /// No description provided for @adminReopen.
+  ///
+  /// In aeb, this message translates to:
+  /// **'7ell el boutique'**
+  String get adminReopen;
+
+  /// No description provided for @adminReopenConfirm.
+  ///
+  /// In aeb, this message translates to:
+  /// **'El bayya3 yarja3 ya3mel lives w ybi3 kima 9bal.'**
+  String get adminReopenConfirm;
 }
 
 class _AppLocalizationsDelegate
