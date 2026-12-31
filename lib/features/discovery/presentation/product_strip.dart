@@ -109,7 +109,7 @@ class ProductStrip extends ConsumerWidget {
   }
 }
 
-/// A result as a ticket (scope 18.7); a tap opens the product page.
+/// A result as a ticket (scope 18.8); a tap opens the product page.
 class _ResultTicket extends StatelessWidget {
   const _ResultTicket({required this.item});
 

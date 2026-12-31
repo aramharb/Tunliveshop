@@ -103,7 +103,7 @@ Result<SellerItem> validateItem(SellerItem item) {
 }
 
 /// A buyer who is not a seller has at most this many items on sale at once
-/// (scope 18.7, ADR 0022).
+/// (scope 18.8, ADR 0022).
 const int buyerItemsOnSale = 5;
 
 /// "On sale" of ADR 0022: active with at least one piece left.

@@ -1,4 +1,4 @@
--- ADR 0022 (scope 18.7): the mini boutique for buyers. The numbers are the
+-- ADR 0022 (scope 18.8): the mini boutique for buyers. The numbers are the
 -- test groups of the ADR; the race of group 1 is in buyer_boutique_race.sh.
 begin;
 create function pg_temp.id(n text) returns uuid language sql immutable as $$

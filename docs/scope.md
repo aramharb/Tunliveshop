@@ -1,13 +1,13 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.15, 31 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.16, 31 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
 > choice in 2.2; v1.5 changes the buyer navigation in 14; v1.6 adds product tags
 > and subcategories in 18.6; v1.7 makes the photos of Accueil change by themselves,
 > 14; v1.8 adds buying and price offers outside a live in 2.10, 3.5, 3.6, 3.8
-> and 14; v1.9 makes the face mask cover only the face in 18.4; v1.15 adds the buyer's mini boutique
-> in 18.7). Written from the owner's
+> and 14; v1.9 makes the face mask cover only the face in 18.4; v1.16 adds the buyer's mini boutique
+> in 18.8). Written from the owner's
 > full scope document, kept word for word. Pasted image links and citation icons were
 > left out; the interface mockups (sections 6 to 8, 10 and 11) are kept as
 > illustrative descriptions only.
@@ -1034,7 +1034,7 @@ A buyer must understand that winning an auction creates a purchase commitment, s
     Without an address they open on every governorate, and when nothing at all is found
     near the buyer they show every governorate instead of an empty page.
   - **Mini boutique (owner, 31 Dec 2026):** a buyer opens theirs from the profile; see
-    18.7 for what it holds and where its items show.
+    18.8 for what it holds and where its items show.
   - **Profil:** lists every seller the buyer follows ("Suivies") and opens the saved
     page (followed sellers' lives, saved lives, products and searches). There is no
     Following tab any more.
@@ -1196,7 +1196,7 @@ Asked for by the owner on 28 Dec 2026.
 - Buyers filter by product name, description, category and tag, and see the matching
   products as well as the lives.
 
-## 18.7. Mini boutique for buyers (added 31 Dec 2026, v1.15)
+## 18.8. Mini boutique for buyers (added 31 Dec 2026, v1.16)
 
 Asked for by the owner on 31 Dec 2026.
 
@@ -1253,5 +1253,5 @@ Asked for by the owner on 31 Dec 2026.
   products picked from it (category, tags, size, seller, words searched, price,
   newness), and the Live tab order also uses it; a new buyer gets the best sellers'
   newest products (3.2, 4.4, 14).
-- v1.15, 31 Dec 2026: mini boutique for buyers: up to 5 items, no application, no lives,
-  always below sellers' products and ordered by the buyer's points (18.7, 14).
+- v1.16, 31 Dec 2026: mini boutique for buyers: up to 5 items, no application, no lives,
+  always below sellers' products and ordered by the buyer's points (18.8, 14).

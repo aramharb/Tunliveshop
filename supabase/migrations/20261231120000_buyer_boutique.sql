@@ -1,4 +1,4 @@
--- ADR 0022 (scope 18.7): the mini boutique for buyers. A "buyer item" is a row
+-- ADR 0022 (scope 18.8): the mini boutique for buyers. A "buyer item" is a row
 -- of items whose owner is not a seller; "on sale" is active with stock.
 --   * items_buyer_rules: what a buyer may list, and at most 5 on sale;
 --   * product_feed, search_products, for_you_products: sellers first, then

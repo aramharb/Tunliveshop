@@ -17,7 +17,7 @@ import 'package:souk_live/features/seller_items/presentation/inventory_providers
 import 'package:souk_live/features/seller_items/presentation/stock_ticket.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
-/// The mini boutique of a buyer who is not a seller (scope 18.7, ADR 0022):
+/// The mini boutique of a buyer who is not a seller (scope 18.8, ADR 0022):
 /// their items as tickets, how many are on sale out of 5, and the orders they
 /// received.
 class BoutiqueScreen extends ConsumerWidget {

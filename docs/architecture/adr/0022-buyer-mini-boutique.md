@@ -4,7 +4,7 @@
   run). The method and everything marked **default** were chosen by the team; the owner
   can change them.
 - Date: 2026-12-31
-- Scope: 18.7, 14. Related: ADR 0004, 0008, 0021. Replaces one clause of ADR 0021
+- Scope: 18.8, 14. Related: ADR 0004, 0008, 0021. Replaces one clause of ADR 0021
   (`check_direct_sale`, rule 1: "or no longer a seller").
 
 "Seller" means `profiles.is_seller`. "Buyer item" means an item whose owner is not a seller.
