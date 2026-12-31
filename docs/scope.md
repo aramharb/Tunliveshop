@@ -1,6 +1,6 @@
 # FripiLive — Full Application Scope
 
-> **Status: v1.14, 30 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
+> **Status: v1.15, 31 Dec 2026** (v1.0 validated by the owner on 14 Dec 2026; v1.1
 > adds the seller voice commands, now section 18.5; v1.2 adds section 18.4; v1.3 adds
 > the Arabic, French and English UI in 18.1; v1.4 adds the shop's new or second-hand
 > choice in 2.2; v1.5 changes the buyer navigation in 14; v1.6 adds product tags
@@ -1144,12 +1144,14 @@ from sections 1 to 17, the decision wins.*
 - **Item check:** the 5-point item check from the first request is dropped. A product
   can be pinned once it has a code, a selling method, a price and a quantity.
 - **Seller verification and disputes** (sections 4.5 and 11): the owner handles them
-  by hand in the database dashboard. This is not a user role in the app.
+  by hand in the database dashboard. Since v1.15 (18.7) a mock-mode admin screen also
+  shows them; a real admin role in production still waits for the backend decision.
 
 ## 18.3. Outside this scope
 
 Anything not written in sections 1 to 18 is out of scope, in addition to section 5.
-For example: online payment of any kind, an admin, moderator or courier app,
+For example: online payment of any kind, a separate admin, moderator or courier app
+(the in-app admin screen of 18.7 is allowed),
 desktop apps, a smart TV or web buyer app, and sales outside Tunisia.
 
 ## 18.4. Face mask for the seller (25 Dec 2026)
@@ -1193,6 +1195,32 @@ Asked for by the owner on 28 Dec 2026.
 - Buyers filter by product name, description, category and tag, and see the matching
   products as well as the lives.
 
+## 18.7. Scores, public money figures and admin screen (added 31 Dec 2026, v1.15)
+
+Asked for by the owner on 31 Dec 2026 and validated after three rounds.
+
+- **Points ledger.** Every point change is a ledger line (person, order or report, kind,
+  points, date); kinds: order, rating, adminAdjustment, reversal. Points are a reliability
+  score only: no money value, never withdrawn, separate from loyalty points (3.13) and
+  from the trust levels (4.5).
+- **Buyer score:** +10 when an order is delivered; -10 when it expires, is refused, or
+  fails delivery because of the buyer. No cap; it can go negative.
+- **Seller points:** the average of the stars buyers give, times 2, on a scale of 0 to 10
+  (0 stars = 0, 5 stars = 10), one decimal; "-" when there are no ratings. Each
+  completed order also adds a ledger line of +1 that does not change the 0 to 10 figure.
+- **Ratings:** only a buyer with a delivered order from that seller, once per order.
+- **Money, always public:** every profile shows "money bought" (buyer) and "money sold"
+  (seller), in TND, delivered orders only, all-time, for every viewer.
+- **Buyer reports a seller:** from the seller's page, a reason from a fixed list and an
+  optional note; one open report per seller.
+- **Admin screen (mock/dev builds only):** an admin lists buyers and sellers (search,
+  filters), sees each person's statistics and ledger, assigns plus or minus points with a
+  reason, and closes or reopens a seller profile (reason and confirmation). A closed
+  seller cannot go live, publish products or take new orders; the public page says
+  "closed"; data is kept; open orders can still be delivered or cancelled. Only sellers
+  can be closed. A real admin sign-in waits for the backend decision
+  (`docs/architecture/09-open-decisions.md`).
+
 # 19. Changing this file
 
 1. The owner asks for the change.
@@ -1231,3 +1259,6 @@ Asked for by the owner on 28 Dec 2026.
   products picked from it (category, tags, size, seller, words searched, price,
   newness), and the Live tab order also uses it; a new buyer gets the best sellers'
   newest products (3.2, 4.4, 14).
+- v1.15, 31 Dec 2026: buyer score and seller points (stars x 2, 0 to 10), public money
+  bought and sold on every profile, buyer reports of a seller, and a mock-mode admin
+  screen to manage users, assign points and close seller profiles (18.7).
