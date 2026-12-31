@@ -2779,5 +2779,24 @@
   "clearHistoryDone": "Tfassa5",
   "@forYouTitle": {
     "description": "Title of the row of products picked from the buyer's searches and views (P4-21)"
+  },
+  "miniShopSellTile": "Habat haja lel bi3",
+  "miniShopTitle": "Mini boutique",
+  "miniShopEmpty": "Mazelt ma habatt 7atta haja lel bi3",
+  "miniShopLimit": "Tnajem thabet 7atta 5 7ajet bark",
+  "miniShopCategoryRequired": "Lazem tekhtar categorie",
+  "miniShopOnSale": "{count}/{max} lel bi3",
+  "@miniShopTitle": {
+    "description": "Page of the items a buyer who is not a seller puts up for sale (ADR 0022)"
+  },
+  "@miniShopOnSale": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
   }
 }

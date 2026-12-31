@@ -47,7 +47,9 @@ keys exist.
   offer steps in `messages`, ADR 0021), and each buyer's own searches and views
   with the products picked from them (`browsing_events`, `record_browse`,
   `for_you_products`, `clear_browsing_history`, history in `recommended_lives`,
-  P4-21).
+  P4-21), and the mini boutique for buyers (`items.governorate`,
+  `items_buyer_rules` with 5 items on sale at most, `buyer_points`, buyer items after
+  the sellers' in the three product lists, lives for sellers only, ADR 0022).
 
   Trust work for the owner (SQL editor):
   `select * from fraud_flags where not reviewed order by created_at desc;`,
@@ -71,7 +73,7 @@ keys exist.
   `notify` return 501 until their services exist.
 - `tests/`: SQL checks for a local Postgres 16. `tests/run.sh` creates a fresh
   database, applies `00_local_auth_stub.sql` and every migration in order, then runs
-  each `*_test.sql` and `direct_sales_race.sh`, two buyers at once (set `PGHOST`, `PGPORT`, `PGUSER` as for psql). CI runs it on
+  each `*_test.sql`, then each `*_race.sh`, two sessions at once (set `PGHOST`, `PGPORT`, `PGUSER` as for psql). CI runs it on
   every push, with `deno check` on each Edge Function (job `backend`).
 - `config.toml`: Supabase CLI settings; secrets are read from the environment.
 

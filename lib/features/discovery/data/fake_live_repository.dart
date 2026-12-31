@@ -8,12 +8,14 @@ import 'package:souk_live/core/page.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/text/arabizi.dart';
 import 'package:souk_live/features/discovery/data/live_repository.dart';
+import 'package:souk_live/features/discovery/data/fake_product_feed_repository.dart';
 import 'package:souk_live/features/discovery/data/fake_ranking.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
 import 'package:souk_live/features/discovery/domain/ranking.dart';
 import 'package:souk_live/features/discovery/domain/text_match.dart';
 import 'package:souk_live/features/live/domain/live_plan.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
 import 'package:souk_live/features/seller_items/domain/pin_rule.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -46,7 +48,10 @@ class FakeLiveRepository implements LiveRepository {
         return false;
       }
       if (!_inPriceRange(live, filter)) return false;
-      if (!_matchesShop(live.sellerId, filter)) return false;
+      if (!_matchesPlace(_db.shops[live.sellerId]?.governorate, filter) ||
+          !_matchesRating(live.sellerId, filter)) {
+        return false;
+      }
       if (!_hasFormat(live, filter.format)) return false;
       if (!_hasCategoryAndTags(live, filter.category, tagGroups)) return false;
       if (words.isEmpty) return true;
@@ -85,9 +90,7 @@ class FakeLiveRepository implements LiveRepository {
     final matches = _db.items.values
         .where(
           (i) =>
-              i.status == ItemStatus.active &&
-              i.stock > 0 &&
-              !i.liveOnly &&
+              fakeOnSale(_db, i) &&
               (filter.sellerId == null || i.sellerId == filter.sellerId) &&
               (filter.category == null ||
                   matchesCategory(i.category, filter.category!)) &&
@@ -95,12 +98,30 @@ class FakeLiveRepository implements LiveRepository {
               (min == null || i.priceMillimes >= min) &&
               (max == null || i.priceMillimes <= max) &&
               (filter.format == null || i.sellingMethod == filter.format) &&
-              _matchesShop(i.sellerId, filter) &&
+              _matchesPlace(fakeGovernorate(_db, i), filter) &&
+              _matchesRating(i.sellerId, filter) &&
               _itemMatchesWords(i, words, labels),
         )
         .toList();
-    // Products are kept in the order they were added.
-    return Ok(_page(matches.reversed.toList(), filter.page));
+    // Sellers first, the last one added on top. Then the buyers (ADR 0022):
+    // the most points, then the newest.
+    final sorted = matches.reversed.indexed.toList()
+      ..sort((x, y) {
+        final (a, b) = (x.$2, y.$2);
+        final fromBuyer = fakeFromBuyer(_db, a);
+        if (fromBuyer != fakeFromBuyer(_db, b)) return fromBuyer ? 1 : -1;
+        if (fromBuyer) {
+          final byPoints = fakeBuyerPoints(
+            _db,
+            b.sellerId,
+          ).compareTo(fakeBuyerPoints(_db, a.sellerId));
+          if (byPoints != 0) return byPoints;
+          final byDate = fakeAddedAt(_db, b).compareTo(fakeAddedAt(_db, a));
+          if (byDate != 0) return byDate;
+        }
+        return x.$1.compareTo(y.$1);
+      });
+    return Ok(_page([for (final (_, item) in sorted) item], filter.page));
   }
 
   PageResult<T> _page<T>(List<T> all, int page) {
@@ -135,21 +156,17 @@ class FakeLiveRepository implements LiveRepository {
     );
   }
 
-  /// Governorate and rating come from the seller's shop, like `search_lives`.
-  bool _matchesShop(String sellerId, LiveFilter filter) {
-    final governorate = filter.governorate;
-    if (governorate != null &&
-        _db.shops[sellerId]?.governorate != governorate) {
-      return false;
-    }
+  bool _matchesPlace(Governorate? place, LiveFilter filter) =>
+      filter.governorate == null || place == filter.governorate;
+
+  /// Without a review, a seller or a buyer who sells counts as 0.
+  bool _matchesRating(String sellerId, LiveFilter filter) {
     final minRating = filter.minRating;
-    if (minRating != null) {
-      final rating = shopRating(
-        _db.reviews.values.where((r) => r.sellerId == sellerId),
-      );
-      if ((rating.average ?? 0) < minRating) return false;
-    }
-    return true;
+    if (minRating == null) return true;
+    final rating = shopRating(
+      _db.reviews.values.where((r) => r.sellerId == sellerId),
+    );
+    return (rating.average ?? 0) >= minRating;
   }
 
   /// A live with its own product list shows those; otherwise every product

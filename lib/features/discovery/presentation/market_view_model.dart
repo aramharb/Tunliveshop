@@ -118,7 +118,7 @@ mixin ProductFeedPager on AnyNotifier<MarketState, MarketState> {
   }
 
   /// The buyer is back: an old list is loaded again behind the one shown, as
-  /// far as it went, then takes its place. If that fails, nothing changes.
+  /// many products or more, then takes its place. If that fails, nothing changes.
   Future<void> refreshIfStale() async {
     final loadedAt = _loadedAt;
     if (state.loading ||
@@ -129,8 +129,8 @@ mixin ProductFeedPager on AnyNotifier<MarketState, MarketState> {
     final generation = _checking = ++_generation;
     _moreAfterCheck = false;
     final startedAt = _now();
-    final last = state.products.lastOrNull;
-    final products = <FeedProduct>[];
+    final shown = state.products.length;
+    var products = <FeedProduct>[];
     ProductFeedCursor? next;
     do {
       final result = await ref
@@ -140,14 +140,14 @@ mixin ProductFeedPager on AnyNotifier<MarketState, MarketState> {
       if (!ref.mounted || generation != _generation) return;
       switch (result) {
         case Ok(:final value):
-          products.addAll(value.products);
+          products = withoutRepeats(products, value.products, (p) => p.id);
           next = value.next;
         case Err():
           _checking = null;
           if (_moreAfterCheck) await loadMore();
           return;
       }
-    } while (next != null && last != null && !feedReaches(next, last));
+    } while (next != null && products.length < shown);
     _checking = null;
     _loadedAt = startedAt;
     state = state.copyWith(products: products, next: next, failure: null);
@@ -182,7 +182,7 @@ mixin ProductFeedPager on AnyNotifier<MarketState, MarketState> {
       Ok(:final value) => state.copyWith(
         products: reset
             ? value.products
-            : [...state.products, ...value.products],
+            : withoutRepeats(state.products, value.products, (p) => p.id),
         next: value.next,
         loading: false,
       ),

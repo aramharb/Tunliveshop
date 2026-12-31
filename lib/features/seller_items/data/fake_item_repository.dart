@@ -36,7 +36,7 @@ class FakeItemRepository implements ItemRepository {
   }) async {
     await _db.delay();
     final seller = _db.users[item.sellerId];
-    if (seller == null || !seller.isSeller) {
+    if (seller == null) {
       return const Err(RuleFailure(RuleCode.notOwner));
     }
     if (fakeFrozenRefusal(_db, [item.sellerId]) case final code?) {
@@ -62,6 +62,14 @@ class FakeItemRepository implements ItemRepository {
       } else if (existing.stock != loadedStock) {
         return Err(StockChangedFailure(existing.stock));
       }
+    }
+    if (!seller.isSeller) {
+      final refusal = buyerItemRefusal(
+        checked.value.copyWith(stock: stock),
+        before: existing,
+        all: _db.items.values,
+      );
+      if (refusal != null) return Err(RuleFailure(refusal));
     }
     final saved = checked.value.copyWith(
       stock: stock,

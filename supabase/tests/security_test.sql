@@ -27,7 +27,10 @@ begin
                           'report_hacked_account',
                           -- P4-21: the caller's own history only.
                           'record_browse', 'clear_browsing_history',
-                          'for_you_products');
+                          'for_you_products',
+                          -- ADR 0022: read points and freezes for the order
+                          -- and return neither.
+                          'product_feed', 'search_products');
   if bad is not null then raise exception 'callable by authenticated: %', bad; end if;
 
   select string_agg(p.proname, ', ' order by p.proname) into bad

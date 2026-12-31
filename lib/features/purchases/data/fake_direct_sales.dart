@@ -23,8 +23,7 @@ RuleCode? fakeDirectSaleRefusal(
       item.sellingMethod != SellingMethod.fixedPrice ||
       item.status != ItemStatus.active ||
       item.liveOnly ||
-      fakeIsFrozen(db, item.sellerId) ||
-      !(db.users[item.sellerId]?.isSeller ?? false)) {
+      fakeIsFrozen(db, item.sellerId)) {
     return RuleCode.notForSale;
   }
   if (fakeBlockedBetween(db, buyerId, item.sellerId)) return RuleCode.blocked;

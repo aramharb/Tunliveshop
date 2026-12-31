@@ -24,6 +24,7 @@ import 'package:souk_live/features/profile/presentation/addresses_screen.dart';
 import 'package:souk_live/features/profile/presentation/edit_profile_screen.dart';
 import 'package:souk_live/features/profile/presentation/profile_screen.dart';
 import 'package:souk_live/features/seller_application/presentation/seller_application_screen.dart';
+import 'package:souk_live/features/seller_items/presentation/boutique_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/inventory_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/item_form_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
@@ -88,6 +89,11 @@ abstract final class AppRoutes {
   static const String loyalty = '/profile/loyalty';
   static const String saved = '/profile/saved';
   static const String accountSecurity = '/profile/security';
+
+  /// The mini boutique of a buyer who is not a seller (ADR 0022).
+  static const String boutique = '/profile/boutique';
+  static const String boutiqueNewItem = '/profile/boutique/new';
+  static const String boutiqueOrders = '/profile/boutique/orders';
   static const String messages = '/messages';
   static const String thread = '/messages/:otherId';
   static const String newAddress = '/profile/addresses/new';
@@ -149,6 +155,7 @@ abstract final class AppRoutes {
             : {'order': ?orderId, 'item': ?itemId},
       ).toString();
   static String editItemFor(String itemId) => '/stock/$itemId';
+  static String boutiqueItemFor(String itemId) => '/profile/boutique/$itemId';
   static String editLiveFor(String liveId) => '/golive/$liveId';
   static String editAddressFor(String addressId) =>
       '/profile/addresses/$addressId';
@@ -217,6 +224,12 @@ String? authRedirect(AppUser? user, String location, {bool web = false}) {
   if (!user.isSeller && AppRoutes.isSellerOnly(location)) {
     return AppRoutes.discovery;
   }
+  // Approved as a seller: the same items and orders are in the studio.
+  if (user.isSeller && location.startsWith(AppRoutes.boutique)) {
+    return location == AppRoutes.boutiqueOrders
+        ? AppRoutes.sellerOrders
+        : AppRoutes.inventory;
+  }
   return null;
 }
 
@@ -276,6 +289,28 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'security',
                     builder: (context, state) => const AccountSecurityScreen(),
+                  ),
+                  // A buyer's own items for sale (ADR 0022).
+                  GoRoute(
+                    path: 'boutique',
+                    builder: (context, state) => const BoutiqueScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        builder: (context, state) => const ItemFormScreen(),
+                      ),
+                      GoRoute(
+                        path: 'orders',
+                        builder: (context, state) =>
+                            const SellerOrdersScreen(simple: true),
+                      ),
+                      GoRoute(
+                        path: ':itemId',
+                        builder: (context, state) => ItemFormScreen(
+                          itemId: state.pathParameters['itemId'],
+                        ),
+                      ),
+                    ],
                   ),
                   // Apply to sell (P2-08).
                   GoRoute(

@@ -91,6 +91,7 @@ void main() {
     ('shop', AppRoutes.studioShop, true, 'saveShop', 11),
     ('address', AppRoutes.newAddress, false, 'saveAddress', 8),
     ('item', AppRoutes.newItem, true, 'saveItem', 7),
+    ('boutique item', AppRoutes.boutiqueNewItem, false, 'saveItem', 8),
     ('profile', AppRoutes.editProfile, false, 'saveProfile', 3),
     ('live', AppRoutes.newLive, true, 'newLiveCreate', 3),
     ('seller application', AppRoutes.sellerApplication, false, null, 3),

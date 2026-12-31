@@ -176,7 +176,10 @@ class _Product extends ConsumerWidget {
     final String name =
         shop?.name ?? ref.watch(userNameProvider(item.sellerId));
     final logo = photoImage(shop?.logoUrl);
-    final place = {?shop?.city, ?shop?.governorate?.label}.join(', ');
+    // A buyer who sells has no shop: the item says where it is (ADR 0022).
+    final place = shop == null
+        ? item.governorate?.label ?? ''
+        : {?shop.city, ?shop.governorate?.label}.join(', ');
     final description = item.description;
     return ListView(
       key: const Key('productPage'),

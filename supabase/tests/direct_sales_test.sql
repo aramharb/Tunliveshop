@@ -143,6 +143,10 @@ begin
   update public.profiles set is_seller = false where id = s;
   perform pg_temp.expect_rule(pg_temp.buy(gen_random_uuid(), '3', 'eda1', 40000, 47000), 'notForSale');
   update public.profiles set is_seller = true where id = s;
+  -- Switched off, their items left the lists (ADR 0022): put them back.
+  update public.items set status = 'active'
+  where id = any (array[pg_temp.id('eda1'), pg_temp.id('eda2'), pg_temp.id('eda3'),
+                        pg_temp.id('eda4'), pg_temp.id('eda7'), pg_temp.id('eda8')]);
 
   perform pg_temp.expect_rule(pg_temp.buy(gen_random_uuid(), '3', 'eda1', 39000, 47000), 'priceChanged');
   perform pg_temp.expect_rule(pg_temp.buy(gen_random_uuid(), '3', 'eda1', 41000, 48000), 'priceChanged');

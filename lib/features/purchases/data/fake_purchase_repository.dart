@@ -178,8 +178,7 @@ void releaseFakePurchase(FakeBackend db, String purchaseId) {
     db.purchases[next.id] = next.copyWith(status: PurchaseStatus.reserved);
     notifyFakeHeld(db, next);
   } else {
-    final item = db.items[purchase.itemId];
-    if (item != null) db.items[item.id] = item.copyWith(stock: item.stock + 1);
+    db.putOneBackInStock(purchase.itemId);
   }
 }
 

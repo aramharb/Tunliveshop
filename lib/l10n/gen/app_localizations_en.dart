@@ -4233,4 +4233,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearHistoryDone => 'Cleared';
+
+  @override
+  String get miniShopSellTile => 'Put something up for sale';
+
+  @override
+  String get miniShopTitle => 'Mini shop';
+
+  @override
+  String get miniShopEmpty => 'You haven\'t put anything up for sale yet';
+
+  @override
+  String get miniShopLimit => 'You can have up to 5 items on sale';
+
+  @override
+  String get miniShopCategoryRequired => 'You need to choose a category';
+
+  @override
+  String miniShopOnSale(String count, String max) {
+    return '$count/$max on sale';
+  }
 }

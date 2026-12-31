@@ -24,7 +24,8 @@ abstract interface class BrowsingRepository {
   });
 
   /// "Lik inti": products on sale picked from [userId]'s history,
-  /// bookmarks, purchases and followed sellers, best first.
+  /// bookmarks, purchases and followed sellers, best first. After the
+  /// [limit] products of sellers, up to [forYouBuyerPlaces] items of buyers.
   Future<Result<List<FeedProduct>>> forYou({
     required String userId,
     int limit = 20,

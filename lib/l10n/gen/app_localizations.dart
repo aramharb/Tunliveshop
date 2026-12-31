@@ -7124,6 +7124,42 @@ abstract class AppLocalizations {
   /// In aeb, this message translates to:
   /// **'Tfassa5'**
   String get clearHistoryDone;
+
+  /// No description provided for @miniShopSellTile.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Habat haja lel bi3'**
+  String get miniShopSellTile;
+
+  /// Page of the items a buyer who is not a seller puts up for sale (ADR 0022)
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mini boutique'**
+  String get miniShopTitle;
+
+  /// No description provided for @miniShopEmpty.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Mazelt ma habatt 7atta haja lel bi3'**
+  String get miniShopEmpty;
+
+  /// No description provided for @miniShopLimit.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Tnajem thabet 7atta 5 7ajet bark'**
+  String get miniShopLimit;
+
+  /// No description provided for @miniShopCategoryRequired.
+  ///
+  /// In aeb, this message translates to:
+  /// **'Lazem tekhtar categorie'**
+  String get miniShopCategoryRequired;
+
+  /// No description provided for @miniShopOnSale.
+  ///
+  /// In aeb, this message translates to:
+  /// **'{count}/{max} lel bi3'**
+  String miniShopOnSale(String count, String max);
 }
 
 class _AppLocalizationsDelegate

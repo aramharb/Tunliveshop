@@ -1086,5 +1086,11 @@
   "clearHistoryTile": "Effacer mes recherches et ce que j'ai ouvert",
   "clearHistoryHint": "Sert à choisir « Pour toi »",
   "clearHistoryConfirm": "Tout effacer ? « Pour toi » repartira de zéro.",
-  "clearHistoryDone": "C'est effacé"
+  "clearHistoryDone": "C'est effacé",
+  "miniShopSellTile": "Mettre un article en vente",
+  "miniShopTitle": "Mini boutique",
+  "miniShopEmpty": "Tu n'as encore rien mis en vente",
+  "miniShopLimit": "Tu peux mettre en vente 5 articles au maximum",
+  "miniShopCategoryRequired": "Choisis une catégorie",
+  "miniShopOnSale": "{count}/{max} en vente"
 }

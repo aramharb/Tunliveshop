@@ -17,7 +17,8 @@ abstract interface class LiveRepository {
   });
 
   /// Products on sale that match the same [filter] (its status and sort are
-  /// for lives only), newest first, 20 per page. Drafts, hidden, sold-out
+  /// for lives only), newest first, 20 per page, sellers
+  /// before the items of buyers (ADR 0022). Drafts, hidden, sold-out
   /// and live-only products are left out. Server: `search_products`.
   Future<Result<PageResult<SellerItem>>> searchProducts(
     LiveFilter filter, {

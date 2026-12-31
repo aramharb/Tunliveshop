@@ -101,3 +101,38 @@ Result<SellerItem> validateItem(SellerItem item) {
     ),
   );
 }
+
+/// A buyer who is not a seller has at most this many items on sale at once
+/// (scope 18.7, ADR 0022).
+const int buyerItemsOnSale = 5;
+
+/// "On sale" of ADR 0022: active with at least one piece left.
+bool isOnSale(SellerItem item) =>
+    item.status == ItemStatus.active && item.stock > 0;
+
+final RegExp _categoryId = RegExp(r'^[a-z]+(\.[a-z]+)?$');
+
+/// Why a buyer who is not a seller cannot have [item] (`items_buyer_rules` in
+/// SQL); null when they can. [before] is the same item as saved now and
+/// [all] every item, of anyone.
+///
+/// Only a fixed price, never for the live only, always with a category, and
+/// with a governorate once active. An item that becomes on sale also needs a
+/// free place among the owner's [buyerItemsOnSale].
+RuleCode? buyerItemRefusal(
+  SellerItem item, {
+  required SellerItem? before,
+  required Iterable<SellerItem> all,
+}) {
+  if (item.sellingMethod != SellingMethod.fixedPrice ||
+      item.liveOnly ||
+      !_categoryId.hasMatch(item.category) ||
+      item.status == ItemStatus.active && item.governorate == null) {
+    return RuleCode.invalidItem;
+  }
+  if (!isOnSale(item) || before != null && isOnSale(before)) return null;
+  final others = all.where(
+    (i) => i.sellerId == item.sellerId && i.id != item.id && isOnSale(i),
+  );
+  return others.length >= buyerItemsOnSale ? RuleCode.buyerItemLimit : null;
+}

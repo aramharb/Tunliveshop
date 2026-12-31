@@ -92,6 +92,7 @@ String failureText(AppLocalizations l10n, AppFailure failure) =>
         RuleCode.accountFrozen => l10n.ruleAccountFrozen,
         RuleCode.priceChanged => l10n.rulePriceChanged,
         RuleCode.alreadyOrdered => l10n.ruleAlreadyOrdered,
+        RuleCode.buyerItemLimit => l10n.miniShopLimit,
       },
     };
 

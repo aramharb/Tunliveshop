@@ -21,14 +21,20 @@ enum _Grouping { byLive, byBuyer }
 /// buyer, phone, order number or product code, filtered by stage and date.
 /// The filtered list exports to CSV and makes a packing list.
 class SellerOrdersScreen extends ConsumerStatefulWidget {
-  const SellerOrdersScreen({super.key});
+  const SellerOrdersScreen({this.simple = false, super.key});
+
+  /// The orders of a buyer's mini boutique (ADR 0022): by buyer, without the
+  /// cash check, the packing list, the CSV and the lives.
+  final bool simple;
 
   @override
   ConsumerState<SellerOrdersScreen> createState() => _SellerOrdersScreenState();
 }
 
 class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen> {
-  _Grouping _grouping = _Grouping.byLive;
+  late _Grouping _grouping = widget.simple
+      ? _Grouping.byBuyer
+      : _Grouping.byLive;
   OrderStage _stage = OrderStage.all;
   OrderPeriod _period = OrderPeriod.all;
   String _search = '';
@@ -50,48 +56,50 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.ordersTitle),
-        actions: [
-          IconButton(
-            key: const Key('cashReconcile'),
-            tooltip: l10n.cashTitle,
-            icon: const Icon(Icons.account_balance_wallet_outlined),
-            onPressed: () => unawaited(context.push(AppRoutes.cash)),
-          ),
-          IconButton(
-            key: const Key('packingList'),
-            tooltip: l10n.packingList,
-            icon: const Icon(Icons.inventory_2_outlined),
-            onPressed: shown.isEmpty
-                ? null
-                : () => unawaited(
-                    ref
-                        .read(shareServiceProvider)
-                        .shareText(
-                          packingListText(l10n, shown, DateTime.now()),
-                          subject: l10n.packingList,
+        actions: widget.simple
+            ? null
+            : [
+                IconButton(
+                  key: const Key('cashReconcile'),
+                  tooltip: l10n.cashTitle,
+                  icon: const Icon(Icons.account_balance_wallet_outlined),
+                  onPressed: () => unawaited(context.push(AppRoutes.cash)),
+                ),
+                IconButton(
+                  key: const Key('packingList'),
+                  tooltip: l10n.packingList,
+                  icon: const Icon(Icons.inventory_2_outlined),
+                  onPressed: shown.isEmpty
+                      ? null
+                      : () => unawaited(
+                          ref
+                              .read(shareServiceProvider)
+                              .shareText(
+                                packingListText(l10n, shown, DateTime.now()),
+                                subject: l10n.packingList,
+                              ),
                         ),
-                  ),
-          ),
-          IconButton(
-            key: const Key('exportCsv'),
-            tooltip: l10n.exportCsv,
-            icon: const Icon(Icons.ios_share),
-            onPressed: shown.isEmpty
-                ? null
-                : () => unawaited(
-                    ref
-                        .read(shareServiceProvider)
-                        .shareFile(
-                          fileName:
-                              'fripilive-commandes-'
-                              '${DateFormat('yyyyMMdd').format(DateTime.now())}'
-                              '.csv',
-                          mimeType: 'text/csv',
-                          text: ordersCsv(shown),
+                ),
+                IconButton(
+                  key: const Key('exportCsv'),
+                  tooltip: l10n.exportCsv,
+                  icon: const Icon(Icons.ios_share),
+                  onPressed: shown.isEmpty
+                      ? null
+                      : () => unawaited(
+                          ref
+                              .read(shareServiceProvider)
+                              .shareFile(
+                                fileName:
+                                    'fripilive-commandes-'
+                                    '${DateFormat('yyyyMMdd').format(DateTime.now())}'
+                                    '.csv',
+                                mimeType: 'text/csv',
+                                text: ordersCsv(shown),
+                              ),
                         ),
-                  ),
-          ),
-        ],
+                ),
+              ],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -137,47 +145,38 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
-            child: Row(
-              children: [
-                Expanded(
-                  child: SegmentedButton<_Grouping>(
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(
-                        value: _Grouping.byLive,
-                        label: Text(
-                          l10n.ordersByLive,
-                          key: const Key('ordersByLive'),
+            child: widget.simple
+                ? _periodPicker(l10n)
+                : Row(
+                    children: [
+                      Expanded(
+                        child: SegmentedButton<_Grouping>(
+                          showSelectedIcon: false,
+                          segments: [
+                            ButtonSegment(
+                              value: _Grouping.byLive,
+                              label: Text(
+                                l10n.ordersByLive,
+                                key: const Key('ordersByLive'),
+                              ),
+                            ),
+                            ButtonSegment(
+                              value: _Grouping.byBuyer,
+                              label: Text(
+                                l10n.ordersByBuyer,
+                                key: const Key('ordersByBuyer'),
+                              ),
+                            ),
+                          ],
+                          selected: {_grouping},
+                          onSelectionChanged: (s) =>
+                              setState(() => _grouping = s.first),
                         ),
                       ),
-                      ButtonSegment(
-                        value: _Grouping.byBuyer,
-                        label: Text(
-                          l10n.ordersByBuyer,
-                          key: const Key('ordersByBuyer'),
-                        ),
-                      ),
+                      const SizedBox(width: 8),
+                      _periodPicker(l10n),
                     ],
-                    selected: {_grouping},
-                    onSelectionChanged: (s) =>
-                        setState(() => _grouping = s.first),
                   ),
-                ),
-                const SizedBox(width: 8),
-                DropdownButton<OrderPeriod>(
-                  key: const Key('ordersPeriod'),
-                  value: _period,
-                  onChanged: (p) => setState(() => _period = p ?? _period),
-                  items: [
-                    for (final p in OrderPeriod.values)
-                      DropdownMenuItem(
-                        value: p,
-                        child: Text(_periodLabel(l10n, p)),
-                      ),
-                  ],
-                ),
-              ],
-            ),
           ),
           Expanded(
             child: switch (orders) {
@@ -204,6 +203,18 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen> {
       ),
     );
   }
+
+  Widget _periodPicker(AppLocalizations l10n) => DropdownButton<OrderPeriod>(
+    key: const Key('ordersPeriod'),
+    // Alone on its line there.
+    isExpanded: widget.simple,
+    value: _period,
+    onChanged: (p) => setState(() => _period = p ?? _period),
+    items: [
+      for (final p in OrderPeriod.values)
+        DropdownMenuItem(value: p, child: Text(_periodLabel(l10n, p))),
+    ],
+  );
 }
 
 String _stageLabel(AppLocalizations l10n, OrderStage stage) => switch (stage) {

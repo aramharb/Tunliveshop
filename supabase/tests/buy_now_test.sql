@@ -1,7 +1,7 @@
 -- Buy Now rules (FE-31, FE-32) on a local Postgres 16. See supabase/README.md.
 \set ON_ERROR_STOP on
 insert into auth.users values ('00000000-0000-0000-0000-0000000000a1'),('00000000-0000-0000-0000-0000000000b1'),('00000000-0000-0000-0000-0000000000b2'),('00000000-0000-0000-0000-0000000000b3'),('00000000-0000-0000-0000-0000000000b4');
-insert into public.profiles (id, display_name) select id, 'u' from auth.users;
+insert into public.profiles (id, display_name, is_seller) select id, 'u', id = '00000000-0000-0000-0000-0000000000a1' from auth.users;
 insert into public.items (id, seller_id, title, category, price_millimes, stock, status) values
  ('10000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-0000000000a1','Jacket','hwayej',15000,1,'active'),
  ('10000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-0000000000a1','Free','hwayej',0,1,'draft');
@@ -28,3 +28,5 @@ select position, status from public.purchases order by position;
 select public.pass_to_next('30000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-0000000000a1');
 select public.pass_to_next('30000000-0000-0000-0000-000000000003','00000000-0000-0000-0000-0000000000a1');
 select stock from public.items where code = 1;
+-- These rows are committed: off sale, so they stay out of the later tests' lists.
+update public.profiles set is_seller = false where id = '00000000-0000-0000-0000-0000000000a1';

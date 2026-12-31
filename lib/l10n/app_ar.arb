@@ -1086,5 +1086,11 @@
   "clearHistoryTile": "امسح عمليات البحث وما فتحته",
   "clearHistoryHint": "يُستعمل لاختيار «لك أنت»",
   "clearHistoryConfirm": "مسح الكل؟ ستبدأ «لك أنت» من جديد.",
-  "clearHistoryDone": "تم المسح"
+  "clearHistoryDone": "تم المسح",
+  "miniShopSellTile": "اعرض شيئًا للبيع",
+  "miniShopTitle": "متجري الصغير",
+  "miniShopEmpty": "لم تعرض أي شيء للبيع بعد",
+  "miniShopLimit": "يمكنك عرض 5 أشياء كحد أقصى",
+  "miniShopCategoryRequired": "يجب أن تختار فئة",
+  "miniShopOnSale": "{count}/{max} معروضة للبيع"
 }

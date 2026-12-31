@@ -16,9 +16,11 @@ import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 import 'package:souk_live/features/discovery/presentation/lives_screen.dart';
+import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
 import 'package:souk_live/features/following/presentation/followed_sellers.dart';
 import 'package:souk_live/features/messages/presentation/message_providers.dart';
 import 'package:souk_live/features/notifications/presentation/notification_providers.dart';
+import 'package:souk_live/features/orders/presentation/order_providers.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_application/domain/seller_application.dart';
 import 'package:souk_live/features/seller_application/presentation/seller_application_providers.dart';
@@ -70,6 +72,7 @@ class ProfileScreen extends ConsumerWidget {
                 ].join(' · '),
               ),
             ),
+          if (user != null && !user.isSeller) const _BoutiqueTile(),
           if (buying) ...[
             const FollowedSellers(),
             ListTile(
@@ -199,6 +202,29 @@ class ProfileScreen extends ConsumerWidget {
   }
 }
 
+/// "Habat haja lel bi3": the mini boutique of a buyer who is not a seller
+/// (ADR 0022), with how many orders they received changed.
+class _BoutiqueTile extends ConsumerWidget {
+  const _BoutiqueTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final unseen = ref.watch(unseenSellerOrdersProvider);
+    return ListTile(
+      key: const Key('boutique'),
+      leading: Badge(
+        isLabelVisible: unseen > 0,
+        label: Text('$unseen', key: const Key('boutiqueBadge')),
+        child: const Icon(Icons.sell_outlined),
+      ),
+      title: Text(l10n.miniShopSellTile),
+      subtitle: unseen > 0 ? Text(l10n.ordersUnseen(unseen)) : null,
+      onTap: () => unawaited(context.push(AppRoutes.boutique)),
+    );
+  }
+}
+
 /// Asks, then deletes the buyer's searches and views (P4-21): "Lik inti"
 /// and the Live order then start again from bookmarks, purchases and
 /// followed sellers.
@@ -240,5 +266,9 @@ Future<void> _clearHistory(
   ref
     ..invalidate(forYouProductsProvider)
     ..invalidate(forYouProvider);
+  // Buyers' items show there for what was searched (ADR 0022).
+  if (ref.read(marketViewModelProvider.exists)) {
+    unawaited(ref.read(marketViewModelProvider.notifier).refresh());
+  }
   messenger.showSnackBar(SnackBar(content: Text(l10n.clearHistoryDone)));
 }

@@ -4201,4 +4201,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clearHistoryDone => 'تم المسح';
+
+  @override
+  String get miniShopSellTile => 'اعرض شيئًا للبيع';
+
+  @override
+  String get miniShopTitle => 'متجري الصغير';
+
+  @override
+  String get miniShopEmpty => 'لم تعرض أي شيء للبيع بعد';
+
+  @override
+  String get miniShopLimit => 'يمكنك عرض 5 أشياء كحد أقصى';
+
+  @override
+  String get miniShopCategoryRequired => 'يجب أن تختار فئة';
+
+  @override
+  String miniShopOnSale(String count, String max) {
+    return '$count/$max معروضة للبيع';
+  }
 }

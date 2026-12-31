@@ -106,11 +106,26 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
     );
   }
 
-  /// The seller of this conversation: the other person when they have a
-  /// shop, else me.
+  /// The seller of this conversation, as in `send_message`: between two shops
+  /// the other person. Otherwise either may sell (ADR 0022): the seller of the
+  /// order, the owner of the product, the seller of the latest conversation,
+  /// then the other person when they have a shop, else me.
   String? _sellerId(String? me) {
-    final otherShop = ref.watch(shopProvider(widget.otherId)).value;
-    return otherShop != null ? widget.otherId : me;
+    if (me == null) return null;
+    final other = widget.otherId;
+    final otherShop = ref.watch(shopProvider(other)).value != null;
+    if (otherShop && ref.watch(shopProvider(me)).value != null) return other;
+    final conversations = ref.watch(myConversationsProvider).value ?? const [];
+    for (final id in [
+      if (_orderId case final id?)
+        ref.watch(orderProvider(id)).value?.order.sellerId,
+      if (_itemId case final id?) ref.watch(itemProvider(id)).value?.sellerId,
+      // Newest first.
+      conversations.where((c) => c.otherOf(me) == other).firstOrNull?.sellerId,
+    ]) {
+      if (id == me || id == other) return id;
+    }
+    return otherShop ? other : me;
   }
 
   Future<void> _send() async {
@@ -254,7 +269,6 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
                   _Bubble(
                     message: m,
                     mine: m.senderId == me,
-                    sellerId: sellerId,
                     offer: offers[m.offerId],
                     latestStep: latestStep[m.offerId] == m.id,
                   ),
@@ -267,10 +281,10 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
               child: _OrderLabel(orderId: orderId),
               onRemove: () => setState(() => _orderId = null),
             ),
-          if (_itemId case final itemId? when sellerId != null)
+          if (_itemId case final itemId?)
             _PendingChip(
               key: const Key('pendingItem'),
-              child: _ItemLabel(sellerId: sellerId, itemId: itemId),
+              child: _ItemLabel(itemId: itemId),
               onRemove: () => setState(() => _itemId = null),
             ),
           SafeArea(
@@ -327,14 +341,12 @@ class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.message,
     required this.mine,
-    required this.sellerId,
     required this.offer,
     required this.latestStep,
   });
 
   final DirectMessage message;
   final bool mine;
-  final String? sellerId;
 
   /// The offer this message is a step of; null when its product is gone.
   final PriceOffer? offer;
@@ -364,8 +376,7 @@ class _Bubble extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (orderId != null) _OrderLabel(orderId: orderId),
-            if (itemId != null && sellerId != null)
-              _ItemLabel(sellerId: sellerId!, itemId: itemId),
+            if (itemId != null) _ItemLabel(itemId: itemId),
             switch ((message.offerEvent, offer)) {
               (final event?, final offer?) => OfferCard(
                 offer: offer,
@@ -386,15 +397,13 @@ class _Bubble extends StatelessWidget {
 
 /// "#012 Robe a7mar · 25.000 DT" for a product reference.
 class _ItemLabel extends ConsumerWidget {
-  const _ItemLabel({required this.sellerId, required this.itemId});
+  const _ItemLabel({required this.itemId});
 
-  final String sellerId;
   final String itemId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final items = ref.watch(sellerItemsProvider(sellerId)).value ?? const [];
-    final item = items.where((i) => i.id == itemId).firstOrNull;
+    final item = ref.watch(itemProvider(itemId)).value;
     if (item == null) return const SizedBox.shrink();
     return Text(
       '${formatProductCode(item.code)} ${item.title} · '

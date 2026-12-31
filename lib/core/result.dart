@@ -244,6 +244,9 @@ enum RuleCode {
   /// Outside a live (ADR 0021): the buyer already has this product in an
   /// order the seller has not confirmed.
   alreadyOrdered,
+
+  /// Mini boutique (ADR 0022): a buyer already has 5 items on sale.
+  buyerItemLimit,
 }
 
 final class UnknownFailure extends AppFailure {

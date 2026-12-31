@@ -231,7 +231,8 @@ class _Header extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final shop = this.shop;
-    final me = ref.watch(currentUserProvider).value?.id;
+    final user = ref.watch(currentUserProvider).value;
+    final me = user?.id;
     final cover = photoImage(shop?.coverUrl);
     final logo = photoImage(shop?.logoUrl);
     final place = {?shop?.city, ?shop?.governorate?.label}.join(', ');
@@ -362,7 +363,14 @@ class _Header extends ConsumerWidget {
                     ],
                   ),
               ],
-              if (me == sellerId)
+              if (user != null && me == sellerId && !user.isSeller)
+                FilledButton.icon(
+                  key: const Key('openMyBoutique'),
+                  icon: const Icon(Icons.sell_outlined),
+                  label: Text(l10n.miniShopTitle),
+                  onPressed: () => unawaited(context.push(AppRoutes.boutique)),
+                )
+              else if (me == sellerId)
                 FilledButton.icon(
                   key: const Key('editMyShop'),
                   icon: const Icon(Icons.edit_outlined),

@@ -1086,5 +1086,11 @@
   "clearHistoryTile": "Clear my searches and what I opened",
   "clearHistoryHint": "Used to pick \"For you\"",
   "clearHistoryConfirm": "Clear everything? \"For you\" will start over.",
-  "clearHistoryDone": "Cleared"
+  "clearHistoryDone": "Cleared",
+  "miniShopSellTile": "Put something up for sale",
+  "miniShopTitle": "Mini shop",
+  "miniShopEmpty": "You haven't put anything up for sale yet",
+  "miniShopLimit": "You can have up to 5 items on sale",
+  "miniShopCategoryRequired": "You need to choose a category",
+  "miniShopOnSale": "{count}/{max} on sale"
 }

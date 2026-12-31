@@ -4229,4 +4229,24 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get clearHistoryDone => 'Tfassa5';
+
+  @override
+  String get miniShopSellTile => 'Habat haja lel bi3';
+
+  @override
+  String get miniShopTitle => 'Mini boutique';
+
+  @override
+  String get miniShopEmpty => 'Mazelt ma habatt 7atta haja lel bi3';
+
+  @override
+  String get miniShopLimit => 'Tnajem thabet 7atta 5 7ajet bark';
+
+  @override
+  String get miniShopCategoryRequired => 'Lazem tekhtar categorie';
+
+  @override
+  String miniShopOnSale(String count, String max) {
+    return '$count/$max lel bi3';
+  }
 }

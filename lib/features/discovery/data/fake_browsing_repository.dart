@@ -200,7 +200,8 @@ List<Signal> fakeSignals(FakeBackend db, String userId) => [
 InterestProfile fakeInterestProfile(FakeBackend db, String userId) =>
     interestProfile(now: db.clock(), signals: fakeSignals(db, userId));
 
-/// Mock-mode `for_you_products`: product ids, best first.
+/// Mock-mode `for_you_products`: product ids, the sellers' best first, then
+/// the items of buyers (ADR 0022).
 List<String> fakeForYou(FakeBackend db, String userId, {int limit = 20}) {
   final now = db.clock();
   final bought = {
@@ -214,37 +215,48 @@ List<String> fakeForYou(FakeBackend db, String userId, {int limit = 20}) {
           now.difference(e.at) < browseJustSeen)
         ?e.itemId,
   };
+  List<ForYouCandidate> candidates({required bool fromBuyers}) => [
+    for (final item in db.items.values)
+      if (fakeOnSale(db, item) &&
+          fakeFromBuyer(db, item) == fromBuyers &&
+          item.sellerId != userId &&
+          !bought.contains(item.id))
+        (
+          id: item.id,
+          sellerId: item.sellerId,
+          category: item.category,
+          tags: item.tags,
+          size: item.size,
+          priceMillimes: item.priceMillimes,
+          createdAt: fakeAddedAt(db, item),
+          searchText: productSearchText(
+            item.title,
+            item.description,
+            item.category,
+          ),
+        ),
+  ];
+  final profile = fakeInterestProfile(db, userId);
   final scores = <String, double>{};
   return [
-    for (final p in recommendProducts(
-      now: now,
-      candidates: [
-        for (final item in db.items.values)
-          if (fakeOnSale(db, item) &&
-              item.sellerId != userId &&
-              !bought.contains(item.id))
-            (
-              id: item.id,
-              sellerId: item.sellerId,
-              category: item.category,
-              tags: item.tags,
-              size: item.size,
-              priceMillimes: item.priceMillimes,
-              createdAt: db.itemCreatedAt[item.id] ?? DateTime(2000),
-              searchText: productSearchText(
-                item.title,
-                item.description,
-                item.category,
-              ),
-            ),
-      ],
-      profile: fakeInterestProfile(db, userId),
-      followed: db.follows[userId] ?? const {},
-      justSeen: justSeen,
-      sellerScore: (id) =>
-          scores.putIfAbsent(id, () => fakeSellerStats(db, id).score),
-      limit: limit,
-    ))
+    for (final p in [
+      ...recommendProducts(
+        now: now,
+        candidates: candidates(fromBuyers: false),
+        profile: profile,
+        followed: db.follows[userId] ?? const {},
+        justSeen: justSeen,
+        sellerScore: (id) =>
+            scores.putIfAbsent(id, () => fakeSellerStats(db, id).score),
+        limit: limit,
+      ),
+      ...recommendBuyerItems(
+        candidates: candidates(fromBuyers: true),
+        profile: profile,
+        justSeen: justSeen,
+        points: (id) => fakeBuyerPoints(db, id),
+      ),
+    ])
       p.id,
   ];
 }

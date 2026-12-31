@@ -7,6 +7,7 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/label_index.dart';
 import 'package:souk_live/features/discovery/domain/live_filter.dart';
+import 'package:souk_live/features/discovery/domain/product_feed.dart';
 import 'package:souk_live/features/discovery/domain/text_match.dart';
 import 'package:souk_live/features/discovery/presentation/for_you_providers.dart';
 import 'package:souk_live/features/discovery/presentation/near_buyer.dart';
@@ -166,7 +167,10 @@ class DiscoveryViewModel extends _$DiscoveryViewModel
     if (!ref.mounted || generation != _productsGeneration) return;
     state = switch (result) {
       Ok(:final value) => state.copyWith(
-        products: reset ? value.items : [...state.products, ...value.items],
+        // A buyer's points can move their items between two pages (ADR 0022).
+        products: reset
+            ? value.items
+            : withoutRepeats(state.products, value.items, (i) => i.id),
         productsNextPage: value.nextPage,
         productsLoading: false,
       ),

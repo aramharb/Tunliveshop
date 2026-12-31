@@ -6,14 +6,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/app/router.dart';
-import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/core/ui/product_ticket.dart';
 import 'package:souk_live/features/discovery/domain/product_feed.dart';
 import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
 import 'package:souk_live/features/discovery/presentation/rotating_product_photo.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
-import 'package:souk_live/features/social/presentation/social_widgets.dart';
+import 'package:souk_live/features/shop/presentation/buyer_ticket_footer.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// A product of a shop page as a ticket (owner, 29 Dec 2026): what a buyer
@@ -34,17 +33,15 @@ class ShopProductTicket extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final me = ref.watch(currentUserProvider).value?.id;
     final badge = feedBadge(
       product,
       now: ref.watch(appClockProvider)(),
       buyerGovernorate: ref.watch(buyerGovernorateProvider),
     );
     final auction = product.sellingMethod == SellingMethod.auction;
-    void open() => unawaited(context.push(AppRoutes.productFor(product.id)));
     return ProductTicket(
       key: Key('product-${product.id}'),
-      onTap: open,
+      onTap: () => unawaited(context.push(AppRoutes.productFor(product.id))),
       photo: (side) => RotatingProductPhoto(
         urls: product.photoUrls,
         width: side,
@@ -75,47 +72,10 @@ class ShopProductTicket extends ConsumerWidget {
           conditionLabel(l10n, condition),
       ],
       description: product.description,
-      footer: Row(
-        children: [
-          Expanded(
-            child: auction
-                ? Row(
-                    children: [
-                      const Icon(
-                        Icons.live_tv,
-                        size: 18,
-                        color: AppTheme.muted,
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          l10n.productOnlyInLive,
-                          style: const TextStyle(color: AppTheme.muted),
-                        ),
-                      ),
-                    ],
-                  )
-                : me != null && me != product.sellerId
-                ? Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: FilledButton(
-                      key: Key('ticketBuy-${product.id}'),
-                      onPressed: () => unawaited(
-                        context.push(AppRoutes.directCheckoutFor(product.id)),
-                      ),
-                      child: Text(l10n.buyNow),
-                    ),
-                  )
-                : const SizedBox.shrink(),
-          ),
-          BookmarkButton(itemId: product.id),
-          IconButton(
-            key: Key('ticketOpen-${product.id}'),
-            tooltip: l10n.productTitle,
-            icon: const Icon(Icons.chevron_right),
-            onPressed: open,
-          ),
-        ],
+      footer: BuyerTicketFooter(
+        itemId: product.id,
+        sellerId: product.sellerId,
+        method: product.sellingMethod,
       ),
     );
   }

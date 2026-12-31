@@ -20,7 +20,13 @@ class FakeMessageRepository implements MessageRepository {
             (c.buyerId == b && c.sellerId == a),
       );
 
-  Conversation? _between(String a, String b) => _allBetween(a, b).firstOrNull;
+  /// The one where [buyerId] buys from [sellerId]; there can be another the
+  /// other way round.
+  Conversation? _between(String buyerId, String sellerId) => _db
+      .conversations
+      .values
+      .where((c) => c.buyerId == buyerId && c.sellerId == sellerId)
+      .firstOrNull;
 
   @override
   Stream<List<Conversation>> watchConversations(String userId) => _db.watch(
@@ -40,6 +46,32 @@ class FakeMessageRepository implements MessageRepository {
             .where((m) => ids.contains(m.conversationId))
             .toList();
       });
+
+  /// Who of the two sells in a message, as in `send_message`. Between two
+  /// shops, the one written to. Otherwise a buyer may be the one who sells
+  /// (ADR 0022): the seller of the order, the owner of the item, the seller
+  /// of their latest conversation, then whoever has a shop.
+  String? _sellerOf(String from, String to, {String? itemId, String? orderId}) {
+    final toShop = _db.shops.containsKey(to);
+    final fromShop = _db.shops.containsKey(from);
+    if (toShop && fromShop) return to;
+    final latest = _allBetween(from, to).fold<Conversation?>(
+      null,
+      (a, b) => a == null || b.lastMessageAt.isAfter(a.lastMessageAt) ? b : a,
+    );
+    for (final id in [
+      _db.orders[orderId]?.sellerId,
+      _db.items[itemId]?.sellerId,
+      latest?.sellerId,
+    ]) {
+      if (id == from || id == to) return id;
+    }
+    return toShop
+        ? to
+        : fromShop
+        ? from
+        : null;
+  }
 
   bool _blockedBetween(String a, String b) =>
       _db.blocks.contains((a, b)) || _db.blocks.contains((b, a));
@@ -81,12 +113,10 @@ class FakeMessageRepository implements MessageRepository {
       return const Err(RuleFailure(RuleCode.limitReached));
     }
 
-    final String buyerId;
-    final String sellerId;
-    if (_db.shops.containsKey(to)) {
-      (buyerId, sellerId) = (senderId, to);
-    } else if (_db.shops.containsKey(senderId)) {
-      (buyerId, sellerId) = (to, senderId);
+    final sellerId = _sellerOf(senderId, to, itemId: itemId, orderId: orderId);
+    if (sellerId == null) return const Err(RuleFailure(RuleCode.notFound));
+    final buyerId = sellerId == to ? senderId : to;
+    if (sellerId == senderId) {
       final current = _between(buyerId, sellerId);
       final buyerWrote =
           current != null &&
@@ -103,8 +133,6 @@ class FakeMessageRepository implements MessageRepository {
       if (!buyerWrote && !shareOrder && !pressedBuy) {
         return const Err(RuleFailure(RuleCode.notOwner));
       }
-    } else {
-      return const Err(RuleFailure(RuleCode.notFound));
     }
     if (itemId != null && _db.items[itemId]?.sellerId != sellerId) {
       return const Err(RuleFailure(RuleCode.notFound));

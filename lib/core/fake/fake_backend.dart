@@ -20,6 +20,7 @@ import 'package:souk_live/features/orders/domain/order_request.dart';
 import 'package:souk_live/features/profile/domain/delivery_address.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
+import 'package:souk_live/features/seller_items/domain/inventory.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/social/domain/social.dart';
 import 'package:souk_live/features/reviews/domain/review.dart';
@@ -189,6 +190,20 @@ class FakeBackend {
         'stock': left,
       });
     }
+  }
+
+  /// Puts one piece back in stock (cancelled, expired or returned order). It
+  /// never fails: a buyer's item that no longer has a place among those on
+  /// sale comes back inactive (`items_buyer_rules`, ADR 0022).
+  void putOneBackInStock(String itemId) {
+    final item = items[itemId];
+    if (item == null) return;
+    final back = item.copyWith(stock: item.stock + 1);
+    final refused =
+        item.status == ItemStatus.active &&
+        !(users[item.sellerId]?.isSeller ?? false) &&
+        buyerItemRefusal(back, before: item, all: items.values) != null;
+    items[itemId] = refused ? back.copyWith(status: ItemStatus.inactive) : back;
   }
 
   /// Adds to the order history and tells the other party, like the

@@ -28,6 +28,10 @@ const Duration browseJustSeen = Duration(days: 1);
 /// At most this many products of one seller in "Lik inti".
 const int forYouPerSeller = 3;
 
+/// The places "Lik inti" keeps after the sellers' products for the items of
+/// buyers (ADR 0022).
+const int forYouBuyerPlaces = 5;
+
 /// The categories of the buyer's history that count for the lives.
 const int forYouLiveCategories = 5;
 
@@ -322,4 +326,35 @@ List<ForYouCandidate> recommendProducts({
     if (out.length == max) break;
   }
   return out;
+}
+
+/// The items of buyers in "Lik inti", shown after the sellers' products (ADR
+/// 0022): only of a category group in [profile], the owner with the most
+/// [points] first, then the newest; at most [forYouPerSeller] per person and
+/// [forYouBuyerPlaces] in all. [candidates] are as in [recommendProducts].
+List<ForYouCandidate> recommendBuyerItems({
+  required Iterable<ForYouCandidate> candidates,
+  required InterestProfile profile,
+  required Set<String> justSeen,
+  required int Function(String userId) points,
+}) {
+  final sorted =
+      [
+        for (final p in candidates)
+          if (!justSeen.contains(p.id) &&
+              profile.groups.containsKey(groupOf(p.category)))
+            p,
+      ]..sort((a, b) {
+        final byPoints = points(b.sellerId).compareTo(points(a.sellerId));
+        if (byPoints != 0) return byPoints;
+        final byDate = b.createdAt.compareTo(a.createdAt);
+        return byDate != 0 ? byDate : b.id.compareTo(a.id);
+      });
+  final perPerson = <String, int>{};
+  return [
+    for (final p in sorted)
+      if ((perPerson[p.sellerId] = (perPerson[p.sellerId] ?? 0) + 1) <=
+          forYouPerSeller)
+        p,
+  ].take(forYouBuyerPlaces).toList();
 }
