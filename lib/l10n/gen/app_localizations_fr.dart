@@ -856,15 +856,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tout le monde verra ton visage. Tu es sûr ?';
 
   @override
-  String get faceMaskLost =>
-      'On ne trouve plus ton visage, on a caché toute l\'image';
-
-  @override
-  String get faceMaskNoFace => 'Mon visage n\'est pas dans l\'image';
+  String get faceMaskNoFace => 'Je ne vois pas ton visage, il peut apparaître';
 
   @override
   String get faceMaskFailed =>
-      'Le masque s\'est arrêté, on a coupé la caméra pour que ton visage n\'apparaisse pas';
+      'Le masque s\'est arrêté, on a figé l\'image pour que ton visage n\'apparaisse pas';
 
   @override
   String get linkExcellent => 'Connexion excellente';

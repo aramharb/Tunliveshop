@@ -2,7 +2,6 @@ package tn.souklive.souk_live.facemask
 
 import java.io.File
 import java.nio.ByteBuffer
-import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 import org.junit.Assert.assertArrayEquals
@@ -145,47 +144,61 @@ class FaceMaskEngineTest {
     }
 
     @Test
-    fun `a face lost for a moment keeps a larger mask, then all is blurred`() {
+    fun `a face lost for a moment keeps a larger mask, then the picture shows as it is`() {
         finder.bodies = listOf(body(180f, 200f, 5f))
         val seen = TestPicture()
         engine.process(seen.picture, 1000)
         finder.bodies = emptyList()
         val untouched = TestPicture()
         val held = TestPicture()
-        assertEquals(MaskState.MASKED, engine.process(held.picture, 1900))
+        assertEquals(MaskState.MASKED, engine.process(held.picture, 3500))
         assertTrue(changed(untouched, held, 180, 200))
         // Beside the first mask, under the larger one.
         assertTrue(!changed(untouched, seen, 180, 256))
         assertTrue(changed(untouched, held, 180, 256))
+        // The rest of the picture stays real.
         assertTrue(!changed(untouched, held, 20, 620))
         val lost = TestPicture()
-        assertEquals(MaskState.BLURRED, engine.process(lost.picture, 2000))
-        assertBlurred(lost)
+        assertEquals(MaskState.NO_FACE, engine.process(lost.picture, 4000))
+        assertArrayEquals(untouched.y, lost.y)
     }
 
     @Test
-    fun `the first picture is blurred when no face is found`() {
+    fun `the picture shows as it is when nobody is found`() {
         val picture = TestPicture()
-        assertEquals(MaskState.BLURRED, engine.process(picture.picture, 1000))
-        assertBlurred(picture)
+        assertEquals(MaskState.NO_FACE, engine.process(picture.picture, 1000))
+        assertArrayEquals(TestPicture().y, picture.y)
+        assertArrayEquals(TestPicture().u, picture.u)
     }
 
     @Test
-    fun `no face confirmed shows the picture until a face comes`() {
-        engine.process(TestPicture().picture, 1000)
-        engine.confirmNoFace()
-        val shown = TestPicture()
-        assertEquals(MaskState.NO_FACE, engine.process(shown.picture, 1066))
-        assertArrayEquals(TestPicture().y, shown.y)
+    fun `a face that comes back is masked at once`() {
+        assertEquals(MaskState.NO_FACE, engine.process(TestPicture().picture, 1000))
         finder.bodies = listOf(body(180f, 200f, 5f))
-        assertEquals(MaskState.MASKED, engine.process(TestPicture().picture, 1133))
-        // Lost again: the earlier answer no longer counts.
-        finder.bodies = emptyList()
-        assertEquals(MaskState.BLURRED, engine.process(TestPicture().picture, 3000))
+        val back = TestPicture()
+        assertEquals(MaskState.MASKED, engine.process(back.picture, 1066))
+        assertTrue(changed(TestPicture(), back, 180, 200))
+    }
+
+    @Test
+    fun `one failed picture is skipped, a lasting failure stops the mask`() {
+        val gate = FailureGate(giveUpMs = 2000)
+        assertTrue(!gate.failed(1000))
+        assertTrue(!gate.failed(2500))
+        gate.ok()
+        // A new failure counts from its own start.
+        assertTrue(!gate.failed(2600))
+        assertTrue(!gate.failed(4500))
+        assertTrue(gate.failed(4600))
+        assertTrue(gate.stopped)
+        gate.reset()
+        assertTrue(!gate.stopped)
+        // A mask that cannot start stops at once.
+        assertTrue(gate.failed(5000, forGood = true))
     }
 
     @Test(expected = IllegalStateException::class)
-    fun `a broken finder is reported, so the caller can go black`() {
+    fun `a broken finder is reported, so the caller can stand in for the picture`() {
         finder.broken = true
         engine.process(TestPicture().picture, 1000)
     }
@@ -212,16 +225,5 @@ class FaceMaskEngineTest {
         assertEquals(0f, e.leftEye, 0.01f)
         assertEquals(0f, e.mouth, 0.01f)
         assertEquals(0f, e.gazeX, 0.01f)
-    }
-
-    /** Neighbouring pixels differ by 160 in the test pattern, never here. */
-    private fun assertBlurred(picture: TestPicture) {
-        var worst = 0
-        for (i in 1 until picture.y.size) {
-            if (i % W != 0) {
-                worst = maxOf(worst, abs((picture.y[i].toInt() and 255) - (picture.y[i - 1].toInt() and 255)))
-            }
-        }
-        assertTrue("largest step $worst", worst <= 4)
     }
 }

@@ -19,11 +19,14 @@ abstract interface class FaceMask {
   /// camera must be opened again to get a picture back.
   bool get blocked;
 
-  /// Never throws: a mask that cannot start closes the picture.
-  Future<void> setOn({required bool on});
+  /// Why the mask stopped, in a few words, while [state] is
+  /// [FaceMaskState.failed]; shown to the seller so a phone test tells what
+  /// broke. Null otherwise.
+  String? get failure;
 
-  /// The seller says no face is in the picture, so it need not be blurred.
-  Future<void> confirmNoFace();
+  /// Never throws: a mask that cannot start closes the picture. Turning it
+  /// on again also tries again after it stopped.
+  Future<void> setOn({required bool on});
 }
 
 /// The mask on the phone, over channel `souk_live/face_mask` (the other side
@@ -81,6 +84,8 @@ class FaceMaskProcessor extends TrackProcessor<VideoProcessorOptions>
     final mask = _attachedToCamera[args['id']];
     if (mask == null) return;
     mask._native = FaceMaskState.fromWire(args['state']);
+    final reason = args['reason'];
+    mask._nativeFailure = reason is String ? reason : null;
     mask._refresh();
   }
 
@@ -93,6 +98,10 @@ class FaceMaskProcessor extends TrackProcessor<VideoProcessorOptions>
 
   /// The last word from the native side, which only reports changes.
   FaceMaskState? _native;
+  String? _nativeFailure;
+
+  /// Why the mask could not be put on the camera, on this side.
+  String? _attachFailure;
 
   @override
   String get name => 'face-mask';
@@ -109,6 +118,13 @@ class FaceMaskProcessor extends TrackProcessor<VideoProcessorOptions>
 
   @override
   bool get blocked => _blocked;
+
+  @override
+  String? get failure => _state.value != FaceMaskState.failed
+      ? null
+      : _blocked
+      ? _attachFailure
+      : _nativeFailure ?? 'unknown';
 
   void _refresh() {
     final native = _native;
@@ -168,7 +184,9 @@ class FaceMaskProcessor extends TrackProcessor<VideoProcessorOptions>
     appLogger.w('Face mask not running', error: error);
     if (!_on) return;
     options.track.enabled = false;
-    if (identical(_options, options)) _blocked = true;
+    if (!identical(_options, options)) return;
+    _blocked = true;
+    _attachFailure = describeFailure(error);
   }
 
   @override
@@ -190,22 +208,13 @@ class FaceMaskProcessor extends TrackProcessor<VideoProcessorOptions>
   }
 
   @override
-  Future<void> confirmNoFace() async {
-    if (!_attached) return;
-    try {
-      await channel.invokeMethod<void>('confirmNoFace', {'id': _id});
-    } on Object catch (error) {
-      appLogger.w('Face mask: no-face not sent', error: error);
-    }
-  }
-
-  @override
   Future<void> destroy() async {
     if (_attachedToCamera.remove(_id) == null) return;
     _options = null;
     _attached = false;
     _blocked = false;
     _native = null;
+    _nativeFailure = null;
     _refresh();
     if (!_available) return;
     try {
@@ -243,13 +252,14 @@ class FakeFaceMask implements FaceMask {
     : _state = ValueNotifier(on ? FaceMaskState.masked : FaceMaskState.off);
 
   final ValueNotifier<FaceMaskState> _state;
+  String? _failure;
 
-  /// How many times the seller said no face is in the picture.
-  int noFaceConfirmed = 0;
-
-  // A setter would read like the real mask's state; tests call this.
-  // ignore: use_setters_to_change_properties
-  void simulate(FaceMaskState state) => _state.value = state;
+  /// Plays [state], with [failure] as the reason when it is
+  /// [FaceMaskState.failed]. Tests call this.
+  void simulate(FaceMaskState state, {String? failure}) {
+    _failure = failure;
+    _state.value = state;
+  }
 
   @override
   ValueListenable<FaceMaskState> get state => _state;
@@ -261,14 +271,27 @@ class FakeFaceMask implements FaceMask {
   bool get blocked => false;
 
   @override
-  Future<void> setOn({required bool on}) async =>
-      _state.value = on ? FaceMaskState.masked : FaceMaskState.off;
+  String? get failure =>
+      _state.value == FaceMaskState.failed ? _failure ?? 'unknown' : null;
+
+  /// How many times the mask was turned on, a try again included.
+  int turnedOn = 0;
 
   @override
-  Future<void> confirmNoFace() async {
-    noFaceConfirmed++;
-    if (_state.value == FaceMaskState.blurred) {
-      _state.value = FaceMaskState.noFace;
-    }
+  Future<void> setOn({required bool on}) async {
+    if (on) turnedOn++;
+    _failure = null;
+    _state.value = on ? FaceMaskState.masked : FaceMaskState.off;
   }
+}
+
+/// A short reason for the seller's screen: the error's type and the first
+/// line of its message.
+String describeFailure(Object error) {
+  if (error is PlatformException) {
+    final message = error.message;
+    return message == null ? error.code : '${error.code}: $message';
+  }
+  final line = error.toString().split('\n').first;
+  return line.length <= 120 ? line : line.substring(0, 120);
 }

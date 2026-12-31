@@ -853,14 +853,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faceMaskOffConfirm => 'Everyone will see your face. Are you sure?';
 
   @override
-  String get faceMaskLost => 'We lost your face, so we hid the whole picture';
-
-  @override
-  String get faceMaskNoFace => 'My face is not in the picture';
+  String get faceMaskNoFace => 'I can\'t see your face, so it may show';
 
   @override
   String get faceMaskFailed =>
-      'The mask stopped, so we turned off the camera to keep your face hidden';
+      'The mask stopped, so we paused the picture to keep your face hidden';
 
   @override
   String get linkExcellent => 'Excellent connection';

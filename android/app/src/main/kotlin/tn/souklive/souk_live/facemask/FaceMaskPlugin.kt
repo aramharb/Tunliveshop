@@ -15,7 +15,8 @@ import io.flutter.plugin.common.MethodChannel
  * `lib/features/live/data/face_mask_processor.dart`; change both together).
  *
  * Calls: `isSupported`, `attach {id, trackId, on}`, `setOn {id, on}`,
- * `confirmNoFace {id}`, `detach {id}`. Back to Dart: `state {id, state}`.
+ * `detach {id}`. Back to Dart: `state {id, state, reason}`, where `reason`
+ * says why the mask stopped and is null for every other state.
  */
 class FaceMaskPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     private class Attached(val processor: FaceMaskProcessor, var track: LocalVideoTrack?)
@@ -57,10 +58,6 @@ class FaceMaskPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 entry.processor.setOn(on)
                 result.success(null)
             }
-            "confirmNoFace" -> {
-                attached[id]?.processor?.confirmNoFace()
-                result.success(null)
-            }
             "detach" -> {
                 if (id != null) detach(id)
                 result.success(null)
@@ -72,8 +69,10 @@ class FaceMaskPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     private fun attach(id: String, track: LocalVideoTrack, on: Boolean) {
         val entry = attached.getOrPut(id) {
             Attached(
-                FaceMaskProcessor(context, on) { state ->
-                    main.post { channel.invokeMethod("state", mapOf("id" to id, "state" to state.wire)) }
+                FaceMaskProcessor(context, on) { state, reason ->
+                    main.post {
+                        channel.invokeMethod("state", mapOf("id" to id, "state" to state.wire, "reason" to reason))
+                    }
                 },
                 null,
             )

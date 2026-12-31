@@ -119,13 +119,6 @@ class VideoPicture(
         }
     }
 
-    /** Blurs everything so much that nobody can be recognised. */
-    fun blurAll() {
-        blurPlane(y, strideY, storedWidth, storedHeight)
-        blurPlane(u, strideU, (storedWidth + 1) / 2, (storedHeight + 1) / 2)
-        blurPlane(v, strideV, (storedWidth + 1) / 2, (storedHeight + 1) / 2)
-    }
-
     fun paintBlack() {
         fill(y, strideY, storedWidth, storedHeight, 16)
         fill(u, strideU, (storedWidth + 1) / 2, (storedHeight + 1) / 2, 128)
@@ -141,48 +134,7 @@ class VideoPicture(
         plane.position(0)
     }
 
-    /** Averages about [BLUR_CELLS] cells across the short side, then smooths. */
-    private fun blurPlane(plane: ByteBuffer, stride: Int, w: Int, h: Int) {
-        val cell = max(1, min(w, h) / BLUR_CELLS)
-        val cols = (w + cell - 1) / cell
-        val rows = (h + cell - 1) / cell
-        val sums = IntArray(cols * rows)
-        val counts = IntArray(cols * rows)
-        val line = ByteArray(w)
-        for (r in 0 until h step 2) {
-            plane.position(r * stride)
-            plane.get(line)
-            for (c in 0 until w step 2) {
-                val i = r / cell * cols + c / cell
-                sums[i] += line[c].toInt() and 255
-                counts[i]++
-            }
-        }
-        val means = FloatArray(cols * rows) { sums[it].toFloat() / max(1, counts[it]) }
-        val blended = FloatArray(cols)
-        for (r in 0 until h) {
-            val fy = ((r + 0.5f) / cell - 0.5f).coerceIn(0f, rows - 1f)
-            val r0 = fy.toInt()
-            val r1 = min(rows - 1, r0 + 1)
-            for (c in 0 until cols) {
-                val top = means[r0 * cols + c]
-                blended[c] = top + (means[r1 * cols + c] - top) * (fy - r0)
-            }
-            for (c in 0 until w) {
-                val fx = ((c + 0.5f) / cell - 0.5f).coerceIn(0f, cols - 1f)
-                val c0 = fx.toInt()
-                val a = blended[c0]
-                line[c] = (a + (blended[min(cols - 1, c0 + 1)] - a) * (fx - c0)).toInt().toByte()
-            }
-            plane.position(r * stride)
-            plane.put(line)
-        }
-        plane.position(0)
-    }
-
     private companion object {
-        const val BLUR_CELLS = 10
-
         fun ByteBuffer.at(i: Int) = get(i).toInt() and 255
 
         fun Float.toIntFloor(): Int {

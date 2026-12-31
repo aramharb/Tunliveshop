@@ -12,13 +12,16 @@ enum class MaskState(val wire: String) {
     /** Every face found is covered. */
     MASKED("masked"),
 
-    /** No face found for a moment: the whole picture is blurred. */
-    BLURRED("blurred"),
-
-    /** The seller said there is no face in the picture, and none is found. */
+    /**
+     * Nobody found, even after a face was held for a moment: the picture is
+     * shown as it is, so the products stay visible (owner, 29 Dec 2026).
+     */
     NO_FACE("noFace"),
 
-    /** Something broke: the picture is black, never the real face. */
+    /**
+     * Something broke for good: the picture stays on the last masked one, or
+     * black when there is none, never the real face.
+     */
     FAILED("failed"),
 }
 
@@ -56,7 +59,6 @@ class FaceMaskEngine(private val mesh: FaceMesh, private val finder: FaceFinder)
     private var heads = emptyList<Head>()
     private var skin = DEFAULT_SKIN.copyOf()
     private var framesSinceBodies = 0
-    private var noFaceConfirmed = false
 
     private val belowForehead = (0 until mesh.vertexCount).filter { mesh.positions[it * 3 + 1] < 4.5f }
 
@@ -69,32 +71,22 @@ class FaceMaskEngine(private val mesh: FaceMesh, private val finder: FaceFinder)
         for (i in 7..8) out[i * 3 + 2] -= 1.5f
     }
 
-    /** The seller says no face is in the picture: stop blurring until one is. */
-    fun confirmNoFace() {
-        if (heads.isEmpty()) noFaceConfirmed = true
-    }
-
     /** Forgets everything, for a new camera or when the mask is turned on. */
     fun reset() {
         heads = emptyList()
-        noFaceConfirmed = false
         framesSinceBodies = 0
     }
 
     /** Masks [picture] in place. */
     fun process(picture: VideoPicture, timeMs: Long): MaskState {
         val found = find(picture, timeMs)
-        if (found.isNotEmpty()) noFaceConfirmed = false
         // A head just lost keeps its mask for a moment, a little bigger.
         val held = heads.filter { old ->
             timeMs - old.seenAtMs in 0 until HOLD_MS && found.none { it === old || near(it.pose, old.pose) }
         }
         heads = found + held
-        if (heads.isEmpty()) {
-            if (noFaceConfirmed) return MaskState.NO_FACE
-            picture.blurAll()
-            return MaskState.BLURRED
-        }
+        // Only faces are covered: with nobody found, the picture stays as it is.
+        if (heads.isEmpty()) return MaskState.NO_FACE
         for (head in heads) {
             val lost = timeMs - head.seenAtMs
             val pose = if (lost > 0) head.pose.enlarged(1.15f + 0.35f * lost / HOLD_MS) else head.pose
@@ -204,8 +196,8 @@ class FaceMaskEngine(private val mesh: FaceMesh, private val finder: FaceFinder)
         const val BODY_SIZE = 256
         const val FACE_SIZE = 256
 
-        /** How long a lost face keeps its mask before everything is blurred. */
-        const val HOLD_MS = 1000L
+        /** How long a lost face keeps its mask where it was last seen. */
+        const val HOLD_MS = 3000L
 
         /** A body search at least every this many pictures, for new people. */
         private const val BODY_EVERY = 5
