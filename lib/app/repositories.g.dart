@@ -48,7 +48,7 @@ final class FakeBackendProvider
   }
 }
 
-String _$fakeBackendHash() => r'1d339c44840ba6a027e3cff0e72eae3366f66277';
+String _$fakeBackendHash() => r'503394c495ed2527df8b1b6d2957cb55a7899428';
 
 @ProviderFor(authRepository)
 final authRepositoryProvider = AuthRepositoryProvider._();
@@ -595,6 +595,100 @@ final class ReviewRepositoryProvider
 }
 
 String _$reviewRepositoryHash() => r'960799e2244ffec1385e8f48fb5a5657bae511f2';
+
+/// Public points and money figures, and reports of sellers (scope 18.7).
+
+@ProviderFor(scoreRepository)
+final scoreRepositoryProvider = ScoreRepositoryProvider._();
+
+/// Public points and money figures, and reports of sellers (scope 18.7).
+
+final class ScoreRepositoryProvider
+    extends
+        $FunctionalProvider<ScoreRepository, ScoreRepository, ScoreRepository>
+    with $Provider<ScoreRepository> {
+  /// Public points and money figures, and reports of sellers (scope 18.7).
+  ScoreRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'scoreRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$scoreRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<ScoreRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ScoreRepository create(Ref ref) {
+    return scoreRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ScoreRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ScoreRepository>(value),
+    );
+  }
+}
+
+String _$scoreRepositoryHash() => r'a18f9fdbec5e99354160fd156d0464b03f83ac8b';
+
+/// The admin screen, mock and dev builds only (scope 18.7).
+
+@ProviderFor(adminRepository)
+final adminRepositoryProvider = AdminRepositoryProvider._();
+
+/// The admin screen, mock and dev builds only (scope 18.7).
+
+final class AdminRepositoryProvider
+    extends
+        $FunctionalProvider<AdminRepository, AdminRepository, AdminRepository>
+    with $Provider<AdminRepository> {
+  /// The admin screen, mock and dev builds only (scope 18.7).
+  AdminRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'adminRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$adminRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<AdminRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AdminRepository create(Ref ref) {
+    return adminRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AdminRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AdminRepository>(value),
+    );
+  }
+}
+
+String _$adminRepositoryHash() => r'e8c8c5da08ac4bab7a07a83989b731eb9b6fb2f1';
 
 /// Private messages, blocks and reports (P3-04).
 

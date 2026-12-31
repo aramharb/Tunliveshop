@@ -19,6 +19,9 @@ import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/reviews/presentation/review_providers.dart';
 import 'package:souk_live/features/reviews/presentation/review_widgets.dart';
+import 'package:souk_live/features/score/presentation/profile_figures.dart';
+import 'package:souk_live/features/score/presentation/report_seller.dart';
+import 'package:souk_live/features/score/presentation/score_providers.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/shop/presentation/shop_product_ticket.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
@@ -44,7 +47,10 @@ class ShopScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(name),
-        actions: [ShareLinkButton.shop(sellerId: sellerId, name: name)],
+        actions: [
+          ReportSellerButton(sellerId: sellerId),
+          ShareLinkButton.shop(sellerId: sellerId, name: name),
+        ],
       ),
       body: shop.hasValue
           ? _ShopBody(sellerId: sellerId, shop: shop.value, name: name)
@@ -113,7 +119,12 @@ class _ShopBodyState extends ConsumerState<_ShopBody> {
     final provider = shopProductsProvider(sellerId);
     final state = ref.watch(provider);
     final feed = ref.read(provider.notifier);
-    final lives = _openLives(ref.watch(sellerLivesProvider(sellerId)).value);
+    final closed =
+        ref.watch(profileScoreProvider(sellerId)).value?.closed ?? false;
+    // A closed seller goes on air no more (scope 18.7).
+    final lives = closed
+        ? const <LiveSession>[]
+        : _openLives(ref.watch(sellerLivesProvider(sellerId)).value);
     return ReturnListener(
       onReturn: () => unawaited(feed.refreshIfStale()),
       child: RefreshIndicator(
@@ -231,7 +242,8 @@ class _Header extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final shop = this.shop;
-    final me = ref.watch(currentUserProvider).value?.id;
+    final user = ref.watch(currentUserProvider).value;
+    final me = user?.id;
     final cover = photoImage(shop?.coverUrl);
     final logo = photoImage(shop?.logoUrl);
     final place = {?shop?.city, ?shop?.governorate?.label}.join(', ');
@@ -341,6 +353,9 @@ class _Header extends ConsumerWidget {
                     FollowerCount(sellerId: sellerId),
                   ],
                 ),
+              ],
+              ProfileFigures(userId: sellerId, oneLine: shop != null),
+              if (shop != null) ...[
                 if (me != null && me != sellerId)
                   Row(
                     spacing: 8,
@@ -362,7 +377,14 @@ class _Header extends ConsumerWidget {
                     ],
                   ),
               ],
-              if (me == sellerId)
+              if (user != null && me == sellerId && !user.isSeller)
+                FilledButton.icon(
+                  key: const Key('openMyBoutique'),
+                  icon: const Icon(Icons.sell_outlined),
+                  label: Text(l10n.miniShopTitle),
+                  onPressed: () => unawaited(context.push(AppRoutes.boutique)),
+                )
+              else if (me == sellerId)
                 FilledButton.icon(
                   key: const Key('editMyShop'),
                   icon: const Icon(Icons.edit_outlined),

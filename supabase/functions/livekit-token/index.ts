@@ -1,5 +1,6 @@
-// Mints a LiveKit room token. Only the live's seller gets publish rights
-// (no item check since scope 18.2). Secrets: LIVEKIT_API_KEY,
+// Mints a LiveKit room token. Only the live's seller gets publish rights, and
+// only while the account is a seller (ADR 0022: a buyer never goes live). No
+// item check since scope 18.2. Secrets: LIVEKIT_API_KEY,
 // LIVEKIT_API_SECRET (function secrets only, never in the app).
 // { liveId, role: "control" } is the seller's second phone (P4-04): its own
 // identity, so it never replaces the camera phone, no publishing, and hidden
@@ -18,6 +19,11 @@ Deno.serve(async (req) => {
   if (!live) return rule("notFound", 404);
 
   const isSeller = live.seller_id === userId;
+  if (isSeller) {
+    const { data: profile } = await admin.from("profiles").select("is_seller").eq("id", userId)
+      .single();
+    if (!profile?.is_seller) return rule("notOwner", 403);
+  }
   if (!isSeller && live.status !== "live") {
     return rule("liveNotOn");
   }

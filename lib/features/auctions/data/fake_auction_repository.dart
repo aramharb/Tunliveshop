@@ -9,6 +9,7 @@ import 'package:souk_live/features/auctions/data/auction_repository.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 /// Mock-mode auctions with the same rules as the SQL functions.
@@ -113,6 +114,9 @@ class FakeAuctionRepository implements AuctionRepository {
     final auction = _db.auctions[auctionId];
     if (auction == null) return const Err(RuleFailure(RuleCode.notFound));
     if (_db.bids.containsKey(bidId)) return Ok(auction);
+    if (fakeClosedRefusal(_db, auction.sellerId) case final code?) {
+      return Err(RuleFailure(code));
+    }
     if (fakeBuyerRefusal(_db, auction.liveId, bidderId) case final code?) {
       return Err(RuleFailure(code));
     }
@@ -209,6 +213,9 @@ class FakeAuctionRepository implements AuctionRepository {
     await _db.delay();
     final auction = _db.auctions[auctionId];
     if (auction == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (fakeClosedRefusal(_db, auction.sellerId) case final code?) {
+      return Err(RuleFailure(code));
+    }
     final key = (auctionId, bidderId);
     final leading = auction.highestBidderId == bidderId;
     // The leader only raises their ceiling above their own price.
@@ -381,6 +388,9 @@ class FakeAuctionRepository implements AuctionRepository {
     final item = _db.items[itemId];
     if (live == null || item == null || !live.productIds.contains(itemId)) {
       return const Err(RuleFailure(RuleCode.notFound));
+    }
+    if (fakeClosedRefusal(_db, live.sellerId) case final code?) {
+      return Err(RuleFailure(code));
     }
     final code =
         checkPreBid(

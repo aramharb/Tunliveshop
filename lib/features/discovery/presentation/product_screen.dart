@@ -18,6 +18,7 @@ import 'package:souk_live/features/discovery/presentation/product_photo.dart';
 import 'package:souk_live/features/live/presentation/live_providers.dart';
 import 'package:souk_live/features/offers/presentation/offer_widgets.dart';
 import 'package:souk_live/features/profile/presentation/profile_providers.dart';
+import 'package:souk_live/features/score/presentation/score_providers.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/shop/domain/shop.dart';
 import 'package:souk_live/features/shop/presentation/shop_providers.dart';
@@ -65,8 +66,12 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
     final shown =
         item != null && item.status == ItemStatus.active && !item.liveOnly;
     final me = ref.watch(currentUserProvider).value?.id;
+    final closed =
+        shown &&
+        (ref.watch(profileScoreProvider(item.sellerId)).value?.closed ?? false);
     final forSale =
         shown &&
+        !closed &&
         item.sellingMethod == SellingMethod.fixedPrice &&
         item.stock > 0 &&
         me != null &&
@@ -87,7 +92,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
       body: ReturnListener(
         onReturn: _reload,
         child: shown
-            ? _Product(item: item)
+            ? _Product(item: item, closed: closed)
             : !loaded.hasValue && loaded.hasError
             ? LoadFailed(
                 error: loaded.error,
@@ -163,9 +168,12 @@ class _BuyBar extends StatelessWidget {
 }
 
 class _Product extends ConsumerWidget {
-  const _Product({required this.item});
+  const _Product({required this.item, required this.closed});
 
   final SellerItem item;
+
+  /// The seller's shop is closed: shown, not for sale (scope 18.7).
+  final bool closed;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -176,7 +184,10 @@ class _Product extends ConsumerWidget {
     final String name =
         shop?.name ?? ref.watch(userNameProvider(item.sellerId));
     final logo = photoImage(shop?.logoUrl);
-    final place = {?shop?.city, ?shop?.governorate?.label}.join(', ');
+    // A buyer who sells has no shop: the item says where it is (ADR 0022).
+    final place = shop == null
+        ? item.governorate?.label ?? ''
+        : {?shop.city, ?shop.governorate?.label}.join(', ');
     final description = item.description;
     return ListView(
       key: const Key('productPage'),
@@ -208,7 +219,13 @@ class _Product extends ConsumerWidget {
                 textDirection: TextDirection.ltr,
                 style: text.titleLarge,
               ),
-              if (item.stock <= 0)
+              if (closed)
+                Text(
+                  l10n.sellerClosedBadge,
+                  key: const Key('productSellerClosed'),
+                  style: const TextStyle(color: AppTheme.live),
+                )
+              else if (item.stock <= 0)
                 Text(
                   l10n.inventorySoldOut,
                   key: const Key('productSoldOut'),

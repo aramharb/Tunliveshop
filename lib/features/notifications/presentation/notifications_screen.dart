@@ -55,7 +55,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
             ],
             AsyncData(:final value) => [
-              for (final n in value) _NotificationTile(n),
+              for (final n in value) _NotificationTile(n, isSeller: isSeller),
             ],
             AsyncError() => [ListTile(title: Text(l10n.networkError))],
             _ => [const LinearProgressIndicator()],
@@ -63,13 +63,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           const Divider(),
           ListTile(title: Text(l10n.notificationPrefsTitle)),
           for (final group in NotificationGroup.values)
-            if (group != NotificationGroup.selling || isSeller)
-              SwitchListTile(
-                key: Key('pref-${group.name}'),
-                title: Text(_groupLabel(l10n, group)),
-                value: prefs.isOn(group),
-                onChanged: (on) => _save(prefs.set(group, on: on)),
-              ),
+            SwitchListTile(
+              key: Key('pref-${group.name}'),
+              title: Text(_groupLabel(l10n, group)),
+              value: prefs.isOn(group),
+              onChanged: (on) => _save(prefs.set(group, on: on)),
+            ),
           ListTile(
             leading: const Icon(Icons.info_outline),
             subtitle: Text(l10n.notificationPushNote),
@@ -97,14 +96,15 @@ String _groupLabel(AppLocalizations l10n, NotificationGroup g) => switch (g) {
 };
 
 class _NotificationTile extends StatelessWidget {
-  const _NotificationTile(this.n);
+  const _NotificationTile(this.n, {required this.isSeller});
 
   final AppNotification n;
+  final bool isSeller;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final target = notificationTarget(n);
+    final target = notificationTarget(n, isSeller: isSeller);
     final time = DateFormat('d/M HH:mm').format(n.createdAt);
     final buyer = n.data['buyer_id'];
     final isBuyRequest =
@@ -251,8 +251,10 @@ String notificationText(AppLocalizations l10n, AppNotification n) =>
             : l10n.notifApplicationRefused,
     };
 
-/// Where a tap goes, or null when there is nothing to open.
-String? notificationTarget(AppNotification n) {
+/// Where a tap goes, or null when there is nothing to open. Someone who is
+/// not a seller has no studio: the orders and the stock of their mini
+/// boutique open instead (ADR 0022).
+String? notificationTarget(AppNotification n, {bool isSeller = true}) {
   final live = n.data['live_id'];
   final order = n.data['order_id'];
   final from = n.data['from_id'];
@@ -273,12 +275,14 @@ String? notificationTarget(AppNotification n) {
     NotificationKind.offerReceived || NotificationKind.offerAnswered
         when live == null && from is String =>
       AppRoutes.threadWith(from),
-    NotificationKind.orderUpdate ||
-    NotificationKind.requestUpdate when toSeller => AppRoutes.sellerOrders,
+    NotificationKind.orderUpdate || NotificationKind.requestUpdate
+        when toSeller && isSeller =>
+      AppRoutes.sellerOrders,
     NotificationKind.orderUpdate || NotificationKind.requestUpdate
         when order is String =>
       AppRoutes.orderFor(order),
-    NotificationKind.lowStock => AppRoutes.inventory,
+    NotificationKind.lowStock =>
+      isSeller ? AppRoutes.inventory : AppRoutes.boutique,
     NotificationKind.loyaltyReward => AppRoutes.loyalty,
     NotificationKind.offerReceived || NotificationKind.buyRequest
         when live is String =>

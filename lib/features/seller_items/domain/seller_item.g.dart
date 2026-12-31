@@ -32,6 +32,7 @@ _SellerItem _$SellerItemFromJson(Map<String, dynamic> json) => _SellerItem(
       const <String>[],
   liveOnly: json['liveOnly'] as bool? ?? false,
   soldCount: (json['soldCount'] as num?)?.toInt() ?? 0,
+  governorate: $enumDecodeNullable(_$GovernorateEnumMap, json['governorate']),
 );
 
 Map<String, dynamic> _$SellerItemToJson(_SellerItem instance) =>
@@ -53,6 +54,7 @@ Map<String, dynamic> _$SellerItemToJson(_SellerItem instance) =>
       'tags': instance.tags,
       'liveOnly': instance.liveOnly,
       'soldCount': instance.soldCount,
+      'governorate': _$GovernorateEnumMap[instance.governorate],
     };
 
 const _$SellingMethodEnumMap = {
@@ -69,4 +71,31 @@ const _$ItemStatusEnumMap = {
 const _$ItemConditionEnumMap = {
   ItemCondition.brandNew: 'brandNew',
   ItemCondition.secondHand: 'secondHand',
+};
+
+const _$GovernorateEnumMap = {
+  Governorate.tunis: 'tunis',
+  Governorate.ariana: 'ariana',
+  Governorate.benArous: 'benArous',
+  Governorate.manouba: 'manouba',
+  Governorate.nabeul: 'nabeul',
+  Governorate.zaghouan: 'zaghouan',
+  Governorate.bizerte: 'bizerte',
+  Governorate.beja: 'beja',
+  Governorate.jendouba: 'jendouba',
+  Governorate.kef: 'kef',
+  Governorate.siliana: 'siliana',
+  Governorate.sousse: 'sousse',
+  Governorate.monastir: 'monastir',
+  Governorate.mahdia: 'mahdia',
+  Governorate.sfax: 'sfax',
+  Governorate.kairouan: 'kairouan',
+  Governorate.kasserine: 'kasserine',
+  Governorate.sidiBouzid: 'sidiBouzid',
+  Governorate.gabes: 'gabes',
+  Governorate.medenine: 'medenine',
+  Governorate.tataouine: 'tataouine',
+  Governorate.gafsa: 'gafsa',
+  Governorate.tozeur: 'tozeur',
+  Governorate.kebili: 'kebili',
 };

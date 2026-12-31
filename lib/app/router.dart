@@ -7,6 +7,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:souk_live/app/app_shell.dart';
 import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/env/app_env.dart';
+import 'package:souk_live/core/env/env_providers.dart';
+import 'package:souk_live/features/admin/presentation/admin_user_screen.dart';
+import 'package:souk_live/features/admin/presentation/admin_users_screen.dart';
 import 'package:souk_live/features/auth/data/auth_repository.dart';
 import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/features/auth/presentation/login_screen.dart';
@@ -24,6 +27,7 @@ import 'package:souk_live/features/profile/presentation/addresses_screen.dart';
 import 'package:souk_live/features/profile/presentation/edit_profile_screen.dart';
 import 'package:souk_live/features/profile/presentation/profile_screen.dart';
 import 'package:souk_live/features/seller_application/presentation/seller_application_screen.dart';
+import 'package:souk_live/features/seller_items/presentation/boutique_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/inventory_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/item_form_screen.dart';
 import 'package:souk_live/features/seller_items/presentation/prepare_live_screen.dart';
@@ -88,6 +92,14 @@ abstract final class AppRoutes {
   static const String loyalty = '/profile/loyalty';
   static const String saved = '/profile/saved';
   static const String accountSecurity = '/profile/security';
+
+  /// The mini boutique of a buyer who is not a seller (ADR 0022).
+  static const String boutique = '/profile/boutique';
+  static const String boutiqueNewItem = '/profile/boutique/new';
+  static const String boutiqueOrders = '/profile/boutique/orders';
+
+  /// Mock and dev builds only, for admins (scope 18.7).
+  static const String admin = '/admin';
   static const String messages = '/messages';
   static const String thread = '/messages/:otherId';
   static const String newAddress = '/profile/addresses/new';
@@ -133,6 +145,7 @@ abstract final class AppRoutes {
       '/seller/live/$liveId/item/new';
   static String liveEditItemFor(String liveId, String itemId) =>
       '/seller/live/$liveId/item/$itemId';
+  static String adminUserFor(String userId) => '/admin/$userId';
   static String shopFor(String sellerId) => '/shop/$sellerId';
 
   /// The shop form, opened by the seller from their own shop page.
@@ -149,6 +162,7 @@ abstract final class AppRoutes {
             : {'order': ?orderId, 'item': ?itemId},
       ).toString();
   static String editItemFor(String itemId) => '/stock/$itemId';
+  static String boutiqueItemFor(String itemId) => '/profile/boutique/$itemId';
   static String editLiveFor(String liveId) => '/golive/$liveId';
   static String editAddressFor(String addressId) =>
       '/profile/addresses/$addressId';
@@ -194,9 +208,19 @@ class _AuthRefresh extends ChangeNotifier {
 /// Redirect rules: signed out goes to login; buyers never reach seller pages.
 /// On the web dashboard ([web], P4-08) buyers get a page that sends them to
 /// the phone apps, and sellers open on the Hub instead of the buyer tabs.
-String? authRedirect(AppUser? user, String location, {bool web = false}) {
+/// The admin screen opens only for an admin, and only when the build has it
+/// ([admin], scope 18.7).
+String? authRedirect(
+  AppUser? user,
+  String location, {
+  bool web = false,
+  bool admin = false,
+}) {
   final atLogin = location == AppRoutes.login;
   if (user == null) return atLogin ? null : AppRoutes.login;
+  if (location.startsWith(AppRoutes.admin) && !(admin && user.isAdmin)) {
+    return AppRoutes.discovery;
+  }
   if (web) {
     if (!user.isSeller) {
       return location == AppRoutes.webSellersOnly
@@ -217,6 +241,12 @@ String? authRedirect(AppUser? user, String location, {bool web = false}) {
   if (!user.isSeller && AppRoutes.isSellerOnly(location)) {
     return AppRoutes.discovery;
   }
+  // Approved as a seller: the same items and orders are in the studio.
+  if (user.isSeller && location.startsWith(AppRoutes.boutique)) {
+    return location == AppRoutes.boutiqueOrders
+        ? AppRoutes.sellerOrders
+        : AppRoutes.inventory;
+  }
   return null;
 }
 
@@ -224,11 +254,16 @@ String? authRedirect(AppUser? user, String location, {bool web = false}) {
 GoRouter appRouter(Ref ref) {
   final refresh = _AuthRefresh(ref.watch(authRepositoryProvider));
   final web = ref.watch(webDashboardProvider);
+  final admin = ref.watch(appEnvProvider).adminEnabled;
   final router = GoRouter(
     initialLocation: AppRoutes.discovery,
     refreshListenable: refresh,
-    redirect: (context, state) =>
-        authRedirect(refresh.user, state.matchedLocation, web: web),
+    redirect: (context, state) => authRedirect(
+      refresh.user,
+      state.matchedLocation,
+      web: web,
+      admin: admin,
+    ),
     routes: [
       GoRoute(
         path: AppRoutes.login,
@@ -276,6 +311,28 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: 'security',
                     builder: (context, state) => const AccountSecurityScreen(),
+                  ),
+                  // A buyer's own items for sale (ADR 0022).
+                  GoRoute(
+                    path: 'boutique',
+                    builder: (context, state) => const BoutiqueScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        builder: (context, state) => const ItemFormScreen(),
+                      ),
+                      GoRoute(
+                        path: 'orders',
+                        builder: (context, state) =>
+                            const SellerOrdersScreen(simple: true),
+                      ),
+                      GoRoute(
+                        path: ':itemId',
+                        builder: (context, state) => ItemFormScreen(
+                          itemId: state.pathParameters['itemId'],
+                        ),
+                      ),
+                    ],
                   ),
                   // Apply to sell (P2-08).
                   GoRoute(
@@ -430,6 +487,18 @@ GoRouter appRouter(Ref ref) {
           ),
         ],
       ),
+      if (admin)
+        GoRoute(
+          path: AppRoutes.admin,
+          builder: (context, state) => const AdminUsersScreen(),
+          routes: [
+            GoRoute(
+              path: ':userId',
+              builder: (context, state) =>
+                  AdminUserScreen(userId: state.pathParameters['userId']!),
+            ),
+          ],
+        ),
       // One product (scope 14).
       GoRoute(
         path: AppRoutes.product,

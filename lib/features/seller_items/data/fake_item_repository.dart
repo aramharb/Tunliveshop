@@ -4,6 +4,7 @@ import 'package:souk_live/core/fake/fake_backend.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/features/auctions/domain/auction.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
 import 'package:souk_live/features/seller_items/data/item_repository.dart';
 import 'package:souk_live/features/seller_items/domain/inventory.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
@@ -36,11 +37,17 @@ class FakeItemRepository implements ItemRepository {
   }) async {
     await _db.delay();
     final seller = _db.users[item.sellerId];
-    if (seller == null || !seller.isSeller) {
+    if (seller == null) {
       return const Err(RuleFailure(RuleCode.notOwner));
     }
     if (fakeFrozenRefusal(_db, [item.sellerId]) case final code?) {
       return Err(RuleFailure(code));
+    }
+    // A closed seller keeps drafts but puts nothing on sale (scope 18.7).
+    if (item.status == ItemStatus.active) {
+      if (fakeClosedRefusal(_db, item.sellerId) case final code?) {
+        return Err(RuleFailure(code));
+      }
     }
     final existing = _db.items[item.id];
     if (existing != null && existing.sellerId != item.sellerId) {
@@ -62,6 +69,14 @@ class FakeItemRepository implements ItemRepository {
       } else if (existing.stock != loadedStock) {
         return Err(StockChangedFailure(existing.stock));
       }
+    }
+    if (!seller.isSeller) {
+      final refusal = buyerItemRefusal(
+        checked.value.copyWith(stock: stock),
+        before: existing,
+        all: _db.items.values,
+      );
+      if (refusal != null) return Err(RuleFailure(refusal));
     }
     final saved = checked.value.copyWith(
       stock: stock,

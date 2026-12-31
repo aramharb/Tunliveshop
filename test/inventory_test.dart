@@ -107,8 +107,13 @@ void main() {
       failsWith(RuleCode.invalidItem),
     );
     expect(
-      await repo.saveItem(draft('b', sellerId: 'b1')),
+      await repo.saveItem(draft('b', sellerId: 'nobody')),
       failsWith(RuleCode.notOwner),
+    );
+    // A buyer may list (ADR 0022), but must say where the item is.
+    expect(
+      await repo.saveItem(draft('b', sellerId: 'b1')),
+      failsWith(RuleCode.invalidItem),
     );
   });
 

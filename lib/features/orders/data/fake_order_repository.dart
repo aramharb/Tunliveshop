@@ -347,10 +347,7 @@ class FakeOrderRepository implements OrderRepository {
       if (restock) {
         for (final p in orderPurchases(_db.purchases.values, orderId)) {
           if (p.status != PurchaseStatus.reserved) continue;
-          final item = _db.items[p.itemId];
-          if (item != null) {
-            _db.items[p.itemId] = item.copyWith(stock: item.stock + 1);
-          }
+          _db.putOneBackInStock(p.itemId);
         }
       }
     }

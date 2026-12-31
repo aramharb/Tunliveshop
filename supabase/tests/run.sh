@@ -21,10 +21,12 @@ for t in tests/*_test.sql; do
     echo "FAIL $t"; cat /tmp/sql_test_err; failed=1
   fi
 done
-# Last: it commits rows, and needs two sessions at once.
-if TEST_DB="$db" bash tests/direct_sales_race.sh; then
-  echo "ok   tests/direct_sales_race.sh"
-else
-  echo "FAIL tests/direct_sales_race.sh"; failed=1
-fi
+# Last: they commit rows, and need two sessions at once.
+for t in tests/*_race.sh; do
+  if TEST_DB="$db" bash "$t"; then
+    echo "ok   $t"
+  else
+    echo "FAIL $t"; failed=1
+  fi
+done
 exit $failed

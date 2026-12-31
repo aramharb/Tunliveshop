@@ -33,6 +33,10 @@ class ProductTicket extends StatelessWidget {
     this.details = const [],
     this.description,
     this.onTap,
+    this.margin = const EdgeInsets.symmetric(
+      horizontal: AppSpacing.page,
+      vertical: 6,
+    ),
     super.key,
   });
 
@@ -54,6 +58,9 @@ class ProductTicket extends StatelessWidget {
   final Widget footer;
   final VoidCallback? onTap;
 
+  /// Around the ticket: the page's side margins, unless it sits in a row.
+  final EdgeInsetsGeometry margin;
+
   static const double _radius = 16;
   static const double _inner = 12;
   static const double _maxPhoto = 104;
@@ -64,10 +71,7 @@ class ProductTicket extends StatelessWidget {
     final text = theme.textTheme;
     final description = this.description;
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.page,
-        vertical: 6,
-      ),
+      padding: margin,
       child: Material(
         color: AppTheme.surface2,
         borderRadius: BorderRadius.circular(_radius),

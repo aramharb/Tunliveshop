@@ -87,7 +87,11 @@ export type RuleCode =
   | "preBiddingOff"
   | "accountFrozen"
   | "priceChanged"
-  | "alreadyOrdered";
+  | "alreadyOrdered"
+  | "buyerItemLimit"
+  | "notAdmin"
+  | "sellerClosed"
+  | "alreadyReported";
 
 /** Every code, kept in step with `RuleCode` in lib/core/result.dart. */
 export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
@@ -164,6 +168,10 @@ export const ruleCodes: ReadonlySet<RuleCode> = new Set<RuleCode>([
   "accountFrozen",
   "priceChanged",
   "alreadyOrdered",
+  "buyerItemLimit",
+  "notAdmin",
+  "sellerClosed",
+  "alreadyReported",
 ]);
 
 export function rule(code: RuleCode, status = 409): Response {

@@ -245,6 +245,9 @@ enum RuleCode {
   /// order the seller has not confirmed.
   alreadyOrdered,
 
+  /// Mini boutique (ADR 0022): a buyer already has 5 items on sale.
+  buyerItemLimit,
+
   /// Scores (scope 18.7): only an admin may do this.
   notAdmin,
 

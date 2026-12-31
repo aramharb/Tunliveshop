@@ -6,10 +6,12 @@ import 'package:souk_live/app/repositories.dart';
 import 'package:souk_live/core/env/env_providers.dart';
 import 'package:souk_live/core/result.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/features/auth/data/auth_repository.dart';
+import 'package:souk_live/features/auth/domain/app_user.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Sign-in. Google is the only real sign-in (ADR 0006) and is wired in
-/// Milestone 4. The buyer/seller test buttons exist only outside prod.
+/// Milestone 4. The buyer, seller and admin test buttons exist only outside prod.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -20,11 +22,11 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _busy = false;
 
-  Future<void> _devSignIn({required bool asSeller}) async {
+  Future<void> _devSignIn(
+    Future<Result<AppUser>> Function(AuthRepository) signIn,
+  ) async {
     setState(() => _busy = true);
-    final result = await ref
-        .read(authRepositoryProvider)
-        .signInDev(asSeller: asSeller);
+    final result = await signIn(ref.read(authRepositoryProvider));
     if (!mounted) return;
     setState(() => _busy = false);
     if (result case Err(:final failure)) {
@@ -80,15 +82,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 32),
                   FilledButton(
                     key: const Key('devLoginBuyer'),
-                    onPressed: _busy ? null : () => _devSignIn(asSeller: false),
+                    onPressed: _busy
+                        ? null
+                        : () => _devSignIn((a) => a.signInDev(asSeller: false)),
                     child: Text(l10n.loginDevBuyer),
                   ),
                   const SizedBox(height: 12),
                   FilledButton.tonal(
                     key: const Key('devLoginSeller'),
-                    onPressed: _busy ? null : () => _devSignIn(asSeller: true),
+                    onPressed: _busy
+                        ? null
+                        : () => _devSignIn((a) => a.signInDev(asSeller: true)),
                     child: Text(l10n.loginDevSeller),
                   ),
+                  if (env.adminEnabled) ...[
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      key: const Key('devLoginAdmin'),
+                      onPressed: _busy
+                          ? null
+                          : () => _devSignIn((a) => a.signInDevAdmin()),
+                      child: Text(l10n.loginDevAdmin),
+                    ),
+                  ],
                 ],
               ],
             ),

@@ -1,17 +1,18 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:souk_live/app/router.dart';
-import 'package:souk_live/app/theme.dart';
 import 'package:souk_live/app/theme/app_spacing.dart';
-import 'package:souk_live/core/media/photo_image.dart';
-import 'package:souk_live/core/ui/category_icons.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
+import 'package:souk_live/core/ui/product_ticket.dart';
 import 'package:souk_live/features/discovery/presentation/discovery_view_model.dart';
+import 'package:souk_live/features/discovery/presentation/product_photo.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
+import 'package:souk_live/features/shop/presentation/buyer_ticket_footer.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Products that match the search, above the lives; more load on scroll.
@@ -19,14 +20,19 @@ import 'package:souk_live/l10n/gen/app_localizations.dart';
 class ProductStrip extends ConsumerWidget {
   const ProductStrip({super.key});
 
-  static const double _photo = 112;
+  /// The width of one ticket; its height follows its text.
+  static const double _ticket = 300;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final (products, nextPage, failure) = ref.watch(
+    final (products, loadingMore, failure) = ref.watch(
       discoveryViewModelProvider.select(
-        (s) => (s.products, s.productsNextPage, s.productsFailure),
+        (s) => (
+          s.products,
+          s.productsLoading && s.productsNextPage != null,
+          s.productsFailure,
+        ),
       ),
     );
     if (products.isEmpty && failure == null) return const SizedBox.shrink();
@@ -61,30 +67,40 @@ class ProductStrip extends ConsumerWidget {
             ),
           )
         else
-          SizedBox(
-            // Room for the photo and three lines, at the phone's text size.
-            height: _photo + 12 + MediaQuery.textScalerOf(context).scale(66),
-            child: NotificationListener<ScrollNotification>(
-              onNotification: (n) {
-                if (n.metrics.extentAfter < 200) {
-                  unawaited(vm.loadMoreProducts());
-                }
-                return false;
-              },
-              child: ListView.separated(
-                key: const Key('productStrip'),
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.page,
-                ),
-                itemCount: products.length + (nextPage == null ? 0 : 1),
-                separatorBuilder: (_, _) => const SizedBox(width: 10),
-                itemBuilder: (_, i) => i == products.length
-                    ? const SizedBox(
-                        width: 48,
-                        child: Center(child: CircularProgressIndicator()),
-                      )
-                    : _ProductCard(item: products[i], size: _photo),
+          NotificationListener<ScrollNotification>(
+            onNotification: (n) {
+              if (n.metrics.extentAfter < 200) {
+                unawaited(vm.loadMoreProducts());
+              }
+              return false;
+            },
+            // Not a lazy list: each ticket has its own height.
+            child: SingleChildScrollView(
+              key: const Key('productStrip'),
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 10,
+                children: [
+                  for (final item in products)
+                    SizedBox(
+                      key: ValueKey(item.id),
+                      width: min(
+                        _ticket,
+                        // The next one shows at the edge of a small phone.
+                        MediaQuery.sizeOf(context).width * 0.85,
+                      ),
+                      child: _ResultTicket(item: item),
+                    ),
+                  // Only while it loads: off screen it would keep turning.
+                  if (loadingMore)
+                    const SizedBox(
+                      width: 48,
+                      height: 96,
+                      child: Center(child: CircularProgressIndicator()),
+                    ),
+                ],
               ),
             ),
           ),
@@ -93,58 +109,40 @@ class ProductStrip extends ConsumerWidget {
   }
 }
 
-/// Photo, name and price; a tap opens the product page.
-class _ProductCard extends StatelessWidget {
-  const _ProductCard({required this.item, required this.size});
+/// A result as a ticket (scope 18.8); a tap opens the product page.
+class _ResultTicket extends StatelessWidget {
+  const _ResultTicket({required this.item});
 
   final SellerItem item;
-  final double size;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
-    final photo = item.photoUrls.isEmpty
-        ? null
-        : photoImage(item.photoUrls.first);
-    return InkWell(
+    return ProductTicket(
       key: Key('product-${item.id}'),
-      borderRadius: BorderRadius.circular(10),
+      margin: const EdgeInsets.symmetric(vertical: 6),
       onTap: () => unawaited(context.push(AppRoutes.productFor(item.id))),
-      child: SizedBox(
-        width: size,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                color: AppTheme.surface2,
-                borderRadius: BorderRadius.circular(10),
-                image: photo == null
-                    ? null
-                    : DecorationImage(image: photo, fit: BoxFit.cover),
-              ),
-              child: photo == null
-                  ? Icon(categoryIcon(item.category), size: 40)
-                  : null,
-            ),
-            const SizedBox(height: 6),
-            Text(
-              item.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: text.bodySmall,
-            ),
-            Text(
-              buyerPriceLabel(l10n, item.sellingMethod, item.priceMillimes),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: text.labelLarge,
-            ),
-          ],
-        ),
+      photo: (side) =>
+          ProductPhoto(url: item.photoUrls.firstOrNull, width: side),
+      code: item.code,
+      title: item.title,
+      price: buyerPriceLabel(l10n, item.sellingMethod, item.priceMillimes),
+      flags: [
+        if (item.sellingMethod == SellingMethod.auction)
+          TicketFlag(sellingMethodLabel(l10n, item.sellingMethod)),
+      ],
+      details: [
+        if (item.category.isNotEmpty) categoryLabel(l10n, item.category),
+        if (item.size case final size?) '${l10n.itemSize}: $size',
+        if (item.color case final color?) '${l10n.itemColor}: $color',
+        if (item.condition case final condition?)
+          conditionLabel(l10n, condition),
+      ],
+      description: item.description,
+      footer: BuyerTicketFooter(
+        itemId: item.id,
+        sellerId: item.sellerId,
+        method: item.sellingMethod,
       ),
     );
   }

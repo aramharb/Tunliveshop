@@ -4201,4 +4201,146 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clearHistoryDone => 'تم المسح';
+
+  @override
+  String get miniShopSellTile => 'اعرض شيئًا للبيع';
+
+  @override
+  String get miniShopTitle => 'متجري الصغير';
+
+  @override
+  String get miniShopEmpty => 'لم تعرض أي شيء للبيع بعد';
+
+  @override
+  String get miniShopLimit => 'يمكنك عرض 5 أشياء كحد أقصى';
+
+  @override
+  String get miniShopCategoryRequired => 'يجب أن تختار فئة';
+
+  @override
+  String miniShopOnSale(String count, String max) {
+    return '$count/$max معروضة للبيع';
+  }
+
+  @override
+  String get loginDevAdmin => 'الدخول كمشرف (تجربة)';
+
+  @override
+  String scoreBuyer(String points) {
+    return 'نقاط المشتري: $points';
+  }
+
+  @override
+  String scoreSeller(String points) {
+    return 'نقاط البائع: $points';
+  }
+
+  @override
+  String moneyBought(String amount) {
+    return 'اشترى بـ $amount';
+  }
+
+  @override
+  String moneySold(String amount) {
+    return 'باع بـ $amount';
+  }
+
+  @override
+  String get sellerClosedBadge => 'المتجر مغلق';
+
+  @override
+  String get ruleSellerClosed => 'المتجر مغلق: لا بث ولا بيع ولا طلبات جديدة';
+
+  @override
+  String get reportSeller => 'الإبلاغ عن البائع';
+
+  @override
+  String get reportSellerAlready =>
+      'لقد أبلغت عن هذا البائع، والفريق يراجع البلاغ';
+
+  @override
+  String get reportSellerNote => 'ماذا حدث؟ (اختياري)';
+
+  @override
+  String get reportReasonWrongProduct => 'منتج خاطئ';
+
+  @override
+  String get reportReasonAbusive => 'كلام مسيء';
+
+  @override
+  String get reportReasonNeverDelivered => 'الطلب لم يصل';
+
+  @override
+  String get reportReasonHarassment => 'مضايقة';
+
+  @override
+  String get adminTitle => 'الإدارة';
+
+  @override
+  String get adminForbidden => 'للمشرف فقط';
+
+  @override
+  String get adminSearchHint => 'ابحث عن شخص...';
+
+  @override
+  String get adminFilterBuyers => 'مشترون';
+
+  @override
+  String get adminFilterSellers => 'بائعون';
+
+  @override
+  String get adminFilterClosed => 'مغلقون';
+
+  @override
+  String get adminNobody => 'لم نجد أحدا';
+
+  @override
+  String adminOpenReports(int count) {
+    return 'بلاغات: $count';
+  }
+
+  @override
+  String adminReports(int open, int total) {
+    return 'البلاغات ($open مفتوحة من $total)';
+  }
+
+  @override
+  String get adminOrdersBought => 'طلبات الشراء';
+
+  @override
+  String get adminOrdersSold => 'طلبات البيع';
+
+  @override
+  String get adminLedgerOrder => 'طلب';
+
+  @override
+  String get adminLedgerRating => 'تقييم';
+
+  @override
+  String get adminLedgerInfo => 'لا يغيّر النتيجة';
+
+  @override
+  String get adminAssign => 'إضافة نقاط أو خصمها';
+
+  @override
+  String adminPointsField(int max) {
+    return 'عدد النقاط (1 إلى $max)';
+  }
+
+  @override
+  String get adminReason => 'السبب';
+
+  @override
+  String get adminClose => 'إغلاق المتجر';
+
+  @override
+  String get adminCloseConfirm =>
+      'لن يتمكن البائع من البث أو عرض منتجات أو تلقي طلبات جديدة. البث الجاري يتوقف. الطلبات المفتوحة تستمر بشكل عادي.';
+
+  @override
+  String get adminReopen => 'إعادة فتح المتجر';
+
+  @override
+  String get adminReopenConfirm =>
+      'سيتمكن البائع من البث والبيع كما في السابق.';
 }

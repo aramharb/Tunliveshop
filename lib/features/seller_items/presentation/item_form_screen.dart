@@ -17,11 +17,17 @@ import 'package:souk_live/core/ui/category_picker.dart';
 import 'package:souk_live/core/ui/form_check.dart';
 import 'package:souk_live/core/ui/l10n_labels.dart';
 import 'package:souk_live/core/ui/tag_selector.dart';
+import 'package:souk_live/features/discovery/presentation/market_view_model.dart';
+import 'package:souk_live/features/profile/domain/tunisia.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/l10n/gen/app_localizations.dart';
 
 /// Creates a product, or edits the one with [itemId] (scope 2.3). "Save as
 /// draft" needs only a title; "Save" needs a category, a price and a quantity.
+///
+/// For the mini boutique of a buyer who is not a seller (ADR 0022) there is no
+/// selling method, no "live only" and no draft; the category starts empty and
+/// the governorate is asked, since they have no shop.
 class ItemFormScreen extends ConsumerStatefulWidget {
   const ItemFormScreen({this.itemId, super.key});
 
@@ -39,7 +45,11 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   final _color = TextEditingController();
   final _price = TextEditingController();
   final _stock = TextEditingController(text: '1');
-  String _category = Categories.clothes;
+
+  /// Read once: the fields do not change under someone filling the form.
+  late final bool _boutique;
+  late String _category;
+  Governorate? _governorate;
   List<String> _tags = const [];
   SellingMethod _method = SellingMethod.fixedPrice;
   ItemCondition? _condition;
@@ -55,6 +65,9 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
   @override
   void initState() {
     super.initState();
+    _boutique =
+        !(ref.read(authRepositoryProvider).currentUser?.isSeller ?? false);
+    _category = _boutique ? '' : Categories.clothes;
     final id = widget.itemId;
     if (id != null) unawaited(_load(id));
   }
@@ -78,6 +91,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       _method = item.sellingMethod;
       _condition = item.condition;
       _liveOnly = item.liveOnly;
+      _governorate = item.governorate;
       _photos = [...item.photoUrls];
     });
   }
@@ -118,13 +132,16 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       tags: _tags,
       priceMillimes: parseDinars(_price.text) ?? 0,
       stock: int.tryParse(_stock.text.trim()) ?? 0,
-      sellingMethod: _method,
+      sellingMethod: _boutique ? SellingMethod.fixedPrice : _method,
       status: status,
       size: _size.text,
       color: _color.text,
       condition: _condition,
       photoUrls: _photos,
-      liveOnly: _liveOnly,
+      liveOnly: !_boutique && _liveOnly,
+      governorate: _boutique
+          ? _governorate ?? ref.read(buyerGovernorateProvider)
+          : _governorate,
     );
     final result = await ref
         .read(itemRepositoryProvider)
@@ -161,7 +178,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
       appBar: AppBar(
         title: Text(
           editing == null
-              ? l10n.inventoryNewItem
+              ? (_boutique ? l10n.miniShopSellTile : l10n.inventoryNewItem)
               : '${formatProductCode(editing.code)} · ${l10n.itemEdit}',
         ),
       ),
@@ -211,19 +228,21 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                     (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
               ),
               AppSpacing.fieldGap,
-              SegmentedButton<SellingMethod>(
-                key: const Key('itemMethod'),
-                segments: [
-                  for (final m in SellingMethod.values)
-                    ButtonSegment(
-                      value: m,
-                      label: Text(sellingMethodLabel(l10n, m)),
-                    ),
-                ],
-                selected: {_method},
-                onSelectionChanged: (s) => setState(() => _method = s.first),
-              ),
-              AppSpacing.fieldGap,
+              if (!_boutique) ...[
+                SegmentedButton<SellingMethod>(
+                  key: const Key('itemMethod'),
+                  segments: [
+                    for (final m in SellingMethod.values)
+                      ButtonSegment(
+                        value: m,
+                        label: Text(sellingMethodLabel(l10n, m)),
+                      ),
+                  ],
+                  selected: {_method},
+                  onSelectionChanged: (s) => setState(() => _method = s.first),
+                ),
+                AppSpacing.fieldGap,
+              ],
               TextFormField(
                 key: const Key('itemPrice'),
                 controller: _price,
@@ -231,7 +250,7 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                   decimal: true,
                 ),
                 decoration: InputDecoration(
-                  labelText: _method == SellingMethod.auction
+                  labelText: !_boutique && _method == SellingMethod.auction
                       ? l10n.itemStartPrice
                       : l10n.itemPrice,
                   suffixText: 'DT',
@@ -260,16 +279,43 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                 },
               ),
               AppSpacing.fieldGap,
-              CategoryField(
-                key: const Key('itemCategory'),
-                label: l10n.itemCategory,
-                category: _category,
-                onChanged: (c) => setState(() => _category = c),
+              FormField<String>(
+                validator: (_) => _boutique && _category.isEmpty
+                    ? l10n.miniShopCategoryRequired
+                    : null,
+                builder: (field) => CategoryField(
+                  key: const Key('itemCategory'),
+                  label: l10n.itemCategory,
+                  category: _category,
+                  errorText: field.errorText,
+                  onChanged: (c) {
+                    setState(() => _category = c);
+                    if (field.hasError) field.validate();
+                  },
+                ),
               ),
               AppSpacing.fieldGap,
+              if (_boutique) ...[
+                DropdownButtonFormField<Governorate>(
+                  key: const Key('itemGovernorate'),
+                  // The buyer's own, until they choose another.
+                  initialValue:
+                      _governorate ?? ref.watch(buyerGovernorateProvider),
+                  decoration: InputDecoration(
+                    labelText: l10n.addressGovernorate,
+                  ),
+                  items: [
+                    for (final g in Governorate.values)
+                      DropdownMenuItem(value: g, child: Text(g.label)),
+                  ],
+                  onChanged: (g) => setState(() => _governorate = g),
+                  validator: (g) => g == null ? l10n.fieldRequired : null,
+                ),
+                AppSpacing.fieldGap,
+              ],
               TagSelector(
                 key: const Key('itemTags'),
-                category: _category,
+                category: _category.isEmpty ? null : _category,
                 selected: _tags,
                 limit: maxTags,
                 onChanged: (tags) => setState(() => _tags = tags),
@@ -306,28 +352,31 @@ class _ItemFormScreenState extends ConsumerState<ItemFormScreen> {
                 maxLines: 3,
                 minLines: 1,
               ),
-              AppSpacing.fieldGap,
-              SwitchListTile(
-                key: const Key('itemLiveOnly'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.itemLiveOnly),
-                subtitle: Text(l10n.itemLiveOnlyHelp),
-                value: _liveOnly,
-                onChanged: (v) => setState(() => _liveOnly = v),
-              ),
+              if (!_boutique) ...[
+                AppSpacing.fieldGap,
+                SwitchListTile(
+                  key: const Key('itemLiveOnly'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.itemLiveOnly),
+                  subtitle: Text(l10n.itemLiveOnlyHelp),
+                  value: _liveOnly,
+                  onChanged: (v) => setState(() => _liveOnly = v),
+                ),
+              ],
               AppSpacing.actionGap,
               Row(
                 spacing: 12,
                 children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      key: const Key('saveItemDraft'),
-                      onPressed: _saving
-                          ? null
-                          : () => unawaited(_save(draft: true)),
-                      child: Text(l10n.itemSaveDraft),
+                  if (!_boutique)
+                    Expanded(
+                      child: OutlinedButton(
+                        key: const Key('saveItemDraft'),
+                        onPressed: _saving
+                            ? null
+                            : () => unawaited(_save(draft: true)),
+                        child: Text(l10n.itemSaveDraft),
+                      ),
                     ),
-                  ),
                   Expanded(
                     child: FilledButton(
                       key: const Key('saveItem'),

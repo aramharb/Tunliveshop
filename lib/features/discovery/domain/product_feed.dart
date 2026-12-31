@@ -27,7 +27,8 @@ abstract class FeedProduct with _$FeedProduct {
     /// In the seller's order, at most [maxFeedPhotos]; empty without photos.
     @Default(<String>[]) List<String> photoUrls,
 
-    /// Where the seller's shop is; null when the seller has not said.
+    /// Where the seller's shop is, or the item itself for a buyer who sells
+    /// (ADR 0022); null when the seller has not said.
     Governorate? governorate,
 
     /// The details a buyer sees on a shop page ticket (owner, 29 Dec 2026).
@@ -38,6 +39,9 @@ abstract class FeedProduct with _$FeedProduct {
     String? color,
     ItemCondition? condition,
     String? description,
+
+    /// Listed by a buyer in their mini boutique, not by a seller (ADR 0022).
+    @Default(false) bool fromBuyer,
   }) = _FeedProduct;
 }
 
@@ -55,18 +59,32 @@ abstract class ProductFeedFilter with _$ProductFeedFilter {
 
 /// Where the next page starts: right after this product. A position instead
 /// of a page number, so products added while scrolling repeat nothing.
+///
+/// Buyers' items come after every seller's product, ordered by the score of
+/// their owner (scope 18.8). The server works it out again from [sellerId], so
+/// a page can repeat a product when a score changes.
 @freezed
 abstract class ProductFeedCursor with _$ProductFeedCursor {
   const factory ProductFeedCursor({
     required DateTime createdAt,
     required String id,
+    @Default(false) bool fromBuyer,
+    String? sellerId,
   }) = _ProductFeedCursor;
 }
 
-/// Whether a list that ends at [cursor] covers [product].
-bool feedReaches(ProductFeedCursor cursor, FeedProduct product) {
-  final byDate = cursor.createdAt.compareTo(product.createdAt);
-  return byDate < 0 || byDate == 0 && cursor.id.compareTo(product.id) <= 0;
+/// [shown] followed by the products of [next] it does not hold yet, by [id].
+List<T> withoutRepeats<T>(
+  List<T> shown,
+  List<T> next,
+  String Function(T product) id,
+) {
+  final known = {for (final p in shown) id(p)};
+  return [
+    ...shown,
+    for (final p in next)
+      if (known.add(id(p))) p,
+  ];
 }
 
 /// One page of the feed; [next] is null on the last page.

@@ -4233,4 +4233,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearHistoryDone => 'Cleared';
+
+  @override
+  String get miniShopSellTile => 'Put something up for sale';
+
+  @override
+  String get miniShopTitle => 'Mini shop';
+
+  @override
+  String get miniShopEmpty => 'You haven\'t put anything up for sale yet';
+
+  @override
+  String get miniShopLimit => 'You can have up to 5 items on sale';
+
+  @override
+  String get miniShopCategoryRequired => 'You need to choose a category';
+
+  @override
+  String miniShopOnSale(String count, String max) {
+    return '$count/$max on sale';
+  }
+
+  @override
+  String get loginDevAdmin => 'Sign in as admin (test)';
+
+  @override
+  String scoreBuyer(String points) {
+    return 'Buyer score: $points';
+  }
+
+  @override
+  String scoreSeller(String points) {
+    return 'Seller points: $points';
+  }
+
+  @override
+  String moneyBought(String amount) {
+    return 'Bought: $amount';
+  }
+
+  @override
+  String moneySold(String amount) {
+    return 'Sold: $amount';
+  }
+
+  @override
+  String get sellerClosedBadge => 'Shop closed';
+
+  @override
+  String get ruleSellerClosed =>
+      'This shop is closed: no lives, sales or new orders';
+
+  @override
+  String get reportSeller => 'Report the seller';
+
+  @override
+  String get reportSellerAlready =>
+      'You already reported this seller, the team is looking into it';
+
+  @override
+  String get reportSellerNote => 'What happened? (optional)';
+
+  @override
+  String get reportReasonWrongProduct => 'Wrong product';
+
+  @override
+  String get reportReasonAbusive => 'Abusive language';
+
+  @override
+  String get reportReasonNeverDelivered => 'Order never arrived';
+
+  @override
+  String get reportReasonHarassment => 'Harassment';
+
+  @override
+  String get adminTitle => 'Admin';
+
+  @override
+  String get adminForbidden => 'Admins only';
+
+  @override
+  String get adminSearchHint => 'Search for a person...';
+
+  @override
+  String get adminFilterBuyers => 'Buyers';
+
+  @override
+  String get adminFilterSellers => 'Sellers';
+
+  @override
+  String get adminFilterClosed => 'Closed';
+
+  @override
+  String get adminNobody => 'Nobody found';
+
+  @override
+  String adminOpenReports(int count) {
+    return 'Reports: $count';
+  }
+
+  @override
+  String adminReports(int open, int total) {
+    return 'Reports ($open open of $total)';
+  }
+
+  @override
+  String get adminOrdersBought => 'Orders placed';
+
+  @override
+  String get adminOrdersSold => 'Orders sold';
+
+  @override
+  String get adminLedgerOrder => 'Order';
+
+  @override
+  String get adminLedgerRating => 'Rating';
+
+  @override
+  String get adminLedgerInfo => 'does not change the score';
+
+  @override
+  String get adminAssign => 'Give or take points';
+
+  @override
+  String adminPointsField(int max) {
+    return 'How many points (1 to $max)';
+  }
+
+  @override
+  String get adminReason => 'Reason';
+
+  @override
+  String get adminClose => 'Close the shop';
+
+  @override
+  String get adminCloseConfirm =>
+      'The seller can no longer go live, publish products or take new orders. A live on air stops. Open orders go on as usual.';
+
+  @override
+  String get adminReopen => 'Reopen the shop';
+
+  @override
+  String get adminReopenConfirm =>
+      'The seller can go live and sell again as before.';
 }

@@ -1,5 +1,6 @@
 -- P4-14: the product feed shows only products on sale, filtered by category
--- and governorate, newest first, page by page without repeats.
+-- and governorate, newest first, page by page without repeats. A buyer's item
+-- comes after the sellers', once its category is picked (ADR 0022).
 begin;
 insert into auth.users (id) values
   ('00000000-0000-0000-0000-00000000f401'), ('00000000-0000-0000-0000-00000000f402'),
@@ -12,15 +13,15 @@ insert into public.shops (seller_id, name, governorate) values
   ('00000000-0000-0000-0000-00000000f401', 'A', 'sfax');
 -- Dates in the future keep these rows ahead of any other test data.
 insert into public.items
-  (id, seller_id, title, category, price_millimes, stock, status, live_only, selling_method, photo_paths, created_at) values
-  ('00000000-0000-0000-0000-00000000f4a1', '00000000-0000-0000-0000-00000000f401', 'Fixed', 'feedcat', 10000, 3, 'active', false, 'fixed_price', '{a.jpg,b.jpg,c.jpg,d.jpg,e.jpg,f.jpg,g.jpg}', now() + interval '1 day'),
-  ('00000000-0000-0000-0000-00000000f4a2', '00000000-0000-0000-0000-00000000f401', 'Auction', 'feedcat', 5000, 1, 'active', false, 'auction', '{}', now() + interval '2 days'),
-  ('00000000-0000-0000-0000-00000000f4a3', '00000000-0000-0000-0000-00000000f402', 'Other', 'feedother.sub', 7000, 1, 'active', false, 'fixed_price', '{}', now() + interval '3 days'),
-  ('00000000-0000-0000-0000-00000000f4b1', '00000000-0000-0000-0000-00000000f401', 'Draft', 'feedcat', 10000, 3, 'draft', false, 'fixed_price', '{}', now() + interval '4 days'),
-  ('00000000-0000-0000-0000-00000000f4b2', '00000000-0000-0000-0000-00000000f401', 'Inactive', 'feedcat', 10000, 3, 'inactive', false, 'fixed_price', '{}', now() + interval '4 days'),
-  ('00000000-0000-0000-0000-00000000f4b3', '00000000-0000-0000-0000-00000000f401', 'Sold out', 'feedcat', 10000, 0, 'active', false, 'fixed_price', '{}', now() + interval '4 days'),
-  ('00000000-0000-0000-0000-00000000f4b4', '00000000-0000-0000-0000-00000000f401', 'Live only', 'feedcat', 10000, 3, 'active', true, 'fixed_price', '{}', now() + interval '4 days'),
-  ('00000000-0000-0000-0000-00000000f4b5', '00000000-0000-0000-0000-00000000f403', 'Not a seller', 'feedcat', 10000, 3, 'active', false, 'fixed_price', '{}', now() + interval '4 days');
+  (id, seller_id, title, category, price_millimes, stock, status, live_only, selling_method, photo_paths, created_at, governorate) values
+  ('00000000-0000-0000-0000-00000000f4a1', '00000000-0000-0000-0000-00000000f401', 'Fixed', 'feedcat', 10000, 3, 'active', false, 'fixed_price', '{a.jpg,b.jpg,c.jpg,d.jpg,e.jpg,f.jpg,g.jpg}', now() + interval '1 day', null),
+  ('00000000-0000-0000-0000-00000000f4a2', '00000000-0000-0000-0000-00000000f401', 'Auction', 'feedcat', 5000, 1, 'active', false, 'auction', '{}', now() + interval '2 days', null),
+  ('00000000-0000-0000-0000-00000000f4a3', '00000000-0000-0000-0000-00000000f402', 'Other', 'feedother.sub', 7000, 1, 'active', false, 'fixed_price', '{}', now() + interval '3 days', null),
+  ('00000000-0000-0000-0000-00000000f4b1', '00000000-0000-0000-0000-00000000f401', 'Draft', 'feedcat', 10000, 3, 'draft', false, 'fixed_price', '{}', now() + interval '4 days', null),
+  ('00000000-0000-0000-0000-00000000f4b2', '00000000-0000-0000-0000-00000000f401', 'Inactive', 'feedcat', 10000, 3, 'inactive', false, 'fixed_price', '{}', now() + interval '4 days', null),
+  ('00000000-0000-0000-0000-00000000f4b3', '00000000-0000-0000-0000-00000000f401', 'Sold out', 'feedcat', 10000, 0, 'active', false, 'fixed_price', '{}', now() + interval '4 days', null),
+  ('00000000-0000-0000-0000-00000000f4b4', '00000000-0000-0000-0000-00000000f401', 'Live only', 'feedcat', 10000, 3, 'active', true, 'fixed_price', '{}', now() + interval '4 days', null),
+  ('00000000-0000-0000-0000-00000000f4b5', '00000000-0000-0000-0000-00000000f403', 'Not a seller', 'feedcat', 10000, 3, 'active', false, 'fixed_price', '{}', now() + interval '4 days', 'sousse');
 -- 45 products added at the same moment: only the id orders them.
 insert into public.items (seller_id, title, category, price_millimes, stock, created_at)
 select '00000000-0000-0000-0000-00000000f401', 'P' || n, 'feedpages', 1000, 1, now()
@@ -33,6 +34,7 @@ declare
   a1 uuid := '00000000-0000-0000-0000-00000000f4a1';
   a2 uuid := '00000000-0000-0000-0000-00000000f4a2';
   a3 uuid := '00000000-0000-0000-0000-00000000f4a3';
+  b5 uuid := '00000000-0000-0000-0000-00000000f4b5';
   v_seen uuid[] := '{}';
   v_page uuid[];
   v_at timestamptz;
@@ -42,11 +44,11 @@ begin
   if (select (array_agg(f.id order by f.n))[1:3]
       from public.product_feed() with ordinality
         as f(id, seller_id, title, price_millimes, selling_method, photo_paths, created_at, governorate,
-          code, category, size, color, condition, description, n))
+          code, category, size, color, condition, description, from_buyer, n))
      <> array[a3, a2, a1] then
     raise exception 'newest first, only products on sale';
   end if;
-  if array(select id from public.product_feed(p_category => 'feedcat')) <> array[a2, a1] then
+  if array(select id from public.product_feed(p_category => 'feedcat')) <> array[a2, a1, b5] then
     raise exception 'category';
   end if;
   -- A group finds its subcategories, never the other way round.

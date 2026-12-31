@@ -9,6 +9,7 @@ import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/purchases/data/purchase_repository.dart';
 import 'package:souk_live/features/purchases/domain/buy_now.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 
 /// Mock-mode Buy Now, with the same rules as the backend functions. Dart runs
@@ -36,6 +37,9 @@ class FakePurchaseRepository implements PurchaseRepository {
 
     final live = _db.lives[liveId];
     if (live == null) return const Err(RuleFailure(RuleCode.notFound));
+    if (fakeClosedRefusal(_db, live.sellerId) case final code?) {
+      return Err(RuleFailure(code));
+    }
     if (live.status != LiveStatus.live) {
       return const Err(RuleFailure(RuleCode.liveNotOn));
     }
@@ -173,13 +177,13 @@ void releaseFakePurchase(FakeBackend db, String purchaseId) {
           )
           .toList()
         ..sort((a, b) => a.position.compareTo(b.position));
-  final next = nextBackup(line);
+  // Nobody new gets a piece of a closed seller: it goes back to stock.
+  final next = fakeIsClosed(db, purchase.sellerId) ? null : nextBackup(line);
   if (next != null) {
     db.purchases[next.id] = next.copyWith(status: PurchaseStatus.reserved);
     notifyFakeHeld(db, next);
   } else {
-    final item = db.items[purchase.itemId];
-    if (item != null) db.items[item.id] = item.copyWith(stock: item.stock + 1);
+    db.putOneBackInStock(purchase.itemId);
   }
 }
 

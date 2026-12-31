@@ -31,8 +31,7 @@ void main() {
     for (final p in (await load(filter)).products) p.id,
   ];
 
-  test('only products on sale: active, in stock, not live-only, of a '
-      'seller', () async {
+  test('only products on sale: active, in stock, not live-only', () async {
     const filter = ProductFeedFilter(category: Categories.home);
     expect(await ids(filter), ['s5-1', 's5-3', 's5-4']);
     final item = db.items['s5-1']!;
@@ -41,11 +40,13 @@ void main() {
       item.copyWith(status: ItemStatus.inactive),
       item.copyWith(stock: 0),
       item.copyWith(liveOnly: true),
-      item.copyWith(sellerId: 'b1'),
     ]) {
       db.items['s5-1'] = hidden;
       expect(await ids(filter), isNot(contains('s5-1')), reason: '$hidden');
     }
+    // A buyer's item comes under the sellers' in its category (ADR 0022).
+    db.items['s5-1'] = item.copyWith(sellerId: 'b1');
+    expect(await ids(filter), ['s5-3', 's5-4', 's5-1']);
     db.items['s5-1'] = item.copyWith(sellingMethod: SellingMethod.auction);
     expect(await ids(filter), contains('s5-1'));
   });

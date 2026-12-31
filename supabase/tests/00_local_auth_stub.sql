@@ -10,6 +10,8 @@ create table auth.users (id uuid primary key);
 create function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
 $$;
+-- Like Supabase: the API roles may call it (triggers run with their rights).
+grant usage on schema auth to anon, authenticated, service_role;
 -- Like Supabase: new tables and functions in public are granted to the API
 -- roles by default, so a function that must not be called from the app has to
 -- revoke from anon and authenticated, not only from public.

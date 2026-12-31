@@ -4229,4 +4229,147 @@ class AppLocalizationsAeb extends AppLocalizations {
 
   @override
   String get clearHistoryDone => 'Tfassa5';
+
+  @override
+  String get miniShopSellTile => 'Habat haja lel bi3';
+
+  @override
+  String get miniShopTitle => 'Mini boutique';
+
+  @override
+  String get miniShopEmpty => 'Mazelt ma habatt 7atta haja lel bi3';
+
+  @override
+  String get miniShopLimit => 'Tnajem thabet 7atta 5 7ajet bark';
+
+  @override
+  String get miniShopCategoryRequired => 'Lazem tekhtar categorie';
+
+  @override
+  String miniShopOnSale(String count, String max) {
+    return '$count/$max lel bi3';
+  }
+
+  @override
+  String get loginDevAdmin => 'Odkhol ka admin (test)';
+
+  @override
+  String scoreBuyer(String points) {
+    return 'Score chari: $points';
+  }
+
+  @override
+  String scoreSeller(String points) {
+    return 'Points bayya3: $points';
+  }
+
+  @override
+  String moneyBought(String amount) {
+    return 'Chra b $amount';
+  }
+
+  @override
+  String moneySold(String amount) {
+    return 'Be3 b $amount';
+  }
+
+  @override
+  String get sellerClosedBadge => 'Boutique msakkra';
+
+  @override
+  String get ruleSellerClosed =>
+      'El boutique msakkra: ma famech live, bi3 wala commande jdida';
+
+  @override
+  String get reportSeller => 'Signali el bayya3';
+
+  @override
+  String get reportSellerAlready =>
+      'Deja signalit el bayya3 hedha, el equipe tchouf fih';
+
+  @override
+  String get reportSellerNote => 'Chnowa sar? (ikhtiyari)';
+
+  @override
+  String get reportReasonWrongProduct => 'Produit ghalet';
+
+  @override
+  String get reportReasonAbusive => 'Kalem khayeb';
+
+  @override
+  String get reportReasonNeverDelivered => 'El commande ma wsoltch';
+
+  @override
+  String get reportReasonHarassment => 'Y9alla9 fiya';
+
+  @override
+  String get adminTitle => 'Admin';
+
+  @override
+  String get adminForbidden => 'Lel admin bark';
+
+  @override
+  String get adminSearchHint => 'Lawej 3la 7ad...';
+
+  @override
+  String get adminFilterBuyers => 'Charin';
+
+  @override
+  String get adminFilterSellers => 'Bayya3a';
+
+  @override
+  String get adminFilterClosed => 'Msakkrin';
+
+  @override
+  String get adminNobody => 'Ma l9ina 7ad';
+
+  @override
+  String adminOpenReports(int count) {
+    return 'Signalet: $count';
+  }
+
+  @override
+  String adminReports(int open, int total) {
+    return 'Signalet ($open ma7loulin men $total)';
+  }
+
+  @override
+  String get adminOrdersBought => 'Commandet elli chrahom';
+
+  @override
+  String get adminOrdersSold => 'Commandet elli be3hom';
+
+  @override
+  String get adminLedgerOrder => 'Commande';
+
+  @override
+  String get adminLedgerRating => 'Ta9yim';
+
+  @override
+  String get adminLedgerInfo => 'ma ybaddelch el score';
+
+  @override
+  String get adminAssign => 'Zid walla na99es points';
+
+  @override
+  String adminPointsField(int max) {
+    return '9addech men point (1 l $max)';
+  }
+
+  @override
+  String get adminReason => 'El sbab';
+
+  @override
+  String get adminClose => 'Sakker el boutique';
+
+  @override
+  String get adminCloseConfirm =>
+      'El bayya3 ma 3adch ynajem ya3mel live, yhabet produit wala ye5ou commande jdida. El live elli yemchi yetsakker. El commandet el ma7loulin yetkamlou 3adi.';
+
+  @override
+  String get adminReopen => '7ell el boutique';
+
+  @override
+  String get adminReopenConfirm =>
+      'El bayya3 yarja3 ya3mel lives w ybi3 kima 9bal.';
 }

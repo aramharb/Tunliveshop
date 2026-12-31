@@ -5,6 +5,7 @@ import 'package:souk_live/features/live/domain/live_session.dart';
 import 'package:souk_live/features/orders/data/fake_order_repository.dart';
 import 'package:souk_live/features/orders/domain/order.dart';
 import 'package:souk_live/features/purchases/domain/purchase.dart';
+import 'package:souk_live/features/score/data/fake_score_repository.dart';
 import 'package:souk_live/features/seller_items/domain/seller_item.dart';
 import 'package:souk_live/features/trust/data/fake_trust_repository.dart';
 
@@ -23,10 +24,10 @@ RuleCode? fakeDirectSaleRefusal(
       item.sellingMethod != SellingMethod.fixedPrice ||
       item.status != ItemStatus.active ||
       item.liveOnly ||
-      fakeIsFrozen(db, item.sellerId) ||
-      !(db.users[item.sellerId]?.isSeller ?? false)) {
+      fakeIsFrozen(db, item.sellerId)) {
     return RuleCode.notForSale;
   }
+  if (fakeClosedRefusal(db, item.sellerId) case final code?) return code;
   if (fakeBlockedBetween(db, buyerId, item.sellerId)) return RuleCode.blocked;
   final onSaleInLive = db.lives.values.any(
     (l) =>

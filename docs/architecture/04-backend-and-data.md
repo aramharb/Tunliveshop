@@ -136,6 +136,27 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
   order's creation. A direct purchase cannot be passed on (`lastLine`): the seller cancels
   the order.
 
+### Mini boutique for buyers (ADR 0022, planned)
+
+- A buyer (`is_seller` false) sells from the same `items` table, with no new role. The trigger
+  `items_buyer_rules` allows 5 items on sale (`buyerItemLimit`), fixed price only, with a
+  category and `items.governorate` (they have no shop to give the location). It locks the
+  owner's profile row, so two writes at once cannot pass the limit.
+- A piece that comes back when 5 others are on sale returns to stock with the item `inactive`.
+  When the owner switches a seller off, `profiles_seller_off` makes their items `inactive`.
+- `product_feed` and `search_products` order by seller first, then the lister's buyer score
+  (`buyer_points`, internal), then newest; "Lik inti" puts up to 5 buyer items after the
+  sellers'. Points are never returned: the feed's cursor carries the last card's tier, owner,
+  date and id. In the Accueil without a category, a buyer item shows only if it matches a
+  category of the reader's own searches.
+- `buyer_points` is the buyer score (scope 18.7), read from `orders`, not the loyalty points
+  below: +10 delivered or completed; -10 refused, failed delivery, returned without having been delivered, or
+  expired before checkout; it can be negative. The admin's adjustments are added when they
+  have a table (18.7's backend is not decided).
+- `lives` can be created or edited only by a seller, and `livekit-token` checks it too.
+- `send_message` finds who sells from the order, the item or the conversation when one of the
+  two has no shop.
+
 ### Loyalty (P3-09)
 
 - `loyalty_points`: one line per order, `earned` when it completes (1 point per whole
@@ -247,7 +268,8 @@ Money is stored as **integer millimes** (1 TND = 1000 millimes). Never floats.
 ## Security (row-level security)
 
 - Everyone signed in can read public `profiles`, `items`, `lives`.
-- Only the owner writes their `profiles` row, `items` and `lives`.
+- Only the owner writes their `profiles` row, `items` and `lives`. ADR 0022 (planned) adds that
+  only a seller writes `lives`, and limits a buyer's items by trigger.
 - `live_items`: only the live's seller writes, with their own non-draft products; products can be added while scheduled or live (next position given automatically), other changes only while scheduled.
 - `lives`: edited by the seller only while scheduled; `cancel_live()` cancels a scheduled live.
 - `purchases`: buyer and seller read their own. **Writes go only through the database

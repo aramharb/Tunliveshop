@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'package:souk_live/features/profile/domain/tunisia.dart';
+
 part 'seller_item.freezed.dart';
 part 'seller_item.g.dart';
 
@@ -43,6 +45,10 @@ abstract class SellerItem with _$SellerItem {
     /// Sold only during lives, not from the shop page (scope 2.3).
     @Default(false) bool liveOnly,
     @Default(0) int soldCount,
+
+    /// Where the item is, for a buyer's mini boutique (ADR 0022). Ignored for
+    /// a seller, whose shop decides.
+    Governorate? governorate,
   }) = _SellerItem;
 
   factory SellerItem.fromJson(Map<String, dynamic> json) =>

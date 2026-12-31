@@ -30,8 +30,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('7ad fetek : 21.000 DT'), findsOneWidget);
     expect(db.notifications.every((n) => n.isRead), isTrue);
-    // A buyer has no selling switch.
-    expect(find.byKey(const Key('pref-selling')), findsNothing);
+    // A buyer can sell too, from their mini boutique (ADR 0022).
+    expect(find.byKey(const Key('pref-selling')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('pref-auctions')));
     await tester.pumpAndSettle();

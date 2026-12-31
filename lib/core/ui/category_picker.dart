@@ -177,15 +177,22 @@ class CategoryField extends StatelessWidget {
     required this.label,
     required this.category,
     required this.onChanged,
+    this.errorText,
     super.key,
   });
 
   final String label;
+
+  /// Empty until one is picked.
   final String category;
+  final String? errorText;
   final ValueChanged<String> onChanged;
 
   Future<void> _pick(BuildContext context) async {
-    final picked = await pickCategory(context, selected: category);
+    final picked = await pickCategory(
+      context,
+      selected: category.isEmpty ? null : category,
+    );
     if (picked != null && context.mounted) onChanged(picked);
   }
 
@@ -196,13 +203,17 @@ class CategoryField extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       onTap: () => unawaited(_pick(context)),
       child: InputDecorator(
+        isEmpty: category.isEmpty,
         decoration: InputDecoration(
           labelText: label,
+          errorText: errorText,
           prefixIcon: Icon(categoryIcon(category)),
           suffixIcon: const Icon(Icons.expand_more),
         ),
         child: Text(
-          categoryPathLabel(AppLocalizations.of(context), category),
+          category.isEmpty
+              ? ''
+              : categoryPathLabel(AppLocalizations.of(context), category),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
