@@ -244,6 +244,16 @@ enum RuleCode {
   /// Outside a live (ADR 0021): the buyer already has this product in an
   /// order the seller has not confirmed.
   alreadyOrdered,
+
+  /// Scores (scope 18.7): only an admin may do this.
+  notAdmin,
+
+  /// Scores (scope 18.7): the seller's profile is closed, so no live, no new
+  /// product and no new order.
+  sellerClosed,
+
+  /// Scores (scope 18.7): the buyer already has an open report on this seller.
+  alreadyReported,
 }
 
 final class UnknownFailure extends AppFailure {
