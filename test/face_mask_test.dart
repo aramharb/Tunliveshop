@@ -31,7 +31,7 @@ void main() {
   test('the native words are read; an unknown one counts as failed', () {
     expect(FaceMaskState.fromWire('off'), FaceMaskState.off);
     expect(FaceMaskState.fromWire('masked'), FaceMaskState.masked);
-    expect(FaceMaskState.fromWire('blurred'), FaceMaskState.blurred);
+    expect(FaceMaskState.fromWire('blurred'), FaceMaskState.failed);
     expect(FaceMaskState.fromWire('noFace'), FaceMaskState.noFace);
     expect(FaceMaskState.fromWire('failed'), FaceMaskState.failed);
     expect(FaceMaskState.fromWire('starting'), FaceMaskState.failed);
@@ -92,22 +92,39 @@ void main() {
       await publish(mask);
       final id = camera.attached.single['id'];
 
-      await camera.report('someone-else', 'blurred');
+      await camera.report('someone-else', 'noFace');
       expect(mask.state.value, FaceMaskState.starting);
       await camera.report(id, 'masked');
       expect(mask.state.value, FaceMaskState.masked);
+      expect(mask.failure, isNull);
       await camera.report(id, 'something-new');
       expect(mask.state.value, FaceMaskState.failed);
-      await camera.report(id, 'blurred');
-      await mask.confirmNoFace();
-      expect(camera.log.last, 'confirmNoFace');
+      expect(mask.failure, 'unknown');
+      await camera.report(id, 'noFace');
+      expect(mask.state.value, FaceMaskState.noFace);
 
       await mask.setOn(on: false);
       expect(camera.log.last, 'setOn false');
       expect(mask.state.value, FaceMaskState.off);
       // The native side reports changes only, so its last word is kept.
       await mask.setOn(on: true);
-      expect(mask.state.value, FaceMaskState.blurred);
+      expect(mask.state.value, FaceMaskState.noFace);
+    });
+
+    test('says why it stopped, and turning it on again tries again', () async {
+      final mask = FaceMaskProcessor(on: true);
+      await publish(mask);
+      final id = camera.attached.single['id'];
+
+      await camera.report(id, 'failed', reason: 'start, IOException: model');
+      expect(mask.state.value, FaceMaskState.failed);
+      expect(mask.failure, 'start, IOException: model');
+
+      await mask.setOn(on: true);
+      expect(camera.log.last, 'setOn true');
+      await camera.report(id, 'masked');
+      expect(mask.state.value, FaceMaskState.masked);
+      expect(mask.failure, isNull);
     });
 
     test('stopping the camera takes the mask off it', () async {

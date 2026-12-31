@@ -11,24 +11,31 @@ import org.webrtc.VideoFrame
  * Sits between the camera and everything that uses its picture (the seller's
  * own view and the live), so nobody gets a picture it has not passed.
  *
- * While the mask is on, a picture that cannot be masked is replaced by black:
- * the camera picture itself is never returned.
+ * While the mask is on, the camera picture itself is never returned when it
+ * could not be masked: a picture that fails is replaced by the last masked
+ * one (black if there is none yet), and the mask carries on with the next.
+ * Only a failure that lasts ([FailureGate]) stops it, on the last masked
+ * picture, and tells the app why.
  */
 class FaceMaskProcessor(
     private val context: Context,
     @Volatile private var on: Boolean,
-    private val onState: (MaskState) -> Unit,
+    private val onState: (MaskState, String?) -> Unit,
 ) : LocalVideoTrack.ExternalVideoFrameProcessing {
     private var finder: MediaPipeFaceFinder? = null
     private var engine: FaceMaskEngine? = null
-    private var failed = false
+    private val gate = FailureGate()
+    private var failure: String? = null
     private var lastTimeMs = 0L
     private var frames = 0
     private var workMs = 0L
 
+    /** The last masked picture, kept to stand in for one that fails. */
+    private var lastGood: JavaI420Buffer? = null
+    private var lastGoodRotation = 0
+
     @Volatile private var restart = false
 
-    @Volatile private var noFace = false
     private var state: MaskState? = null
 
     /** Ready before it is needed, in case memory runs out. */
@@ -39,11 +46,6 @@ class FaceMaskProcessor(
         on = value
     }
 
-    /** The seller tapped "my face is not in the picture". */
-    fun confirmNoFace() {
-        noFace = true
-    }
-
     /** A new camera: forget where faces were, and try again after a failure. */
     fun newCamera() {
         restart = true
@@ -51,24 +53,46 @@ class FaceMaskProcessor(
 
     override fun onFrame(frame: VideoFrame): VideoFrame {
         if (!on) {
+            forgetLastGood()
             report(MaskState.OFF)
             return frame
         }
         if (restart) {
             restart = false
-            noFace = false
-            failed = false
+            gate.reset()
+            failure = null
+            // Say the state again after a retry, even if it is the same.
+            state = null
+            forgetLastGood()
             engine?.reset()
         }
-        if (!failed) {
+        if (!gate.stopped) {
             try {
-                return masked(frame)
+                val out = masked(frame)
+                gate.ok()
+                keep(out, frame.rotation)
+                return out
             } catch (error: Throwable) {
-                Log.e(TAG, "Face mask failed, the picture goes black", error)
-                failed = true
+                val cannotStart = error is StartFailure
+                if (!gate.failed(SystemClock.elapsedRealtime(), forGood = cannotStart)) {
+                    Log.w(TAG, "Face mask: one picture failed, the last masked one is shown", error)
+                    return standIn(frame)
+                }
+                Log.e(TAG, "Face mask stopped, the picture stays on the last masked one", error)
+                failure = describe(error)
             }
         }
         report(MaskState.FAILED)
+        return standIn(frame)
+    }
+
+    /** The last masked picture again, or black: never the camera picture. */
+    private fun standIn(frame: VideoFrame): VideoFrame {
+        val last = lastGood
+        if (last != null && last.width == frame.buffer.width && last.height == frame.buffer.height) {
+            last.retain()
+            return VideoFrame(last, lastGoodRotation, frame.timestampNs)
+        }
         return try {
             VideoFrame(blackBuffer(frame.buffer.width, frame.buffer.height), frame.rotation, frame.timestampNs)
         } catch (error: Throwable) {
@@ -78,12 +102,26 @@ class FaceMaskProcessor(
         }
     }
 
+    /** The track releases [out] once delivered, so it is retained once more here. */
+    private fun keep(out: VideoFrame, rotation: Int) {
+        val buffer = out.buffer as? JavaI420Buffer ?: return
+        buffer.retain()
+        lastGood?.release()
+        lastGood = buffer
+        lastGoodRotation = rotation
+    }
+
+    private fun forgetLastGood() {
+        lastGood?.release()
+        lastGood = null
+    }
+
     private fun masked(frame: VideoFrame): VideoFrame {
         val began = SystemClock.elapsedRealtime()
-        val engine = engine ?: createEngine()
-        if (noFace) {
-            noFace = false
-            engine.confirmNoFace()
+        val engine = engine ?: try {
+            createEngine()
+        } catch (error: Throwable) {
+            throw StartFailure(error)
         }
         val out = copyOf(frame.buffer)
         try {
@@ -107,6 +145,8 @@ class FaceMaskProcessor(
     }
 
     private fun createEngine(): FaceMaskEngine {
+        finder?.close()
+        finder = null
         val mesh = context.assets.open("facemask/face_mesh.obj").bufferedReader()
             .useLines { FaceMesh.parse(it) }
         val created = MediaPipeFaceFinder(context)
@@ -133,7 +173,7 @@ class FaceMaskProcessor(
     private fun report(now: MaskState) {
         if (now == state) return
         state = now
-        onState(now)
+        onState(now, if (now == MaskState.FAILED) failure else null)
     }
 
     /** Call once no track uses this processor any more. */
@@ -141,11 +181,26 @@ class FaceMaskProcessor(
         engine = null
         finder?.close()
         finder = null
+        forgetLastGood()
         black.release()
     }
 
+    /** The models or the face finder could not be set up: trying again per picture won't help. */
+    private class StartFailure(cause: Throwable) : RuntimeException(cause)
+
     private companion object {
         const val TAG = "FaceMask"
+
+        /** A short reason for the seller's screen, so a phone test says what broke. */
+        fun describe(error: Throwable): String {
+            val start = error is StartFailure
+            val cause = if (start) error.cause ?: error else error
+            val message = cause.message?.lineSequence()?.firstOrNull()?.take(MAX_REASON).orEmpty()
+            val what = cause.javaClass.simpleName + if (message.isEmpty()) "" else ": $message"
+            return if (start) "start, $what" else what
+        }
+
+        const val MAX_REASON = 120
         const val LOG_EVERY = 150
 
         fun copyPlane(

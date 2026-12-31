@@ -79,12 +79,13 @@ class FakeCamera {
     return null;
   }
 
-  /// The native side reports [state] for the mask [id].
-  Future<void> report(Object? id, String state) =>
+  /// The native side reports [state] for the mask [id], with the [reason]
+  /// it stopped.
+  Future<void> report(Object? id, String state, {String? reason}) =>
       _messenger.handlePlatformMessage(
         FaceMaskProcessor.channel.name,
         const StandardMethodCodec().encodeMethodCall(
-          MethodCall('state', {'id': id, 'state': state}),
+          MethodCall('state', {'id': id, 'state': state, 'reason': reason}),
         ),
         (_) {},
       );

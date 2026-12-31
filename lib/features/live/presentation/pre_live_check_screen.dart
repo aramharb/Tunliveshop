@@ -121,6 +121,18 @@ class _PreLiveCheckState extends ConsumerState<PreLiveCheckScreen> {
     await saved;
   }
 
+  /// Tries the mask again after it stopped, on a fresh camera if it never
+  /// got onto this one.
+  Future<void> _retryMask() async {
+    final mask = _mask;
+    if (mask == null) return;
+    if (mask.blocked) {
+      await _openCamera();
+    } else {
+      await mask.setOn(on: true);
+    }
+  }
+
   Future<void> _goLive() async {
     ref.read(liveCaptureProvider(widget.liveId).notifier).choose((
       front: _front,
@@ -209,7 +221,8 @@ class _PreLiveCheckState extends ConsumerState<PreLiveCheckScreen> {
             Center(
               child: FaceMaskStatus(
                 state: mask.state,
-                onNoFace: mask.confirmNoFace,
+                reason: () => mask.failure,
+                onRetry: _retryMask,
               ),
             ),
           if (_quality == LinkQuality.poor || _quality == LinkQuality.lost)

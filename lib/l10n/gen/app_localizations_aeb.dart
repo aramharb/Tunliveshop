@@ -855,14 +855,11 @@ class AppLocalizationsAeb extends AppLocalizations {
       'El nes el kol bech ychoufou wejhek. Met2aked?';
 
   @override
-  String get faceMaskLost => 'Ma l9inech wejhek, 5abbina el taswira el kol';
-
-  @override
-  String get faceMaskNoFace => 'Wejhi mouch fel taswira';
+  String get faceMaskNoFace => 'Ma nchoufech wejhek, ynajjem yodhher';
 
   @override
   String get faceMaskFailed =>
-      'El masque wa9ef, sakkarna el camera bech wejhek ma yodhherch';
+      'El masque wa9ef, w9efna el taswira bech wejhek ma yodhherch';
 
   @override
   String get linkExcellent => 'Connexion behya barcha';

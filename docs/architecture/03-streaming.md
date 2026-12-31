@@ -121,9 +121,10 @@ flowchart LR
 
 | Case | What viewers see |
 |---|---|
-| Head lost for under 1 s | Mask held in its last place, enlarged |
-| Head lost for over 1 s | Whole picture blurred until a head is found or the seller says no face is in the picture |
-| Any error in the mask | Black picture, sound continues |
+| Head lost for under 3 s | Mask held in its last place, enlarged |
+| No head for over 3 s | Picture as it is; the seller sees a warning (scope 18.4, v1.9) |
+| One picture fails | That picture is replaced by the last masked one |
+| Errors for over 2 s, or the mask cannot start | Last masked picture (or black) stays, sound continues; the seller sees why and can try again |
 | Camera switch, or camera off then on | Mask is back on the new track before it is sent; if that fails, no video is sent |
 
 Release needs the ADR's pass mark on a real low-end phone: at least 15 fps at 720p (or a

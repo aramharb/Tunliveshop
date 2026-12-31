@@ -46,10 +46,11 @@ abstract interface class LiveStreamService {
   /// What the seller's face mask does to the picture now (scope 18.4).
   ValueListenable<FaceMaskState> get faceMask;
 
+  /// Turning it on again also tries again after it stopped.
   Future<void> setFaceMask({required bool on});
 
-  /// The seller says no face is in the picture, so it need not be blurred.
-  Future<void> confirmNoFace();
+  /// Why the face mask stopped, while [faceMask] is failed; null otherwise.
+  String? get faceMaskFailure;
 
   Future<void> sendEvent(String topic, List<int> payload);
 
@@ -254,7 +255,7 @@ class LiveKitStreamService implements LiveStreamService {
   }
 
   @override
-  Future<void> confirmNoFace() => _mask.confirmNoFace();
+  String? get faceMaskFailure => _mask.failure;
 
   @override
   Future<void> sendEvent(String topic, List<int> payload) async {

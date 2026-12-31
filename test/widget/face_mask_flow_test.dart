@@ -102,30 +102,35 @@ void main() {
     expect(find.byKey(const Key('faceMaskActive')), findsNothing);
   });
 
-  testWidgets('in a live: says when the face is lost or the mask broke', (
+  testWidgets('in a live: warns when no face is found, says why it stopped', (
     tester,
   ) async {
     await open(tester, AppRoutes.sellerLiveFor('l1'), store: _Store(on: true));
     final stream = service(tester);
     expect(stream.faceMask.value, FaceMaskState.masked);
 
-    stream.simulate(faceMask: FaceMaskState.blurred);
+    stream.simulate(faceMask: FaceMaskState.noFace);
     await tester.pump();
-    expect(
-      find.text('Ma l9inech wejhek, 5abbina el taswira el kol'),
-      findsOneWidget,
-    );
-    await tester.tap(find.byKey(const Key('faceMaskNoFace')));
-    await tester.pump();
-    expect(stream.faceMask.value, FaceMaskState.noFace);
-    expect(find.byKey(const Key('faceMaskLost')), findsNothing);
+    expect(find.byKey(const Key('faceMaskNoFace')), findsOneWidget);
+    expect(find.text('Ma nchoufech wejhek, ynajjem yodhher'), findsOneWidget);
 
-    stream.simulate(faceMask: FaceMaskState.failed);
+    stream.simulate(
+      faceMask: FaceMaskState.failed,
+      faceMaskFailure: 'start, IOException: model',
+    );
     await tester.pump();
     expect(
-      find.text('El masque wa9ef, sakkarna el camera bech wejhek ma yodhherch'),
+      find.text('El masque wa9ef, w9efna el taswira bech wejhek ma yodhherch'),
       findsOneWidget,
     );
+    expect(find.text('start, IOException: model'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('faceMaskRetry')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(stream.faceMask.value, FaceMaskState.masked);
+    expect(find.byKey(const Key('faceMaskFailed')), findsNothing);
+    expect(find.byKey(const Key('faceMaskActive')), findsOneWidget);
   });
 
   testWidgets('the check opens masked and turns off without asking', (
@@ -143,10 +148,15 @@ void main() {
     expect(checks.lastMask!.state.value, FaceMaskState.off);
     expect(store.on, isFalse);
 
-    checks.lastMask!.simulate(FaceMaskState.blurred);
+    checks.lastMask!.simulate(FaceMaskState.failed, failure: 'no-track');
     await tester.pump();
-    await tester.tap(find.byKey(const Key('faceMaskNoFace')));
-    expect(checks.lastMask!.noFaceConfirmed, 1);
+    expect(find.text('no-track'), findsOneWidget);
+    final before = checks.lastMask!.turnedOn;
+    await tester.tap(find.byKey(const Key('faceMaskRetry')));
+    await tester.pump();
+    await tester.pump();
+    expect(checks.lastMask!.turnedOn, before + 1);
+    expect(checks.lastMask!.state.value, FaceMaskState.masked);
   });
 
   testWidgets('no button where the phone cannot mask', (tester) async {

@@ -1395,22 +1395,16 @@ abstract class AppLocalizations {
   /// **'El nes el kol bech ychoufou wejhek. Met2aked?'**
   String get faceMaskOffConfirm;
 
-  /// No description provided for @faceMaskLost.
-  ///
-  /// In aeb, this message translates to:
-  /// **'Ma l9inech wejhek, 5abbina el taswira el kol'**
-  String get faceMaskLost;
-
   /// No description provided for @faceMaskNoFace.
   ///
   /// In aeb, this message translates to:
-  /// **'Wejhi mouch fel taswira'**
+  /// **'Ma nchoufech wejhek, ynajjem yodhher'**
   String get faceMaskNoFace;
 
   /// No description provided for @faceMaskFailed.
   ///
   /// In aeb, this message translates to:
-  /// **'El masque wa9ef, sakkarna el camera bech wejhek ma yodhherch'**
+  /// **'El masque wa9ef, w9efna el taswira bech wejhek ma yodhherch'**
   String get faceMaskFailed;
 
   /// No description provided for @linkExcellent.

@@ -25,9 +25,12 @@ A privacy feature that fails must hide too much, never too little.
    never the shape of their face.
 4. **Synchronous.** A frame leaves only after its mask is drawn, so the mask is never
    late. On a slow phone the frame rate drops instead.
-5. **Head lost.** Under 1 s: the mask holds its last place, enlarged. After 1 s: the whole
-   picture is blurred until a head is found or the seller says no face is in the picture.
-6. **Any error:** black frames; sound continues.
+5. **Head lost.** Under 3 s: the mask holds its last place, enlarged. After that, the
+   picture shows as it is and the seller sees a warning (owner, 29 Dec 2026: the mask
+   covers only the face, never the whole picture).
+6. **Errors:** one failed picture is replaced by the last masked one. After 2 s of
+   errors, or if the mask cannot start, the last masked picture (or black) stays and
+   sound continues; the seller sees the reason and can try again.
 7. **iOS:** the button is hidden until a native part exists.
 
 Our code neither stores nor sends face points; only the masked video leaves the phone.
@@ -40,8 +43,9 @@ Our code neither stores nor sends face points; only the masked video leaves the 
 - Open every camera through `FaceMaskProcessor.openAlone`. If one is already open,
   flutter_webrtc hands out a second track on it, whose processor never sees a picture:
   the mask would be on and the face visible.
-- `onFrame` catches everything and returns a black frame, never the original.
-- Detection keeps running after "no face in the picture"; a head that appears is masked.
+- `onFrame` catches everything and returns the last masked frame or a black one,
+  never the original.
+- Detection keeps running while no head is found; a head that appears is masked at once.
 - **Pin `tasks-vision` to 1.2.3.** The latest, 1.5.0, needs minSdk 28 (raised from 24 in
   1.3.0); the app's is 24. The 1.3.0 notes say the native libraries target API 28, so
   offer the mask on Android 9 (API 28) and newer only, unless older phones pass a test.
