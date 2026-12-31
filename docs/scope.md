@@ -1236,8 +1236,8 @@ Asked for by the owner on 31 Dec 2026.
   someone only when its category is one they pick or searched for, or as a
   recommendation ("Lik inti").
 - Sellers' products always come first. Buyers' items come after them, ordered by the
-  loyalty points (3.13) of the buyer who listed them, most points first. The number of
-  points is never shown to others.
+  buyer score (18.7) of the buyer who listed them, highest first. Which points is the
+  team's pick (the owner wrote "score les buyers"); the owner can still change it.
 - Items show as tickets, like a marketplace.
 - Team default, until the owner says otherwise: the buyer who sells handles the order,
   the delivery and the cash as a seller does (3.6, 3.8), and price offers work the same
@@ -1285,4 +1285,4 @@ Asked for by the owner on 31 Dec 2026.
   bought and sold on every profile, buyer reports of a seller, and a mock-mode admin
   screen to manage users, assign points and close seller profiles (18.7).
 - v1.16, 31 Dec 2026: mini boutique for buyers: up to 5 items, no application, no lives,
-  always below sellers' products and ordered by the buyer's points (18.8, 14).
+  always below sellers' products and ordered by the buyer's score (18.8, 14).
